@@ -1,77 +1,80 @@
-# The hill of the Zenith College, from close: python tools/planos/zonas/colina.py out.jpg (from the root).
-# hill(im,q,ox,oy) paints it on any plan (colegio.py uses it), with its middle at CX, CY less ox, oy.
+# The hill of the Zenith College with the Aro on top, from close: python tools/planos/zonas/colina.py out.jpg (from the root).
+# hill(im,q) paints it on the zone's plan (colegio.py), in that plan's squares. The Aro stands east to west and looks south, to the capital.
+# Its sizes are those of tools/planos/colegio_entrada.py: 45 squares of radius, its middle 35 up; the building at its foot is 72 wide and 36 deep.
 import sys,math,random
 from PIL import Image,ImageDraw,ImageFont
-F=lambda n: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',int(n))
-CX,CY=34,50; T1,T2,T3=(30,27),(22.5,19.5),(14.5,12)
+F=lambda n,b='b': ImageFont.truetype(f'C:/Windows/Fonts/segoeui{b}.ttf',int(n))
+CX,CY=215,86; T1,T2=(66,47),(54,36); STONE=(215,116.6)          # the stone in the south is on the round of marked stones: 240 from (350,315)
+SX,SY=-.314,.8                                                   # where a shadow falls at eleven, for each square of height
 EL=[(222,92,46),(74,140,200),(140,104,66),(190,222,216),(150,156,168),(92,160,70),(170,214,236),(236,206,74),(222,218,222),(222,190,118)]
-def at(r,a,k=0): a=math.radians(a); return CX+(r[0]+k)*math.cos(a),CY+(r[1]+k)*math.sin(a)
-def hill(im,q,ox=0,oy=0):
-    d=ImageDraw.Draw(im); P=lambda x,y:((x-ox)*q,(y-oy)*q); L=max(1,q//6)
-    def ell(x,y,r,s,**k): a,b=P(x-r,y-s); c,e=P(x+r,y+s); d.ellipse([a,b,c,e],**k)
+def hill(im,q):
+    d=ImageDraw.Draw(im); P=lambda x,y:(x*q,y*q); L=max(1,q//6); rnd=random.Random(5)
+    def ell(x,y,r,s=None,**k): s=s or r; d.ellipse([*P(x-r,y-s),*P(x+r,y+s)],**k)
     def way(pts,w,c=(196,170,122),e=(142,116,78)):
-        for ww,cc in((w+.5,e),(w,c)):
+        for ww,cc in((w+.6,e),(w,c)):
             for (x,y),(u,v) in zip(pts,pts[1:]):
                 n=int(math.hypot(u-x,v-y)*4)+1
-                for i in range(n+1): ell(x+(u-x)*i/n,y+(v-y)*i/n,ww/2,ww/2,fill=cc)
-    def box(x,y,w,h,c,a=0,ridge=True):
-        a=math.radians(a); R=lambda u,v:P(x+u*math.cos(a)-v*math.sin(a),y+u*math.sin(a)+v*math.cos(a))
-        d.polygon([R(-w/2,-h/2),R(w/2,-h/2),R(w/2,h/2),R(-w/2,h/2)],fill=c,outline=(58,38,32),width=max(2,q//5))
-        if ridge: d.line([R(-w/2,0),R(w/2,0)],fill=(58,38,32),width=L)
+                for i in range(n+1): ell(x+(u-x)*i/n,y+(v-y)*i/n,ww/2,fill=cc)
     def steps(x,y0,y1,w):
-        a,b=P(x-w/2,y0); c,e=P(x+w/2,y1); d.rectangle([a,b,c,e],fill=(206,198,180),outline=(84,74,64),width=L); y=y0
-        while y<y1: d.line([P(x-w/2,y),P(x+w/2,y)],fill=(120,108,94),width=max(1,L//2)); y+=.45
-    for (r,s),top in((T1,(146,162,90)),(T2,(164,178,104)),(T3,(184,194,126))):
-        ell(CX,CY+1.7,r+.6,s+.6,fill=(112,100,84),outline=(60,50,42),width=L)
-        for i in range(0,181,4):
-            a=math.radians(i); x,y=CX+r*math.cos(a),CY+s*math.sin(a); d.line([P(x,y),P(x,y+1.9)],fill=(84,74,62),width=max(1,L//2))
-        ell(CX,CY,r,s,fill=top,outline=(222,216,190),width=max(2,q//6))
-    ring=lambda r,k,a,b,w: way([(CX+(r[0]-k)*math.cos(math.radians(t)),CY+(r[1]-k)*math.sin(math.radians(t))) for t in range(a,b+1,3)],w)
-    ring(T1,3.6,51,90,1.1); ring(T1,3.6,36,51,1.8); way([(57,83),(54.6,76),(50.6,68.2)],1.9); ring(T1,3.6,90,250,1.1); ring(T1,3.6,250,272,1.1)          # carts to the east, feet to the west
-    way([(CX,78),(CX,74)],2); way([at((26.4,23.4),38),at((21,18),30),at((18,15.5),14)],1.8)
-    ring(T2,3.9,60,120,1.2); ring(T2,3.9,14,60,1.2); ring(T2,3.9,120,345,1.1)
-    steps(CX,75.6,79.4,4.4); steps(CX,68.4,72,4); steps(CX,61,64,3.6)
-    steps(CX,18.6,25,1.8); steps(CX,29,32,1.8)
-    for i,c in enumerate(EL):
-        x,y=at((26.3,23.3),121+i*13.4); ell(x,y,2.15,2.15,fill=(178,164,134),outline=(84,74,64),width=L); ell(x,y,1.25,1.25,fill=c,outline=(60,50,44),width=max(1,L//2))
-    for a in(262,300): x,y=at((17.4,14.9),a); box(x,y,5.6,3.8,(72,96,140),a+90 if a<270 else a-270)
-    x,y=at((18.2,15.6),1); box(x,y,5,7.4,(150,84,58)); box(x+.4,y-2,1.4,1.4,(90,80,76),ridge=False)
-    box(61.2,75.6,7,4.4,(132,96,66),-12)
-    rnd=random.Random(5)
-    for i in range(5):
-        for j in range(2):
-            x,y=at((25+j*3,22+j*3),302+i*8.5); ell(x,y,1.35,1.35,fill=rnd.choice([(86,128,62),(100,140,66)]),outline=(46,70,38),width=L); ell(x+.4,y-.3,.3,.3,fill=(200,60,46)); ell(x-.5,y+.4,.3,.3,fill=(200,60,46))
-    for i in range(3): x,y=at((26.6,23.6),352+i*8); box(x,y,3.4,1.9,(118,92,60),80,False)
-    x,y=at((18.4,15.8),148); ell(x,y,1.5,1.5,fill=(150,144,134),outline=(60,52,46),width=L); ell(x,y,.9,.9,fill=(70,120,160))
-    for x in(35.2,37.6): a,b=P(x-.7,38.5); c,e=P(x+.7,39.6); d.rectangle([a,b,c,e],fill=(30,26,26),outline=(226,150,70),width=L)
-    # the shadow at half past ten, and the stones of the hours: eleven it reaches, and the one in the south
-    sh=Image.new('RGBA',im.size,(0,0,0,0)); s=ImageDraw.Draw(sh); m=math.radians(225); u,v=math.cos(m),math.sin(m); e=at((21.2,18.2),225)
-    s.polygon([P(CX-v*5,CY-1+u*5),P(e[0]-v*1,e[1]+u*1),P(e[0]+v*1,e[1]-u*1),P(CX+v*5,CY-1-u*5)],fill=(24,28,50,95)); im.paste(sh,(0,0),sh); d=ImageDraw.Draw(im)
-    for h in range(7,18): x,y=at((21.2,18.2),180+(h-6)*15); ell(x,y,.85,.85,fill=(226,222,208),outline=(50,44,42),width=max(2,q//7))
-    ell(CX,66.3,1.5,1.0,fill=(122,226,196),outline=(30,60,60),width=max(2,q//6))
-    t=Image.open('godot/assets/tower/tower-outside.png').convert('RGBA'); w=int(19.5*q); t=t.resize((w,w),Image.LANCZOS); a,b=P(CX,CY-1); im.paste(t,(int(a-w/2),int(b-w*265/630)),t)
-    x,y=at((18,15.4),181)          # the lessons in the open: steps in a half round
-    for k in(3.4,2.5,1.6): a,b=P(x-k,y-k); c,e=P(x+k,y+k); d.pieslice([a,b,c,e],80,280,fill=(196,188,168),outline=(90,80,70),width=L)
+        d.rectangle([*P(x-w/2,y0),*P(x+w/2,y1)],fill=(206,198,180),outline=(84,74,64),width=L); y=y0+.5
+        while y<y1: d.line([P(x-w/2,y),P(x+w/2,y)],fill=(120,108,94),width=max(1,L//2)); y+=.5
+    for (r,s),top in((T1,(150,168,92)),(T2,(170,184,108))):
+        ell(CX,CY+2.2,r+.4,s+.4,fill=(112,100,84),outline=(60,50,42),width=L)
+        for i in range(0,181,2):
+            a=math.radians(i); x,y=CX+r*math.cos(a),CY+s*math.sin(a); d.line([P(x,y),P(x,y+2.2)],fill=(84,74,62),width=max(1,L//2))
+        ell(CX,CY,r,s,fill=top,outline=(222,216,190),width=max(2,q//5))
+    ring=lambda r,s,a,b:[(CX+r*math.cos(math.radians(t)),CY+s*math.sin(math.radians(t))) for t in range(a,b+1,2)]
+    way(ring(60,41.5,0,360),1.7)                                                       # round the lower step
+    way([(222,69),(221,58),(213,48),(202,41),(190,36.6)],2.6)                          # what comes up from the harbour goes in at the back
+    d.polygon([P(208,104),P(222,104),P(225,119),P(205,119)],fill=(204,196,176),outline=(140,128,108),width=L); way([(215,119),(215,134)],5.4,(204,196,176),(140,128,108))
+    steps(CX,121.4,124.8,9); steps(CX,132.4,136,9)
+    way([(222,112),(252,107),(268,100),(282,96.6)],1.7); way([(155.4,90),(149,92)],1.7)
+    # its shadow at eleven: the light that comes through the middle falls on the stone of that hour
+    sh=Image.new('L',im.size); s=ImageDraw.Draw(sh)
+    def cast(r,t=0): return [P(CX+r*math.cos(a)*math.cos(t)+h*SX,CY+r*math.cos(a)*math.sin(t)-h*SY) for a in(math.radians(i) for i in range(0,360,3)) for h in[max(0,35+r*math.sin(a))]]
+    TH=math.radians(-34)
+    s.polygon(cast(45),fill=105); s.polygon(cast(29),fill=0); inn=Image.new('L',im.size); e=ImageDraw.Draw(inn); e.polygon(cast(28,TH),fill=105); e.polygon(cast(17,TH),fill=0)
+    x,y=CX+86*SX,CY-86*SY; s.ellipse([*P(x-9,y-6),*P(x+9,y+6)],fill=105)
+    from PIL import ImageChops; sh=ImageChops.lighter(sh,inn); hm=Image.new('L',im.size); ImageDraw.Draw(hm).ellipse([*P(CX-T1[0],CY-T1[1]),*P(CX+T1[0],CY+T1[1])],fill=255)
+    im.paste((26,34,54),(0,0),ImageChops.multiply(sh,hm)); d=ImageDraw.Draw(im)
+    for i,x in enumerate((-37,-22,-11,0,11,22,37)): X,Y=CX+x,CY-28; ell(X,Y,1.3,fill=(232,228,214),outline=(50,44,42),width=max(2,q//5))
+    # the building at the foot: steps in front, a green hill behind
+    a,b=CX-36,CX+36; d.polygon([P(CX-26,86),P(CX+26,86),P(b,104),P(a,104)],fill=(214,206,186),outline=(60,50,42),width=max(2,q//5))
+    y=88
+    while y<103.6: k=(y-86)/18; d.line([P(CX-26-10*k,y),P(CX+26+10*k,y)],fill=(150,138,118),width=max(1,L)); y+=1.25
+    d.rectangle([*P(CX-3.4,99.4),*P(CX+3.4,104.6)],fill=(178,166,142),outline=(60,50,42),width=L); d.rectangle([*P(CX-2,102.6),*P(CX+2,104.6)],fill=(250,204,110),outline=(60,50,42),width=L)
+    for i in range(46):
+        y=rnd.uniform(91,102.4); k=(y-86)/18; x=CX+rnd.uniform(-1,1)*(24+10*k)
+        if abs(x-CX)>4.4: ell(x,y,.6,fill=rnd.choice([(70,90,160),(160,60,52),(200,160,60),(70,120,80),(120,80,150)]),outline=(48,36,34),width=max(1,L//2))
+    d.polygon([P(CX-26,86),P(CX+26,86),P(CX+31,68),P(CX-31,68)],fill=(122,152,76),outline=(60,72,44),width=max(2,q//5))
+    for i in range(70): y=rnd.uniform(69,81); x=CX+rnd.uniform(-27,27); ell(x,y,.35,fill=rnd.choice([(240,240,230),(240,210,90),(210,120,140)]))
+    for x,y,r in((-24,73,2.6),(-16,71.6,2.1),(20,74,2.7),(26,71.4,2)): ell(CX+x,y,r,fill=(78,112,60),outline=(42,62,38),width=L)
+    d.rectangle([*P(CX+4.6,67),*P(CX+9.4,70.4)],fill=(104,72,50),outline=(48,36,34),width=L)
+    # the ring that turns, and the one that stands still over it, with the round house on top
+    def bar(l,w,t,c,o,n):
+        R=lambda u,v:P(CX+u*math.cos(t)-v*math.sin(t),CY+u*math.sin(t)+v*math.cos(t)); d.polygon([R(-l,-w),R(l,-w),R(l,w),R(-l,w)],fill=c,outline=(48,36,34),width=max(2,q//4))
+        for i in range(1,n): u=-l+2*l*i/n; d.line([R(u,-w+.3),R(u,w-.3)],fill=o,width=L)
+        return R
+    bar(28,4.2,TH,(118,144,196),(92,116,168),14); bar(45,4.6,0,(226,216,192),(196,184,160),30)
+    for s_ in(-1,1):
+        for i in range(60): u=1-abs(rnd.gauss(0,.22)); ell(CX+s_*45*u,CY-4.4+rnd.random()*4.2*max(.2,u-.35),rnd.uniform(.5,1.1),fill=rnd.choice([(104,140,70),(122,152,76),(88,122,62)]))
+    ell(CX,CY,9.6,fill=(214,198,166),outline=(48,36,34),width=max(2,q//4)); ell(CX,CY,6.6,fill=(226,212,182),outline=(172,154,122),width=L); ell(CX,CY,1.6,fill=(250,214,120),outline=(48,36,34),width=L)
+    for i in range(12): a=math.radians(i*30+15); d.line([P(CX+2*math.cos(a),CY+2*math.sin(a)),P(CX+9.2*math.cos(a),CY+9.2*math.sin(a))],fill=(172,154,122),width=max(1,L//2))
+    # the yard: the founder beside an empty stand, the stone of the south and the slab next to it
+    for x in(209.4,): ell(x,109.4,1.5,fill=(160,154,146),outline=(48,36,34),width=L); ell(x,109.4,.7,fill=(226,222,210),outline=(48,36,34),width=L); ell(x+3.4,109.4,1.5,fill=(160,154,146),outline=(48,36,34),width=L)
+    d.rectangle([*P(STONE[0]+2.2,115.4),*P(STONE[0]+5.4,117.8)],fill=(188,180,160),outline=(96,86,74),width=L); ell(*STONE,1.6,fill=(122,226,196),outline=(30,60,60),width=max(2,q//5))
+    for x,y in((176,104),(182,111),(191,116),(254,104),(247,112),(238,117),(170,96)): ell(x,y,2.1,fill=(100,140,66),outline=(46,70,38),width=L); [ell(x+u,y+v,.4,fill=(200,60,46)) for u,v in((.7,-.5),(-.8,.4),(.1,1))]
 if __name__=='__main__':
-    import subprocess,os,tempfile
-    q=16; X0,Y0,WW,HH=136,98,72,84; tmp=os.path.join(tempfile.gettempdir(),'colegio16.png')          # the zone's plan, twice as big, and its middle
-    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'colegio.py'),tmp],env={**os.environ,'CLEAN':'1','Q':'16'},check=True)
-    im=Image.open(tmp).convert('RGB').crop((X0*q,Y0*q,(X0+WW)*q,(Y0+HH)*q)); os.remove(tmp); W,H=im.size; d=ImageDraw.Draw(im); P=lambda x,y:((x+170-CX-X0)*q,(y+140-CY-Y0)*q)
-    N=[('La escalera','siempre abierta: nadie pregunta quién eres hasta la torre',28.5,79),
-       ('Las diez plazas','una por elemento: aquí practican, y puedes medirte con ellos',4.4,48),
-       ('La cuadra y la cuesta de los carros','los sacos suben por aquí',56.6,72.6),
-       ('La cocina','hace cena para treinta y se quedan veinticuatro',58.4,49),
-       ('Las casas de los que duermen aquí','maestros y gente de lejos. Al entrar, una cama es tuya',46.4,38.4),
-       ('El aula al aire libre','las clases se dan fuera si no llueve',21.6,50),
-       ('El reloj','la sombra de la torre da la hora en once piedras',27.4,28.4),
-       ('La piedra del sur','la número doce, donde la sombra no llega nunca (secreto)',38,66.6),
-       ('La torre','la de hoy, algo más ancha. Arriba, el mirador de la capital',43.5,45),
-       ('Los respiraderos','sale aire templado, y una vez alguien tose',34.4,41.6),
-       ('La escalera de atrás','al puerto y al mar',38,20),
-       ('Los frutales y la huerta','de los alumnos',55.6,29)]
-    for i,(a_,b_,x,y) in enumerate(N): a,b=P(x,y); d.ellipse([a-25,b-25,a+25,b+25],fill=(158,34,34),outline=(255,248,232),width=4); d.text((a,b),str(i+1),font=F(30),fill='white',anchor='mm')
-    LG=len(N)*82+40; o=Image.new('RGB',(W+80,H+130+LG),(251,244,226)); o.paste(im,(40,100)); d=ImageDraw.Draw(o); ink=(48,36,34)
-    d.rectangle([37,97,43+W,103+H],outline=(90,72,58),width=5); d.text((40,20),'La colina del Colegio, de cerca',font=F(52),fill=ink)
+    import os,tempfile,subprocess
+    q=16; X0,Y0,WW,HH=145,14,140,128; tmp=os.path.join(tempfile.gettempdir(),'colegio16.png')
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'colegio.py'),tmp],env={**os.environ,'CLEAN':'1','FULL':'1'},check=True)
+    im=Image.open(tmp).convert('RGB').crop((X0*q,Y0*q,(X0+WW)*q,(Y0+HH)*q)); os.remove(tmp); d=ImageDraw.Draw(im); W,H=im.size
+    N=[('El Aro','de pie, mirando a la capital; encima, la casa de Solenne',173,79.4),('El que gira','da la vuelta despacio durante el día',240.5,66.5),('La gradería','aquí se sienta el Colegio; en medio, la puerta',188,97.5),
+     ('La loma','hierba por detrás, y el musgo subiendo por el Aro',203,75),('La puerta de atrás','da al almacén; por aquí suben los carros del puerto',228.5,64),
+     ('Las piedras de las horas','la luz que pasa por el hueco cae en la hora que es: las once',CX-11,51.6),('La fundadora','con el pedestal vacío al lado',207,113),('La piedra del sur','no marca ninguna hora; la losa de al lado se levanta',225,121)]
+    for i,(_,_,x,y) in enumerate(N): X,Y=(x-X0)*q,(y-Y0)*q; d.ellipse([X-34,Y-34,X+34,Y+34],fill=(158,34,34),outline=(255,248,232),width=5); d.text((X,Y),str(i+1),font=F(42),fill='white',anchor='mm')
+    rows=(len(N)+1)//2; o=Image.new('RGB',(W+80,H+150+rows*120+20),(251,244,226)); o.paste(im,(40,110)); d=ImageDraw.Draw(o); ink=(48,36,34)
+    d.rectangle([37,107,43+W,113+H],outline=(90,72,58),width=5); d.text((40,14),'La colina del Colegio, de cerca, a las once de la mañana',font=F(62),fill=ink)
     for i,(t,s,_,_) in enumerate(N):
-        y=H+130+i*82; d.ellipse([44,y,96,y+52],fill=(158,34,34)); d.text((70,y+26),str(i+1),font=F(30),fill='white',anchor='mm'); d.text((114,y-6),t,font=F(32),fill=ink); d.text((114,y+32),s,font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',28),fill=(92,74,64))
-    o.save(sys.argv[1],quality=90); print(o.size)
+        x,y=44+i//rows*1130,H+146+i%rows*120; d.ellipse([x,y,x+68,y+68],fill=(158,34,34)); d.text((x+34,y+34),str(i+1),font=F(40),fill='white',anchor='mm'); d.text((x+90,y-8),t,font=F(44),fill=ink); d.text((x+90,y+48),s,font=F(37,''),fill=(92,74,64))
+    o=o.resize((o.width*3//4,o.height*3//4),Image.LANCZOS); o.save(sys.argv[1],quality=88); print(o.size)

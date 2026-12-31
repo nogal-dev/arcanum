@@ -56,13 +56,14 @@ if __name__=='__main__':
     # the road from the College's street to the bridge, and a path from the north round to the coast
     S=(190,160,112); E=(150,118,78); g=lambda r:(KX+r*math.cos(math.radians(232)),KY+r*math.sin(math.radians(232)))
     road=[(-4,24.6),(12,25.4),(28,27.6),g(KR+15)]
-    for c,w in((E,3.7),(S,3)): thick(road,c,w)
+    street=[(29,-4),(30,6),(34,17),(39,26),g(KR+15)]          # the students' street comes down from the College and meets it at the bridge
+    for c,w in((E,3.7),(S,3)): thick(road,c,w); thick(street,c,w)
     thick([g(KR+15),g(KR-2)],(70,50,36),4.8); thick([g(KR+15),g(KR-2)],(158,120,78),3.8)
-    for x,y,a in((8,19.5,.05),(17,20.5,.1),(9,31,.05),(19,32.5,.15)):
+    for x,y,a in((8,19.5,.05),(17,20.5,.1),(9,31,.05),(19,32.5,.15),(23.6,3,1.45),(35.6,4,1.4),(26,12,1.35),(38.4,12.4,1.2),(43.4,21,1.1)):
         c,s=math.cos(a),math.sin(a); d.polygon([((x+u*c-v*s)*q,(y+u*s+v*c)*q) for u,v in((-3,-2.3),(3,-2.3),(3,2.3),(-3,2.3))],fill=random.choice([(150,84,58),(72,96,140),(150,110,66)]),outline=(58,38,32),width=2)
     def tree(x,y,r):
         e=math.hypot(x-KX,y-KY)
-        if e<KR+16 and (y<160 or x>200) or x>258 and y>74 or e<KR+4 or y>150 and x>100 or x<48 and 12<y<40: return
+        if e<KR+16 and (y<160 or x>200) or x>258 and y>74 or e<KR+4 or y>150 and x>100 or x<48 and 12<y<40 or 18<x<50 and y<30: return
         d.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=random.choice([(74,104,58),(86,116,62),(66,96,56)]),outline=(42,62,38),width=1)
     for x,y,s,m in((262,22,12,70),(276,60,8,40),(278,120,6,22),(14,4,8,12),(60,3,8,10),(12,262,9,46),(48,282,9,40),(6,226,3,8)):
         for i in range(m): tree(random.gauss(x,s),random.gauss(y,s),random.uniform(1.5,2.4))

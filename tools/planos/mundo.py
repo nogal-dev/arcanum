@@ -73,8 +73,8 @@ fe=np.minimum.reduce([np.clip((a.shape[1]-xx)/330,0,1),np.clip((a.shape[0]-yy)/2
 im.paste(Image.fromarray((a*(1-fe)+new*fe).clip(0,255).astype('uint8')),(u0,v0))
 im.paste(ROUND,(X-ROUND.width//2,Y-ROUND.height//2),RM)
 c=plan('alto',220,185); im.paste(c,(x0-c.width,jy0-c.height)); ay=jy0-c.height; ax=x0-c.width
-c=plan('colegio',220,235); im.paste(c,(ax,ay-c.height)); d=ImageDraw.Draw(im)
-d.rectangle([ax,ay-c.height,x0,jy0],outline=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
+c=plan('colegio',356,235); m=Image.new('L',c.size,255); ImageDraw.Draw(m).rectangle([x0-ax,y0-(ay-c.height),c.width,c.height],fill=0); im.paste(c,(ax,ay-c.height),m); ex=ax+c.width; d=ImageDraw.Draw(im)          # (its corner is the capital's)
+d.line([(x0,jy0),(ax,jy0),(ax,ay-c.height),(ex,ay-c.height),(ex,y0)],fill=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
@@ -88,10 +88,10 @@ def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
-a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-300,cy-345,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
+a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
-for a in ((165,240,'Rayo, la sierra'),(930,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
+for a in ((165,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
 r=16*K

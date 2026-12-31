@@ -17,7 +17,7 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 - **La zona crece hacia el este,** más o menos hasta donde acabaría el barrio de los pueblos si se alargaran sus dos lados hasta la costa. No tan grande.
 - **De la zona de abajo le gusta casi todo;** se adapta a esto. Tiene más cambios pensados, por contar.
 
-**Propuesto por Claude, sin aprobar** (`zonas/colegio-reparto.jpg`, `tools/planos/zonas/colegio_reparto.py`): unas 356 casillas de ancho y 235 de alto, sin la esquina del río, que es de la capital. La torre se queda en su colina; al este, el patio grande con las aulas, la biblioteca, el comedor, las residencias, los campos de práctica y los invernaderos; la calle de los alumnos baja del patio al puente. Lo salvaje sigue al oeste. El plano de cerca se rehace cuando esté hablado.
+**Propuesto por Claude, sin aprobar** (`zonas/colegio-reparto.jpg`, `tools/planos/zonas/colegio_reparto.py`): unas 356 casillas de ancho y 235 de alto, sin la esquina del río, que es de la capital. La torre se queda en su colina; al este, el patio grande con las aulas, la biblioteca, el comedor, las residencias, los campos de práctica y los invernaderos; la calle de los alumnos baja del patio al puente. Lo salvaje sigue al oeste. El plano de cerca ya está rehecho (más abajo).
 
 ## El edificio principal no es una torre (dueño, 30 de diciembre)
 
@@ -134,29 +134,32 @@ Los números, como en el dibujo:
 
 **Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
-## La zona (propuesta)
+## La zona, dibujada otra vez con el Aro (31 de diciembre; por aprobar)
 
-Unas 220 × 235 casillas, neutral, justo encima de El Alto y con su mismo ancho. El río queda abajo, en El Alto, y rodea la muralla.
+`zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zonas/colegio.py` y `colina.py`). Sustituye al reparto de antes (`colegio-reparto.jpg`) y a la colina con la torre.
 
-1. **El Colegio,** en una colina de tres terrazas.
-2. **La puerta de los pueblos,** en la muralla, con un puente; cae ya en el mapa de la capital. Es nueva: hay que contarla al hacer ese barrio. A la torre se llega también desde El Alto, sin pasar por la capital.
-3. **La calle de los alumnos,** entre la puerta y la torre: taberna, velas, papel y túnicas de segunda mano. Los alumnos suben de día y bajan al atardecer con farolillos.
-4. **Las huertas del río,** con molinos. Es la aldea del norte que pedía `mundo.md`.
-5. **El campo de los viajeros.**
-6. **El prado de los fallos:** lo que sale mal en el Colegio se tira aquí, y por eso hay criaturas.
-7. **El puerto** pequeño que ya estaba en `mundo.md` (pueblo 3).
-8. **Las casas colgadas** (lugar 10), con el cartógrafo que viene de la Orden.
-9. **La fila de piedras** de `zona-alto.md`. Con el mismo círculo que allí, pasa justo por debajo del Colegio.
-10. **Los árboles partidos,** la linde con el rayo.
-11. **El bosque del viento.**
+356 × 235 casillas, neutral, menos la esquina de abajo a la derecha, que es de la capital (220 × 163 en adelante). Debajo de su mitad oeste está El Alto. **La gente, al este; lo salvaje, al oeste.** No hay criaturas cerca de donde viven los alumnos.
 
-El castillo del acantilado y el templo quedan en la mitad este.
+1. **El Aro,** en una colina de dos escalones, un poco más al norte y al este que la torre: 90 casillas de lado a lado, de cara a la capital.
+2. **La gradería y el patio,** con la fundadora, su pedestal vacío al lado y la piedra del sur.
+3. **La loma y la puerta de atrás.** Una rampa baja al puerto, sin escalones, porque suben carros.
+4. **Las piedras de las horas:** siete, de las nueve a las tres, en la hierba de detrás. A mediodía el sol pasa por el hueco del Aro, y la mancha de luz cae siempre en la piedra de la hora que es. No es la sombra: es la luz.
+5. **La calle de los alumnos,** con una plazuela y un pozo: baja hasta el puente de la capital y sigue en su plano. Taberna, velas, papel y túnicas de segunda mano. Ahí viven casi todos: suben de día y bajan al atardecer con farolillos.
+6. **Los campos de práctica:** uno por elemento, en corro, y en medio la arena del torneo de entrada. Lejos de los cristales.
+7. **Los invernaderos,** para Alquimia, al sol y con árboles contra el viento del mar.
+8. **El salto:** una tabla sobre el acantilado y una red debajo, donde practican los de viento. Buen sitio para Nerys, la alada que nació sin alas (`companeros-colegio.md`).
+9. **El puerto** que ya estaba en `mundo.md` (pueblo 3).
+10. **Las casas colgadas** (lugar 10), con el cartógrafo que viene de la Orden.
+11. **El prado de los fallos:** lo que sale mal en el Colegio se tira aquí, y por eso hay criaturas.
+12. **El bosque del viento.** 13. **Los árboles partidos,** la linde con el rayo.
+14. **La fila de piedras** de `zona-alto.md`, con el mismo círculo que allí: pasa justo por debajo del Aro.
+15. **El campo de los viajeros.** 16. **Las huertas del río,** la aldea del norte que pedía `mundo.md`.
 
-## La colina
+La puerta de los pueblos, en la muralla, cae en el mapa de la capital y hay que contarla al hacer ese barrio. Al Colegio se llega también desde El Alto, sin pasar por la capital. El castillo del acantilado y el templo quedan más al este, en la costa del norte.
 
-- **La torre es la aguja de un reloj de sol.** Once piedras, de las siete a las cinco.
-- **La piedra del sur** es la número doce y la sombra no le llega nunca. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Noctis** (por decidir; Solenne ya era entonces la Gran Maestra), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
-- **Pistas de El sótano:** los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
+**La piedra del sur** está en medio del patio y no marca ninguna hora. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Noctis** (propuesto: lo hicieron Barnaby y él), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
+
+**Pistas de El sótano:** los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
 
 ## Por decidir
 
