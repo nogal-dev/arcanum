@@ -40,6 +40,6 @@
 
 - **Leer huellas y rastros.** Sten, que fue cazador (`zona-cuestas.md`).
 - **Notar la magia que hubo:** qué elemento pasó por un sitio y hace cuánto. Maren.
-- **Oír a los muertos.** Un saber oscuro, con su precio (`religion.md`).
+- **Oír a los muertos.** Un saber oscuro, con su precio (`religion.md`). Propuesto como premio del Círculo, en Secretos (`circulo.md`).
 
 **Recomendación:** empezar solo por los animales y ver si de verdad se usa.

@@ -80,10 +80,10 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
 | Anillo | Puntería | Desborde | Estragos | Marcas | Venenos | Secretos | Al cerrarlo |
 |---|---|---|---|---|---|---|---|
-| 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | La mano de ceniza | Leer, grabar y la runa Diezmo | Olfato | El brazalete del que se fue | Corvin va contigo |
-| 2 | +1 en escudo y sus derivadas | Infundir | Echarle la culpa a otro | Los versos y Géminis | La sanguijuela | Una pared con dos mitades | El almacén del puerto |
-| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | La mano agarra | Un hueco más de runa | Piel de sapo y hacerse el muerto | Robas el brazalete de ella | Tu hilo |
-| 4 | Titiritero, hechizo único | Uno de sangre, que se paga con vida | La máscara | Herencia | Tu poción y dos frascos que se rellenan | El verso del daño y los dos en uno | Tres iniciados |
+| 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | La mano de ceniza | Leer, grabar y la runa Diezmo | Olfato | Media ampolla | Corvin va contigo |
+| 2 | +1 en escudo y sus derivadas | Infundir | Echarle la culpa a otro | Los versos y Géminis | La sanguijuela | Oír a los muertos | El almacén del puerto |
+| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | La mano agarra | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | Tu hilo |
+| 4 | Titiritero, hechizo único | Uno de sangre, que se paga con vida | La máscara | Herencia | Tu poción y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
 
 - **Lo que es igual que en el Colegio:** niveles, infusiones, el hueco de runa y los frascos. Si no, un gremio saldría mejor que el otro.
 - **La mano de ceniza:** a seis casillas apaga una luz pequeña o tira algo ligero para hacer ruido, y los forajidos van a mirar. No rompe nada, no mueve palancas ni coge cosas. En el tercero, cada ocho segundos sujeta un segundo al que esté más cerca de darte; a los jefes, no.
@@ -93,7 +93,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 - **Los versos del Círculo no son los del Aro** (dueño): son los mismos retorcidos, en `versos-runicos.md`. Diezmo se lee «Sangre» y Herencia, «Ceniza».
 - **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Quien no es de ninguno la saca del cofre por su cuenta (propuesta).
 - **Venenos.** Olfato: ves por dónde anda quien está herido, aunque haya una pared. Piel de sapo: quien te pega de cerca se envenena. Hacerse el muerto: una vez por toma, al caer te quedas tres segundos en el suelo, te dejan en paz y te levantas con un quinto de vida. La sanguijuela, un artefacto pasivo: chupa de lo que derrotas y rellena tus frascos.
-- **Los brazaletes van al revés que en el Colegio.** Primero el de él, en su casa de la montaña. En el segundo, el mural de esa cueva tiene dos letras distintas. En el tercero, el de ella: está en la estatua del patio del Colegio, y hay que entrar a por él. En el cuarto, lees los aros al revés que ellos, de dentro afuera, y te sale el verso del Círculo. Los alineas a mediodía, como los del Colegio, pero desde el camino: se ve de lejos y no hace falta entrar.
+- **Los brazaletes no son premio del Círculo** (dueño, 31 de diciembre): están en el mundo para quien sepa dónde mirar. Secretos tiene su propia historia, el reloj de ceniza (abajo).
 - **Tu hilo,** el reflejo de la tesis: atas a un enemigo y, mientras siga vivo y a ocho casillas, uno de tus hechizos lo paga él con su vida en vez de tú con maná. No hace más daño a los demás. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
 - **Corvin,** solo si no lo has traicionado; si no, viene otro iniciado, que cobra.
 - **El almacén:** las cosas del puerto a mitad de precio, y te compran lo robado.
@@ -107,6 +107,30 @@ Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado
 - **Grabó el 61,** el del inocente. Oyó a Benet jurarlo y lo grabó igual. Sabe cuál es cada tumba, así que a quien es del Círculo le puede decir cuál es el de Rowan («Un número») sin buscar el registro.
 - **Se niega a grabar nombres,** solo números. Si le llevas el de Benet, graba el primero.
 - **No es bueno ni arrepentido:** «Yo no los colgaba. Yo ponía el número».
+
+### Secretos: el reloj de ceniza
+
+**Del dueño:** que el secreto del Círculo no sea la misma misión que la del Colegio. Algo doble, que tenga que ver con el zigurat doble y con algo más del mundo; su ejemplo, las dos partes de un reloj de arena. **El detalle, propuesta de Claude, por aprobar** (`tools/planos/circulo_reloj.py`).
+
+![El reloj de ceniza](zonas/circulo-reloj.jpg)
+
+**Los dos zigurats, punta con punta, son un reloj de arena.** Cada grano de ceniza es un día de vida que se le quitó a alguien. El hermano lo levantó para vivir hasta que su hermana viniera a buscarlo, y el primero que pagó fue su propio aprendiz. Noctis lo encontró vacío, entendió para qué servía y lo volvió a llenar: a los que pagan no los inventó él. El reloj pequeño, de dos ampollas, era el modelo con el que lo hizo, y funciona igual.
+
+1. **Del fondo del lago.** Vesk llama a un muerto, que no contesta: pregunta cuántos granos quedan. Es el primer aprendiz. Bajas al lago en la burbuja, con una piedra de lastre, y lo encuentras con la ampolla de abajo entre las manos.
+2. **De qué es la ceniza.** Vuelves con ella y ahora sí habla: cuenta lo de los días. Bajo la ceniza de las paredes están los nombres de los primeros. **El premio, oír a los muertos:** a cada muerto con nombre que encuentres, una pregunta, y él te hace otra a ti. Es el saber oscuro de `saberes.md`: abre una salida más en algunas misiones, nunca la única, y cada muerto se escribe a mano.
+3. **El agua que cansa.** Otro alumno huyó con la ampolla de arriba y la vendió en el este. En la ciudad de la arena, los nobles venden el agua por tiempo y lo miden con ella; le pusieron debajo una de cristal corriente. Quien hace cola en ese pozo envejece antes, y allí dicen que el agua de los nobles cansa. **Tres salidas:** la cambias por una normal sin que se enteren (la cola deja de envejecer y los nobles siguen vendiendo); enseñas de qué es la ceniza a los que hacen cola (no vuelven a ese pozo, y los nobles te cierran la puerta); o la compras, y pides a cambio de callar lo que quieras: les das otro reloj igual de malo, que la gente sigue pagando.
+4. **Darle la vuelta.** Las juntas, y desde el embarcadero, de frente, levantas el reloj delante de los zigurats y lo giras. La ceniza de la cueva sube, y ves el último día del hermano: ella no vino, porque él nunca le escribió. Las cuatro palabras del verso están en las tapas y en los dos zigurats, y **solo se leen con el reloj del revés:** por eso el Círculo dice los versos de atrás adelante. Noctis lo nota.
+
+| Pieza | Qué hace |
+|---|---|
+| **La de abajo** | Un tercio de cada golpe te llega poco a poco, en cuatro segundos. Si derrotas a alguien antes, lo que falte se perdona |
+| **La de arriba** | Cada enemigo que derrotas adelanta un segundo todas tus esperas. Con un jefe, cada décima parte de su vida |
+| **El reloj entero** | Lo de las dos, en un solo hueco. Con la tecla de los artefactos, tres segundos en que lo que te golpea te cura la mitad de lo que iba a quitarte. Se rellena con tus golpes |
+
+- **Nadie comprueba si has ido a las lecciones** (regla del dueño para los brazaletes, aplicada también aquí): quien lo sepa de otra partida entra por la cueva del charco hondo y va a la ciudad de la arena. Sin saber leer runas se lleva el reloj, pero no el verso.
+- **Quien junte los dos dobles,** brazaletes y reloj, gasta dos huecos. Es premio de quien ha jugado los dos caminos; vigilar que juntos no sean demasiado.
+- **Si el mar ya ha entrado,** el fondo del lago se alcanza con la burbuja de la ciudad del agua, y se gira desde el piso 5.
+- **El Nadir gana sentido:** quien te examina es el hermano, que sigue esperando. Si tienes el brazalete de ella, lo reconoce.
 
 ### Lo que cuesta una lección
 
