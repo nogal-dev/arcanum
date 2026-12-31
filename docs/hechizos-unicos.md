@@ -99,7 +99,7 @@ Varias formas en una, como pide esa lección: los hilos de la cadena y el manten
 - **Con el verso del daño del Círculo** (más cuanto más herido) se llevan bien: vigilarlo jugando.
 - **Quién lo inventó: el hermano, al final,** cuando ya no quedaba nadie que pagara por él. Es el único hechizo honrado del Círculo: lo pagas tú. Morrow lo enseña sin que Noctis lo sepa, porque quien aprende a pagar lo suyo no necesita a los atados.
 
-## Los dos del Colegio (propuesta de Claude, 31 de diciembre, por aprobar; `tools/planos/colegio_unicos.py`)
+## Los dos del Colegio (de Claude, aprobados por el dueño el 31 de diciembre; los números, por ajustar jugando; `tools/planos/colegio_unicos.py`)
 
 Se ganan en el cuarto curso (`colegio-clases.md`). La espada al rojo del dueño, de acero y fuego, se guarda para encontrarla por el mundo.
 
@@ -124,8 +124,8 @@ Una esfera armilar es ese aparato antiguo de aros de latón, uno dentro de otro,
 **Hielo y fuego,** los dos que no se deben mezclar.
 
 1. **Mantienes** y el hielo se junta delante de ti, hasta segundo y medio. De una casilla de ancho a dos y media.
-2. **Va.** Sueltas y sale recto, diez casillas. De 50 a 90 a los que se lleva por delante, y los congela segundo y medio.
-3. **Vuelve.** Al llegar al final prende y regresa por el mismo camino, ardiendo por detrás. 60 a quien pille, y **150 a quien siga congelado:** el hielo calentado de golpe estalla. El camino arde tres segundos.
+2. **Va.** Sueltas y sale recto, diez casillas. De 50 a 90 a los que se lleva por delante, y los congela segundo y medio. **Por el camino va perdiendo el hielo** (dueño): se le caen placas, y debajo asoma una roca oscura con grietas al rojo.
+3. **Vuelve.** Al llegar al final **estalla el hielo que le queda y sale un meteorito** (dueño), que regresa por el mismo camino, ardiendo por detrás. El estallido hace 60 a dos casillas (detalle de Claude, por aprobar). 60 a quien pille, y **150 a quien siga congelado:** el hielo calentado de golpe estalla. El camino arde tres segundos.
 
 - 40 de maná y doce segundos de espera. Crece con la más baja de hielo y fuego, y enseña de las dos.
 - **Si choca con una pared,** vuelve desde ahí. A ti no te hace nada: se deshace al llegar.
