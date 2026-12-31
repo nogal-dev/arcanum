@@ -55,7 +55,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **El conjuro básico de cada elemento no se enseña aquí:** lo tienes al tener el elemento (`conjurar-aqui-mismo.md`).
   - **Propuesta de Claude, por aprobar, para segundo:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. Desde entonces ya no vale «no lo sabía»: si eliges uno que empeora, cuenta como hecho a propósito.
 - **Runas, curso a curso (dueño, 30 de diciembre):**
-  - **Primero, leerlas, grabarlas y una runa,** para poder probarlo nada más aprender aunque no hayas encontrado ninguna. Es **«Regreso»,** nueva y solo de aquí (aprobada: lo que lanzas vuelve a tu mano y golpea otra vez por el camino), y así quien ya sabía grabar también gana algo.
+  - **Primero, leerlas, grabarlas y una runa,** para poder probarlo nada más aprender aunque no hayas encontrado ninguna. Es **«Regreso»,** nueva; fuera de aquí solo se aprende en la ciudad de la tierra (aprobada: lo que lanzas vuelve a tu mano y golpea otra vez por el camino), y así quien ya sabía grabar también gana algo.
   - **Segundo, el índice de runas, los versos rúnicos** (`versos-runicos.md`)**, tu primer verso y otra runa de las suyas** (propuesta: Búsqueda).
   - **Tercero, un hueco más** en un hechizo. Propuesta de Claude: el que elijas, y se puede cambiar; ese llega a cuatro runas, cuando los demás se quedan en tres.
   - **Cuarto, una runa muy buena, «Relevo»** (aprobada): donde acaba el hechizo sale otro de los tuyos, el del hueco siguiente (del cuarto, el primero). Gasta el maná y la espera de los dos, y no encadena más de dos. No pisa al hechizo único de Formas: aquel está hecho a mano, y esto lo montas tú.

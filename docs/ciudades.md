@@ -526,6 +526,8 @@ De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y
 **Los detalles, de Claude, por aprobar** (`tools/planos/tierra_runa.py`):
 
 - **El verso: Lejos, pie, casa, hermano.** «Lo que va lejos vuelve por su pie a casa, y trae un hermano.» Lo que sale de la montaña vuelve, y más. Conserva «Regreso», que ya estaba aprobada: es la palabra Casa. Lo que da a tus hechizos, en `versos-runicos.md`.
+- **Aquí se aprende Regreso** (dueño, 31 de diciembre), quien no la tenga del Colegio: cuando descubres que es un verso rúnico, en algún sitio de la ciudad te dicen qué significa y aprendes la runa.
+- **Dónde, propuesta de Claude, por aprobar:** en la casa de la palabra. La frase del verso es la fórmula con la que se jura al bajar: la dicen todos, y tú también, sin saber que está escrita en la montaña. La más vieja de la casa guarda el libro de los juramentos, con los cuatro signos dibujados al lado de cada palabra. Le enseñas los que has visto y los lee. Y se entiende otra cosa: los primeros juraban que quien se va lejos **vuelve**, no que nadie se marche. Sirve para el final en que se abren.
 - **Se adivina desde arriba:** las chimeneas están encima del anillo. Si las unes en el mapa, sale el círculo.
 - **Por dónde se llega:** una galería tapiada sube desde la sala vieja hasta una de las cuatro. Las otras tres, por pensar.
 - **Las runas no se pican.** Los de ahora cumplen la norma y casi nadie recuerda por qué: los mayores dicen que da mala suerte. Lo descubres tú al leerlas.
