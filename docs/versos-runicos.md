@@ -38,6 +38,7 @@
 - **Solo del Aro:** el especial, si lanzas los cuatro en su orden, el último sale dos veces.
 - **Solo del Círculo:** «Del hermano, la huella: sangre al pie» (Hermano, huella, sangre, pie). Los hechizos se tuercen un poco hacia quien esté por debajo de media vida. **Es el primero que enseñan:** Diezmo y Géminis las da Alaric, y faltan Estela y Paso, las mismas dos que le faltan a quien va al Colegio.
 - **De nadie, solo con runas que cualquiera puede encontrar:** Ojo, lejos, huella, pie, un 10 % más de alcance. Pie, huella, voz, lejos, un 10 % menos de maná. Espejo, pie, ojo, voz: si te paras un segundo, el siguiente hechizo tiene más fácil el crítico.
+- **El de la ciudad de la tierra** (idea del dueño, 31 de diciembre; el verso y lo que da, de Claude, por aprobar): está escrito en un anillo bajo la montaña y es lo que hace crecer la veta (`ciudades.md`). Lejos, pie, casa, hermano: «Lo que va lejos vuelve por su pie a casa, y trae un hermano». Al acabar con alguien te vuelve la mitad del maná del hechizo que lo mató. **Pide Regreso, que hoy solo se aprende en el Colegio:** propuesta, que la ciudad se la enseñe a quien no la tenga.
 - **Búsqueda y Géminis se quedan también en sus cofres** del mundo, para que las tenga quien no es de ningún gremio. El gremio te las da si no las tienes; si ya las tienes, te da un verso de los de nadie.
 - **La tabla de abajo,** con los porcentajes fijos, es la primera versión: valen las palabras y su orden, no lo que da.
 

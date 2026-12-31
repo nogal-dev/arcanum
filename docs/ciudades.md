@@ -519,18 +519,17 @@ Programas: `tools/planos/zonas/tierra.py` y `tierra_abajo.py`. 210 × 260 casill
 
 De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y los goliats; la sala de carga, el frente y las fraguas. Entre salas se baja por rampas.
 
-**Por qué la veta no se acaba: una runa gigante (idea del dueño, 31 de diciembre).** Bajo la montaña, rodeando el pueblo, hay una runa enorme escrita con la propia veta. La tallaron los primeros enanos hace eones. Recoge el maná del entorno y de las **líneas ley,** que atraviesan el continente, y con él el mineral no para de crecer. Se descartó un corazón dormido como el Stoneheart: repetía lo de la cantera, que está al lado.
+**Por qué la veta no se acaba: un verso de cuatro runas (idea del dueño, 31 de diciembre).** Bajo la montaña, rodeando el pueblo, los primeros enanos tallaron hace eones un anillo con cuatro runas, al noroeste, noreste, sureste y suroeste, y lo rellenaron con la propia veta. Juntas son uno de los versos rúnicos que se encuentran por el mundo. Recoge el maná del entorno y de las **líneas ley,** que atraviesan el continente, y con él el mineral no para de crecer. Sustituye a la runa única de antes: así nada cruza por el medio, y abajo solo hay lava. Se descartó un corazón dormido como el Stoneheart: repetía lo de la cantera, que está al lado.
 
-![La runa](zonas/tierra-runa.jpg)
+![El verso](zonas/tierra-runa.jpg)
 
-**Los detalles** (`tools/planos/tierra_runa.py`; que sea «Regreso», aprobado por el dueño; lo demás, de Claude):
+**Los detalles, de Claude, por aprobar** (`tools/planos/tierra_runa.py`):
 
-- **Es la runa «Regreso»,** la que te enseñan en primero en el Colegio: lo que sale, vuelve. Quien la conozca la reconoce. Hecha por ellos, lo que vuelve es el mineral.
-- **Aquí se cruzan dos líneas ley,** y por eso se tallaron aquí.
-- **Por dónde se llega:** una galería tapiada baja desde el frente hasta un trozo del anillo. La lava solo cubre la parte del sur; llegó después, desde el volcán.
-- **Los trazos no se pican.** Los de ahora cumplen la norma y casi nadie recuerda por qué: los mayores dicen que da mala suerte. Lo descubres tú al reconocer la runa.
-- **La pista de arriba:** las once chimeneas están encima del anillo. Unidas en el mapa, se ve.
-- **Si se rompe un trazo, la veta deja de crecer.** Si vendes el secreto, los soldados cogen lo que más brilla, que es la propia runa, y entonces sí se acaba.
+- **El verso: Lejos, pie, casa, hermano.** «Lo que va lejos vuelve por su pie a casa, y trae un hermano.» Lo que sale de la montaña vuelve, y más. Conserva «Regreso», que ya estaba aprobada: es la palabra Casa. Lo que da a tus hechizos, en `versos-runicos.md`.
+- **Se adivina desde arriba:** las chimeneas están encima del anillo. Si las unes en el mapa, sale el círculo.
+- **Por dónde se llega:** una galería tapiada sube desde la sala vieja hasta una de las cuatro. Las otras tres, por pensar.
+- **Las runas no se pican.** Los de ahora cumplen la norma y casi nadie recuerda por qué: los mayores dicen que da mala suerte. Lo descubres tú al leerlas.
+- **Si se rompe una, el verso se calla y la veta deja de crecer.** Si vendes el secreto, los soldados cogen lo que más brilla, que son las propias runas, y entonces sí se acaba.
 - **Que no se confunda con el círculo de la capital** (`final.md`): aquel es un cierre hecho con agua y calles; este es una palabra escrita, y da en vez de encerrar.
 
 **Las líneas ley** son de todo el continente: en `mundo.md`.

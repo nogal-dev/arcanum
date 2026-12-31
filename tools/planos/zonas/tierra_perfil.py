@@ -1,7 +1,7 @@
 # The city of earth cut open, seen from the side: python tools/planos/zonas/tierra_perfil.py out.jpg
 import math,random,sys
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-W,H=2200,2500; g=random.Random(8); F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z)
+W,H=2200,2330; g=random.Random(8); F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z)
 mix=lambda a,b,t:tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3)); GY=470; LAVA=1790
 m=Image.new('RGB',(W,H)); d=ImageDraw.Draw(m)
 for y in range(H): d.line([0,y,W,y],fill=mix((150,184,206),(224,222,206),min(1,y/GY)) if y<GY else mix((96,78,64),(48,30,28),min(1,(y-GY)/1250)))
@@ -23,6 +23,8 @@ def cave(k,gw=0):
     for i in range(31): t=math.pi*(1-i/30); q.append((cx+(w/2+gw)*(abs(math.cos(t))**.72)*(1 if math.cos(t)>=0 else -1)+r.uniform(-5,5),f-(h+gw)*(math.sin(t)**.62)+r.uniform(-6,6)))
     return q+[(cx+w/2+gw,f+gw)]
 glow=Image.new('RGB',(W,H)); dg=ImageDraw.Draw(glow)
+# the ring, seen edge on: its far half goes behind the rooms
+q=[(1100+1235*math.cos(i*math.pi/60),800-120*math.sin(i*math.pi/60)) for i in range(61)]; d.line(q,fill=(96,62,26),width=24); d.line(q,fill=(178,130,48),width=11); dg.line(q,fill=(60,36,6),width=44)
 # ramps: from one floor down to the next
 def ramp(a,b,w=58):
     n=math.dist(a,b)
@@ -50,7 +52,7 @@ def vein(p,w,s,k=0):
     if k<2:
         for i in range(3,len(q)-1,5 if k==0 else 3):
             a=math.atan2(q[i+1][1]-q[i-1][1],q[i+1][0]-q[i-1][0])+r.choice((-1,1))*r.uniform(.6,1.1); n=r.uniform(60,120)/(k+1); x,y=q[i]; vein([(x,y),(x+n*.5*math.cos(a),y+n*.5*math.sin(a)),(x+n*math.cos(a+.3),y+n*math.sin(a+.3))],max(2,w*.45),s*7+i,k+1)
-vein([(1130,2040),(1240,1880),(1400,1740),(1420,1560),(1340,1420),(1290,1290),(1240,1010),(1300,840),(1390,640),(1560,560),(1850,540)],19,3); vein([(1090,2040),(880,1880),(630,1760),(640,1500),(740,1390),(720,1080),(690,900),(640,700),(480,600),(180,560)],19,6); vein([(1290,1290),(1360,1230),(1430,1200)],10,9); vein([(630,1760),(470,1730),(130,1700),(60,1540),(60,1200),(90,980)],12,12); vein([(1420,1560),(1540,1480),(1720,1330),(1880,1180),(1960,860)],10,15); vein([(150,1600),(220,1530),(340,1500),(480,1540)],10,17)
+vein([(1410,1770),(1420,1560),(1340,1420),(1290,1290),(1240,1010),(1300,840),(1390,640),(1560,560),(1850,540)],19,3); vein([(640,1770),(640,1500),(740,1390),(720,1080),(690,900),(640,700),(480,600),(180,560),(-10,560)],19,6); vein([(1290,1290),(1360,1230),(1430,1200)],10,9); vein([(640,1740),(470,1730),(130,1700),(-10,1700)],15,12); vein([(1420,1560),(1540,1480),(1720,1330),(1880,1180),(1900,1100)],10,15); vein([(150,1600),(220,1530),(340,1500),(480,1540)],10,17)
 for i in range(8): a=math.pi*(1.08+i*.12); x,y=1520+140*math.cos(a),1238+135*math.sin(a); vein([(x,y),(1520+50*math.cos(a+.2),1238+56*math.sin(a+.2))],6,70+i,1)
 # what is in each room
 def door(x,f,w,h,c=(255,214,120)): d.rounded_rectangle([x-w/2,f-h,x+w/2,f],int(w*.45),fill=c,outline=(48,32,24),width=5); dg.ellipse([x-w,f-h*1.2,x+w,f],fill=(80,52,16))
@@ -90,26 +92,28 @@ d.rectangle([1170,GY-2,1764,GY+30],fill=(100,80,64),outline=(34,24,22),width=6)
 # the houses above
 for x,c in((560,(178,104,58)),(640,(112,114,120)),(720,(160,92,54)),(800,(178,104,58)),(1240,(160,92,54)),(1320,(178,104,58)),(1400,(112,114,120))): hut(x,GY+2,60,46,c)
 d.rectangle([1100,396,1172,GY-6],fill=(142,140,142),outline=(40,34,34),width=5); d.polygon([(1088,396),(1110,362),(1162,362),(1184,396)],fill=(112,110,114),outline=(40,34,34)); door(1136,GY-6,24,44)
-# the lava; under it the great rune, lying flat, and the ley line that feeds it
-for y0,c in((LAVA,(206,70,24)),(LAVA+16,(244,132,40)),(LAVA+58,(255,190,84))): d.polygon([(690,H),(640,1960),(560+(y0-LAVA)*.7,1870),(520+(y0-LAVA)*.9,y0+20)]+[(x,y0+9*math.sin(x/70)+5*math.sin(x/31)) for x in range(int(560+(y0-LAVA)*.9),W+20,20)]+[(W,H)],fill=c)
-b=Image.new('L',(W,H)); ImageDraw.Draw(b).rectangle([0,1900,W,H],fill=255); m.paste((48,30,34),(0,0),b.filter(ImageFilter.GaussianBlur(24))); d=ImageDraw.Draw(m); dg.rectangle([540,LAVA-30,W,1870],fill=(120,50,12))
-for i in range(9):
-    q=[(x,2372+(i-4)*15+20*math.sin(x/210+i*.5)) for x in range(-20,W+40,20)]; c=((96,70,190),(120,110,236),(150,190,255))[i%3]; d.line(q,fill=c,width=(16,9,5)[i%3],joint='curve'); dg.line(q,fill=(38,34,96),width=40)
-RX,RY=1010,2080; E3=lambda u,v:(RX+u*820,RY+v*128)
-for x in range(300,1760,210): d.line([(x,2360),(x+(RX-x)*.1,2190)],fill=(120,110,236),width=5); dg.line([(x,2360),(x+(RX-x)*.1,2190)],fill=(50,44,120),width=26)
+# the lava, and nothing else but the ley line far below
+for y0,c in((LAVA,(206,70,24)),(LAVA+16,(244,132,40)),(LAVA+58,(255,190,84)),(LAVA+150,(244,132,40)),(LAVA+230,(190,64,26))): d.polygon([(0,H)]+[(x,y0+9*math.sin(x/70+y0)+5*math.sin(x/31)) for x in range(0,W+20,20)]+[(W,H)],fill=c)
+b=Image.new('L',(W,H)); ImageDraw.Draw(b).rectangle([0,LAVA+320,W,H],fill=255); m.paste((48,30,34),(0,0),b.filter(ImageFilter.GaussianBlur(24))); d=ImageDraw.Draw(m); dg.rectangle([0,LAVA-30,W,LAVA+300],fill=(120,50,12))
 def gold(q,w): dg.line(q,fill=(130,82,12),width=w+34); [d.line(q,fill=c,width=int(ww),joint='curve') for c,ww in(((122,74,20),w+9),((238,178,54),w),((255,236,160),w*.35))]
-ramp((262,1660),(236,1990),46); d=ImageDraw.Draw(m)
-for y in(1700,1722,1744): d.line([(226,y),(292,y-12)],fill=(150,112,74),width=13)
-for k,w in((1,24),(.8,9)): gold([E3(k*math.cos(i*math.tau/90),k*math.sin(i*math.tau/90)) for i in range(92)],w)
-# the sign of Regreso (its word: Casa), the same strokes as in versos_runicos.py
-for l in([(0,5),(5,0),(10,5)],[(2,3),(2,10),(8,10),(8,3)]): gold([E3((x-5)/8.4,(y-5)/8.4) for x,y in l],19)
-for x,p in((-.5,[(570,1880),(630,1760)]),(.5,[(1420,1850),(1400,1760)])): a=E3(x,-math.sqrt(1-x*x)); vein([a]+p,17,int(abs(x)*30),2)
+# rock on both sides, for the ring to go through
+M=250; ex=lambda q:(lambda o:(o.paste(q.crop((0,0,3,H)).resize((M,H)),(0,0)),o.paste(q.crop((W-3,0,W,H)).resize((M,H)),(M+W,0)),o.paste(q,(M,0)),o)[-1])(Image.new('RGB',(W+2*M,H)))
+m,glow=ex(m),ex(glow); d,dg=ImageDraw.Draw(m),ImageDraw.Draw(glow)
+for _ in range(330):
+    x,y=g.choice((g.uniform(0,M),g.uniform(M+W,W+2*M))),g.uniform(GY+30,LAVA-20); c=m.getpixel((int(x),int(y))); l=g.uniform(20,70); d.line([x,y,x+l,y+g.uniform(-7,7)],fill=mix(c,g.choice(((20,14,14),(150,122,96))),.2),width=g.randint(3,7))
+for i in range(9):
+    q=[(x,LAVA+430+(i-4)*15+20*math.sin(x/210+i*.5)) for x in range(-20,W+2*M+40,20)]; c=((96,70,190),(120,110,236),(150,190,255))[i%3]; d.line(q,fill=c,width=(16,9,5)[i%3],joint='curve'); dg.line(q,fill=(38,34,96),width=40)
+RYY=800; LX,RX=130,W+2*M-130
+vein([(LX,RYY),(150,1100),(200,1400),(300,1640),(M+130,1700)],19,31,1); vein([(LX,RYY),(190,640),(M+180,560)],17,32,1); vein([(RX,RYY),(2560,1100),(2520,1500),(2380,1700),(1960,1735),(M+1400,1740)],19,33,1); vein([(RX,RYY),(2500,640),(2290,600)],13,34,1)
+for x,l in((LX,[[(0,9),(10,9)],[(5,9),(5,0)],[(2,3),(5,0),(8,3)]]),(RX,[[(0,5),(5,0),(10,5)],[(2,3),(2,10),(8,10),(8,3)]])):
+    r=104; d.ellipse([x-r-8,RYY-r-8,x+r+8,RYY+r+8],fill=(92,54,14)); d.ellipse([x-r,RYY-r,x+r,RYY+r],fill=(44,34,38),outline=(238,178,54),width=17); dg.ellipse([x-r,RYY-r,x+r,RYY+r],outline=(130,82,12),width=60)
+    for q in l: gold([(x+(u-5)*12,RYY+(v-5)*12) for u,v in q],15)
 m=ImageChops.screen(m,glow.filter(ImageFilter.GaussianBlur(30))); d=ImageDraw.Draw(m)
-def T(x,y,t,n=36,a='lm',c=(255,250,235)): d.multiline_text((x,y),t,font=F(n),fill=c,anchor=a,stroke_width=6,stroke_fill=(36,24,20),spacing=2)
+def T(x,y,t,n=36,a='lm',c=(255,250,235)): d.multiline_text((x+M,y),t,font=F(n),fill=c,anchor=a,stroke_width=6,stroke_fill=(36,24,20),spacing=2)
 def N(x,y,t,name,right=True):
-    d.ellipse([x-30,y-30,x+30,y+30],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(35),fill='white',anchor='mm'); T(x+42,y,name)
+    x+=M; d.ellipse([x-30,y-30,x+30,y+30],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(35),fill='white',anchor='mm'); T(x-M+42,y,name)
 d.text((40,26),'La ciudad de la tierra, cortada de lado',font=F(62),fill=(255,250,235),stroke_width=7,stroke_fill=(44,34,30))
-for x,y,t,n in((905,590,'1','La plaza honda'),(205,664,'2','Los enanos'),(1420,690,'4','Los gnomos'),(230,1012,'3','Los goliats'),(830,980,'5','Los huertos de setas'),(1400,1036,'9','La sala vieja'),(180,1400,'8','El frente'),(850,1430,'6','Las fraguas'),(1530,1335,'7','La sala de carga'),(330,1850,'10','Tapiada')): N(x,y,t,n)
+for x,y,t,n in((905,590,'1','La plaza honda'),(205,664,'2','Los enanos'),(1420,690,'4','Los gnomos'),(230,1012,'3','Los goliats'),(830,980,'5','Los huertos de setas'),(1400,1036,'9','La sala vieja'),(180,1400,'8','El frente'),(850,1430,'6','Las fraguas'),(1530,1335,'7','La sala de carga')): N(x,y,t,n)
 T(1000,350,'La Boca',34,'mm'); T(2030,1150,'El\nascensor',32,'lm'); T(1965,230,'Los de acero',32,'mm'); T(1460,520,'El paso a pie',30,'mm')
-T(1690,1965,'La runa gigante',40,'mm'); T(1100,2446,'La línea ley: el maná que cruza el continente',38,'mm')
+T(LX-M,665,'Lejos',36,'mm'); T(RX-M,665,'Casa',36,'mm'); T(LX-M+4,960,'Dos de las\ncuatro runas',30,'mm'); T(1100,2268,'La línea ley: el maná que cruza el continente',38,'mm')
 m.save(sys.argv[1],quality=90); print(m.size)
