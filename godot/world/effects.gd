@@ -48,7 +48,8 @@ static func _on_view(q: Dictionary) -> bool: return not Storeys.on() or Storeys.
 func _ground() -> void:
 	var t_now := Run.time
 	var fx := OrbFX.on(self)
-	for p in Run.PR: if p.get("form", "") == "orb" and p.get("look", "") == "": Shade.disc(self, Vector2(p.x + 4, p.y + 9), p.r + 3, .55)
+	for p in Run.PR: if p.get("form", "") == "orb" and p.get("look", "") == "": Shade.disc(self, Vector2(p.x + 4, p.y + 9) + OrbSeekFX.high(p) * Vector2(9, 16), p.r + 3, .55)
+	for p in Run.PR: if p.get("seek", false) and not p.get("sk", {}).is_empty(): OrbSeekFX.under(fx, p, t_now)
 	for f in Run.FX:
 		if f.type == "maw":
 			if _on_view(f.tr): MarshArt.maw(self, f, false)
@@ -202,6 +203,7 @@ func _air() -> void:
 		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
 		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		elif p.get("look", "") == "ink": WaterFoes.ink(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
+		elif p.get("seek", false) and not p.get("sk", {}).is_empty(): OrbSeekFX.air(self, fx, p, tier, Run.time)
 		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
 		if f.type in ["maw", "drip", "blot", "ripple"]: continue
@@ -211,7 +213,7 @@ func _air() -> void:
 		if f.type == "slash":
 			NightFoes.slash(self, f)
 			continue
-		if f.type in ["burst", "leap"]:
+		if f.type in ["burst", "leap", "sought"]:
 			fx.top(f, Run.time)
 			continue
 		var a: float = f.t / f.life

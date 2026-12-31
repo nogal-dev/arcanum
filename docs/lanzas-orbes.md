@@ -120,3 +120,22 @@ Detalles de Claude, **aprobados (dueño, 28 de diciembre):**
 **Son los más sencillos a propósito** (dueño), así que, aparte del de arena, solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera. **Aprobado (dueño, 28 de diciembre).**
 
 ![El orbe de viento](orbe-viento.png)
+
+### Los orbes con la runa de Búsqueda (v0.187, dibujos aprobados por el dueño el 31 de diciembre)
+
+Busca al más cercano a 4,6 casillas del orbe, nunca detrás de él ni tras un muro. Daños y efectos, los de su orbe. El rodeo no lo hace llegar más tarde: lo que pierde lo recupera corriendo.
+
+| Orbe | Cómo va a por él | Cómo da |
+|---|---|---|
+| Fuego | Gira la cabeza de golpe y las llamas llegan tarde, por fuera | Estalla y lanza un goterón a cada uno de al lado |
+| Agua | Se aplasta contra la curva y suelta gotas que mojan el suelo | Lo atraviesa y sigue en abanico |
+| Tierra | Recta, a botes; cada bote la endereza y deja un hoyo | Se parte y lo empuja, con dos surcos |
+| Viento | Da bucles, y el último se cierra alrededor de él | El remolino se queda con él en el aire |
+| Rayo | Tramos rectos con esquinas secas, que queman el suelo | Descarga y salta |
+| Acero | Atraviesa al primero, da la vuelta y vuelve a por otro. Sin otro, recto | Se deshace en sus hojas |
+| Planta | Le lanza un zarcillo, lo engancha y se recoge | Tallos que pasan por encima y se clavan a los lados |
+| Hielo | Se para, gira la punta y sale disparado (cristal nuevo) | Agujas por delante |
+| Arena | Se inclina en la curva y pierde pétalos | La nube de siempre |
+| Vapor | A tumbos, con acelerones, y se hincha al acercarse | Revienta y queda la nube |
+| Luz | A tirones: vuela, se para, mira; al verlo, va | Destello, y la chispa vuelve |
+| Oscuridad | La sombra del enemigo se estira, coge el orbe y tira de él, cada vez más deprisa | El agujero de siempre |

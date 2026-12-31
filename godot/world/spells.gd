@@ -394,7 +394,7 @@ static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float
 			"pierce": int(sig.get("pierce", 0)) + (1 if M("orb", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
 			"spct": sig.splashPct, "knock": sig.get("knock", 0.0), "stun": sig.get("stun", 0.0), "chain": sig.get("chain", 0.0), "zone": sig.get("zone"), "big": meteor,
 			"cone": sig.get("cone", 0.0), "lift": sig.has("lift"), "chill": sig.get("chill", 0.0),
-			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic") or mods.get("runes", []).has("seeking"),
+			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic") or mods.get("runes", []).has("seeking"), "seek": mods.get("runes", []).has("seeking"), "sk": {},
 			"scatter": .22 if M("orb", "Scatter") else -1.0, "splitImpact": M("orb", "Split"), "sr": (2 if meteor else 1) * sig.splash * (1 + mods.area),
 		}))
 
@@ -764,7 +764,11 @@ static func update_spells(dt: float) -> void:
 	for p in Run.PR:
 		if Artifacts.still(): break      # (the knot: all that is in the air stays where it is)
 		Run.fx_ctx = ctx_of(p)
-		if p.homing:
+		var sought: bool = p.get("seek", false) and p.form == "orb"
+		if sought and p.child:      # (its bits just turn toward somebody)
+			p.seek = false
+			sought = false
+		if p.homing and not sought:
 			var t := Run.nearest_enemy(p.x, p.y, 220, p.hit)
 			if t:
 				var sp := Vector2(p.vx, p.vy).length()
@@ -775,8 +779,10 @@ static func update_spells(dt: float) -> void:
 				p.vy = sin(na) * sp
 		# (inside a circle of your sand time goes slowly for what they throw)
 		var slow := Orbits.clock(Vector2(p.x, p.y), p.get("by")) if p.team == "enemy" and not Run.ORBITS.is_empty() else 1.0
-		p.x += p.vx * dt * slow
-		p.y += p.vy * dt * slow
+		if sought: OrbSeeker.move(p, dt)
+		else:
+			p.x += p.vx * dt * slow
+			p.y += p.vy * dt * slow
 		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
 		p.life -= dt * slow
 		# Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
@@ -797,7 +803,7 @@ static func update_spells(dt: float) -> void:
 				var sp := Vector2(p.vx, p.vy).length()
 				for da in [-.3, 0.0, .3]:
 					var q: Dictionary = p.duplicate()
-					q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .8, "dmg": p.dmg * .5, "scatter": -1.0, "child": not Rules.merged("orb", 8), "hit": p.hit.duplicate()}, true)
+					q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .8, "sk": {}, "dmg": p.dmg * .5, "scatter": -1.0, "child": not Rules.merged("orb", 8), "hit": p.hit.duplicate()}, true)
 					spawned.append(q)
 				continue
 		if p.team == "enemy":
@@ -847,7 +853,7 @@ static func update_spells(dt: float) -> void:
 					_seen(p, Vector2(p.x, p.y), 24, .2)
 			continue
 		# every creature the orb touches: an orb made bigger by area can strike two close together, each with its own burst
-		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Hits.touch(e, p.x, p.y, p.r))
+		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Hits.touch(e, p.x, p.y, p.r) and not (sought and OrbSeeker.waits(p, e)))
 		if ts.is_empty(): continue
 		for t in ts:
 			var mods: Dictionary = p.mods if p.mods != null else ZERO
@@ -892,6 +898,7 @@ static func update_spells(dt: float) -> void:
 					else: Run.line(t.x, t.y, n.x, n.y, C(p.el), 3, .25)
 					Combat.hit_enemy(n, p.dmg * p.chain, p.el, mods, {"no_proc": true})
 			p.hit.append(t)
+			if sought: OrbSeekFX.landed(p, t, hit)
 			if p.team == "player" and not p.child and not p.get("stepped", false):
 				p.stepped = true
 				step_by(p.mods, t)
@@ -903,10 +910,11 @@ static func update_spells(dt: float) -> void:
 			var sp := Vector2(p.vx, p.vy).length()
 			for da in [-.6, .6]:
 				var q: Dictionary = p.duplicate()
-				q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .45, "dmg": p.dmg * .4, "child": true, "splitImpact": false, "scatter": -1.0, "bounce": 0, "hit": p.hit.duplicate()}, true)
+				q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .45, "sk": {}, "dmg": p.dmg * .4, "child": true, "splitImpact": false, "scatter": -1.0, "bounce": 0, "hit": p.hit.duplicate()}, true)
 				spawned.append(q)
 		if p.pierce > 0:
 			p.pierce -= 1
+			if sought: OrbSeeker.through(p)
 			continue
 		if p.bounce > 0:
 			var n := Run.nearest_enemy(p.x, p.y, 260, p.hit)
@@ -918,7 +926,9 @@ static func update_spells(dt: float) -> void:
 				p.vx = cos(a) * sp
 				p.vy = sin(a) * sp
 				p.life = .8
+				if sought: p.sk = {}
 				continue
+		if sought and p.el == "steel": OrbSeekFX.broken(p)
 		p.life = 0.0
 	Run.fx_ctx = {}
 	# An orb that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).

@@ -224,6 +224,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The twelve orbits (v0.186).** Three orbs used to turn round you, whatever the element. Now where you stand is your weapon, and each asks you to move in its own way. Fire feeds on whoever it hits and dies down if you keep away; snowballs are the opposite, and grow until they touch somebody. Water comes and goes like a tide, pushing them off and dragging them back. Earth is a single boulder, slow and huge. Wind is the only spell you can hold while you run, and the faster you go the harder it hits. Lightning's sparks jump by themselves. Steel forges swords that all fly where you aim when you let go. Flowers drop fruit that heals you if you go and get it. Inside sand's circle time runs slower for them. Steam opens in a spiral that fills everything around. Light gathers every flame nearby, and darkness stands your own shadow up beside you, repeating what you cast.
 
+**Orbs that seek (v0.187).** With the Seeking rune, an orb used to bend a little toward whoever was near. Now each element goes after its enemy in a way of its own: a rock that bounces and puts itself right each time, a boomerang that comes back for a second one, a seed that throws a tendril and reels itself in, a crystal that stops in the air, turns its point and shoots off, or his own shadow, that takes the orb in its hand and drags it to him. None arrives later for going round, and damage is as ever.
+
+
 
 
 

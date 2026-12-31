@@ -60,6 +60,20 @@ const SEEK_REACH := 1.5
 const SEEK_NEXT := 192.0
 const SEEK_BENDS := ["fire", "water", "wind", "plant", "steam"]
 const SEEK_LEAST := {"steel": 80.0, "frost": 70.0, "sand": 110.0}
+## An orb (v0.187, OrbSeeker): it sees them this near, within this of where it is going; and it never arrives later for going round: it makes up for it, up to
+## `most` times as fast (frost shoots off, and darkness is dragged, faster still).
+## Whoever is very near doesn't get the whole show: what stops first (frost, darkness) takes less (OrbSeeker.brief).
+const SEEK_ORB := {"near": 220.0, "cone": 1.75, "most": 1.9, "chase": 2.5,
+	"fire": {"turn": 13.0}, "water": {"turn": 5.5}, "sand": {"turn": 5.0}, "steam": {"turn": 7.0, "sway": 15.0},
+	"earth": {"hop": 92.0, "first": 40.0, "land": .035},
+	"wind": {"ring": 40.0, "laps": 25.0, "shuts": .15},
+	"lightning": {"leg": 64.0, "aside": .55},
+	"steel": {"turn": 9.0, "past": 62.0, "back": 7.5, "far": 260.0},
+	"plant": {"throws": .12, "reel": 1.9},
+	"frost": {"stops": .07, "turns": .17, "most": 2.7},
+	"light": {"dash": .13, "rest": .06, "aside": .5, "looks": .1},
+	"dark": {"arm": .26, "most": 3.4}}
+const SEEK_ORB_SAYS := "Each orb goes after it in its own way."
 const SEEK_LANCE := "This lance goes from one enemy to the next."
 ## Distance: how far away a form may start.
 const FAR := 380.0

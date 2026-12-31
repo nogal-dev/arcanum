@@ -228,6 +228,7 @@ static func _girth(f: Dictionary) -> float: return clampf(f.who.r, 10, 60) if is
 
 ## What a burst leaves on the ground, under everybody.
 func ground(f: Dictionary) -> void:
+	if f.type == "sought" and not f.over: lines(OrbSeekFX.left.bind(self, f, f.life - f.t))
 	if f.type != "burst": return
 	lines(_ground.bind(f, _mid(f), f.life - f.t))
 
@@ -259,6 +260,9 @@ func _ground(f: Dictionary, c: Vector2, x: float) -> void:
 func top(f: Dictionary, t: float) -> void:
 	if f.type == "leap":
 		lines(_leap.bind(f, f.life - f.t, t))
+		return
+	if f.type == "sought":
+		if f.over: lines(OrbSeekFX.left.bind(self, f, f.life - f.t))
 		return
 	if f.type != "burst": return
 	at_time(f, _mid(f), f.life - f.t, t)

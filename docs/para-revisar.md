@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.187: los doce orbes con la runa de Búsqueda
+
+**Qué trae:** cada orbe va a por el enemigo a su manera, según los dibujos que aprobaste. Daños y efectos, los de siempre.
+
+**Las reglas:** el más cercano a 4,6 casillas del orbe, como antes. Lo nuevo: nunca va a por alguien que haya dejado atrás ni que esté detrás de un muro, y si ya lo ha visto llega aunque se le acaben las nueve casillas.
+
+**Lo que decidí yo:** dar un rodeo no lo hace llegar más tarde que un orbe normal: lo que pierde lo recupera corriendo. Con alguien muy cerca, el hielo y la oscuridad acortan su parada. El acero sin segundo enemigo sigue recto. El orbe de hielo normal no cambia de dibujo.
+
+**Para mirar jugando:** si se entiende lo que hace el viento, que va muy rápido; si el cristal nuevo del hielo te gusta más que el del orbe normal y lo quieres en los dos.
+
 ## v0.186: las doce órbitas
 
 **Qué trae:** cada elemento gira a su manera y te pide moverte de otra forma, con los números que aprobaste. Luz y oscuridad, solo desde F1.

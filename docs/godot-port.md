@@ -557,6 +557,9 @@ v0.185: a lance with Seeking has a way of its own (`Seeker`, `w.path`: points ev
 
 v0.186: the orbits (`Orbits`, `Run.ORBITS`). While held, the state hangs from the slot (`ch.orbit`) and `Orbits.hold` moves it; once let go it lives by itself until its end is over. `Orbits.spots(w)` says where each thing is, for the rules and the drawing both. `Orbits.clock(p, who)` is how fast time goes at a point (sand): whatever counts an enemy's time (steps, warnings, cooldowns, its spells in the air) multiplies by it. `Orbits.copy` is darkness repeating your spell; a copy never copies. Wind's is let through while running in `game_world.gd` (`Orbits.sails`).
 
+v0.187: the orbs with Seeking (`OrbSeeker`, `OrbSeekFX`). The orb is still a projectile of `Run.PR`, struck and ended by `Spells.update_spells`; with `p.seek`, `OrbSeeker.move` moves it instead of its velocity, with its state in `p.sk` (made on its first step, so a copy of an orb must be given an empty one). `due` and `got` keep count of how far a plain orb would have come, and what it is behind makes it faster. `p.vx/vy` stay at a plain orb's speed, for whatever goes by the way it struck. What it leaves behind is an effect of type `sought` in `Run.FX`.
+
+
 
 
 
