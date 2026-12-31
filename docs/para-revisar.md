@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.192: los artefactos se ven actuar, y la plomada nueva
+
+**Qué trae:** los nueve dibujos aprobados, y la plomada: con ella nada te empuja.
+
+**Lo que decidí yo:** la cuerda de Halla tarda ahora un cuarto de segundo en engancharse antes de tirar de ti (eres intocable mientras tanto). El hielo, el vaho y el polvo no se desvanecen: se deshacen en trozos. Las marcas que giran alrededor de quien te ha perdido salen también con el escudo y la canalización de vapor. La plomada del cinturón tiene ya los colores de la piedra que cae.
+
+**Para mirar jugando:** en la Aguja del Cielo, con la plomada las rachas ya no son un peligro. No resuelve ningún puzle, pero la hace más fácil.
+
 ## v0.191: las siete runas en canalización y órbita
 
 **Qué trae:** todas valen ya en las dos (`docs/runas-formas.md`).

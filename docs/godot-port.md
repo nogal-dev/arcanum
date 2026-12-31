@@ -567,6 +567,9 @@ v0.190: runes on what is cast at once. A nova has two clocks: `w.t`, that Invers
 
 v0.191: runes on what is held (`HeldRunes`). A channel or an orbit no longer always starts from you: its middle is `w.o`, and with `w.at` it is somewhere else, so anything that draws or strikes for one uses `w.o`, never your position. Resonance's echo is an ordinary entry of `Run.CHANS` or `Run.ORBITS` with `w.echo`, driven by `HeldRunes.update` before the channels: it must not touch your book, your steps or your shadow. How an orbit's pace changes with Inversion without changing its damage: `Orbits._strong` divides by `flip`, and what isn't tied to its turning puts it back. A channel's curve is a warp of the vertices it has just laid (`OrbFX.laid`, `curl`).
 
+v0.192: what the artifacts do is seen (`ArtifactFX`, painted with `OrbFX`; what goes over you is `ArtifactFX.over`, in `Effects.Layer.OVER`). `Artifacts.acts` lists what is going on, each with its beginning and how long it lasts. **Whatever pushes you adds to `P.kx`/`P.ky`**, as ever: `Player.step` asks `Artifacts.braced` for all that isn't your own dash (`_own`), so a new push needs nothing. The rope's pull is a `P.hop` with `hauled`, along the ground, that begins a quarter of a second later. A cloud or dust of many rounds is drawn opaque and comes apart by shrinking: see-through rounds show where they overlap. `ribbon`s that share a line share their sides (`_band`).
+
+
 
 
 

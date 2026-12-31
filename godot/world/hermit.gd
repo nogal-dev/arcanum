@@ -545,6 +545,7 @@ static func secret_in(zone_id: String) -> bool:
 
 static func murmur(zone: Zone) -> void:
 	if not Artifacts.worn("shell") or not secret_in(zone.id): return
+	Artifacts.sea()
 	Sound.play("canary", null, -14, .4)
 	Run.toast(T(HermitWords.MURMURS), Color("#e8c8b0"))
 

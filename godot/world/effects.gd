@@ -28,6 +28,7 @@ func _draw() -> void:
 		Layer.AIR: _air()
 		Layer.OVER:      # (over you: what has you in its teeth)
 			for f in Run.FX: if f.type == "maw" and _on_view(f.tr): MarshArt.maw(self, f, true)
+			if not Artifacts.acts.is_empty(): ArtifactFX.over(OrbFX.on(self))
 		Layer.TEXT: _text()
 
 
@@ -79,6 +80,7 @@ func _ground() -> void:
 	ShieldFX.ground(fx, t_now)
 	ChainFX.ground(fx, t_now)
 	OrbitFX.ground(fx, t_now)
+	ArtifactFX.ground(fx, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -166,6 +168,7 @@ func _air() -> void:
 	ShieldFX.top(fx, Run.time)
 	ChainFX.top(fx, Run.time)
 	OrbitFX.top(fx, Run.time)
+	ArtifactFX.top(fx, Run.time)
 	fx.lines(LateFX.top.bind(fx, Run.time))
 	fx.lines(Poison.draw.bind(fx))
 	fx.lines(ChannelFX.cracks.bind(fx))

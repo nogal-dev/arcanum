@@ -15,7 +15,7 @@ estado: hecha
 que: Una riada del glaciar que se heló al caer hace treinta años, con catorce personas dentro, vivas. Cada treinta segundos el Corazón late y hiela lo que esté mojado. Faltan la mazmorra y las misiones que van detrás.
 doc: docs/zona-rimewater.md, docs/zona-rimewater-misiones.md
 > zona:crag | siempre | por el norte se sale al pie del Risco | data/world_data.gd ~ "to":"crag","tx":1104,"ty":10650
-> artefacto:warmstone | si la llevas | el latido no te hiela aunque estés en el agua | world/combat.gd ~ static func freeze_e(t: Body, s: float) -> void: if not warm(t)
+> artefacto:warmstone | si la llevas | el latido no te hiela aunque estés en el agua | world/combat.gd ~ if warm(t): return Artifacts.breathes()
 
 [sitio:riada] Por dentro de la riada
 estado: aprobada

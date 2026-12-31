@@ -28,6 +28,7 @@ var max_mana := 60.0
 var slide := Vector2.ZERO
 ## Pushed by your own steam (v0.181, Channels): unlike a blow, it stops at edges as walking does.
 var thrust := Vector2.ZERO
+var _own := Vector2.ZERO      # (what is left of your dash, out of kx and ky)
 var propelled := false
 var dash_cd := 0.0
 var _stride := 0.0
@@ -214,6 +215,11 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
 		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else 1.0) * Grip.slow()
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
+	# (the plumb line: what pushes you doesn't; your own dash is another matter)
+	if kx == 0 and ky == 0: _own = Vector2.ZERO
+	if Artifacts.braced(Vector2(kx, ky) - _own):
+		kx = _own.x
+		ky = _own.y
 	var ice := zone.on_ice(position)
 	var want := mv * speed
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
@@ -247,6 +253,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
 	ky *= decay
+	_own *= decay
 	position = position.clamp(Vector2(r, r), zone.size - Vector2(r, r))
 
 	# Lava burns whoever stands in it (not while dashing over it).
@@ -260,6 +267,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 		var f := 900 * (1 + .4 * Rules.char_stat("dash"))
 		kx += dir.x * f
 		ky += dir.y * f
+		_own += dir * f
 		iframes = .25 + .1 * Rules.char_stat("dash")
 		Sound.play("dash", position)
 		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd"))
@@ -291,8 +299,9 @@ func mana_back() -> float: return (3 + max_mana * .04) * (1 + Rules.char_stat("m
 ## Over a parapet: a short leap no wall stops.
 func _hopping(dt: float) -> void:
 	hop.t += dt / float(hop.get("long", Storeys.HOP))
-	position = hop.from.lerp(hop.to, minf(hop.t, 1.0))
-	_look.scale = Vector2.ONE * (1 + .16 * sin(minf(hop.t, 1.0) * PI))
+	var hauled: bool = hop.has("hauled")      # (Halla's rope: along the ground, once it has bitten)
+	position = hop.from.lerp(hop.to, smoothstep(0, 1, hop.t) if hauled else minf(hop.t, 1.0))
+	if not hauled: _look.scale = Vector2.ONE * (1 + .16 * sin(minf(hop.t, 1.0) * PI))
 	kx = 0
 	ky = 0
 	if hop.t < 1: return
@@ -307,7 +316,7 @@ func land(n: int, hurts := -1.0) -> void:
 	var dmg := Heights.fall_damage(n, max) if hurts < 0 else hurts
 	Run.ring(x, y, 26 + 10 * n, Color("#c8b89a"), .35)
 	Sight.hear(position, SightData.FALL * n)
-	if dmg <= 0 or Artifacts.soft_fall(): return
+	if dmg <= 0: return
 	hp = maxf(0, hp - dmg)
 	Run.txt(x, y - 18, str(roundi(dmg)), Color("#ff8080"))
 	Run.shake = maxf(Run.shake, 4.0 * n)

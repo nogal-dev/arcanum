@@ -1,6 +1,6 @@
 extends RefCounted
 ## What hangs from your belt (v0.120, core/artifacts.gd): the canary sings before a blow you can't see, a spell on the heartbeat's beat
-## costs nothing, the plumb line takes the hurt out of a fall, and one hook means choosing.
+## costs nothing, and one hook means choosing.
 ## Run one part alone: node tools/godot/test.mjs artifacts <part>
 
 const PARTS := ["give", "canary", "beat", "fall", "belt", "look"]
@@ -107,10 +107,7 @@ func _fall() -> void:
 	var P := Run.P
 	var hp := P.hp
 	P.land(3)
-	t.check(P.hp == hp, "three levels down, and nothing")
-	Artifacts.hang("plumb", false)
-	P.land(3)
-	t.check(P.hp < hp, "without it, it hurts")
+	t.check(P.hp < hp, "three levels down hurts, whatever you wear (since v0.192; what it does is in artifact_fx)")
 
 
 func _belt() -> void:

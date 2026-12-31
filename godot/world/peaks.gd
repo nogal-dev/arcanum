@@ -146,7 +146,7 @@ static func falling(P: Player, dt: float) -> bool:
 
 ## Whoever dashes off an edge with the wind behind goes with it, much farther than they could leap (v0.148).
 static func carried(P: Player) -> bool:
-	if P.iframes <= 0 or P.velocity.length() < PeaksData.LEAPS or Storm.roped(): return false
+	if P.iframes <= 0 or P.velocity.length() < PeaksData.LEAPS or Storm.roped() or Artifacts.steady(): return false
 	var u := P.velocity.normalized()
 	var by := Vector2.RIGHT
 	if not Skies.flown():

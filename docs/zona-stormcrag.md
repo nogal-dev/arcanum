@@ -174,7 +174,7 @@ Los dos se recargan con tu magia, como la campanilla.
 ## Lo que he comprobado
 
 - **Los artefactos:** el nudo no para los péndulos ni las corrientes de las mazmorras, solo lo que se lanza en combate. El catalejo enseña, no resuelve. Descarté unas botas para que el viento no te empujara, porque se saltaban la Aguja.
-- **La plomada de la cantera** (caer sin hacerte daño) aquí brilla: es el sitio donde más se cae.
+- **La plomada de la cantera** (desde la v0.192, nada te empuja) aquí brilla: las rachas no te mueven. A cambio no te llevan más lejos al saltar, así que al risco de los halcones se va sin ella. En la Aguja quita el peligro de las rachas, pero no resuelve nada: los molinos y las veletas siguen igual.
 - **El planeo** de la maestría de viento, que está pensado pero no hecho, encajaría aquí. Ningún secreto lo pide.
 - **Ningún elemento de inicio se queda parado:** todo lo principal se hace a mano, con las rachas o con la gente.
 

@@ -332,7 +332,7 @@ func _t_belt() -> void:
 	await t.step(5)
 	var at := Run.P.position
 	Run.P.hp = -50
-	await t.step(2)
+	await t.step(45)
 	t.check(Run.mode == "play" and Run.P.hp > 0 and Run.P.position.distance_to(at) > 100, "the rope pulls you out (%.0f)" % Run.P.position.distance_to(at))
 	await t.shot("witch-rope.png")
 	Run.P.hp = -50

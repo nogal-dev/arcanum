@@ -170,7 +170,9 @@ que: Late cada cuatro segundos. Lo que lanzas justo en el latido no cuesta maná
 
 [artefacto:plumb] La plomada
 estado: hecha
-que: Las caídas no te hacen daño.
+que: Nada te empuja ni te arrastra. El daño y los aturdimientos te llegan igual.
+> zona:crag | si la llevas | las rachas no te mueven, y tampoco te alargan el salto | world/peaks.gd ~ Storm.roped() or Artifacts.steady()
+> mision:storm | esa noche | no sirve: vas atado a una cuerda | core/artifacts.gd ~ return worn("plumb") and not Storm.roped()
 
 [encargo:deaf] La Sorda
 estado: hecha

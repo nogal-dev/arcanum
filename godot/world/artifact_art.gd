@@ -21,10 +21,10 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_polyline(PackedVector2Array([p.call(.02, -.2), p.call(.06, -.34), p.call(-.04, -.47)]), Color("#b59a72"), .04 * s, true)
 			var drop := PackedVector2Array()
 			for q in [[-.09, -.25], [.1, -.25], [.19, -.08], [.18, .12], [.02, .46], [-.15, .12], [-.17, -.08]]: drop.append(p.call(q[0], q[1]))
-			ci.draw_colored_polygon(drop, Color("#8f9aa8"))
-			ci.draw_colored_polygon(PackedVector2Array([drop[0], p.call(.0, -.25), p.call(.02, .46), drop[5], drop[6]]), Color("#c2cbd6"))
+			ci.draw_colored_polygon(drop, Color("#77725f"))
+			ci.draw_colored_polygon(PackedVector2Array([drop[0], p.call(.0, -.25), p.call(.02, .46), drop[5], drop[6]]), Color("#aaa597"))
 			ci.draw_circle(p.call(.01, -.17), .045 * s, Color("#2a2420"), true, -1, true)
-			for k in 3: ci.draw_line(p.call(-.15 + .02 * k, -.02 + .09 * k), p.call(.17 - .025 * k, -.02 + .09 * k), Color("#5e6874", .8), .02 * s, true)
+			for k in 3: ci.draw_line(p.call(-.15 + .02 * k, -.02 + .09 * k), p.call(.17 - .025 * k, -.02 + .09 * k), Color("#4e4a42", .8), .02 * s, true)
 			_edge(ci, drop, s)
 
 		"soles":
@@ -205,14 +205,22 @@ static func _ash(ci: CanvasItem, n: String, at: Vector2, s: float, tone := Color
 ## What hangs from your belt, small, on the side your grimoire doesn't (in the sprite's own space).
 static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: float) -> void:
 	for id in Artifacts._d().worn:
-		var at := Vector2(-hip.x - side * 5.0 * sc, hip.y + (2.0 + sway) * sc)
+		var at := _hook(hip, sc, side) + Vector2(0, sway * sc)
+		if id == "shell" and Artifacts.acting("sea"): at.x += sin(Run.time * 38) * .8
 		ci.draw_line(at + Vector2(side * 7, -6) * sc, at + Vector2(0, -8) * sc, Color("#3a2618"), 3 * sc, true)
+		# (out of its place while it is at work)
+		if id == "plumb" and Artifacts.anchor.get("ends", 0.0) < 0 or id == "rope" and Artifacts.acting("rope"): continue
 		draw(ci, id, at, 21 * sc, Run.time, lit(id))
+static func _hook(hip: Vector2, sc: float, side: int) -> Vector2: return Vector2(-hip.x - side * 5.0 * sc, hip.y + 2.0 * sc)
+static func hook() -> Vector2:
+	var race: String = Save.d.get("race", "human")
+	return _hook(Player.hip(race), Player.SIZE.get(race, 1.0), Player.hand_side())
 
 
 ## How much of its light it gives now.
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
+	if id == "warmstone": return Artifacts.warmth()
 	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
 	if id in ["handbell", "stake", "iron", "knot", "feather"]: return Artifacts.full
 	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
@@ -247,10 +255,6 @@ static func over_head(ci: CanvasItem) -> void:
 		ci.draw_arc(o, 10, 0, TAU, 28, Color("#ff7a3a"), 3, true)
 		ci.draw_line(o + Vector2(-3, -5), o + Vector2(-3, 5), Color("#ff7a3a"), 2.6, true)
 		for y in [-2.5, 2.5]: ci.draw_arc(o + Vector2(-2, y), 2.6, -PI / 2, PI / 2, 8, Color("#ff7a3a"), 2.4, true)
-	var rung: float = Run.time - Artifacts.tolled.t
-	if rung < .7:      # (its sound, as far as it goes)
-		var c := Color(MagicData.ELEMENTS[Artifacts.tint].c).lightened(.3) if Artifacts.tint != "" else Color("#ffe0a0")
-		for i in 3: ci.draw_arc(Vector2.ZERO, ArtifactData.BELL_FAR * smoothstep(0, 1, rung / .7) * (1 - i * .08), 0, TAU, 72, Color(c, (.8 - i * .25) * (1 - rung / .7)), 5 - i, true)
 	var s := Run.time - Artifacts.sang
 	if s < 1.1:
 		for i in 3:

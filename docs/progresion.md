@@ -101,7 +101,7 @@
 
 Son 27 mejoras: 25 en ramas y dos al margen. Quien no quiera las notas completa las ramas en el nivel 26.
 
-**Mirado:** ninguna quita sentido a un artefacto. La plomada sigue siendo lo único que quita el daño de las caídas; las suelas de fieltro, lo único que calla tus pasos.
+**Mirado:** ninguna quita sentido a un artefacto. La plomada es lo único que impide que te empujen (v0.192; el daño de las caídas ya no lo quita nada); las suelas de fieltro, lo único que calla tus pasos.
 
 **Por mirar:** el humano (+15 % de experiencia) y el elfo (aprende antes lo nuevo) tienen el mismo problema, porque su ventaja se acaba cuando lo tienes todo.
 

@@ -272,7 +272,7 @@ static func now() -> String: return T(SmokeWords.STEPS.get(state(), SmokeWords.S
 static func puff() -> void:
 	if not Artifacts.worn("bellows"): return
 	var P := Run.P
-	Run.ring(P.x, P.y, SmokeData.PUFF_R, Color("#dfeee8"), .35)
+	Artifacts.breath(SmokeData.PUFF_R)
 	Sound.play("hit_wind", P.position, -4, 1.3)
 	for e in Run.E:
 		if e.hp <= 0 or e.trouble != "" or e.position.distance_to(P.position) > SmokeData.PUFF_R + e.r: continue

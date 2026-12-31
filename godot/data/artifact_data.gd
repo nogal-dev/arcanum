@@ -16,7 +16,7 @@ const ITEMS := {
 		"story": "A piece of warm ore, tied up with wire. It beats at the same time as something else, far below.",
 		"from": "My half, behind the old cart. Nobody asked what I did for it."},
 	"plumb": {"name": "The plumb line", "c": "#a8b4c4",
-		"does": "Falling doesn't hurt you, however high you jump from.",
+		"does": "Nothing pushes you or drags you: not a blow, and not the wind, which won't carry your leaps either. Blows still hurt.",
 		"story": "A stone with a hole through it, on a cord that never rotted. It always hangs straight, even when you don't.",
 		"from": "It was under the Quiet Ones, in the middle of the nine."},
 	"soles": {"name": "Felt soles", "c": "#b98a6a",
@@ -77,6 +77,10 @@ const ITEMS := {
 		"from": "It was in a hermit crab's old house."},
 }
 
+# ---- the plumb line: how long it takes to fall, how long after the last push it holds on, how long it takes to rise and its pit to shut;
+# where it falls, and how much of its furrow is left behind it when you walk
+const PLUMB := {"falls": .13, "holds": .3, "rises": .3, "shuts": .7, "far": 28.0, "furrow": 41.0}
+
 # ---- the canary
 const SEES := 1.75          # what is farther than this from where you look (radians) is behind you
 const SOON := .42           # it sings this long before the blow
@@ -95,6 +99,8 @@ const CHILLS := 1.1         # seconds
 const COLD_AGAIN := 9.0
 
 # ---- Halla's rope
+## (seconds from the blow: when its end bites the ground, when it begins to haul you, when you are there, and when it slips down from your waist)
+const ROPE := {"bites": .2, "goes": .24, "there": .58, "waist": 2.05}
 const THREAD := .1          # what it leaves you, of your health
 const PULL := 190.0
 const SAFE_FOR := 2.0
@@ -108,6 +114,13 @@ const DARK_NEAR := .45      # and noticed from, by whatever doesn't look
 const DARK_SEES := 620.0    # how far you make out who is there
 const LIT := "The lantern goes dark, and so does everything near it."
 const UNLIT := "The light comes back."
+
+# ---- the shell: when each wave comes
+const WAVES := [0.0, .32, .64, 1.35, 1.67]
+# ---- the warm stone: no more than one breath in this time
+const BREATHES := .5
+# ---- where there is grass to step on
+const GRASS := ["hollow", "marsh", "crag", "gale", "quarry", "rise", "gallows"]
 
 # ---- the hand bell
 const BELL_HITS := 14.0     # blows of yours that fill it

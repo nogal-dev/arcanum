@@ -7,6 +7,13 @@ static var _slow := 0.0          # what is left of its half second
 static var sang := -9.0          # when it last sang, and when a spell last went out on the beat
 static var on_beat := -9.0
 static var _beats := -1
+## What they are doing, as it is seen (ArtifactFX): {k, t, life, ...}.
+static var acts := []
+static func _act(k: String, life: float, more := {}) -> void:
+	var q := {"k": k, "t": Run.time, "life": life}
+	q.merge(more, true)
+	acts.append(q)
+static func acting(k: String) -> bool: return acts.any(func(q): return q.k == k)
 ## The one you have just got, held up for a moment: {id, t}.
 static var shown := {}
 
@@ -60,6 +67,9 @@ static func reset() -> void:
 	planted = {}
 	branded = null
 	tied = 0.0
+	acts = []
+	anchor = {}
+	_warm = -9.0
 	winged = {}
 	_lower()
 	sang = -9.0
@@ -76,7 +86,12 @@ static func update(dt: float) -> void:
 	if not looking.is_empty(): _looks(dt)
 	if not planted.is_empty(): _keeps(dt)
 	if branded != null: _burns(dt)
-	tied = maxf(0, tied - dt)
+	if tied > 0:
+		tied = maxf(0, tied - dt)
+		if tied <= 0: _act("loose", .3, {"all": Run.PR.map(func(p): return [Vector2(p.x, p.y), float(p.r)])})
+	acts = acts.filter(func(q): return Run.time - q.t < q.life)
+	_anchored(dt)
+	if worn("soles"): _treads()
 	if not winged.is_empty(): _beats_wings(dt)
 	if worn("heartbeat"): _beat()
 	if worn("canary") and Run.time >= _next and Run.P.hp > 0 and unseen_blow(): _sing()
@@ -167,8 +182,7 @@ static func chill(from: Dictionary) -> void:
 	if by == null: return
 	cold_at = Run.time
 	Combat.freeze_e(by, ArtifactData.CHILLS)
-	Run.line(P.x, P.y, by.x, by.y, Color("#cfefff"), 4)
-	Run.ring(by.x, by.y, by.r + 14, Color("#cfefff"), .4)
+	_act("ice", 3.0, {"e": by, "p": by.position, "r": by.r, "by": P.position, "a": by.position.angle_to_point(P.position)})
 	Sound.play("hit_frost", by.position, 0, 1.3)
 
 
@@ -187,8 +201,10 @@ static func pull() -> bool:
 		var clear := range(1, 9).all(func(i): return not Run.zone.bad_step(P.position + u * ArtifactData.PULL * i / 8.0, P.r))
 		if not clear or Tide.deep(Run.zone, P.position + u * ArtifactData.PULL): continue
 		if Heights.has(Run.zone) and absf(Heights.level(Run.zone, P.position) - Heights.level(Run.zone, P.position + u * ArtifactData.PULL)) > .3: continue
-		Run.line(P.x, P.y, P.x + u.x * ArtifactData.PULL, P.y + u.y * ArtifactData.PULL, Color("#d8c59a"), 5)
-		P.position += u * ArtifactData.PULL
+		var to: Vector2 = P.position + u * ArtifactData.PULL
+		var d := ArtifactData.ROPE
+		_act("rope", d.waist + .4, {"from": P.position, "to": to, "bite": to + u * 52})
+		P.hop = {"from": P.position, "to": to, "t": -d.goes / (d.there - d.goes), "long": d.there - d.goes, "h": Storeys.height(P), "hauled": true}
 		break
 	P.kx = 0
 	P.ky = 0
@@ -199,6 +215,7 @@ static func pull() -> bool:
 static func rest() -> void:
 	if not has("rope") or not _d().get("spent", false): return
 	_d().spent = false
+	_act("coil", 1.5)
 	Run.toast(T(ArtifactData.TIED_AGAIN), Color("#d8c59a"))
 
 
@@ -249,6 +266,7 @@ static func _toll() -> void:
 	full = 0.0
 	var P := Run.P
 	tolled = {"t": Run.time, "p": P.position}
+	_act("toll", .85, {"p": P.position, "el": tint, "R": ArtifactData.BELL_FAR})
 	Sound.play("bell", P.position, 0, 2.0)
 	for e: Enemy in Run.enemies_near(P.x, P.y, ArtifactData.BELL_FAR):
 		if e.trouble != "" or e.hp <= 0 or e.yielded != "" or e.def.has("person") and Bandits.is_friend(e) or not Storeys.together(e, P): continue
@@ -260,7 +278,6 @@ static func _toll() -> void:
 		else:
 			e.set_meta("dazed", Run.time + ArtifactData.BELL_LOST * Combat.control(e, "stun"))
 			e.set_meta("dazed_a", randf() * TAU)
-			Run.txt(e.x, e.y - e.r - 18, "?", "#ffe9b0")
 
 
 ## (Creatures) It turns about, looking for you where you aren't.
@@ -375,7 +392,6 @@ static func _tie() -> void:
 	if full < 1: return Run.toast(T(ArtifactData.KNOT_EMPTY), Color("#c99a66"))
 	full = 0.0
 	tied = ArtifactData.KNOT_FOR
-	Run.ring(Run.P.x, Run.P.y, 420, Color("#dfe9ee"), .7)
 	Sound.play("creak", Run.P.position, 2, 1.4)
 
 
@@ -526,5 +542,79 @@ static func _looks(dt: float) -> void:
 	if home: Hearth.conjure({"do": "campfire", "p": at})
 
 
-## The plumb line: does this fall hurt?
-static func soft_fall() -> bool: return worn("plumb")
+## The plumb line (v0.192): what would push you or drag you doesn't. Its stone falls on the side the push comes from, holds you while it lasts and comes
+## along if you walk. {s: how long it has been down, ends: when it began to rise, or -1, off: where from you, at, from: where it fell, last, trail}
+static var anchor := {}
+## (The night of La Calma's storm is another matter: there you are tied to a rope, and the wind is what it is about.)
+static func steady() -> bool: return worn("plumb") and not Storm.roped()
+
+
+## (Player) Something pushes you by this much, this frame. True if it doesn't move you.
+static func braced(by: Vector2) -> bool:
+	if not steady(): return false
+	if by.length() < .8: return true
+	if anchor.is_empty():
+		# (on the side the push comes from, toward the hip it hangs from)
+		var u := (-by).normalized()
+		var hip := ArtifactFX.hip() - Run.P.position
+		var off := u.rotated(.75 * signf(u.cross(hip) + .01)) * ArtifactData.PLUMB.far
+		anchor = {"s": 0.0, "ends": -1.0, "off": off, "at": Run.P.position + off, "from": Run.P.position + off, "last": 0.0, "trail": []}
+	anchor.last = anchor.s
+	if anchor.ends >= 0 and anchor.s - anchor.ends < ArtifactData.PLUMB.rises:
+		anchor.ends = -1.0
+	return true
+
+
+static func _anchored(dt: float) -> void:
+	if anchor.is_empty(): return
+	var w := anchor
+	var d := ArtifactData.PLUMB
+	var was: float = w.s
+	w.s += dt
+	if was < d.falls and w.s >= d.falls:
+		w.from = Run.P.position + w.off
+		Sound.play("hit_earth", w.from, -7, 1.35)
+	if w.ends < 0:
+		w.at = Run.P.position + w.off
+		if w.s - w.last > maxf(d.holds, d.falls) or not steady() or not Run.P.drop.is_empty() or not Run.P.hop.is_empty(): w.ends = w.s
+		if w.s > d.falls and (w.trail.is_empty() or w.trail[-1][0].distance_to(w.at) > 2): w.trail.append([w.at, w.s])
+	elif w.s - w.ends > d.shuts:
+		anchor = {}
+		return
+	# (the furrow shuts behind it)
+	var long := 0.0
+	for i in range(w.trail.size() - 1, 0, -1):
+		long += w.trail[i][0].distance_to(w.trail[i - 1][0])
+		if long > d.furrow or w.s - w.trail[i - 1][1] > 1.0:
+			w.trail = w.trail.slice(i)
+			break
+
+
+## The felt soles: what the ground does under each of your steps as you run.
+static var _step_at := Vector2.ZERO
+static var _foot := 1
+static func _treads() -> void:
+	var P := Run.P
+	var d := P.position.distance_to(_step_at)
+	if not P.running or d > 90: _step_at = P.position
+	elif d > 30:
+		_foot = -_foot
+		var a := _step_at.angle_to_point(P.position)
+		_step_at = P.position
+		if ArtifactData.SKY.has(Run.zone.id) or Run.zone.id == "gale": _act("step", .3, {"p": P.position + Vector2.from_angle(a + PI / 2) * 6 * _foot, "a": a, "grass": ArtifactData.GRASS.has(Run.zone.id)})
+
+
+## (Combat) The warm stone: a creature's frost has touched you, and goes off as breath.
+static var _warm := -9.0
+static func breathes(from := Vector2.INF) -> void:
+	if Run.time - _warm < ArtifactData.BREATHES: return
+	_warm = Run.time
+	_act("vapour", 1.0, {"a": Run.P.position.angle_to_point(from) if from != Vector2.INF else Run.P.facing() - PI / 2})
+static func warmth() -> float: return 1 - clampf((Run.time - _warm - .2) / .45, 0, 1)
+
+
+## (Smoke.puff) The bellows' breath, no farther than it pushes. (Hermit.murmur) The shell's sea.
+static func breath(R: float) -> void: _act("breath", .75, {"p": Run.P.position, "R": R, "a": randf() * TAU, "leaves": ArtifactData.GRASS.has(Run.zone.id)})
+static func sea() -> void:
+	_act("sea", 3.6)
+	acts[-1].t += .8      # (once you are in)
