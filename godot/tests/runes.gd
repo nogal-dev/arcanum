@@ -159,7 +159,7 @@ func _slots() -> void:
 	t.check(Runes.slots("orb") == 1, "one rune slot on a spell at form mastery 25")
 	t.check(Runes.inscribe("fire", "orb", "seeking"), "inscribe Seeking on the fire orb")
 	t.check(not Runes.inscribe("fire", "orb", "trail"), "a second needs a second slot")
-	t.check(not Runes.fits("step", "nova"), "Step does not fit a nova")
+	t.check(not Runes.fits("step", "beam"), "Step does not fit a beam yet")
 	t.check(Runes.inscribe("water", "chain", "seeking") and Runes.on("fire", "orb").is_empty(), "a rune moves from one spell to another")
 	Save.d.xp.orb = Rules.xp_for_level("orb", 30) + 1
 	Rules.invalidate()

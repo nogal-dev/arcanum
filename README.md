@@ -230,6 +230,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Runes on the shield (v0.189).** No rune fitted the shield; now all seven do, and none of them does anything unless you stop a blow. It can stay up longer and take longer to come back, or the other way round; turn by itself to meet what is coming; rise right in front of an enemy across the field, before their blow leaves them; come up again a second later while you cast; leave its element on the ground at their feet; put you behind whoever struck you; or guard your back as well. The Trail rune leaves loose stones with earth, which trip, and a pool of shadow with darkness, on every form.
 
+**More runes on the nova, and Distance on nearly everything (v0.190).** A nova can reach out to those just outside it, take you to its edge, come in a pair or open at another pace. An orb or a lance can start where you aim, past the rock somebody is hiding behind; a chain, at whoever you point at; and a trap can be set twice as far.
+
+
 
 
 

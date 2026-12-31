@@ -1,6 +1,6 @@
 # Qué hace cada runa en cada forma (propuesta de Claude, 31 de diciembre)
 
-**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), y las piedras sueltas y el charco de sombra de la Estela. Faltan las demás formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
+**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190). Faltan canalización y órbita.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
 
 ![El escudo](runas-escudo.png)
 

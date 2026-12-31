@@ -12,7 +12,7 @@ static var _count := 0
 static func open(el: String, a: float, off: float, L: float, half: float, base: float, mods: Dictionary, k: float, aim: float) -> Dictionary:
 	var d: Dictionary = LanceData.KINDS[el]
 	var way := Vector2.from_angle(a)
-	var w := {"el": el, "way": way, "side": way.orthogonal() * -1, "o": Run.P.position, "L": L, "half": half, "d": 0.0, "t": 0.0, "k": k, "base": base, "mods": mods, "met": [], "out": [],
+	var w := {"el": el, "way": way, "side": way.orthogonal() * -1, "o": mods.get("born", Run.P.position), "L": L, "half": half, "d": 0.0, "t": 0.0, "k": k, "base": base, "mods": mods, "met": [], "out": [],
 		"n": 0, "ended": -1.0, "wall": false, "tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "again": [], "v": LanceData.LONG / (d.reach - (d.from if el == "sand" else 0.0)) * (1 + mods.speed), "s": {}}
 	w.o += w.side * off
 	w.first = way

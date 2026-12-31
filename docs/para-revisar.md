@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.190: runas de la nova, y Lejanía en orbe, lanza, cadena y trampa
+
+**Qué trae:** la nova acepta también Inversión, Búsqueda, Paso y Géminis. Con Lejanía, el orbe y la lanza nacen donde apuntas, la cadena empieza en el enemigo al que apuntas y la trampa llega el doble de lejos.
+
+**Lo que decidí yo:** lo que tarda en abrirse cada nova con Inversión; lo que deja puesto (el hielo, las raíces, el muro) dura lo mismo que siempre. Si apuntas con Lejanía dentro de una pared, nace justo delante de ella, por tu lado. Con Paso, el remolino de agua se queda donde lo hiciste.
+
+**Para mirar jugando:** si el muro de arena con Búsqueda queda demasiado grande: pasa de unas dos casillas y media a tres y media a cada lado.
+
 ## v0.189: el escudo con las siete runas
 
 **Qué trae:** lo de la lámina, tal cual, con los doce elementos. Además, la Estela de tierra deja piedras sueltas y la de oscuridad un charco de sombra, en todas las formas.

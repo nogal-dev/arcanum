@@ -49,6 +49,11 @@ static func _nearest(p: Vector2, r: float, skip: Array, from: Vector2, any := fa
 
 static func _first(to: Vector2, mods: Dictionary, skip := []) -> Enemy:
 	var P := Run.P
+	# (Distance: whoever you aim at, whatever there is in between)
+	if mods.get("runes", []).has("distance"):
+		to = Spells.far_point(to, mods)
+		var there := _nearest(to, ChainData.NEAR, skip, to, true)
+		if there != null: return there
 	var e := _nearest(to, 240.0 if mods.get("runes", []).has("seeking") else ChainData.NEAR, skip, P.position, true)
 	return e if e != null else _nearest(P.position, ChainData.FROM_YOU, skip, P.position, true)
 
@@ -64,7 +69,10 @@ static func open(el: String, base: float, mods: Dictionary, to: Vector2) -> Dict
 	if first == null: return {}
 	var P := Run.P
 	var plain := first.trouble != ""
-	var w := {"el": el, "o": P.position, "t": 0.0, "ended": -1.0, "base": base, "mods": mods, "tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "slot": int(mods.get("slot", -1)),
+	# (and it starts right before them)
+	var o: Vector2 = P.position
+	if mods.get("runes", []).has("distance"): o = first.position.move_toward(o, minf(first.r + 34, first.position.distance_to(o)))
+	var w := {"el": el, "o": o, "t": 0.0, "ended": -1.0, "base": base, "mods": mods, "tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "slot": int(mods.get("slot", -1)),
 		"storey": Storeys.yours_now() if Storeys.on() else -1, "v": 1.0 + mods.speed, "legs": [], "on": [], "met": {}, "plain": plain, "web": Spells.web_id, "first": first, "marks": [],
 		"n": ChainData.MOST + (1 if M("Arc") else 0) + (2 if M("Storm chain") else 0),
 		"reach": ChainData.NEAR * (1 + mods.range) * (1.4 if M("Long arc") else 1.0) * (RuneData.SEEK_REACH if mods.get("runes", []).has("seeking") else 1.0), "s": {}}
@@ -73,7 +81,7 @@ static func open(el: String, base: float, mods: Dictionary, to: Vector2) -> Dict
 	if M("Fork") and el in ["water", "wind", "lightning", "light", "plant"]: w.n += 1
 	if not plain:
 		match el:
-			"water": w.s = {"p": P.position, "a": P.position.angle_to_point(first.position), "to": first, "from": P.position, "carry": [], "trail": [], "over": -1.0, "wall": false, "go": 0.0, "left": -1.0}
+			"water": w.s = {"p": o, "a": o.angle_to_point(first.position), "to": first, "from": o, "carry": [], "trail": [], "over": -1.0, "wall": false, "go": 0.0, "left": -1.0}
 			"earth": w.s = {"one": _nearest(first.position, w.reach, [first], first.position) == null, "crumbs": []}
 			"wind": w.s = {"pass": 1, "caught": false, "wait": -1.0, "got": []}
 			"lightning": w.s = {"count": {}, "left": K(el).jumps + w.n - ChainData.MOST}
@@ -84,7 +92,7 @@ static func open(el: String, base: float, mods: Dictionary, to: Vector2) -> Dict
 			"light": w.s = {"since": -1.0, "shut": -1.0, "crossed": {}}
 			"dark": w.s = {"since": -1.0, "felt": []}
 	Run.LINKS.append(w)
-	if el != "water" or plain: _leg(w, P.position, first, 0)
+	if el != "water" or plain: _leg(w, o, first, 0)
 	return w
 
 

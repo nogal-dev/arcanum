@@ -10,22 +10,30 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
-		"forms": ["orb", "lance", "chain", "wave", "trap", "channel", "beam", "shield"]},
+		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "beam", "shield"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["orb", "chain", "trap", "orbit", "lance", "beam", "shield"]},
+		"forms": ["orb", "lance", "nova", "chain", "trap", "orbit", "beam", "shield"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
-		"forms": ["nova", "aura", "wave", "orbit", "shield"]},
+		"forms": ["orb", "lance", "nova", "chain", "trap", "aura", "wave", "orbit", "shield"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
 		"forms": ["orb", "lance", "nova", "chain", "trap", "wave", "shield"]},
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
 		"forms": ["orb", "lance", "chain", "nova", "wave", "trap", "shield"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["orb", "lance", "chain", "trap", "shield"]},
+		"forms": ["orb", "lance", "nova", "chain", "trap", "shield"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
-		"forms": ["orb", "lance", "wave", "chain", "trap", "orbit", "beam", "channel", "shield"]},
+		"forms": ["orb", "lance", "nova", "wave", "chain", "trap", "orbit", "beam", "channel", "shield"]},
 }
 ## What a rune does on a form where it does something of its own (docs/runas-formas.md), instead of the text above.
 const ON := {
+	"orb": {"distance": "It starts where you aim, up to 8 squares away, and flies its whole way from there. It gets there over rocks and walls."},
+	"lance": {"distance": "It starts where you aim, up to 8 squares away, and goes its whole way from there. It gets there over rocks and walls."},
+	"chain": {"distance": "It starts at the enemy you aim at, even with a wall in between."},
+	"trap": {"distance": "You can set it twice as far away."},
+	"nova": {
+		"seeking": "It reaches out to each enemy just outside it, up to half as far again. Water's whirlpool and sand's wall grow whole.",
+		"step": "If it hits anyone, you appear at its edge, toward where you aim. Once every 3 seconds.",
+		"gemini": "One round you and another 3 squares away, toward where you aim, each at 60%. Whoever is in both takes both."},
 	"shield": {
 		"inversion": "It stays up for {a} s and takes {b} s to come back.",
 		"seeking": "It turns to meet the blow, wherever it comes from. What it sends back goes after whoever attacked you.",
@@ -59,6 +67,8 @@ const FLIP := {
 	"lance": {"lightning": .4, "light": .4, "steam": .4, "dark": .5, "wind": .57, "frost": .7, "plant": 1.3, "water": 1.3, "steel": 1.3, "earth": 1.4, "fire": 2.2, "sand": 2.5},
 	"chain": {"lightning": .4, "light": .55, "wind": .6, "steam": .65, "steel": .7, "plant": 1.3, "fire": 1.5, "sand": 1.5, "dark": 1.6, "earth": 1.85, "water": 2.0, "frost": 2.1},
 	"channel": {"lightning": .4, "light": .5, "wind": .6, "steam": .6, "fire": .7, "frost": 1.35, "water": 1.5, "sand": 1.5, "steel": 1.5, "dark": 1.6, "plant": 1.7, "earth": 2.1},
+	# (how long it takes to open: Novas)
+	"nova": {"fire": .42, "wind": .42, "lightning": .6, "steel": .5, "plant": .42, "frost": .4, "sand": .42, "dark": .4, "water": 1.5, "steam": 2.5, "light": 1.9, "earth": 1.8},
 	"": {"lightning": .4, "wind": .53, "light": .6, "fire": .75, "steel": 1.25, "frost": 1.25, "steam": 1.35, "water": 1.45, "sand": 1.45, "plant": 1.6, "earth": 2.1, "dark": 2.5},
 }
 ## What the book says under it on each spell.
@@ -110,6 +120,10 @@ const STEP_CD := 3.0
 const TWIN_K := .6
 const TWIN_A := .21
 const TWIN_OFF := 55.0
+const TWIN_NOVA := 3 * 48.0
+## Seeking on a nova: how much farther its tongues reach, and how long each takes.
+const TONGUES := 1.5
+const TONGUE_T := .15
 
 ## The provisional chests (until the dungeons get their secrets): one rune each.
 const CHESTS := [

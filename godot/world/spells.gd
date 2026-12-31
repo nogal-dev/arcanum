@@ -165,6 +165,10 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var rn: Array = mods.runes
 	# Distance: a nova or a wave starts where you aim
 	if rn.has("distance") and form in ["nova", "wave"]: mods.at = far_point(Vector2(tx, ty), mods)
+	# (and what flies is born there: over rocks and walls, but not inside one)
+	if rn.has("distance") and form in ["orb", "lance"]:
+		mods.born = _free_point(far_point(Vector2(tx, ty), mods))
+		for r in [22, 13]: Run.ring(mods.born.x, mods.born.y, r, C(el), .28)
 	var cast := func(b: float):
 		if rn.has("gemini") and form != "shield" and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
@@ -204,6 +208,11 @@ static func _twin(form: String, el: String, base: float, mods: Dictionary, tx: f
 			var n := Vector2(-v.y, v.x).normalized() * RuneData.TWIN_OFF
 			_form(form, el, base, mods, tx + n.x, ty + n.y)
 			_form(form, el, base, mods, tx - n.x, ty - n.y)
+		"nova":
+			_form(form, el, base, mods, tx, ty)
+			var other := mods.duplicate()
+			other.at = mods.get("at", P.position) + v.normalized() * RuneData.TWIN_NOVA
+			_form(form, el, base, other, tx, ty)
 		_:
 			for s: float in [-1.0, 1.0]:
 				var w := v.rotated(s * RuneData.TWIN_A)
@@ -229,6 +238,16 @@ static func far_point(aim: Vector2, mods: Dictionary) -> Vector2:
 	var v := aim - P.position
 	var mx: float = RuneData.FAR * (1 + mods.get("range", 0.0))
 	return P.position + (v.limit_length(mx) if v.length() > 0 else Vector2.ZERO)
+
+
+## The nearest place toward you where magic can be.
+static func _free_point(p: Vector2) -> Vector2:
+	var P := Run.P
+	p = p.clamp(Vector2(12, 12), Run.zone.size - Vector2(12, 12))
+	for i in 60:
+		if p.distance_to(P.position) < 10 or not Run.zone.blocks_magic(p, 12, Storeys.yours_now() if Storeys.on() else -1): break
+		p = p.move_toward(P.position, 8)
+	return p
 
 
 ## Trail: the spell's element left on the ground where it ended.
@@ -388,6 +407,7 @@ static func _shield(el: String, base: float, mods: Dictionary, tx: float, ty: fl
 static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
 	var P := Run.P
 	var a0 := atan2(ty - P.y, tx - P.x)
+	var from: Vector2 = mods.get("born", P.position)      # (the Distance rune)
 	var sig: Dictionary = MagicData.ORB_SIG[el]
 	var speed: float = 430 * sig.speed * (1 + mods.speed) * (1.3 if M("orb", "Swift") else 1.0)
 	var n := 1
@@ -405,7 +425,7 @@ static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float
 	for k in n:
 		var a := a0 + (k - (n - 1) / 2.0) * .14
 		Run.PR.append(proj({
-			"x": P.x, "y": P.y, "vx": cos(a) * speed, "vy": sin(a) * speed, "life": MagicData.ORB_LONG * (1 + mods.range) / speed,
+			"x": from.x, "y": from.y, "vx": cos(a) * speed, "vy": sin(a) * speed, "life": MagicData.ORB_LONG * (1 + mods.range) / speed,
 			"el": el, "form": "orb", "dmg": base * sig.dmg * each * (3 if meteor else 1), "r": (2 if meteor else 1) * sig.r * (1 + mods.area), "mods": mods,
 			"pierce": int(sig.get("pierce", 0)) + (1 if M("orb", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
 			"spct": sig.splashPct, "knock": sig.get("knock", 0.0), "stun": sig.get("stun", 0.0), "chain": sig.get("chain", 0.0), "zone": sig.get("zone"), "big": meteor,
@@ -434,7 +454,8 @@ static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 	# (it grows from you toward your aim and hits each one as it gets to them: Lances)
 	var len: float = LanceData.LONG * (1 + mods.range) * (1.3 if M("lance", "Reach") else 1.0)
 	var hw: float = LanceData.HALF * (1 + mods.area)
-	var aim := Vector2(tx - P.x, ty - P.y).length()
+	var from: Vector2 = mods.get("born", P.position)
+	var aim := Vector2(tx - P.x, ty - P.y).length() if not mods.has("born") else len      # (with the Distance rune, its whole way from there)
 	var angles := [-.32, 0.0, .32] if M("lance", "Sweep") else [0.0]
 	# Parallel lances: Twin (two at 75%), Triple (three at 55%), both (three at 75%).
 	var offs := [-18, 0, 18] if M("lance", "Triple") else ([-13, 13] if M("lance", "Twin") else [0])
@@ -451,8 +472,8 @@ static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 			var e: Enemy = near[j]
 			Run.after(.1 + j * .08, func():
 				if not is_instance_valid(e): return
-				var far := e.position.distance_to(P.position)
-				Lances.open(el, P.position.angle_to_point(e.position), 0, minf(len, far + 30), hw, base, mods, .6, far))
+				var far := e.position.distance_to(from)
+				Lances.open(el, from.angle_to_point(e.position), 0, minf(len, far + 30), hw, base, mods, .6, far))
 
 
 static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
@@ -474,7 +495,7 @@ static func _trap(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 	var dy := ty - P.y
 	var d := Vector2(dx, dy).length()
 	if d == 0: d = 1
-	var max_d: float = 380 * (1 + mods.range)
+	var max_d: float = 380 * (1 + mods.range) * (2 if mods.get("runes", []).has("distance") else 1)
 	var x := P.x + dx / d * minf(d, max_d)
 	var y := P.y + dy / d * minf(d, max_d)
 	# Seeking: it lands by the enemy nearest where you aimed (v0.69)

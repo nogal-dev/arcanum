@@ -250,6 +250,7 @@ static func _vines(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float, ink
 	var back := smoothstep(.62, d.tie, x)
 	for e in w.met:
 		if not is_instance_valid(e) or e.hp <= 0 or e.trouble != "" or back >= 1: continue
+		if x < .40 and w.tongues.any(func(q): return is_same(q.e, e)): continue
 		_braid(fx, e.position, c, clampf(1 - back, 0, 1), 0, w.seed + e.get_instance_id() % 9, ink) if back > 0 else _braid(fx, c, e.position, clampf(x / .40, 0, 1), 7 * sin(x * 9 + e.x), w.seed + e.get_instance_id() % 9, ink)
 	if w.alone:
 		# (to the ground: short roots all round it)
@@ -279,6 +280,52 @@ static func _vines(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float, ink
 
 # ---------------------------------------------------------------- over them
 
+## (Seeking) What reaches out of it to whoever was just outside: of its own matter, out in a moment and gone in another.
+static func _tongues(fx: OrbFX, w: Dictionary) -> void:
+	var ink := OrbFX.inks(w.el)
+	var c := _c(w)
+	for q in w.tongues:
+		var way := c.direction_to(q.at)
+		var a: Vector2 = c + way * float(q.edge) * .86
+		var g := smoothstep(0, RuneData.TONGUE_T * w.pace, w.t - q.t0)
+		var gone := smoothstep(.06, .34, w.t - q.t0 - RuneData.TONGUE_T * w.pace)
+		if gone >= 1: continue
+		var b := a.lerp(q.at, g)
+		var sd: int = w.seed + int(q.at.x) % 97
+		match w.el:
+			"steel": continue
+			"lightning":
+				var tick := int(Run.time * 20)
+				for i in 2: fx.zap(a, b, 2.6 * (1 - gone) + .3, tick * 7 + i * 31 + sd, ink, ink[2], i == 0)
+			"earth":
+				for i in 3: fx.crack(a, way.angle() + (i - 1) * .1, a.distance_to(b) * (1 - .18 * absi(i - 1)), 4.2 - absi(i - 1) * 1.6, Color(.16, .10, .06, .92 * (1 - gone)), sd + i)
+				for i in 5:
+					var u := (i + .6) / 5.0
+					if u < g: TrapFX._rock(fx, a.lerp(q.at, u) + way.orthogonal() * (7 if i % 2 else -7), 11 + 5 * OrbFX.rnd(sd + i), i * 1.7, 1 - gone)
+			"plant": if gone <= 0: _braid(fx, a, b, 1, 5, sd, ink)
+			"frost":
+				for i in 7:
+					var u := (i + .5) / 7.0
+					if u < g: _shard(fx, a.lerp(q.at, u) + way.orthogonal() * (OrbFX.rnd(sd + i) - .5) * 12, way.angle() + (OrbFX.rnd(sd * 3 + i) - .5) * .5, 21 * (1 - gone), 5, ink, 1)
+			_:
+				# a tongue: it peels off the ring the way that turns, and goes for them; out in a point, and it eats itself up from behind
+				var side := way.orthogonal() * (1 if w.el in ["fire", "wind", "dark"] else -1)
+				var from: Vector2 = c + way.rotated(-.42 * signf(way.cross(side))) * float(q.edge) * .90
+				var mid: Vector2 = from.lerp(q.at, .45) + side * -4 + way * 10
+				for s in 3:
+					var pts := []
+					var ws := []
+					var wide: float = [10.5, 6.6, 3.0][s]
+					for i in 21:
+						var u := lerpf(gone, 1.0, i / 20.0) * g
+						var lap := sin(u * 9 - w.t * 22 + sd) * 2.4 * u
+						pts.append(from.lerp(mid, u).lerp(mid.lerp(q.at, u), u) + side * lap)
+						# (broadest a third of the way, and nothing at either end)
+						ws.append(wide * pow(sin(PI * pow(i / 20.0, .62)), .8) + .2)
+					if s == 0: fx.ribbon(pts, ws.map(func(v): return v + 1.5), ink[2])
+					fx.ribbon(pts, ws, [ink[2].lerp(ink[1], .55), ink[1], ink[0]][s])
+
+
 ## (How whole the wall of sand is.)
 static func _whole(w: Dictionary) -> float:
 	var d: Dictionary = NovaData.KINDS.sand
@@ -287,6 +334,7 @@ static func _whole(w: Dictionary) -> float:
 
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if not w.tongues.is_empty(): fx.lines(_tongues.bind(fx, w))
 	if w.el in MagicData.LATE: return fx.lines((LateFX.beams if w.el == "light" else LateFX.claws).bind(fx, w))
 	var c := _c(w)
 	var R: float = w.R
@@ -440,6 +488,12 @@ static func _spikes(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, in
 		var up := minf(1, x / .12)
 		if s.on != null:
 			if not is_instance_valid(s.on): continue
+			if s.has("tongue") and not s.tongue.hit:
+				# (the Seeking rune: it goes on past the edge)
+				var g: float = clampf((x - s.tongue.t0) / (RuneData.TONGUE_T * w.pace), 0, 1)
+				var to_: Vector2 = s.on.position - c.direction_to(s.on.position) * s.on.r * .3
+				_spike(fx, (c + u * R).lerp(to_, g), lerp_angle(s.a, c.angle_to_point(to_), minf(1, g * 2)), 1, ink, 1)
+				continue
 			# (it goes to whoever it struck, and stays in)
 			var foe: Vector2 = s.on.position
 			var in_: float = c.distance_to(foe) - s.on.r * .3

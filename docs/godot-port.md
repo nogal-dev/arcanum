@@ -563,6 +563,9 @@ v0.188: the orbits with Seeking (`OrbitSeeker`, `OrbitSeekFX`). `w.seek` is set 
 
 v0.189: the runes of the shield. There may be more than one up: `Run.shield` is the one you raised, and Gemini's and Resonance's are in `Run.SHIELDS` with `extra`; `Shields.ups()` gives them all, and `Shields.stops` (behind `Run.shield_covers` and `shield_faces`) says which one stopped it, for `Combat.blocked`. A shield has a middle of its own, `Shields.o(w)`: you, or `w.at` when Distance raised it elsewhere or Step left it behind; nothing in `Shields` or `ShieldFX` may use your position for it. Whoever Distance stands before is `w.foe`, and `Shields.halts` stops what is theirs as it lands or leaves.
 
+v0.190: runes on what is cast at once. A nova has two clocks: `w.t`, that Inversion makes run at `w.pace` while it opens (`Novas._opens`), and `w.age`, in real seconds, for what must not change; to give somebody something that lasts until a moment of the nova, ask `Novas.secs`. Seeking's tongues are `w.tongues`, sent once it has opened and drawn by `NovaFX._tongues`. Distance on what flies is `mods.born`: whatever makes an orb or a lance starts there, never at your position.
+
+
 
 
 

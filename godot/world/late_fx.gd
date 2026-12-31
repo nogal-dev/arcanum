@@ -381,7 +381,7 @@ static func beams(fx: OrbFX, w: Dictionary) -> void:
 	var x: float = w.t
 	var stop: float = d.from + d.turn
 	var strong := smoothstep(0, d.from, x) * (1 - smoothstep(stop, stop + .14, x))
-	if strong > 0: _lamp(fx, c, Novas.turned(w, x), w.R * d.far * minf(1, .3 + x / d.from * .7), 26, TAU * clampf((x - d.from) / d.turn, 0, 1), strong, w.storey, w.seed)
+	if strong > 0: _lamp(fx, c, Novas.turned(w, x), w.R * d.far * Novas.stretch(w, Novas.turned(w, x)) * minf(1, .3 + x / d.from * .7), 26, TAU * clampf((x - d.from) / d.turn, 0, 1), strong, w.storey, w.seed)
 	for q in w.small:
 		var y: float = x - q.t
 		var s := smoothstep(0, .06, y) * (1 - smoothstep(d.turn, d.turn + .14, y))

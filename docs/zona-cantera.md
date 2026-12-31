@@ -152,6 +152,8 @@ El dueño vio que la zona daba muchas vueltas a la misión y casi ninguna a los 
 
 **Al cerrarse el corro, el suelo del centro baja** y queda una escalera a una sala pequeña, de mucho antes que los canteros. En la pared, las nueve piedras alrededor de algo que late. No estaban ahí para guardar la colina de la gente: guardaban a la gente de la colina. Es la primera noticia del Stoneheart, y se puede tener antes de entrar en la mina.
 
+**Cambia (el dueño, 31 de diciembre; sin montar): mientras la llevas, nada te empuja ni te arrastra; el daño y los aturdimientos te llegan igual.** Un peso atado a ti no puede salvarte de una caída. No vale en la noche de la tormenta ni en el agua honda, y con ella las rachas del Risco no te alargan el salto. Quitar el daño de caída será de otro artefacto, más adelante: cuál y dónde, sin decidir. Lo de abajo es lo que hace hoy.
+
 **El artefacto: la plomada.** Te dejas caer desde cualquier altura sin hacerte daño. Sirve en este hoyo y sobre todo en Stormcrag, que es una montaña. Comprobado: no resuelve ningún puzle (solo se baja, y se podía bajar ya) y no se pisa con el garfio de los artificieros, que sube.
 
 **Si para el encargo de la capital cortaste uno de los Quietos,** el corro ya no se puede cerrar y esto se pierde.
