@@ -64,6 +64,41 @@ Cómo funcionan (aprobado por el dueño el 28 de diciembre):
 
 **Luz y oscuridad: Eclipse (aprobado que sea de estos).** El nombre estaba reservado para algo grande que fuera de los dos (`nombres-hechizos.md`). Falta pensar el efecto.
 
+## Los dos del Círculo (propuesta de Claude, 31 de diciembre, por aprobar; `tools/planos/circulo_unicos.py`)
+
+Se ganan en el cuarto anillo (`circulo.md`), como los dos del cuarto curso del Colegio. El nombre de Titiritero y lo de manejar con hilos son del dueño, y también que haya magia de sangre pagada con vida.
+
+![Paso a paso](circulo-unicos.jpg)
+
+### Titiritero (Puntería)
+
+Varias formas en una, como pide esa lección: los hilos de la cadena y el mantener de la canalización. **No tiene elemento: el golpe es el del enemigo,** así que un arquero de escarcha dispara escarcha.
+
+1. **Mantienes** y tres hilos se le atan a las manos y al cuerpo, a ocho casillas como mucho. Va hacia donde apuntas, a su paso. Tú puedes andar, pero no correr.
+2. **Cada vez que pulsas otro de tus hechizos,** da uno de sus golpes contra lo que tenga delante: 80 a cada uno al que alcance, uno por segundo.
+3. **Sueltas** o pasan cuatro segundos: se queda un segundo con los brazos caídos, y los suyos van a por él otros tres.
+
+- 35 de maná y doce segundos de espera. Crece con la maestría más baja de cadena y canalización, y enseña de las dos.
+- **Si está solo,** se golpea a sí mismo, o lo llevas a la lava o al borde.
+- **Fuertes,** dos segundos. **A un jefe no se le maneja:** los hilos le tuercen el golpe que esté dando, una vez, y cae al lado de donde iba.
+- **Fuera de una pelea:** un guardia que se va andando solo o apaga su propio farol. Un solo hombre a la vez, y al soltarlo da la alarma.
+- **Con un vecino se puede, y es una maldad** para el karma. A la gente de una misión, no.
+- **Quién lo inventó: uno de los que pagan,** que descubrió que de un hilo se puede tirar desde los dos lados. Noctis se lo quedó. **En la pelea contra Noctis, sus hilos se pueden coger con él** y tirar: es otra manera de cortarlos.
+
+### Deuda de sangre (Desborde)
+
+**Agua y acero:** primero corre como el agua y luego se clava, porque la sangre lleva hierro. No pide la oscuridad, que a esa altura quizá no se tenga.
+
+1. **Mantienes** y tu sangre se extiende a tu alrededor, de una casilla y media a cuatro en dos segundos. No gasta maná: gasta vida, hasta un 24 %, y se para sola si te queda una décima parte. Puedes andar, y el charco va contigo.
+2. **Sueltas** y el charco se levanta en púas: de 60 a 200 a todos los que lo pisan, según lo que hayas puesto.
+3. **La cobras:** cada uno al que das te devuelve un 7 % de tu vida, y un jefe un 14. **Nunca más de lo que pusiste.** Con cuatro estás en paz; si fallas, lo has perdido.
+
+- Diez segundos de espera. Crece con la más baja de agua y acero, y enseña de las dos. Deja mojados y resquebrajados a los que da.
+- **No es la nova de acero:** aquella es gratis de vida y se vuelve contra un lado; esta se apuesta.
+- **Con criaturas de piedra, hielo o hierro** hace el mismo daño y devuelve lo mismo: lo que vuelve es tu sangre, no la suya.
+- **Con el verso del daño del Círculo** (más cuanto más herido) se llevan bien: vigilarlo jugando.
+- **Quién lo inventó: el hermano, al final,** cuando ya no quedaba nadie que pagara por él. Es el único hechizo honrado del Círculo: lo pagas tú. Morrow lo enseña sin que Noctis lo sepa, porque quien aprende a pagar lo suyo no necesita a los atados.
+
 ## Ideas que se quedaron sin sitio
 
 Efectos que ya se han hablado y no cupieron en su forma. No está decidido ninguno:
@@ -76,6 +111,6 @@ Efectos que ya se han hablado y no cupieron en su forma. No está decidido ningu
 - **Magia de sangre (propuesta del dueño, 28 de diciembre):** uno o dos hechizos únicos. Es casi magia de agua, **un agua oscura**.
   - Notas de Claude: encaja como uno de los de dos elementos, **agua y oscuridad**. Dos ideas: que se pague con tu vida en vez de con maná, y que se lleve la sangre de quien ya esté sangrando, aunque también sirva sin eso. Otra, que se quedó sin sitio: la sangre lleva hierro, y de cada herida sale una cuchilla.
 - **Luz:** la rendija, una línea finísima que se abre como una puerta entornada. O el anillo que salta de enemigo en enemigo.
-- **Oscuridad:** la sombra que le muerde cuando ataca. O **Titiritero**, un nombre que al dueño le encantó y que pide un hechizo: manejar a un enemigo con hilos.
+- **Oscuridad:** la sombra que le muerde cuando ataca. **Titiritero** ya tiene hechizo (arriba, los del Círculo).
 
 Nombres guardados que también piden uno, sin efecto todavía: Géiser, Marcha del trueno, Terror nocturno. El efecto se piensa primero, y luego se mira si alguno le va.

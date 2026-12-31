@@ -83,7 +83,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 | 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | La mano de ceniza | Leer, grabar y la runa Diezmo | Olfato | Media ampolla | Corvin va contigo |
 | 2 | +1 en escudo y sus derivadas | Infundir | Echarle la culpa a otro | Los versos y Géminis | La sanguijuela | Oír a los muertos | El almacén del puerto |
 | 3 | +1 en las otras seis derivadas | +1 en los seis derivados | La mano agarra | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | Tu hilo |
-| 4 | Titiritero, hechizo único | Uno de sangre, que se paga con vida | La máscara | Herencia | Tu poción y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
+| 4 | Titiritero, hechizo único (`hechizos-unicos.md`) | Deuda de sangre, que se paga con vida | La máscara | Herencia | Tu poción y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
 
 - **Lo que es igual que en el Colegio:** niveles, infusiones, el hueco de runa y los frascos. Si no, un gremio saldría mejor que el otro.
 - **La mano de ceniza:** a seis casillas apaga una luz pequeña o tira algo ligero para hacer ruido, y los forajidos van a mirar. No rompe nada, no mueve palancas ni coge cosas. En el tercero, cada ocho segundos sujeta un segundo al que esté más cerca de darte; a los jefes, no.
