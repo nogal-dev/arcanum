@@ -1,6 +1,6 @@
 # El Colegio del Cénit y su orilla
 
-30 de diciembre. **El sitio lo decidió el dueño; lo demás es propuesta de Claude, sin aprobar ni construir.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
+30 de diciembre. **El sitio, el Aro, su entrada y el plano de la zona están aprobados por el dueño; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
 
 Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zonas/colegio.py` y `colina.py`).
 
@@ -134,7 +134,7 @@ Los números, como en el dibujo:
 
 **Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
-## La zona, dibujada otra vez con el Aro (31 de diciembre; por aprobar)
+## La zona, dibujada otra vez con el Aro (aprobada por el dueño, 31 de diciembre)
 
 `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zonas/colegio.py` y `colina.py`). Sustituye al reparto de antes (`colegio-reparto.jpg`) y a la colina con la torre.
 
