@@ -2,10 +2,11 @@
 # city(): its round, six quarters and the Crown as in docs/capital/districts.png; a quarter that is built shows its own map, the rest a colour.
 # When one is built, its window goes in BUILT (as in ZONES of tools/carto/city.py). Its corners: 288 x 288 squares with the river round the wall, the gulf, and country. the round's middle
 # (it is at 136,152, its radius 136), so its west side touches El Alto and the College, and its south side the bay.
-import sys,math,random
+import sys,os,math,random
 import numpy as np
 from PIL import Image,ImageDraw,ImageChops
 QUARTERS=[('market',151,209,(150,96,74)),('peoples',209,270,(128,146,96)),('old',270,330,(126,104,92)),('docks',-30,30,(108,132,150)),('gardens',30,90,(146,132,164)),('works',90,151,(160,116,84))]
+PEOPLES='docs/capital/peoples-plain.jpg'
 BUILT={'market':('capgate',148,67,116,134),'works':('workshops',118,-11,128,128)}
 def city(S,g=9):
     """The round, S pixels a square, and its mask: 280 squares a side, with the middle in the middle."""
@@ -25,6 +26,10 @@ def city(S,g=9):
     for col,e in((D_,1.4),(W_,0)):
         d.line([p(20,240),p(111.5,240)],fill=col,width=int((5.2+e)*g)); d.line([p(20,0),p(104,0)],fill=col,width=int((5.2+e)*g))
         d.arc(box(111.5+(5+e)/2),239,335,fill=col,width=int((5+e)*g)); d.arc(box(111.5+(5+e)/2),25,90,fill=col,width=int((5+e)*g)); d.arc(box(79.5+(3.8+e)/2),240,450,fill=col,width=int((3.8+e)*g))
+    # the quarter of the peoples, designed and not built: its own plan (pueblos.py), whose window begins at 4,2 with the round's middle at 136,152
+    if os.path.exists(PEOPLES) and not os.environ.get('BARE'):
+        t=Image.open(PEOPLES); t=t.resize((154*g,136*g),Image.LANCZOS); m=Image.new('L',(n,n)); e=ImageDraw.Draw(m); e.pieslice(box(135),207.6,271.4,fill=255); e.ellipse(box(36),fill=0); w2=Image.new('L',(n,n)); x,y=int(c-132*g),int(c-150*g)
+        w2.paste(255,(x,y,x+t.width,y+t.height)); lay=Image.new('RGB',(n,n)); lay.paste(t,(x,y)); im.paste(lay,(0,0),ImageChops.multiply(m,w2)); d=ImageDraw.Draw(im)
     d.ellipse(box(36),fill=(186,172,138),outline=(92,82,72),width=int(1.6*g)); d.line([p(8,0),p(37,0)],fill=W_,width=int(5.2*g)); d.line([p(8,240),p(37,240)],fill=W_,width=int(5.2*g)); d.line([p(8,120),p(37,120)],fill=W_,width=int(5.2*g))
     d.ellipse(box(11),fill=W_,outline=D_,width=int(1.2*g))
     d.ellipse(box(136),outline=(60,42,28),width=int(3.4*g))
