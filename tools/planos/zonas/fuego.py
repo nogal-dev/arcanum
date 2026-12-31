@@ -26,6 +26,8 @@ WALL=[(-6,-6),(64,-6),(58,8),(44,16),(34,26),(36,38),(50,46),(56,52),(50,59),(39
 TEJ,TUR,AMA,MOR,CAL=(192,86,56),(44,146,158),(230,180,62),(128,78,128),(236,222,196); RAW=(196,164,122)
 # the town's own buildings: what it is, where, and how much room it takes
 TOWN=[('hall',66.5,74.5,6.6),('guild',125,104,4.6),('healer',99.5,78.5,3.6),('baths',109,102.6,3.9),('store',118.5,147,5),('church',76.6,124,2.6),('shop',110.6,45,4),('shop',112.5,70.5,3.8),('shop',107.6,138,3.6),('shop',107,154,3.8)]
+# where a house is missing, among the last ones fired with lava: nobody has built there again
+GAP=(77.5,142.5,2.9)
 def draw(cold=False,stage=None):
     # how far the woodcutters' inn has got: 0, the wood is still being bought; 3, it is finished
     stage=(0 if cold else 3) if stage is None else stage
@@ -83,7 +85,7 @@ def draw(cold=False,stage=None):
         if any(math.dist((x,y),p)<w*.75+r+.3 for q,w,_ in CQ for p in q[::2]): return False
         if any(math.dist((x,y),q[-1])<w*.62+r+2.2 for q,w,e_ in CQ if e_): return False
         return not any(math.dist((x,y),p)<r+1 for p in wq) and not any(math.dist((x,y),p[:2])<(r+p[2])*.96 for p in put)
-    put=[(x,y,r) for _,x,y,r in TOWN]
+    put=[(x,y,r) for _,x,y,r in TOWN]+[GAP]
     def cracks(x,y,r,h,n):
         for _ in range(n):
             t=h.uniform(0,6.28); q=[(x+r*.9*math.cos(t),y+r*.9*math.sin(t))]
@@ -143,6 +145,8 @@ def draw(cold=False,stage=None):
         elif what=='church': dome(x,y,2.3,(226,214,196)); d.ellipse(P([(x-.95,y-.95),(x+.95,y+.95)]),fill=(255,214,110),outline=(110,74,44),width=3); d.ellipse(P([(x-.4,y-.45),(x+.4,y+.35)]),fill=(255,248,214))
     for i,(x,y,r,c) in enumerate(OLD): cluster(x,y,r,1.95,2.8,globals()[c],i+40,11)
     for i,(x,y,r) in enumerate(WOOD): cluster(x,y,r,1.45,1.95,None,i+70,17,True)
+    x,y,r=GAP; r-=.5; d.ellipse(P([(x-r,y-r),(x+r,y+r)]),fill=(150,116,88)); [d.arc(P([(x-r,y-r),(x+r,y+r)]),t,t+38,fill=(92,62,48),width=int(.5*S)) for t in(10,75,140,215,290)]
+    for u,v in((-.9,.3),(.8,-.8),(.5,1.1)): [d.line(P([(x+u,y+v+.4),(x+u+w,y+v-.6)]),fill=(108,124,66),width=int(.25*S)) for w in(-.5,0,.5)]
     for x,y in((0,-4.4),(5,-2.4),(-4.9,-.6),(.2,1.2),(5.4,3),(-3.6,4.8),(1.8,6.4)): dome(NEW[0]+x+1,NEW[1]+y,2.4,RAW,True)
     for x,y in((128,135),(127.4,139)): d.rectangle(P([(x-1.6,y-1),(x+1.6,y+1)]),fill=(150,108,70),outline=(60,42,32),width=3)
     # kitchen gardens in the gaps between quarters
@@ -246,13 +250,13 @@ for x,y in((72,5),(182,14),(200,120),(80,182),(190,176),(152,158)): d.ellipse(P(
 im=Image.new('RGB',(X0+SZ[0]+880,Y0+SZ[1]+1040),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); INK=(44,34,30)
 d.text((X0,16),'La ciudad del fuego',font=F(50),fill=INK)
 def N(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(30),fill='white',anchor='mm')
-for q in((29,94,'1'),(104,83.5,'2'),(86,97,'3'),(112.6,59,'4'),(127,13,'5'),(124,96,'6'),(130,131,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12'),(26,113,'13'),(66.5,84.6,'14'),(125,111.4,'15'),(119,43,'16'),(103.6,73.6,'17'),(116.2,102.6,'18'),(118.5,154,'19'),(79.6,119.4,'20'),(192.5,67,'21')): N(*q)
+for q in((29,94,'1'),(104,83.5,'2'),(86,97,'3'),(112.6,59,'4'),(127,13,'5'),(124,96,'6'),(130,131,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12'),(26,113,'13'),(66.5,84.6,'14'),(125,111.4,'15'),(119,43,'16'),(103.6,73.6,'17'),(116.2,102.6,'18'),(118.5,154,'19'),(79.6,119.4,'20'),(192.5,67,'21'),(76.5,153.2,'22')): N(*q)
 def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=INK,anchor=a)
 B(154,5,'A las tierras del acero','lm'); B(207,103,'Al desierto','rm'); B(121,185,'A la costa del vapor','lm'); B(3,10,'El volcán','lm'); B(3,150,'A la Forja','lm')
 X=X0+SZ[0]+70; Y=Y0+14
-LIST=(('La boca','Una cara de azulejos, y de ella sale la lava'),('La mesa larga','Junto al horno más viejo. Comen todos juntos'),('El árbol de lava','La ciudad ha crecido siguiendo sus ramas'),('Los barrios viejos','Cocidos con lava: enteros y brillantes'),('Los barrios de leña','Color desvaído, grietas y alguna casa hundida'),('Las balsas','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: el árbol, y le falta una hoja'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','Con la lava de vuelta, se va vaciando'),('El monte de los rotos','Todo lo que se ha rajado en siglos'),('El campo de los viajeros','Camino del desierto'),('La galería de la Forja','Por dentro del monte'),('El ayuntamiento','La cúpula más grande'),('Los aventureros','La sucursal, junto al camino'),('Los talleres','Uno al lado de casi cada balsa'),('La curandera','Con su huerto de hierbas'),('Los baños','El agua la calienta la lava'),('El almacén','Barro y pinturas'),('La iglesia de la Vela','Pequeña'),('La posada de los leñadores','La única casa de madera. Solo si vuelve la lava'))
+LIST=(('La boca','Una cara de azulejos, y de ella sale la lava'),('La mesa larga','Junto al horno más viejo. Comen todos juntos'),('El árbol de lava','La ciudad ha crecido siguiendo sus ramas'),('Los barrios viejos','Cocidos con lava: enteros y brillantes'),('Los barrios de leña','Color desvaído, grietas y alguna casa hundida'),('Las balsas','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: el árbol, y le falta una hoja'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','Con la lava de vuelta, se va vaciando'),('El monte de los rotos','Todo lo que se ha rajado en siglos'),('El campo de los viajeros','Camino del desierto'),('La galería de la Forja','Por dentro del monte'),('El ayuntamiento','La cúpula más grande'),('Los aventureros','La sucursal, junto al camino'),('Los talleres','Uno al lado de casi cada balsa'),('La curandera','Con su huerto de hierbas'),('Los baños','El agua la calienta la lava'),('El almacén','Barro y pinturas'),('La iglesia de la Vela','Pequeña'),('La posada de los leñadores','La única casa de madera. Solo si vuelve la lava'),('El hueco','Falta una casa, y nadie ha vuelto a construir'))
 for i,(a,b) in enumerate(LIST):
-    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-8),a,font=F(35),fill=INK); d.text((X+48,Y+38),b,font=F(27),fill=(96,80,66)); Y+=116
+    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-8),a,font=F(35),fill=INK); d.text((X+48,Y+38),b,font=F(27),fill=(96,80,66)); Y+=111
 d.ellipse([X-11,Y+12,X+11,Y+34],fill=(140,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas',font=F(30),fill=INK)
 Y=Y0+SZ[1]+40; q=draw(True).crop(tuple(int(v*S) for v in (30,4,142,184))).resize((560,900),Image.LANCZOS)
 def put_(x,y,q,a): im.paste(q,(x,y+52)); d.rectangle([x,y+52,x+q.width,y+52+q.height],outline=(66,48,38),width=5); d.text((x,y),a,font=F(32),fill=INK)
