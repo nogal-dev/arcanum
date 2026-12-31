@@ -111,7 +111,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
   Las gotas sustituyen a Olfato (ver a los heridos tras las paredes), que no servía de nada: los únicos heridos son los que ya has golpeado tú.
 - **Los brazaletes no son premio del Círculo** (dueño, 31 de diciembre): están en el mundo para quien sepa dónde mirar. Secretos tiene su propia historia, el reloj de ceniza (abajo).
-- **Tu hilo,** el reflejo de la tesis: atas a un enemigo y, mientras siga vivo y a ocho casillas, uno de tus hechizos lo paga él con su vida en vez de tú con maná. No hace más daño a los demás. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
+- **Tu hilo,** el reflejo de la tesis (el cómo, explicado al dueño el 31 de diciembre, por aprobar): eliges uno de tus hechizos en el libro, y se cambia cuando quieras. La primera vez que lo lanzas cuesta su maná, y a quien le da se le queda atado un hilo de ceniza. **Mientras ese enemigo siga vivo y a ocho casillas, ese hechizo no te gasta maná: lo paga él con un poco de su vida.** Uno atado a la vez; si muere o se aleja, el siguiente lanzamiento vuelve a costar y ata a otro. La tesis del Colegio son dos hechizos a mitad de maná siempre; esto es uno gratis, pero necesita a alguien vivo cerca. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
 - **Corvin,** solo si no lo has traicionado; si no, viene otro iniciado, que cobra.
 - **El almacén:** las cosas del puerto a mitad de precio, y te compran lo robado.
 
