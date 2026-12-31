@@ -236,7 +236,7 @@ func _trail() -> void:
 	_slot("earth", "lance", ["trail"])
 	_cast(P.position + Vector2(0, 200))
 	await t.step(50)
-	t.check(Run.ZN.any(func(z): return z.kind == "mud"), "an earth lance leaves mud at its tip")
+	t.check(Run.ZN.any(func(z): return z.kind == "stones"), "an earth lance leaves loose stones at its tip")
 
 
 func _step() -> void:

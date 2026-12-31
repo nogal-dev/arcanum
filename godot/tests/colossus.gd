@@ -189,7 +189,8 @@ func _c_shield() -> void:
 	var tele: Dictionary = _c().arm.tele
 	P.position = m.position + (m.position - _c().at).normalized() * 40
 	var hp := m.hp
-	Run.shield = {"t": 3.0, "age": .5, "ang": (_c().at - P.position).angle(), "half": 1.2, "el": "earth"}
+	Run.shield = {"t": 3.0, "age": .5, "ang": (_c().at - P.position).angle(), "half": 1.2, "el": "earth", "mods": {}, "base": 0.0, "dmg": 0.0, "k": 1.0, "touched": {}, "R": 60.0}
+	Shields.raise(Run.shield)
 	var mine := P.hp
 	tele.t = -.01
 	Colossus.land(tele)
@@ -578,6 +579,7 @@ func _c_bout(covers := true) -> void:
 		var m = _c().man
 		if covers and _c().mode == "kneel" and m != null and is_instance_valid(m) and _c().wedge == "":
 			P.position = m.position + (m.position - _c().at).normalized() * 30
-			Run.shield = {"t": 1.0, "age": .5, "ang": (_c().at - P.position).angle(), "half": 1.2, "el": "earth", "touched": {}, "R": 60.0}
+			Run.shield = {"t": 1.0, "age": .5, "ang": (_c().at - P.position).angle(), "half": 1.2, "el": "earth", "mods": {}, "base": 0.0, "dmg": 0.0, "k": 1.0, "touched": {}, "R": 60.0}
+			Shields.raise(Run.shield)
 		await t.step(6)
 	print("   %.0f s; fallen for good: %s" % [Run.time - from, Colossus._d().dead])

@@ -10,20 +10,38 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
-		"forms": ["orb", "lance", "chain", "wave", "trap", "channel", "beam"]},
+		"forms": ["orb", "lance", "chain", "wave", "trap", "channel", "beam", "shield"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["orb", "chain", "trap", "orbit", "lance", "beam"]},
+		"forms": ["orb", "chain", "trap", "orbit", "lance", "beam", "shield"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
-		"forms": ["nova", "aura", "wave", "orbit"]},
+		"forms": ["nova", "aura", "wave", "orbit", "shield"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
-		"forms": ["orb", "lance", "nova", "chain", "trap", "wave"]},
+		"forms": ["orb", "lance", "nova", "chain", "trap", "wave", "shield"]},
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
-		"forms": ["orb", "lance", "chain", "nova", "wave", "trap"]},
+		"forms": ["orb", "lance", "chain", "nova", "wave", "trap", "shield"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["orb", "lance", "chain", "trap"]},
+		"forms": ["orb", "lance", "chain", "trap", "shield"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
-		"forms": ["orb", "lance", "wave", "chain", "trap", "orbit", "beam", "channel"]},
+		"forms": ["orb", "lance", "wave", "chain", "trap", "orbit", "beam", "channel", "shield"]},
 }
+## What a rune does on a form where it does something of its own (docs/runas-formas.md), instead of the text above.
+const ON := {
+	"shield": {
+		"inversion": "It stays up for {a} s and takes {b} s to come back.",
+		"seeking": "It turns to meet the blow, wherever it comes from. What it sends back goes after whoever attacked you.",
+		"distance": "You raise it in front of the enemy you aim at, and it stops their blow as it leaves, whoever it is for. It doesn't cover you.",
+		"resonance": "A second later it rises again by itself, and leaves you free to cast. It gives back half, and is never a perfect block. Its cooldown is 50% longer.",
+		"trail": "If it stops something, it leaves its element at the feet of whoever struck you, or where the shot ended.",
+		"step": "If it stops something, you appear behind whoever attacked you. Once every 3 seconds.",
+		"gemini": "One in front and another behind you. Both stop everything; what they do afterwards, at 60%."},
+}
+## Inversion on a shield: how long it stays up and how long it takes to come back, in seconds (.6 and 2 without it).
+const FLIP_SHIELD := {"lightning": [1.2, 4.0], "wind": [1.05, 3.4], "light": [1.0, 3.2], "fire": [.85, 2.7], "steel": [.5, 1.6], "frost": [.5, 1.6], "steam": [.47, 1.5],
+	"water": [.44, 1.35], "sand": [.44, 1.35], "plant": [.4, 1.2], "earth": [.35, 1.0], "dark": [.35, 1.0]}
+## Distance on a shield: how near your aim they must be. Step on a shield: how far away they may be. Trail: how many patches from one shield.
+const SHIELD_AIM := 110.0
+const SHIELD_STEP := 9 * 48.0
+const SHIELD_TRAILS := 3
 
 ## Rune slots on a spell by its form's mastery: one once you can inscribe, then more. Provisional (owner, 20 December):
 ## the game is bigger now, so there may be more, or some may open earlier.
@@ -82,8 +100,10 @@ const ECHO_T := 1.0
 const ECHO_K := .5
 const ECHO_CD := 1.5
 ## Trail: what each element leaves on the ground (zones in Spells.ZONE_SIZE).
-const TRAIL := {"fire": "embers", "water": "whirl", "earth": "mud", "wind": "gust", "lightning": "static", "steel": "blades",
-	"plant": "seed", "frost": "ice", "steam": "steam", "sand": "dust", "light": "", "dark": ""}
+const TRAIL := {"fire": "embers", "water": "whirl", "earth": "stones", "wind": "gust", "lightning": "static", "steel": "blades",
+	"plant": "seed", "frost": "ice", "steam": "steam", "sand": "dust", "light": "", "dark": "gloom"}
+const STONES_TRIP := .5       # (loose stones: whoever steps on them trips, once)
+const GLOOM_BLOW := 1.0       # (a pool of shadow: this long inside counts as one blow of darkness)
 ## Step: its own cooldown.
 const STEP_CD := 3.0
 ## Gemini: how strong each, and how far apart (radians for a V, units for traps and parallel rays).

@@ -117,6 +117,25 @@ static func pace_text(el: String, form: String) -> String:
 	return TranslationServer.translate(RuneData.FLIP_FAST if f > 1 else RuneData.FLIP_SLOW).format({"n": roundi(absf(f - 1) * 100)})
 
 
+## What a rune does on this spell, as the book says it.
+static func says(id: String, el: String, form: String) -> String:
+	var T := func(s: String) -> String: return TranslationServer.translate(s)
+	var own: Dictionary = RuneData.ON.get(form, {})
+	if own.has(id):
+		var s: String = T.call(own[id])
+		if form == "shield" and id == "inversion": s = s.format({"a": _num(RuneData.FLIP_SHIELD[el][0]), "b": _num(RuneData.FLIP_SHIELD[el][1])})
+		return s
+	var more := ""
+	if id == "inversion": more = pace_text(el, form)
+	elif id == "seeking" and form in ["lance", "orb", "orbit"]: more = T.call(RuneData.SEEK_LANCE if form == "lance" else OrbitData.SEEK_SAYS if form == "orbit" else RuneData.SEEK_ORB_SAYS)
+	return (T.call(RuneData.RUNES[id].desc) + " " + more).strip_edges()
+
+
+static func _num(x: float) -> String:
+	var s := String.num(x, 2).trim_suffix(".0")
+	return s.replace(".", ",") if TranslationServer.get_locale().begins_with("es") else s
+
+
 ## Someone who could teach you to read the runes you carry. Returns a dialogue, or {} if they have nothing to say of it.
 static func talk(npc_id: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	if can() or unread().is_empty(): return {}

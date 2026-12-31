@@ -107,8 +107,9 @@ func _snap() -> void:
 	e.cd = .05
 	var hp: float = t.player().hp
 	var broke := false
+	Shields.raise(Run.shield)
 	for i in 75:
-		Run.shield.merge({"t": .5, "age": 1.0, "ang": 0.0, "el": "earth"}, true)
+		Run.shield.merge({"t": .5, "age": 1.0, "ang": 0.0, "el": "earth", "mods": {}, "base": 0.0, "dmg": 0.0, "k": 1.0}, true)
 		await t.step(1)
 		if not broke and Run.FX.any(func(f): return f.type == "arrow" and f.tr.get("snapped", false)):
 			broke = true

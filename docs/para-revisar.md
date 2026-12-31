@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.189: el escudo con las siete runas
+
+**Qué trae:** lo de la lámina, tal cual, con los doce elementos. Además, la Estela de tierra deja piedras sueltas y la de oscuridad un charco de sombra, en todas las formas.
+
+**Lo que decidí yo:** los tiempos de Inversión de cada elemento (los de rayo y tierra eran los de la lámina). Con Lejanía, si no apuntas a nadie, se queda donde apuntas y para lo que cruce; la arena se queda dando vueltas al enemigo y le para el golpe siguiente. Lejanía y Géminis juntas: uno delante de cada uno de dos enemigos. Estela, tres manchas por escudo como mucho. Con Paso, el escudo se queda donde estaba y cae.
+
+**Para mirar jugando:** si Lejanía contra un jefe es demasiado, porque también le para los ataques en círculo. Hay criaturas con ataques propios que no pasan por ahí (el giro del gólem de la Forja, los maestros de las mazmorras) y a esas no se los para.
+
 ## v0.188: las doce órbitas con la runa de Búsqueda
 
 **Qué trae:** el anillo se queda contigo y lo que gira sale a por ellos, cada elemento a su manera, según los dibujos que aprobaste. El daño por segundo es el de siempre, y el anillo ya no se abre hasta el doble.

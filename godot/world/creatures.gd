@@ -139,6 +139,7 @@ static func resolve_tele() -> void:
 		if t.has("colossus"):
 			Colossus.land(t)
 			continue
+		if not Run.SHIELDS.is_empty() and not t.get("hazard", false) and Shields.halts(t): continue      # (your shield, right in front of whoever did it)
 		if not Mates.list.is_empty(): Mates.land(t)
 		if Artifacts.branded != null: Artifacts.brand_land(t)
 		if t.has("stray") and t.kind == "line": OrbWays.own_line(t)

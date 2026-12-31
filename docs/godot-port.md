@@ -561,6 +561,9 @@ v0.187: the orbs with Seeking (`OrbSeeker`, `OrbSeekFX`). The orb is still a pro
 
 v0.188: the orbits with Seeking (`OrbitSeeker`, `OrbitSeekFX`). `w.seek` is set when the orbit opens, and then `OrbitSeeker.go` runs each element instead of `Orbits`, calling back to it for what doesn't change. `Orbits.spots` gives the true place of what is out, with a fourth value that says so: whoever goes through the ring to strike must skip those (`q.size() > 3`), since they strike by themselves. Gemini's outer ring stays a plain ring.
 
+v0.189: the runes of the shield. There may be more than one up: `Run.shield` is the one you raised, and Gemini's and Resonance's are in `Run.SHIELDS` with `extra`; `Shields.ups()` gives them all, and `Shields.stops` (behind `Run.shield_covers` and `shield_faces`) says which one stopped it, for `Combat.blocked`. A shield has a middle of its own, `Shields.o(w)`: you, or `w.at` when Distance raised it elsewhere or Step left it behind; nothing in `Shields` or `ShieldFX` may use your position for it. Whoever Distance stands before is `w.foe`, and `Shields.halts` stops what is theirs as it lands or leaves.
+
+
 
 
 

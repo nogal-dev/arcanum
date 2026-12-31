@@ -214,7 +214,7 @@ static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: fl
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
 	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
-	if id in ["handbell", "stake", "iron", "feather"]: return Artifacts.full
+	if id in ["handbell", "stake", "iron", "knot", "feather"]: return Artifacts.full
 	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
 	return clampf(1.4 - (Run.time - Artifacts.sang) * 1.2, 0, 1) if id == "canary" else 0.0
 

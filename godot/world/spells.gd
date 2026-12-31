@@ -13,7 +13,7 @@ const STEP := 1.0 / 60
 ## Zones left on the ground by element signatures: radius and seconds.
 const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [60, 3], "puff": [50, 1.5],
 	# left by the Trail rune (v0.69)
-	"embers": [70, 3], "mud": [80, 3.5], "static": [75, 3], "blades": [65, 3]}
+	"embers": [70, 3], "stones": [70, 4], "gloom": [72, 4], "static": [75, 3], "blades": [65, 3]}
 
 static var orb_count := 0
 ## The Step rune's own cooldown (v0.69).
@@ -70,7 +70,9 @@ static func cooldown_of(el: String, form: String) -> float:
 	var m := Rules.mods_for(el, form)
 	var cd: float = MagicData.FORM_BASE[form].cd / (1 + m.cdr) * (RuneData.ECHO_CD if Runes.has(el, form, "resonance") else 1.0)
 	if form == "orb" and M("orb", "Rapid"): cd *= .75
-	if form == "shield" and M("shield", "Quick"): cd *= .7
+	if form == "shield":
+		if M("shield", "Quick"): cd *= .7
+		if Runes.has(el, form, "inversion"): cd *= RuneData.FLIP_SHIELD[el][1] / MagicData.FORM_BASE.shield.cd
 	return cd
 
 
@@ -164,14 +166,15 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	# Distance: a nova or a wave starts where you aim
 	if rn.has("distance") and form in ["nova", "wave"]: mods.at = far_point(Vector2(tx, ty), mods)
 	var cast := func(b: float):
-		if rn.has("gemini") and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
+		if rn.has("gemini") and form != "shield" and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
 	if el == "light": Flames.fire(base, mods)
 	cast.call(base)
 	if not Run.ORBITS.is_empty(): Orbits.copy(form, el, base, mods, Vector2(tx, ty))
 	# Resonance: it sounds again a second later, where you aimed, at half strength
-	if rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+	if rn.has("resonance") and form == "shield": Run.after(RuneData.ECHO_T, func(): _shield(el, base, mods, Run.P.aim.x, Run.P.aim.y, true))
+	elif rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
 	Run.fx_ctx = {}
 
 
@@ -336,12 +339,22 @@ static func update_zones(dt: float) -> void:
 			"embers":
 				if tick:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .12, z.el, z.mods, {"no_proc": true})
-			"mud":
-				# sticky ground: whoever stands in it is held back
+			"stones":
+				# loose stones: whoever steps on them trips, once
 				for e in inside:
-					if e.trouble == "": e.held = maxf(e.held, .2 * Combat.control(e, "root", dt))
-				if tick:
-					for e in inside: Combat.hit_enemy(e, z.dmg * .04, z.el, z.mods, {"no_proc": true, "no_status": true})
+					if e.trouble != "" or z.got.has(e) or Spire.flyer(e): continue
+					z.got.append(e)
+					e.set_meta("tripped", Run.time)
+					Combat.stun_e(e, RuneData.STONES_TRIP)
+			"gloom":
+				# a pool of shadow: every second in it counts as one blow of darkness
+				var been: Dictionary = z.get_or_add("been", {})
+				for e in inside:
+					if e.trouble != "": continue
+					been[e] = been.get(e, 0.0) + dt
+					if been[e] >= RuneData.GLOOM_BLOW:
+						been[e] -= RuneData.GLOOM_BLOW
+						Umbra.darken(e, MagicData.FORM_BASE.orb.dmg, z.mods)
 			"static":
 				# a spark jumps to someone inside now and then
 				if tick and not inside.is_empty():
@@ -359,13 +372,16 @@ static func update_zones(dt: float) -> void:
 
 
 # ---------- the forms ----------
-static func _shield(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
+## `echo`: Resonance's, which rises by itself and leaves you free to cast.
+static func _shield(el: String, base: float, mods: Dictionary, tx: float, ty: float, echo := false) -> void:
 	# A short shield in front of you: blocks creature magic from the front, then drops by itself.
 	var P := Run.P
-	var dur := .6 * (1.5 if M("shield", "Lasting") else 1.0)
-	Run.shield = {"t": dur, "total": dur, "age": 0.0, "ang": atan2(ty - P.y, tx - P.x), "half": .95 * (1.4 if M("shield", "Wide") else 1.0) * (1 + mods.area),
+	var rn: Array = mods.get("runes", [])
+	var dur: float = (RuneData.FLIP_SHIELD[el][0] if rn.has("inversion") else .6) * (1.5 if M("shield", "Lasting") else 1.0)
+	var w := {"t": dur, "total": dur, "age": 0.0, "ang": atan2(ty - P.y, tx - P.x), "half": .95 * (1.4 if M("shield", "Wide") else 1.0) * (1 + mods.area),
 		"R": 44.0, "el": el, "base": base, "mods": mods, "dmg": base * (1 + mods.dmg), "touched": {}}
-	Shields.raise(Run.shield)
+	Shields.dress(w, Vector2(tx, ty), echo)
+	if echo: return
 	for j in 4: release(j)
 
 
@@ -720,15 +736,17 @@ static func spread(cx: float, cy: float, R: float, speed: float, c: Color, life:
 
 # ---------- per-frame updates for spell objects ----------
 static func update_shield(dt: float) -> void:
-	var s := Run.shield
-	var P := Run.P
 	Run.sanct = maxf(0, Run.sanct - dt)
-	if s.t <= 0: return
+	for s in Shields.ups(): _shield_goes(s, dt)
+
+
+static func _shield_goes(s: Dictionary, dt: float) -> void:
+	var P := Shields.o(s)
 	s.t -= dt
 	s.age += dt
 	# Creatures touching the shield get its element's status (and its damage with Thorns).
 	for e in Run.E:
-		if e.hp > 0 and not s.touched.has(e) and Run.shield_covers(e.x, e.y, e.r):
+		if e.hp > 0 and not s.touched.has(e) and Shields.over(s, e.position, e.r):
 			s.touched[e] = true
 			if M("shield", "Thorns"): Combat.hit_enemy(e, MagicData.FORM_BASE.shield.dmg, s.el, s.mods, {"form": "shield", "no_proc": true})
 			else: Combat.apply_status(e, s.el, s.dmg, s.mods, true, P.x, P.y)
@@ -769,12 +787,14 @@ static func update_spells(dt: float) -> void:
 			p.seek = false
 			sought = false
 		if p.homing and not sought:
-			var t := Run.nearest_enemy(p.x, p.y, 220, p.hit)
+			var t = p.get("mark")      # (what a shield with Seeking sends back knows whom to go for)
+			if not is_instance_valid(t) or t.hp <= 0 or p.hit.has(t): t = Run.nearest_enemy(p.x, p.y, 220, p.hit)
 			if t:
 				var sp := Vector2(p.vx, p.vy).length()
 				var a := atan2(p.vy, p.vx)
 				var d := wrapf(atan2(t.y - p.y, t.x - p.x) - a, -PI, PI)
-				var na := a + clampf(d, -4 * dt, 4 * dt)
+				var turns: float = p.get("turn", 4.0) * dt
+				var na := a + clampf(d, -turns, turns)
 				p.vx = cos(na) * sp
 				p.vy = sin(na) * sp
 		# (inside a circle of your sand time goes slowly for what they throw)
@@ -818,11 +838,18 @@ static func update_spells(dt: float) -> void:
 					p.y = clampf(p.y, p.r, Run.zone.size.y - p.r)
 			var d := Vector2(P.x - p.x, P.y - p.y).length()
 			p.near = minf(p.near, d)
-			if Run.shield.t > 0 and not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
+			if not Run.SHIELDS.is_empty() and Shields.halts(p, true):
+				p.life = 0.0
+				p.hit.append(P)
+				continue
+			if not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
 				# Blocked by your shield; with Reflect it flies back as yours.
+				var w: Dictionary = Shields.struck
+				var by = p.get("by")
 				Combat.blocked(p.el, p.form, p.get("who", ""), p)
 				if M("shield", "Reflect"):
-					p.merge({"team": "player", "vx": -p.vx, "vy": -p.vy, "hit": [], "mods": Run.shield.mods, "life": 1.2, "child": true, "wall": 0, "by": null}, true)
+					p.merge({"team": "player", "vx": -p.vx, "vy": -p.vy, "hit": [], "mods": w.mods, "life": 1.2, "child": true, "wall": 0, "by": null}, true)
+					if Shields.has_rune(w, "seeking") and by != null: p.merge({"homing": true, "mark": by, "turn": 8.0}, true)
 				else:
 					p.life = 0.0
 					p.hit.append(P)

@@ -262,16 +262,11 @@ func on_segment(px: float, py: float, x: float, y: float, x2: float, y2: float, 
 
 ## Is the point (with radius r) inside the raised shield's arc in front of you?
 func shield_covers(x: float, y: float, r := 0.0) -> bool:
-	if shield.t <= 0: return false
-	var dx := x - P.x
-	var dy := y - P.y
-	if Vector2(dx, dy).length() > shield.R + r + 10: return false
-	return absf(wrapf(atan2(dy, dx) - shield.ang, -PI, PI)) <= shield.half
+	return Shields.stops(Vector2(x, y), r)
 
 
-func shield_faces(x: float, y: float) -> bool:
-	if shield.t <= 0: return false
-	return absf(wrapf(atan2(y - P.y, x - P.x) - shield.ang, -PI, PI)) <= shield.half
+## Does it cover you from something that comes from there?
+func shield_faces(x: float, y: float) -> bool: return Shields.stops(Vector2(x, y))
 
 
 ## End of a frame: run what is due, fade effects and text (the end of update() in game.ts).

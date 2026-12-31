@@ -125,11 +125,7 @@ func _ground() -> void:
 					var rr: float = z.r * .85 * hh(i + 4)
 					var fl := .6 + .4 * sin(t_now * 7 + i * 2.3)
 					draw_circle(at + Vector2(cos(a), sin(a)) * rr, (5 + 4 * hh(i)) * fl, Color(1, 170 / 255.0, 60 / 255.0, .7 * fade))
-			"mud":
-				draw_circle(at, z.r, Color(92 / 255.0, 66 / 255.0, 40 / 255.0, .5 * fade))
-				for i in 5:
-					var a := hh(i + 21) * TAU
-					draw_circle(at + Vector2(cos(a), sin(a)) * z.r * .55 * hh(i + 2), z.r * .18, Color(120 / 255.0, 90 / 255.0, 56 / 255.0, .6 * fade))
+			"stones", "gloom": ShieldFX.patch(self, z, t_now)
 			"static":
 				_ring_line(at, z.r, Color(c, .35 * fade), 1.5)
 				for i in 4:

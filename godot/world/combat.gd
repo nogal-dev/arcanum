@@ -671,8 +671,8 @@ static func learn_by_facing(id: String, amount: float) -> void:
 
 ## Creature magic stopped by your shield (who: the creature's id, for the bestiary; also below). A block in the shield's first 0.2 seconds is a perfect block.
 static func blocked(el: String, form, who := "", from := {}) -> void:
-	var s := Run.shield
-	var perfect: bool = s.age <= ShieldData.PERFECT
+	var s := Shields.which()
+	var perfect: bool = s.age <= ShieldData.PERFECT and not s.get("echo", false)
 	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	learn_by_facing(el, k)
@@ -680,8 +680,9 @@ static func blocked(el: String, form, who := "", from := {}) -> void:
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex") + (3 if M("shield", "Absorb") else 0))
 	if M("shield", "Retort"): Run.retort = true
 	if perfect and M("shield", "Sanctuary"): Run.sanct = 3
-	Run.txt(Run.P.x, Run.P.y - 26, "Perfect block" if perfect else "Blocked", "#ffd76a" if perfect else "#cfe", perfect)
-	Shields.block(el, form, who, from, perfect)
+	var at := Shields.o(s)
+	Run.txt(at.x, at.y - 26, "Perfect block" if perfect else "Blocked", "#ffd76a" if perfect else "#cfe", perfect)
+	Shields.block(el, form, who, from, perfect, s)
 
 
 static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:

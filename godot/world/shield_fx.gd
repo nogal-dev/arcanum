@@ -29,7 +29,8 @@ static func I(name: String, from: Array) -> Array:
 	return _c[name]
 static func _rnd(n: int) -> float: return OrbFX.rnd(n)
 static func _dir(a: float) -> Vector2: return Vector2.from_angle(a)
-static func _o() -> Vector2: return Run.P.position
+static var _at := Vector2.ZERO      # (the middle of the one being drawn)
+static func _o() -> Vector2: return _at
 static func sp(a: float, r: float) -> Vector2: return _o() + _dir(a) * r * SQ
 static func seg(x: float, a: float, b: float) -> float: return clampf((x - a) / (b - a), 0, 1)
 static func eo(x: float) -> float: return 1 - pow(1 - clampf(x, 0, 1), 3)
@@ -68,13 +69,13 @@ static func _tile(fx: OrbFX, w: Dictionary, a: float, b: float, r0: float, r1: f
 static func ground(fx: OrbFX, t: float) -> void:
 	for q in Shields.ice: fx.lines(_rink.bind(fx, q))
 	for w in Run.SHIELDS:
-		if not Effects._on_view({"storey": w.storey, "x": _o().x, "y": _o().y}): continue
+		if not Effects._on_view({"storey": w.storey, "x": Shields.o(w).x, "y": Shields.o(w).y}): continue
 		fx.lines(_under.bind(fx, w, t))
 
 
 static func top(fx: OrbFX, t: float) -> void:
 	for w in Run.SHIELDS:
-		if not Effects._on_view({"storey": w.storey, "x": _o().x, "y": _o().y}): continue
+		if not Effects._on_view({"storey": w.storey, "x": Shields.o(w).x, "y": Shields.o(w).y}): continue
 		fx.lines(_shown.bind(fx, w, t))
 		for b in w.hits: _held(fx, w, b, t)
 	var d: Dictionary = Shields.decoy
@@ -93,6 +94,7 @@ static func top(fx: OrbFX, t: float) -> void:
 # ---- under
 
 static func _under(fx: OrbFX, w: Dictionary, t: float) -> void:
+	_at = Shields.o(w)
 	var u := up(w)
 	var o := _o()
 	# its shadow
@@ -112,7 +114,7 @@ static func _under(fx: OrbFX, w: Dictionary, t: float) -> void:
 		"dark": _pool(fx, w)
 	for b in w.hits:
 		# you hold your ground: dust at your feet
-		if b.pf and b.e < .42:
+		if b.pf and b.e < .42 and w.get("at") == null:
 			var q := eo(b.e / .42)
 			for i in 12:
 				var a: float = b.a + PI + (_rnd(b.seed + i) - .5) * 4.4
@@ -147,6 +149,7 @@ const K_LASTS := 3.0
 # ---- the shield
 
 static func _shown(fx: OrbFX, w: Dictionary, t: float) -> void:
+	_at = Shields.o(w)
 	var u := up(w)
 	if u > .02:
 		match w.el:
@@ -941,6 +944,7 @@ static func _gulp(fx: OrbFX, w: Dictionary, b: Dictionary, e: float) -> void:
 
 ## What they threw, while the shield has it: swimming in the wave, going round you, or on its way into the shadow.
 static func _held(fx: OrbFX, w: Dictionary, b: Dictionary, t: float) -> void:
+	_at = Shields.o(w)
 	if b.shot.is_empty(): return
 	var ci := fx.get_parent()
 	if b.get("held", false):
@@ -990,12 +994,19 @@ static func _ends(fx: OrbFX, w: Dictionary, z: float) -> void:
 # ---- what goes on afterwards, round you and elsewhere
 
 static func _rest(fx: OrbFX, t: float) -> void:
+	_at = Run.P.position
 	# the sand that stays with you: thicker, and quick, where it is needed
 	var g: Dictionary = Shields.guard
 	if not g.is_empty() and Run.time < g.till + .3:
 		var ink := I("sand", SAND)
 		var al := eo((Run.time - g.from) / .3) * (1 - seg(Run.time, g.till, g.till + .3))
 		var o := _o()
+		var R := 30.0
+		if g.get("foe") != null:      # (round whoever it was in front of, and not round you)
+			if not is_instance_valid(g.foe) or g.foe.hp <= 0: g.till = minf(g.till, Run.time)
+			else:
+				o = g.foe.position
+				R = g.foe.r + 16
 		var hit = g.stops[-1] if not g.stops.is_empty() and Run.time - g.stops[-1][1] < .35 else null
 		var n: int = maxi(g.n, 1 if hit != null else 0)
 		for j in n:
@@ -1008,14 +1019,14 @@ static func _rest(fx: OrbFX, t: float) -> void:
 			for z: Array in [[Color(OUT.sand), 2.5], [ink[3], 1.9], [ink[2], 1.35], [ink[0], .5]]:
 				for i in 5:
 					var L := (1.5 if n > 1 else 2.3) * (.55 + .45 * _rnd(i + j)) * al
-					var r := 30 + ((i * 2) % 5 - 2) * 2.1 * thick
+					var r := R + ((i * 2) % 5 - 2) * 2.1 * thick
 					var pts := []
 					for m in 8: pts.append(o + _dir(c - .16 * _rnd(i * 3) - L * (1 - m / 7.0)) * (r + sin(m * .9 + t * 5 + i)))
 					fx.ribbon(pts, range(8).map(func(m): return z[1] * thick * sin(m / 7.0 * PI * .85 + .15) * al), z[0])
-		for i in 22: _dot(fx, o + _dir(t * (2.4 + _rnd(i)) + i * TAU / 22) * (30 + 7 * (_rnd(i + 3) - .5)), (.6 + .7 * _rnd(i)) * al, ink[i % 4])
+		for i in 22: _dot(fx, o + _dir(t * (2.4 + _rnd(i)) + i * TAU / 22) * (R + 7 * (_rnd(i + 3) - .5)), (.6 + .7 * _rnd(i)) * al, ink[i % 4])
 		if hit != null:
 			var q := eo((Run.time - hit[1]) / .35)
-			for i in 14: _dot(fx, o + _dir(hit[0]) * 34 + _dir(hit[0] + (_rnd(i) - .5) * 2.8) * 26 * q * (.4 + .6 * _rnd(i + 3)), (1.4 + 1.5 * _rnd(i + 5)) * (1 - q), ink[i % 4])
+			for i in 14: _dot(fx, o + _dir(hit[0]) * (R + 4) + _dir(hit[0] + (_rnd(i) - .5) * 2.8) * 26 * q * (.4 + .6 * _rnd(i + 3)), (1.4 + 1.5 * _rnd(i + 5)) * (1 - q), ink[i % 4])
 	# steel's edge: three glints that go round you until you cast
 	if Run.time < Shields.edge:
 		var a := minf(1, (Shields.edge - Run.time) / .25)
@@ -1051,6 +1062,7 @@ static func holds_shadow(w: Dictionary) -> bool:
 ## Your own shadow, up before you: {p, look, rise (0 to 1), a, white, arms}. Nothing if it isn't.
 static func shade(w: Dictionary) -> Dictionary:
 	if w.el != "dark": return {}
+	_at = Shields.o(w)
 	var lent := Orbits.shadow()
 	if not lent.is_empty() and lent.away <= 0: return {}
 	var b = null
@@ -1084,3 +1096,50 @@ static func shade(w: Dictionary) -> Dictionary:
 	return {"p": p + _dir(look) * reach, "look": look, "a": a, "white": _white(w), "e": b.e if b != null else 9.0, "hand": 1 if b == null or int(b.seed) % 2 else -1,
 		"claw": sin(seg(at, 0, .26) * PI) if near_ else 0.0, "slash": seg(at, .06, .38) if near_ else 0.0, "on": b.by.position if struck and is_instance_valid(b.by) else b.last if struck else o,
 		"shut": 0.0 if not struck else eo(b.e / .1) * (1 - seg(b.e, .4, .55)) * (.55 if near_ else .8) if not out else .7 * eo(b.e / .14)}
+
+
+# ---- what the Trail rune leaves of earth and of darkness (Spells.update_zones)
+
+static func patch(ci: CanvasItem, z: Dictionary, t: float) -> void:
+	var at := Vector2(z.x, z.y)
+	var s := int(z.x * 3 + z.y)
+	var out := seg(z.t, z.life - .45, z.life)
+	if z.kind == "stones":
+		# loose stones, thrown there and lying as they fell
+		for i in 26:
+			var come := eo((z.t - .008 * i) / .22)
+			if come <= 0: continue
+			var p: Vector2 = at + _dir(i * 2.39996 + _rnd(s + i)) * z.r * .92 * sqrt((i + .4) / 26) * (.35 + .65 * come)
+			var big := (3.4 + 4.4 * _rnd(s + i * 3)) * (1 - out)
+			if big < .5: continue
+			var turn := _rnd(s + i * 5) * TAU + (1 - come) * 4
+			var up_ := sin(come * PI) * 9 if come < 1 else 0.0
+			ci.draw_circle(p + Vector2(2, 2.5) + Vector2(up_, up_) * .6, big * .95, Color(0, 0, 0, .22))
+			var ring := PackedVector2Array()
+			for j in 7: ring.append(_dir(turn + j * TAU / 7) * big * (.82 + .3 * _rnd(s + i * 7 + j)))
+			for g: Array in [[1.0, 1.3, OUT.earth, Vector2.ZERO], [1.0, 0.0, SLAB[2 + i % 2], Vector2.ZERO], [.74, 0.0, SLAB[1 + i % 2], Vector2(-.7, -.9)], [.36, 0.0, SLAB[i % 2], Vector2(-1.2, -1.5)]]:
+				var pts := PackedVector2Array()
+				for q in ring: pts.append(p - Vector2(0, up_) + g[3] * big / 6 + q * g[0] + q.normalized() * g[1])
+				ci.draw_colored_polygon(pts, Color(g[2]))
+		return
+	# a pool of shadow, with claws that feel about in it
+	var k := eo(z.t / .3) * (1 - out)
+	if k < .03: return
+	for g: Array in [[1.0, DARK[1]], [.96, DARK[2]], [.88, DARK[3]]]:
+		var pts := PackedVector2Array()
+		for i in 34:
+			var a := i * TAU / 34
+			pts.append(at + _dir(a) * z.r * k * g[0] * (.88 + .07 * sin(a * 3 + s) + .05 * sin(a * 7 - t * 1.7 + s)))
+		ci.draw_colored_polygon(pts, Color(g[1], .86))
+	for i in 5:
+		var q := fposmod(t * .55 + i * .37 + _rnd(s + i), 1.0)
+		var up_ := sin(q * PI) * k
+		var n := int(floorf(t * .55 + i * .37 + _rnd(s + i)))
+		var p: Vector2 = at + _dir(_rnd(s + i * 7 + n) * TAU) * z.r * .62 * sqrt(_rnd(s + i * 3 + n * 5))
+		var a := _rnd(s + i + n * 3) * TAU
+		for c in 3:
+			var tip: Vector2 = p + _dir(a + (c - 1) * .55) * 19 * up_
+			var mid: Vector2 = p.lerp(tip, .55) + _dir(a + PI / 2) * (c - 1) * 3 * up_
+			for g: Array in [[.9, DARK[0]], [0.0, "#5a3493"]]:
+				var o: Vector2 = (tip - p).orthogonal().normalized() * (3.0 * up_ + g[0])
+				ci.draw_polyline(PackedVector2Array([p, mid, tip]), Color(g[1]), maxf(.6, o.length() * 1.3))
