@@ -82,6 +82,7 @@ im.paste(ROUND,(X-ROUND.width//2,Y-ROUND.height//2),RM)
 c=plan('alto',220,185); im.paste(c,(x0-c.width,jy0-c.height)); ay=jy0-c.height; ax=x0-c.width
 c=plan('colegio',356,235); m=Image.new('L',c.size,255); ImageDraw.Draw(m).rectangle([x0-ax,y0-(ay-c.height),c.width,c.height],fill=0); im.paste(c,(ax,ay-c.height),m); ex=ax+c.width; d=ImageDraw.Draw(im)          # (its corner is the capital's)
 d.line([(x0,jy0),(ax,jy0),(ax,ay-c.height),(ex,ay-c.height),(ex,y0)],fill=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
+c=plan('tierra',210,260); a=at(390,-290); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
@@ -89,15 +90,15 @@ def city(n,b,cx,cy,w,ww=495):
     m=Image.new('L',(W,H)); ImageDraw.Draw(m).ellipse([0,0,W-1,H-1],fill=255); x,y=int(cx*K-W/2),int(cy*K-H/2); im.paste(q,(x,y),m)
     dd=ImageDraw.Draw(im)
     for t in range(0,360,12): dd.arc([x-4,y-4,x+W+4,y+H+4],t,t+7,fill='white',width=9)
-for a in (('agua',(0,46,341,387),1195,555,210),('arena',(5,40,345,350),1435,1050,250),('fuego',(125,20,340,382),1200,1085,150),('planta',(0,0,345,428),1240,285,205),('rayo',(5,30,320,335),425,220,210),('hielo',(20,55,470,365),130,700,205),('tierra',(5,30,490,384),957,840,265)): city(a[0],a[1],a[2]*G,a[3]*G,a[4])
+for a in (('agua',(0,46,341,387),1195,555,210),('arena',(5,40,345,350),1435,1050,250),('fuego',(125,20,340,382),1200,1085,150),('planta',(0,0,345,428),1240,285,205),('rayo',(5,30,320,335),425,220,210),('hielo',(20,55,470,365),130,700,205)): city(a[0],a[1],a[2]*G,a[3]*G,a[4])
 d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
-for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra')): U(*a,26,(255,222,120))
 T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
-for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
+for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
 for a in ((165,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
@@ -107,9 +108,9 @@ leg(1,lambda a,b:d.rounded_rectangle([a-r*1.4,b-r,a+r*1.4,b+r],12,fill=(120,140,
 leg(2,lambda a,b:[d.arc([a-r,b-r,a+r,b+r],t,t+20,fill=(150,120,60),width=9) for t in range(0,360,36)],'Boceto de una ciudad (tamaño libre)')
 leg(3,lambda a,b:d.text((a,b),'Aa',font=F(20),fill=(70,58,40),anchor='mm'),'Solo el nombre: sin dibujo todavía')
 def tun(p):
-    p=[(1450+1.5*x,1300+1.5*y) for x,y in p]; q=[(a[0]+(b[0]-a[0])*t/30,a[1]+(b[1]-a[1])*t/30) for a,b in zip(p,p[1:]) for t in range(31)]
-    for w,c in((34,(66,60,58)),(30,(38,34,36))):
+    q=[(a[0]+(b[0]-a[0])*t/30,a[1]+(b[1]-a[1])*t/30) for a,b in zip(p,p[1:]) for t in range(31)]
+    for w,c in((66,(66,60,58)),(62,(44,39,40))):
         for x,y in q: d.ellipse([x-w,y-w,x+w,y+w],fill=c)
     for i in range(3,len(q)-6,12): d.line(q[i:i+6],fill=(196,40,40),width=8)
-d=ImageDraw.Draw(im); tun([(490,862),(600,877),(760,876),(890,855)])
+d=ImageDraw.Draw(im); g0=at(495,-291); d.line([g0,(g0[0]+16,g0[1]-70),(g0[0]-20,g0[1]-130)],fill=(150,130,100),width=11,joint='curve'); e0=at(627,-64); tun([e0,(e0[0]+60,e0[1]),(2785,2582)])
 im.save('docs/mundo-con-dibujos.jpg',quality=88); print(im.size)

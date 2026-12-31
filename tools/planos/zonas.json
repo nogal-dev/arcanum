@@ -13,5 +13,6 @@
  {"n": "El bosque de la horca", "caja": [0, 418, 210, 250], "rotulo": [95, 654], "plano": true},
  {"n": "Las rodadas", "caja": [180, -280, 210, 280], "rotulo": [300, -70], "plano": true},
  {"n": "Risco de la Horca", "caja": [0, 668, 240, 115], "rotulo": [120, 772], "plano": true},
- {"n": "La Punta Verde", "caja": [210, 520, 140, 230], "rotulo": [292, 548], "plano": true}
+ {"n": "La Punta Verde", "caja": [210, 520, 140, 230], "rotulo": [292, 548], "plano": true},
+ {"n": "La ciudad de la tierra", "caja": [390, -290, 210, 260], "rotulo": [495, -262], "plano": true}
 ]}

@@ -475,6 +475,27 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
 - **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque de la ciudad de la tierra no salen cartas. Llevar una sería también un motivo para que te dejen bajar.
 
+### El plano de la ciudad de la tierra (propuesta de Claude, 31 de diciembre)
+
+![Por arriba](zonas/tierra-arriba.jpg)
+
+![Por debajo](zonas/tierra-abajo.jpg)
+
+Programas: `tools/planos/zonas/tierra.py` y `tierra_abajo.py`. 210 × 260 casillas por arriba (esquina 390, -290) y 190 × 172 por debajo. Sale de lo aprobado aquí abajo; **lo nuevo, por aprobar:**
+
+- **La Boca.** La ciudad de arriba es un redondel de casas alrededor del agujero por el que se baja. De dentro sale luz, y de noche alumbra el pueblo. El agua del deshielo cae dentro y la beben abajo.
+- **La casa de la palabra** está encima del principio de la rampa: no se baja sin pasar por ella. Quien baja da su palabra y le marcan la mano con polvo de cobre, que no se va. Así todos saben quién la ha dado, arriba también.
+- **La piedra redonda** cierra el valle de noche.
+- **Las chimeneas:** once en el monte, y humean todas. Demasiadas para una mina que dicen que se acaba: es la pista que se ve desde fuera, y la del ascensor lleno se ve solo desde el andén.
+- **El nevero:** la sombra de la pared sur guarda la nieve todo el año. Algunas noches suben los goliats y se quedan callados: les recuerda a su casa. Es donde se habla de la ciudad del hielo.
+- **La sala vieja:** la vaciaron hace trescientos años, la cerraron, y la veta ha vuelto a crecer. Así se sabe que no tiene fin. Está cerrada con llave, entre los gnomos y la sala de carga.
+- **Vista de frente:** desde el mirador de los bancales, la Boca encendida.
+- **Los bancales** están al noreste, donde da el sol, y no llegan: por eso compran comida. Abajo comen de los huertos de setas.
+
+**Cómo casa:** el ascensor de arriba cae encima de la sala de carga, y la Boca, encima de la plaza honda. El túnel sigue el de Las rodadas. Falta por dibujar el camino del golfo, que es de la zona de en medio.
+
+**Por pensar:** qué te da la ciudad de su elemento, y sus misiones.
+
 ### La ciudad de la tierra, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-tierra.png`)
 
 - **Está en medio del anillo de montañas.** Entras por el paso del golfo y dentro hay una zona abierta, con la parte pequeña de la ciudad al aire libre: algunas casas y el mercado. Lo principal está enterrado.
