@@ -55,6 +55,12 @@ const FLIP_SAYS := {
 ## Seeking: lances and beams bend toward an enemy within this angle of your aim; chains reach further.
 const SEEK_CONE := .44
 const SEEK_REACH := 1.5
+## A lance (v0.185, Seeker): the next one is within this of the last, and which elements bend their way (the others go in straight stretches). Some need them
+## a little apart: steel for its circle, frost to turn, sand to come up and go in again.
+const SEEK_NEXT := 192.0
+const SEEK_BENDS := ["fire", "water", "wind", "plant", "steam"]
+const SEEK_LEAST := {"steel": 80.0, "frost": 70.0, "sand": 110.0}
+const SEEK_LANCE := "This lance goes from one enemy to the next."
 ## Distance: how far away a form may start.
 const FAR := 380.0
 ## Resonance: when, how strong, and how much longer the cooldown.

@@ -553,6 +553,9 @@ v0.184: Inversion by spell. `RuneData.FLIP` (form, then element; row "" for wave
 
 v0.184.1: orb speeds of their own in `MagicData.ORB_SIG` (the browser's stay as they were, so `parity` differs there), and `RuneData.FLIP.orb` from them. An orb's life is its reach over its speed, so all still go nine squares.
 
+v0.185: a lance with Seeking has a way of its own (`Seeker`, `w.path`: points every six pixels, planned again ahead of the tip as its targets move, `w.times` for when it went by each). `Lances.at`, `dir`, `when` and `_on_it` answer for both kinds, so the rules and the drawing ask there and never use `w.o + w.way * s` for a lance that may bend. Five elements bend (`RuneData.SEEK_BENDS`); if the bend would run into something that a straight way clears, it goes straight.
+
+
 
 
 

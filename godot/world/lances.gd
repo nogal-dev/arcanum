@@ -5,6 +5,7 @@ class_name Lances
 ## Whoever is carried off has the meta "borne" ({w, kind, ...}) and does nothing meanwhile.
 
 const FAST := 1150.0
+static var _count := 0
 
 
 ## `a`: its angle; `off`: how far to one side it starts; `k`: how much of its damage; `aim`: how far away you aim.
@@ -14,6 +15,17 @@ static func open(el: String, a: float, off: float, L: float, half: float, base: 
 	var w := {"el": el, "way": way, "side": way.orthogonal() * -1, "o": Run.P.position, "L": L, "half": half, "d": 0.0, "t": 0.0, "k": k, "base": base, "mods": mods, "met": [], "out": [],
 		"n": 0, "ended": -1.0, "wall": false, "tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "again": [], "v": LanceData.LONG / (d.reach - (d.from if el == "sand" else 0.0)) * (1 + mods.speed), "s": {}}
 	w.o += w.side * off
+	w.first = way
+	w.when = {}
+	w.id = _count
+	_count += 1
+	# (with the Seeking rune, from one enemy to the next: Seeker)
+	if mods.get("runes", []).has("seeking"): Seeker.plan(w, L)
+	if w.has("path"):
+		_ready_for(w, d)
+		w.life = 99.0
+		Run.LANCES.append(w)
+		return w
 	if el in LanceData.TIPS: w.L = minf(L, maxf(LanceData.LEAST, aim + 18))
 	# walls, trees and boulders stop it, as they do every other magic
 	var free := _free(w.o, way, w.L, w.storey)
@@ -28,22 +40,26 @@ static func open(el: String, a: float, off: float, L: float, half: float, base: 
 			var to: float = _far(w, on[0]) if not on.is_empty() else clampf(aim, LanceData.LEAST, L)
 			w.half_wave = maxf(to, 70) / maxf(1, roundf(to / d.half))
 			w.turn = 1.0 if w.seed % 2 else -1.0
-			w.s = {"ticks": {}}
 		"wind":
 			var on := _on_way(w)
 			if not on.is_empty():
 				w.L = minf(w.L, _far(w, on[mini(on.size(), LanceData.MOST) - 1]) + 24)
 				w.wall = false
+		"light": if w.L > 60: w.L -= 14      # (it stands before the wall, not in it)
+	_ready_for(w, d)
+	w.life = d.reach / minf(1, 1 + mods.speed) + d.get("back", 0.0) + d.after
+	Run.LANCES.append(w)
+	return w
+
+
+static func _ready_for(w: Dictionary, _d: Dictionary) -> void:
+	match w.el:
+		"fire", "steam": w.s = {"ticks": {}}
 		"lightning": w.s = {"signs": {}, "pairs": null, "odd": null, "burst": []}
 		"steel": w.s = {"body": null, "hot": -9.0}
 		"plant": w.s = {"dosed": {}}
 		"frost": w.s = {"on": null}
 		"sand": w.s = {"in": [], "spat": []}
-		"steam": w.s = {"ticks": {}}
-		"light": if w.L > 60: w.L -= 14      # (it stands before the wall, not in it)
-	w.life = d.reach / minf(1, 1 + mods.speed) + d.get("back", 0.0) + d.after
-	Run.LANCES.append(w)
-	return w
 
 
 static func _free(o: Vector2, way: Vector2, L: float, storey: int) -> float:
@@ -54,10 +70,23 @@ static func _free(o: Vector2, way: Vector2, L: float, storey: int) -> float:
 	return L
 
 
-static func _far(w: Dictionary, e: Node2D) -> float: return (e.position - w.o).dot(w.way)
+static func _far(w: Dictionary, e: Node2D) -> float: return Seeker.far(w, e.position) if w.has("path") else (e.position - w.o).dot(w.way)
+## The point `s` along it and `off` to one side; which way it goes there; and when it was there (or will be).
+static func at(w: Dictionary, s: float, off := 0.0) -> Vector2:
+	if not w.has("path"): return w.o + w.way * s + w.side * off
+	return Seeker.at(w, s) + (Seeker.dir(w, s).orthogonal() * -off if off != 0 else Vector2.ZERO)
+static func dir(w: Dictionary, s: float) -> Vector2: return Seeker.dir(w, s) if w.has("path") else w.way
+static func when(w: Dictionary, s: float) -> float:
+	return Seeker.when(w, s) if w.has("path") else (LanceData.KINDS.sand.from if w.el == "sand" else 0.0) + s / w.v
+## Is somebody on that stretch of it?
+static func _on_it(w: Dictionary, e: Enemy, half: float, a: float, b: float) -> bool:
+	if w.has("path"): return Seeker.on(w, e, half, a, b)
+	var p := at(w, a)
+	var q := at(w, b)
+	return Hits.along(e, p.x, p.y, q.x, q.y, half) >= 0
 static func _here(e) -> bool: return is_instance_valid(e) and e.hp > 0 and e.yielded == ""
-static func tip(w: Dictionary) -> Vector2: return w.o + w.way * w.d
-static func end(w: Dictionary) -> Vector2: return w.o + w.way * w.L
+static func tip(w: Dictionary) -> Vector2: return Seeker.tip(w) if w.has("path") else w.o + w.way * w.d
+static func end(w: Dictionary) -> Vector2: return at(w, w.L)
 static func _on_way(w: Dictionary) -> Array:
 	var to := end(w)
 	return Spells._line_hits(w.o.x, w.o.y, to.x, to.y, w.half).filter(func(e): return e.trouble == "")
@@ -65,6 +94,7 @@ static func _on_way(w: Dictionary) -> Array:
 
 ## Fire's dragon, `d` along: from side to side of the straight line.
 static func snake(w: Dictionary, d: float) -> Vector2:
+	if w.has("path"): return Seeker.at(w, d)
 	return w.o + w.way * d + w.side * w.turn * sin(PI * d / w.half_wave) * LanceData.KINDS.fire.sway * smoothstep(0, 110, d)
 
 
@@ -106,30 +136,34 @@ static func _on(w: Dictionary, dt: float) -> void:
 	var d: Dictionary = LanceData.KINDS[w.el]
 	if w.el == "sand" and w.t < d.from: return
 	var from: float = w.d
-	w.d = minf(w.L, w.d + w.v * dt)
-	var last: bool = w.d >= w.L
+	if w.has("path"): Seeker.step(w, dt)
+	else: w.d = minf(w.L, w.d + w.v * dt)
+	var last: bool = w.d >= w.L and w.get("hold", 0.0) <= 0
 	var on: Array
 	if w.el == "fire":
 		var head := snake(w, w.d)
 		var mid := snake(w, (from + w.d) / 2)
 		var r: float = d.mouth + 3 * w.n
 		on = Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and (Hits.touch(e, head.x, head.y, r) or Hits.touch(e, mid.x, mid.y, r)))
+	elif w.has("path"): on = Seeker.through(w, from, 8.0 if w.el == "sand" else w.half)
 	else:
 		# (earth's fangs come up a little behind its crack)
 		var to := end(w)
 		on = Spells._line_hits(w.o.x, w.o.y, to.x, to.y, d.mouth if w.el == "sand" else w.half, from, w.d, w.L)
 	if last and w.far > w.L:
-		var b: Vector2 = w.o + w.way * w.far
-		on += Spells._line_hits(w.o.x, w.o.y, b.x, b.y, w.half).filter(func(e): return e.trouble != "")
+		var a: Vector2 = at(w, maxf(0, w.L - 20)) if w.has("path") else w.o
+		var b := at(w, w.far)
+		on += Spells._line_hits(a.x, a.y, b.x, b.y, w.half).filter(func(e): return e.trouble != "")
 	for e in on:
-		if w.met.has(e) or e.yielded != "": continue
+		if w.met.has(e) or e.yielded != "" or (w.has("path") and w.n >= LanceData.MOST): continue
 		w.met.append(e)
+		w.when[e] = w.t
 		if e.trouble != "":
 			_hit(w, e, d.get("hit", 1.15))
 			continue
 		_met(w, e, w.n)
 		w.n += 1
-		if w.n >= LanceData.MOST:
+		if w.n >= LanceData.MOST and not w.has("path"):
 			# (it goes no farther than the fifth)
 			w.L = w.d
 			w.wall = false
@@ -146,20 +180,25 @@ static func _met(w: Dictionary, e: Enemy, j: int) -> void:
 			_hit(w, e, (d.hit + d.more * j) * m)
 			w.bit = w.t
 		"steel":
-			var s := stage(_far(w, e))
+			var s := stage(w, _far(w, e))
 			_hit(w, e, d.by[s] * m)
 		"plant":
 			# (it no longer holds them: that is for the others)
 			var was: float = e.st.plant
 			_hit(w, e, d.hit * m)
 			if is_instance_valid(e) and was <= 0: e.st.plant = 0.0
+			if w.has("path"):
+				if not w.s.has("rings"): w.s.rings = []
+				w.s.rings.append([e.position, _far(w, e), e.r, (-w.way as Vector2).angle()])
 		_: _hit(w, e, d.hit * m)
 	if j == 0 and Rules.mile("lance", "Impale") and _here(e): Combat.stun_e(e, .6)
 	if not _here(e): return
 	match w.el:
 		"earth":
 			Combat.stun_e(e, d.stun)
-			var s: Vector2 = w.side * (1 if (e.position - w.o).dot(w.side) > 0 else -1) * 130
+			var s: Vector2 = w.side * (1 if (e.position - at(w, minf(_far(w, e), w.d))).dot(w.side) > 0 else -1) * 130
+			# (where its way breaks, out of the corner)
+			if w.has("path") and w.passed < w.turns.size() and w.turns[w.passed].s < w.d + 30: s = -Vector2.from_angle(w.turns[w.passed].a1).slide(w.way).normalized() * 130
 			Combat.shove(e, s.x, s.y)
 		"water": _bear(w, e, "tip", {"i": j}, Crash.FAIR)
 		"wind": _bear(w, e, "hook", {"i": j, "from": _far(w, e)}, Crash.FAIR)
@@ -199,6 +238,7 @@ static func _there(w: Dictionary) -> void:
 	if Rules.mile("lance", "Linger"): w.again.append([w.t + 1, .5])
 	for a in w.again: w.life = maxf(w.life, a[0] + .3)
 	match w.el:
+		"fire": if w.has("path"): w.bit = w.t + .1
 		"water":
 			for e in w.met: if _borne_by(e, w):
 				_drop(e)
@@ -250,20 +290,18 @@ static func _go(w: Dictionary, dt: float) -> void:
 				if since > d.stand: w.s.body.queue_free()
 		"plant":
 			if since > d.stay: return
-			var to := tip(w)
 			for e in Run.E:
-				if e.trouble != "" or not _here(e) or w.t - w.s.dosed.get(e, -9.0) < 1 or not Storeys.reaches(Storeys.yours_now(), e) or Hits.along(e, w.o.x, w.o.y, to.x, to.y, d.wide) < 0: continue
+				if e.trouble != "" or not _here(e) or w.t - w.s.dosed.get(e, -9.0) < 1 or not Storeys.reaches(Storeys.yours_now(), e) or not _on_it(w, e, d.wide, 0, w.d): continue
 				w.s.dosed[e] = w.t
 				Poison.dose(e, w.base * w.k * d.dose * (1 + w.mods.dmg), d.doses)
 		"sand": _spit(w, d, since)
 		"steam":
 			if since < 0 or since > d.open: return
-			var to := end(w)
 			var half := wide(w)
 			for e in Run.E:
 				if e.trouble != "" or not _here(e) or not Storeys.reaches(Storeys.yours_now(), e): continue
 				var n: Array = w.s.ticks.get(e, [0, w.ended if w.met.has(e) else -9.0])
-				if n[0] >= d.times or w.t - n[1] < d.every - .01 or Hits.along(e, w.o.x + w.way.x * 20, w.o.y + w.way.y * 20, to.x, to.y, half) < 0: continue
+				if n[0] >= d.times or w.t - n[1] < d.every - .01 or not _on_it(w, e, half, 20, w.L): continue
 				w.s.ticks[e] = [n[0] + 1, w.t]
 				Combat.hit_enemy(e, w.base * w.k * d.stay, "steam", Spells.lingering(w.mods), {"form": "lance", "no_proc": true, "again": true})
 
@@ -271,12 +309,13 @@ static func _go(w: Dictionary, dt: float) -> void:
 ## Is it on ground that the dragon has set alight?
 static func _burnt(w: Dictionary, e: Enemy) -> bool:
 	var burn: float = LanceData.KINDS.fire.burn
-	if absf((e.position - w.o).dot(w.side)) > 90 or w.t > w.d / w.v + burn + 1.2: return false
+	if w.t > when(w, w.d) + burn + 1.2: return false
 	var x := _far(w, e)
+	if at(w, x).distance_to(e.position) > 110: return false
 	for i in 9:
-		var at := x + (i - 4) * 12.0
-		if at < 10 or at > w.d or w.t - at / w.v > burn: continue
-		var p := snake(w, at)
+		var s := x + (i - 4) * 12.0
+		if s < 10 or s > w.d or w.t - when(w, s) > burn: continue
+		var p := snake(w, s)
 		if Hits.touch(e, p.x, p.y, 9): return true
 	return false
 
@@ -288,7 +327,9 @@ static func wide(w: Dictionary) -> float:
 
 
 ## (Steel) How many circles it has been through, this far along.
-static func stage(at: float) -> int: return clampi(int(at / LanceData.KINDS.steel.every), 0, 3)
+static func stage(w: Dictionary, s: float) -> int:
+	if w.has("path"): return w.stage
+	return clampi(int(s / LanceData.KINDS.steel.every), 0, 3)
 
 
 # ---- lightning
@@ -369,7 +410,7 @@ static func _solid(e: Enemy, d: Dictionary) -> Vector2:
 # ---- steel
 
 ## The end of the blade that isn't stuck.
-static func foot(w: Dictionary) -> Vector2: return end(w) - w.way * minf(LanceData.KINDS.steel.long[stage(w.L)], w.L)
+static func foot(w: Dictionary) -> Vector2: return end(w) - w.way * minf(LanceData.KINDS.steel.long[stage(w, w.L)], w.L)
 
 
 ## Its blade stands there a while, for them to be thrown against. You walk through it.
@@ -413,7 +454,7 @@ static func _spit(w: Dictionary, d: Dictionary, since: float) -> void:
 			if is_instance_valid(e) and e.has_meta("eaten"): _drop(e)
 		elif w.d >= e.get_meta("borne").half and since < 0:
 			w.s.in.erase(e)
-			_out(w, e, w.o + w.way * w.d, w.side * (40 if w.seed % 2 else -40))
+			_out(w, e, tip(w), w.side * (40 if w.seed % 2 else -40))
 	if since < d.spit + w.s.spat.size() * .1 or w.s.in.is_empty(): return
 	var e: Enemy = w.s.in.pop_front()
 	var i: int = w.s.spat.size()
@@ -473,8 +514,8 @@ static func borne(e: Enemy, dt: float, zone: Zone) -> bool:
 		"hook":
 			var back := pull(w)
 			if back < 0 or back > m.from: to = e.position
-			elif w.t - w.ended >= LanceData.KINDS.wind.back or (m.half < INF and back < m.from / 2): return _let_go(e, -w.way * 40)
-			else: to = w.o + w.way * maxf(back, LanceData.KINDS.wind.near + m.i * 16) + w.side * [0, 14, -14, 20, -20][m.i]
+			elif w.t - w.ended >= LanceData.KINDS.wind.back or (m.half < INF and back < m.from / 2): return _let_go(e, -dir(w, maxf(0, back)) * 40)
+			else: to = at(w, maxf(back, LanceData.KINDS.wind.near + m.i * 16), [0, 14, -14, 20, -20][m.i])
 		"pole":
 			var d: Dictionary = LanceData.KINDS.lightning
 			to = m.from.lerp(m.to, pow(clampf((w.t - _late(w) - d.pull) / (d.meet - d.pull), 0, 1), 1.8))
@@ -517,10 +558,15 @@ static func pull(w: Dictionary) -> float:
 ## (Recall, Linger) All along its line once more, weaker.
 static func _echo(w: Dictionary, share: float) -> void:
 	var to := end(w)
-	Run.line(w.o.x + w.way.x * 24, w.o.y + w.way.y * 24, to.x, to.y, OrbFX.inks(w.el)[1], w.half * .5, .25)
-	for e in Spells._line_hits(w.o.x, w.o.y, to.x, to.y, w.half).slice(0, LanceData.MOST):
+	if w.has("path"): for i in int(w.L / 36):
+		var a := at(w, i * 36 + 24)
+		var b := at(w, minf(w.L, i * 36 + 64))
+		Run.line(a.x, a.y, b.x, b.y, OrbFX.inks(w.el)[1], w.half * .5, .25)
+	else: Run.line(w.o.x + w.way.x * 24, w.o.y + w.way.y * 24, to.x, to.y, OrbFX.inks(w.el)[1], w.half * .5, .25)
+	var on: Array = Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and _on_it(w, e, w.half, 0, w.L)) if w.has("path") else Spells._line_hits(w.o.x, w.o.y, to.x, to.y, w.half)
+	for e in on.slice(0, LanceData.MOST):
 		var d: Dictionary = LanceData.KINDS[w.el]
-		Combat.hit_enemy(e, w.base * w.k * share * (d.by[stage(_far(w, e))] if w.el == "steel" else d.hit), w.el, w.mods, {"form": "lance", "no_proc": true})
+		Combat.hit_enemy(e, w.base * w.k * share * (d.by[stage(w, _far(w, e))] if w.el == "steel" else d.hit), w.el, w.mods, {"form": "lance", "no_proc": true})
 
 
 static func _over(w: Dictionary) -> void:

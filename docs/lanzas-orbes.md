@@ -63,6 +63,25 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 
 ![La de acero](lanza-acero.png)
 
+### Con la runa de Búsqueda (v0.185, dibujos aprobados por el dueño el 30 de diciembre)
+
+Va de un enemigo al siguiente: el primero a menos de 25° de donde apuntas, cada siguiente a cuatro casillas como mucho y sin girar más de 90°; cinco enemigos (arena, tres), once casillas, y las paredes la paran. Sin nadie, recta. El daño no cambia; si sale demasiado fuerte, se baja antes el número de enemigos.
+
+| Elemento | Cómo va |
+|---|---|
+| Fuego | el dragón serpentea y se enrosca en el último |
+| Agua | un río con curvas que los empuja a todos y acaba en un charco |
+| Tierra | la grieta se quiebra en cada uno, con una estrella, y lo tira hacia fuera del giro |
+| Viento | engancha a todos y los trae de vuelta por el mismo camino |
+| Rayo | salta de uno a otro, y luego chocan por parejas |
+| Acero | entra en un círculo detrás de cada uno, que gira hacia el siguiente, y sale más grande |
+| Planta | da la vuelta a cada uno con un anillo de espinas y sigue |
+| Hielo | gira sobre su mitad con el primero en la punta, y sigue |
+| Arena | el gusano sale en cada uno y se vuelve a meter; se come tres |
+| Vapor | el muro hace las curvas |
+| Luz | el rayo se quiebra en cada uno y al final queda el estandarte |
+| Oscuridad | un tramo como sombra por el suelo, y del siguiente salta la estaca |
+
 ## Orbes
 
 ![Orbes](orbes.png)

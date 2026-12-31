@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.185: las doce lanzas con la runa de Búsqueda
+
+**Qué trae:** la lanza ya no se tuerce hacia uno: va de un enemigo al siguiente, cada elemento a su manera, según los dibujos que aprobaste.
+
+**Las reglas:** el primero, a menos de 25° de donde apuntas; cada siguiente, a cuatro casillas como mucho y sin girar más de un ángulo recto; cinco enemigos (la arena, tres) y once casillas en total. Si se mueven, los sigue. Sin nadie cerca, va recta. El daño es el de siempre.
+
+**Lo que decidí yo:** el dragón, el círculo del acero, el giro del hielo y los agujeros de la arena no gastan de las once casillas; si una curva fuera a chocar con algo que en línea recta se libra, va recta.
+
+**Para mirar jugando:** si es demasiado fuerte. Si lo es, bajaría el número de enemigos antes que el daño.
+
 ## v0.184.1: cada orbe, a su velocidad
 
 **Qué trae:** las velocidades que aprobaste. Sobre la normal: viento +45 %, rayo +30, luz y acero +15, fuego y hielo +10, agua y arena −10, planta y vapor −15, tierra −28, oscuridad −38. Todos llegan igual de lejos.

@@ -161,12 +161,6 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if mods.tier >= 2: overcrit_sound(mods.tier)
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
-	# Seeking: a lance bends toward an enemy near your aim (v0.69)
-	if rn.has("seeking") and form == "lance":
-		var a := _seek_aim(P.position, atan2(ty - P.y, tx - P.x), LanceData.LONG * (1 + mods.range))
-		var far := Vector2(tx - P.x, ty - P.y).length()
-		tx = P.x + cos(a) * far
-		ty = P.y + sin(a) * far
 	# Distance: a nova or a wave starts where you aim
 	if rn.has("distance") and form in ["nova", "wave"]: mods.at = far_point(Vector2(tx, ty), mods)
 	var cast := func(b: float):

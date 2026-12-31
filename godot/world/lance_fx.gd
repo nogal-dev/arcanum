@@ -21,7 +21,9 @@ static func inks(el: String) -> Array:
 	return _inks[el]
 
 
-static func _at(w: Dictionary, d: float, s := 0.0) -> Vector2: return w.o + w.way * d + w.side * s
+static func _at(w: Dictionary, d: float, s := 0.0) -> Vector2: return Lances.at(w, d, s)
+## How long ago it went by there (less than nothing, if it hasn't yet).
+static func _past(w: Dictionary, s: float) -> float: return w.t - Lances.when(w, s)
 static func _since(w: Dictionary) -> float: return w.t - w.ended if w.ended >= 0 else -1.0
 static func _edge(w: Dictionary, own: Color) -> Color: return Effects.rim(w.el) if w.tier > 0 else own
 static func _rnd(w: Dictionary, i: int) -> float: return OrbFX.rnd(w.seed + i)
@@ -75,13 +77,13 @@ static func _burning(fx: OrbFX, w: Dictionary, ink: Array, t: float) -> void:
 	var k := []
 	var at := START
 	while at <= w.d:
-		var old: float = w.t - at / w.v
+		var old := _past(w, at)
 		pts.append(Lances.snake(w, at))
 		k.append(minf(1, old / .12) * (1 - smoothstep(burn - .5, burn + .1, old)))
 		at += 11
 	if pts.size() < 2: return
 	var n := pts.size()
-	fx.ribbon(pts, _wide(pts, func(i): return 9.0 * (1 - smoothstep(burn + .1, burn + 1.0, w.t - (START + i * 11) / w.v))), Color(.09, .05, .03, .30))
+	fx.ribbon(pts, _wide(pts, func(i): return 9.0 * (1 - smoothstep(burn + .1, burn + 1.0, _past(w, START + i * 11)))), Color(.09, .05, .03, .30))
 	var lick := func(i: int, a: float) -> float: return (.76 + .24 * sin(i * 2.3 + a * 9.0 + w.seed) + .16 * sin(i * 4.1 - a * 14)) * k[i]
 	fx.ribbon(pts, _wide(pts, func(i): return 9.4 * lick.call(i, t)), ink[3])
 	fx.ribbon(pts, _wide(pts, func(i): return 7.6 * lick.call(i, t)), ink[2])
@@ -173,10 +175,12 @@ static func _jet(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var wet := 1 - smoothstep(1.1, 1.7, since)
 	if since > 0:
 		var pts := []
-		for i in 17: pts.append(_at(w, lerpf(START, w.L, i / 16.0), 3 * sin(i * 1.9 + w.seed)))
-		fx.ribbon(pts, _wide(pts, func(i): return 9 + 3 * sin(i * 2.7 + w.seed)), Color(.07, .12, .16, .22 * wet))
+		var m := 48 if w.has("path") else 16
+		for i in m + 1: pts.append(_at(w, lerpf(START, w.L, float(i) / m), 3 * sin(i * 30.4 / m + w.seed)))
+		fx.ribbon(pts, _wide(pts, func(i): return 9 + 3 * sin(i * 43.2 / m + w.seed)), Color(.07, .12, .16, .22 * wet))
+	if w.has("path") and since > 0: SeekFX.pool(fx, w, ink)
 	if tail >= w.d - 20: return
-	var n := maxi(3, int((w.d - tail) / 12))
+	var n := maxi(3, int((w.d - tail) / (7 if w.has("path") else 12)))
 	var pts := []
 	for i in n + 1:
 		var x := lerpf(tail, w.d, float(i) / n)
@@ -201,7 +205,7 @@ static func _jet(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 		var y := (i - 4) * 2.1
 		var b := minf(w.d - 8, x + len)
 		if b - x > 12: fx.ribbon([_at(w, x, y), _at(w, (x + b) / 2, y + 1), _at(w, b, y)], [0.0, 1.5, 0.0], ink[0] if i % 3 else ink[3])
-	_barb(fx, w, ink, edge)
+	if since < .1 or not w.has("path"): _barb(fx, w, ink, edge)
 
 
 ## Its head, a ram's: a point and two barbs.
@@ -249,14 +253,17 @@ static func _fangs(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var pts := []
 	for i in int(lead / 16) + 1: pts.append(_at(w, minf(lead, START - 6 + i * 16), (_rnd(w, i * 5) - .5) * 9))
 	if pts.size() > 1: fx.ribbon(pts, _wide(pts, func(i): return 3.0 * minf(1, (pts.size() - i) * .25)), Color(.13, .08, .05, .9 * fade))
-	for i in range(3, pts.size() - 1, 3): fx.crack(pts[i], w.way.angle() + (1.0 if i % 2 else -1.0), 17, 1.6, Color(.13, .08, .05, .8 * fade), i)
+	for i in range(3, pts.size() - 1, 3): fx.crack(pts[i], Lances.dir(w, i * 16.0).angle() + (1.0 if i % 2 else -1.0), 17, 1.6, Color(.13, .08, .05, .8 * fade), i)
+	if w.has("path"): for q in w.turns: if q.s < lead: for j in 5: fx.crack(q.c, j * TAU / 5 + q.a0 + .4, 44 * clampf((lead - q.s) / 50, 0, 1), 3.0, Color(.13, .08, .05, .85 * fade), j + int(q.s))
 	var n := int((w.L - START) / EACH) + 1
 	for pass_ in 2:
 		for i in n:
 			var at := START + 8 + i * EACH
 			var up := clampf((w.d - at + 14) / 40, 0, 1)
-			if up <= 0 or at > w.L + 10: continue
+			if up <= 0 or at > w.L + (10 if not w.has("path") else -14): continue
 			var u := float(i) / maxi(1, n - 1)
+			# (on a way of its own they sink from yours on)
+			if w.has("path"): down = smoothstep(.55 + .4 * u, .8 + .4 * u, since)
 			var r := lerpf(13, 27, u) * (.88 + .24 * _rnd(w, i * 11))
 			var c := _at(w, at, (6 + 4 * u) * (1 if i % 2 else -1))
 			if pass_ == 0:
@@ -266,7 +273,7 @@ static func _fangs(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 				for j in 7:
 					var a := j * TAU / 7 + _rnd(w, i * 5 + j) * .8
 					fx._bit(c + Vector2.from_angle(a) * r * 1.06, (4.6 + 4.2 * _rnd(w, i * 7 + j)) * up * (1 - down), a * 3, ink[2] if j % 3 else ink[3], false)
-			else: _fang(fx, c, r * (up + .22 * sin(PI * up)) * (1 - down), (w.way * .8 + w.side * (1 if i % 2 else -1)).normalized(), ink, _edge(w, Color(.17, .10, .06)), w.seed + i)
+			else: _fang(fx, c, r * (up + .22 * sin(PI * up)) * (1 - down), (Lances.dir(w, at) * .8 - Lances.dir(w, at).orthogonal() * (1 if i % 2 else -1)).normalized(), ink, _edge(w, Color(.17, .10, .06)), w.seed + i)
 
 
 ## A fang of rock seen from above: its point leaning along `lean`, each face with its own light.
@@ -294,7 +301,7 @@ static func _fang(fx: OrbFX, c: Vector2, r: float, lean: Vector2, ink: Array, ed
 
 static func _chips(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	for i in int((w.L - START) / EACH) + 1:
-		var q: float = (w.d - START - 8 - i * EACH + 14) / w.v + maxf(0, _since(w))
+		var q := _past(w, START + 8 + i * EACH - 14)
 		q /= .5
 		if q <= 0 or q >= 1: continue
 		fx.bits(_at(w, START + 8 + i * EACH), q, 4, 34, 4.6, ink, {"seed": w.seed + i * 3, "ang": 0.0})
@@ -308,7 +315,9 @@ static func _strands(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var al := 1 - smoothstep(.55, .85, _since(w))
 	if al <= 0: return
 	var edge := _edge(w, ink[3])
-	var n := maxi(5, int(far / 15))
+	# (round its own bends it needs its points closer)
+	var g := 7.0 if w.has("path") else 15.0
+	var n := maxi(5, int(far / g))
 	var held: bool = w.met.any(func(e): return Lances._borne_by(e, w))
 	# the thin one last, and each over the others where it comes up
 	for s in 3:
@@ -330,7 +339,7 @@ static func _strands(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 			pts.append(p)
 		var m := pts.size()
 		var fat: float = [4.2, 3.4, 2.0][s]
-		var ws := _wide(pts, func(i): return fat * al * minf(1, i * .3) * minf(1, (m - i) * .16) * (.75 + .25 * sin(i * .5 + s)))
+		var ws := _wide(pts, func(i): return fat * al * minf(1, i * .3) * minf(1, (m - i) * .16) * (.75 + .25 * sin(i * g / 30 + s)))
 		fx.ribbon(pts, ws.map(func(v): return v + 1.2 * minf(1, v)), edge)
 		fx.ribbon(pts, ws, ink[2] if s == 0 else ink[1])
 		fx.ribbon(pts, ws.map(func(v): return v * .5), ink[0])
@@ -369,7 +378,7 @@ static func _sparks(fx: OrbFX, w: Dictionary, ink: Array, t: float) -> void:
 		var fat := 1.4 + 3.4 * left
 		for q: Array in [[1.7, edge], [0.0, ink[1]]]: for i in n: _limb(fx, pts[i], pts[i + 1], fat + q[0], q[1])
 		for i in n: _limb(fx, pts[i], pts[i + 1], fat * .4, ink[0])
-		for i in range(1, n, 2): fx.zap(pts[i], pts[i] + w.way.rotated((.9 if i % 4 == 1 else -.9)) * (22 + 16 * OrbFX.rnd(tick + i)), 1.9 * left, tick * 3 + i, ink, edge)
+		for i in range(1, n, 2): fx.zap(pts[i], pts[i] + (pts[i + 1] - pts[i - 1] as Vector2).normalized().rotated((.9 if i % 4 == 1 else -.9)) * (22 + 16 * OrbFX.rnd(tick + i)), 1.9 * left, tick * 3 + i, ink, edge)
 		if since < 0:
 			for i in 8: fx.ribbon([_at(w, w.d), _at(w, w.d) + Vector2.from_angle(i * TAU / 8 + t * 9) * (18 if i % 2 else 11)], [3.6, 0.0], ink[0])
 	# the signs over them, until they crash
@@ -406,6 +415,7 @@ static func _limb(fx: OrbFX, a: Vector2, b: Vector2, r: float, c: Color) -> void
 # ---- steel
 
 static func _circles(fx: OrbFX, w: Dictionary) -> void:
+	if w.has("path"): return SeekFX.circles(fx, w)
 	var every: float = LanceData.KINDS.steel.every
 	var al := [Color(GOLD[1]), Color(GOLD[2])]
 	for i in 3:
@@ -423,10 +433,11 @@ static func _circles(fx: OrbFX, w: Dictionary) -> void:
 static func _steel(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var D: Dictionary = LanceData.KINDS.steel
 	var since := _since(w)
-	var s := Lances.stage(w.d)
+	if w.has("path") and since < 0: return SeekFX.sword(fx, w, ink)
+	var s := Lances.stage(w, w.d)
 	var L: float = D.long[s]
 	# (it comes out of each circle a little bigger than it is going to be)
-	if s > 0:
+	if s > 0 and not w.has("path"):
 		var q: float = (w.d - s * D.every) / w.v / .14 + maxf(0, since) / .14
 		L = lerpf(D.long[s - 1], L, minf(1, q)) * (1 + .12 * sin(PI * minf(1, q)))
 	L = minf(L, w.d + 12)
@@ -496,8 +507,7 @@ static func _sword(fx: OrbFX, tip: Vector2, d: Vector2, L: float, ink: Array, ed
 static func _brambles(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var D: Dictionary = LanceData.KINDS.plant
 	var since := _since(w)
-	var a: float = w.way.angle()
-	if since >= 0 and since < D.stay: fx.baked("lv%d %.0f %.3f %d" % [w.seed, w.L, a, w.tier], w.o, _thicket.bind(fx, w, Vector2.ZERO, w.L, ink, 1.0))
+	if since >= 0 and since < D.stay: fx.baked("lv%d %d" % [w.id, w.tier], w.o, _thicket.bind(fx, w, Vector2.ZERO, w.L, ink, 1.0))
 	else: _thicket(fx, w, w.o, w.d * (1 - smoothstep(D.stay, D.after, since)) if since >= 0 else w.d, ink, 0.0)
 	# drops of its poison
 	if since < D.stay:
@@ -511,7 +521,7 @@ static func _brambles(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 ## Two stalks and a tendril wound together, with thorns, leaves and hemlock's white flowers, from `o` as far as `far`.
 static func _thicket(fx: OrbFX, w: Dictionary, o: Vector2, far: float, ink: Array, whole: float) -> void:
 	if far < START + 12: return
-	var at := func(x: float, y: float) -> Vector2: return o + w.way * x + w.side * y
+	var at := func(x: float, y: float) -> Vector2: return o + _at(w, x, y) - w.o
 	var edge := _edge(w, Color("#16280f"))
 	var n := maxi(4, int((far - START) / 9))
 	var all := []
@@ -548,12 +558,13 @@ static func _thicket(fx: OrbFX, w: Dictionary, o: Vector2, far: float, ink: Arra
 	for i in range(6, n, 9):
 		var s := -1.0 if (i / 9) % 2 else 1.0
 		var p: Vector2 = at.call(START + i * 9.0, 12 * s)
-		NovaFX._frond(fx, p, (w.way as Vector2).rotated(1.0 * s * signf((w.way as Vector2).cross(w.side))).angle(), 17, [ink[0], ink[1], ink[2]], 1)
+		NovaFX._frond(fx, p, Lances.dir(w, START + i * 9.0).rotated(-1.0 * s).angle(), 17, [ink[0], ink[1], ink[2]], 1)
 	for i in range(4, n, 6):
 		var p: Vector2 = at.call(START + i * 9.0, 9.0 * (1 if (i / 6) % 2 else -1))
 		for j in 6: fx.disc(p + Vector2.from_angle(j * TAU / 6 + i) * 3.6, 3.1, edge)
 		for j in 6: fx.disc(p + Vector2.from_angle(j * TAU / 6 + i) * 3.6, 2.3, Color.WHITE)
 		fx.disc(p, 1.8, Color("#e8c84a"))
+	if w.has("path"): SeekFX.rings(fx, w, o - w.o, far, ink, edge)
 	# the knot it comes out of
 	var knot: Vector2 = at.call(START - 2, 0)
 	for i in 6: fx._bit(knot + Vector2.from_angle(i * TAU / 6 + w.seed) * 7, 6, i * 1.3, Color("#6b4428") if i % 2 else Color("#4c2f1b"), false)
@@ -566,7 +577,7 @@ static func _slivers(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	if fade <= 0: return
 	for i in int((w.d - 40) / 17):
 		var x := 36 + i * 17.0
-		var u := (w.way as Vector2).rotated((.8 if i % 2 else -.8) + (_rnd(w, i) - .5) * .7)
+		var u := Lances.dir(w, x).rotated((.8 if i % 2 else -.8) + (_rnd(w, i) - .5) * .7)
 		var p := _at(w, x, (6 + 6 * _rnd(w, i * 3)) * (1 if i % 2 else -1))
 		fx._plain([p - u.orthogonal() * 2.3, p + u * 11, p + u.orthogonal() * 2.3], Color(ink[1], fade))
 		fx._plain([p - u.orthogonal() * 2.3, p + u * 11, p], Color(ink[2], fade))
@@ -579,7 +590,7 @@ static func _icicle(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 	var edge := _edge(w, ink[3])
 	if since < 0:
 		var L := minf(tail, w.d - 6)
-		var p := func(x: float, y: float) -> Vector2: return _at(w, w.d + 14 - x * L, y)
+		var p := func(x: float, y: float) -> Vector2: return Lances.tip(w) + w.way * (14 - x * L) + w.side * y
 		var out := [p.call(0, 0), p.call(.3, 5.2), p.call(.52, 6.2), p.call(.6, 9.0), p.call(.8, 7.4), p.call(.86, 10.5), p.call(1.0, 5.0), p.call(.96, 0), p.call(1.03, -5.5), p.call(.84, -8.0), p.call(.7, -9.6), p.call(.56, -6.4), p.call(.3, -5.4)]
 		var c: Vector2 = p.call(.6, 0)
 		for q: Array in [[Vector2(4, 8), 1.0, Color(0, 0, 0, .22)], [Vector2.ZERO, 1.0, edge]]:
@@ -594,7 +605,7 @@ static func _icicle(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 		for k in [.35, .55, .75]: fx.ribbon([p.call(k, 0), p.call(k + .1, 5.0), ], [.9, .3], ink[0])
 		for i in 8:
 			var q := fposmod(w.t * 3.4 + i * .125, 1.0)
-			NovaFX._shard(fx, _at(w, w.d - L * .7 - 40 * q, (9 + 12 * q) * (1 if i % 2 else -1)), w.t * 5 + i, 7 * (1 - q), 2, ink, 1)
+			NovaFX._shard(fx, Lances.tip(w) - w.way * (L * .7 + 40 * q) + w.side * (9 + 12 * q) * (1 if i % 2 else -1), w.t * 5 + i, 7 * (1 - q), 2, ink, 1)
 		return
 	if since < .5: fx.bits(Lances.end(w), since / .5, 16, 52, 5, [ink[0], ink[1], ink[2]], {"seed": w.seed, "ang": w.way.angle() + PI}, 1.7)
 	if on != null and is_instance_valid(on) and on.hp > 0 and on.frozen > 0 and w.s.has("set"):
@@ -620,17 +631,20 @@ static func _tunnel(w: Dictionary) -> void:
 	var L: float = w.L
 	var n := maxi(1, roundi(L / 170))
 	var doors := []
-	for i in n:
+	if w.has("path"):
+		w.s.ver = w.ver
+		for q in w.turns: doors.append_array([q.out, q.s])
+	else: for i in n:
 		doors.append(L * (i + .10) / n)
 		doors.append(L * (i + .72) / n)
-	for e in Lances._on_way(w):
+	if not w.has("path"): for e in Lances._on_way(w):
 		var x := Lances._far(w, e)
 		var best := -1
 		for i in doors.size(): if absf(doors[i] - x) < 40 and (best < 0 or absf(doors[i] - x) < absf(doors[best] - x)): best = i
 		if best >= 0 and (best == 0 or doors[best - 1] < x - 34) and (best == doors.size() - 1 or doors[best + 1] > x + 34): doors[best] = x
 	var way := []
 	var s := 0.0
-	var stops := [maxf(4, doors[0] - 50)] + doors + [L]
+	var stops := [4.0 if w.has("path") else maxf(4, doors[0] - 50)] + doors + [L]
 	for i in stops.size() - 1:
 		for j in (range(0 if i == 0 else 1, 21)):
 			var h := j / 20.0 * PI
@@ -642,11 +656,11 @@ static func _tunnel(w: Dictionary) -> void:
 	w.s.tunnel = way
 
 
-static func _when(w: Dictionary, x: float) -> float: return LanceData.KINDS.sand.from + x / w.v
+static func _when(w: Dictionary, x: float) -> float: return Lances.when(w, x)
 
 
 static func _holes(fx: OrbFX, w: Dictionary, ink: Array) -> void:
-	if not w.s.has("tunnel"): _tunnel(w)
+	if not w.s.has("tunnel") or w.s.get("ver", 0) != w.get("ver", 0): _tunnel(w)
 	fx._flush()
 	var edge := Color("#5d4423")
 	var holes := []
@@ -713,7 +727,7 @@ static func _worm(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 			if z < -4: continue
 			var q := float(k) / n
 			var r := 13.5 * (minf(1, .42 + q * 5) if q < .12 else 1.0) * (1 - pow(maxf(0, q - .35) / .65, 1.8) * .62) * (1 + .32 * maxf(0, z) / 44)
-			rings.append([_at(w, lerpf(a[0], b[0], u), 5 * sin(lerpf(a[0], b[0], u) * .028)), z, r, k])
+			rings.append([_at(w, lerpf(a[0], b[0], u), 5 * sin(lerpf(a[0], b[0], u) * .028)), z, r, k, Lances.dir(w, lerpf(a[0], b[0], u))])
 		for g in rings: _dot(fx, g[0] + Vector2(5 + g[1] * .42, 7 + g[1] * .8), g[2] * .94, Color(.08, .05, .02, .16))
 		rings.sort_custom(func(a, b): return a[1] < b[1])
 		var edge := _edge(w, Color("#4a3010"))
@@ -726,7 +740,7 @@ static func _worm(fx: OrbFX, w: Dictionary, ink: Array) -> void:
 			if g[3] % 3 or g[3] < 2: continue
 			var u: float = g[2] * .97
 			var pts := []
-			for q in 7: pts.append(g[0] + w.side * u * sin((q - 3) * .5) + w.way * u * .55 * (cos((q - 3) * .5) - .5))
+			for q in 7: pts.append(g[0] - g[4].orthogonal() * u * sin((q - 3) * .5) + g[4] * u * .55 * (cos((q - 3) * .5) - .5))
 			fx.ribbon(pts, [.4, 1.0, 1.3, 1.4, 1.3, 1.0, .4], ink[3])
 	# at the end its mouth comes up, and spits
 	if since > .06 and since < 1.5:
@@ -766,7 +780,7 @@ static func _steam(fx: OrbFX, w: Dictionary, ink: Array, t: float, over: bool) -
 	for i in n:
 		var x: float = 30 + (w.L - 34) * (i + .5) / n
 		if x > w.d: break
-		var born: float = w.t - x / w.v
+		var born := _past(w, x)
 		var s: float = [-.72, .1, .72, -.25, .45][i % 5] + (OrbFX.rnd(w.seed + i * 7) - .5) * .6
 		var r: float = (9 + 7 * OrbFX.rnd(w.seed + i * 3) + (half - D.from) * .20) * minf(1, .35 + born / .16) * (1 + .07 * sin(t * 2.2 + i)) * (1 - gone * (.7 + .3 * OrbFX.rnd(i)))
 		puffs.append([_at(w, x + 4 * sin(t * 1.1 + i * 2), s * maxf(0, half - r * .55) * (1 + .3 * gone)), r, i])
@@ -779,7 +793,10 @@ static func _steam(fx: OrbFX, w: Dictionary, ink: Array, t: float, over: bool) -
 	for q in puffs: _dot(fx, q[0] + Vector2(3, 5), q[1] + 1, Color(0, 0, 0, .05))
 	for q in puffs: _dot(fx, q[0], q[1] + 1.9, edge)
 	# (whole in the middle, under the balls)
-	if puffs.size() > 3 and gone < .5: fx.ribbon([_at(w, 30), _at(w, 60), _at(w, lerpf(60, minf(w.d, w.L), .9)), _at(w, minf(w.d, w.L))], [2, half * .5 * (1 - gone * 2), half * .5 * (1 - gone * 2), 2], ink[2])
+	if puffs.size() > 3 and gone < .5 and w.has("path"):
+		var mid := range(2, maxi(3, int(minf(w.d, w.L) / 24))).map(func(i): return _at(w, i * 24.0))
+		if mid.size() > 2: fx.ribbon(mid, _wide(mid, func(i): return half * .5 * (1 - gone * 2) if i > 0 and i < mid.size() - 1 else 2.0), ink[2])
+	elif puffs.size() > 3 and gone < .5: fx.ribbon([_at(w, 30), _at(w, 60), _at(w, lerpf(60, minf(w.d, w.L), .9)), _at(w, minf(w.d, w.L))], [2, half * .5 * (1 - gone * 2), half * .5 * (1 - gone * 2), 2], ink[2])
 	fx._flush()
 	for q in puffs: _dot(fx, q[0], q[1], ink[2])
 	for q in puffs: _dot(fx, q[0] + Vector2(-q[1] * .14, -q[1] * .2), q[1] * .72, ink[1])

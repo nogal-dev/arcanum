@@ -262,14 +262,16 @@ static func _standard(fx: OrbFX, f: Dictionary, t: float) -> void:
 # ---- the lances
 
 static func spear(fx: OrbFX, w: Dictionary) -> void:
-	for e in w.met: if is_instance_valid(e): _spikes(fx, e.position, (w.t - (e.position - w.o).dot(w.way) / w.v) / .3, 9, 22)
+	for e in w.met: if is_instance_valid(e): _spikes(fx, e.position, (w.t - w.when.get(e, w.t)) / .3, 9, 22)
 	var since: float = w.t - w.ended if w.ended >= 0 else 0.0
 	var a := 1 - clampf(since / .22, 0, 1)
 	if a <= 0: return
 	var head: Vector2 = Lances.tip(w)
 	var d: Vector2 = w.way
 	var o := d.orthogonal()
+	if w.has("path"): SeekFX.ray(fx, w, a)
 	var L := minf(w.d - 16, 210 * a)
+	if w.has("path"): L = minf(L, w.d - SeekFX.corner(w) + 20)
 	if L < 4: return
 	var tail := head - d * L
 	fx.ribbon([tail, head - d * L * .3, head - d * 20], [0.0, 3.4, 5.4], Color(RIM, a))
@@ -288,12 +290,15 @@ static func spear(fx: OrbFX, w: Dictionary) -> void:
 static func stake(fx: OrbFX, w: Dictionary) -> void:
 	for e in w.met:
 		if not is_instance_valid(e): continue
-		var q: float = (w.t - (e.position - w.o).dot(w.way) / w.v) / .3
+		var q: float = (w.t - w.when.get(e, w.t)) / .3
 		if q > 0 and q < 1: fx.bits(e.position, q, 9, 34, 3.2, [LIT, PURPLE, DEEP], {"ang": w.way.angle(), "seed": w.seed}, 1.4, 1.6)
 	var since: float = w.t - w.ended if w.ended >= 0 else 0.0
 	if w.t < .3: fx.bits(w.o + w.way * 34, w.t / .3, 12, 40, 3.8, [LIT, PURPLE, INK], {"ang": w.way.angle(), "seed": w.seed}, 1.7, 1.5)
 	var a := 1 - clampf(since / .26, 0, 1)
 	var L := minf(w.d - 18, 118) * a
+	if w.has("path"):
+		if SeekFX.shadow(fx, w, since): return
+		L = minf(L, (w.d - SeekFX.corner(w)) * a if w.passed > 0 else L)
 	if L < 6: return
 	var head: Vector2 = Lances.tip(w)
 	var d: Vector2 = w.way
