@@ -43,8 +43,8 @@ static func hold(ch: Dictionary, el: String, base: float, mods: Dictionary, to: 
 static func _open(el: String, mods: Dictionary, at) -> Dictionary:
 	var d := K(el)
 	var a: float = (Run.P.aim - Run.P.position).angle()
-	var w := {"el": el, "o": at if at != null else Run.P.position, "at": at, "t": 0.0, "ended": -1.0, "a": a, "R": d.r, "out": 1.0, "k": 1.0, "got": {}, "marks": [], "base": 0.0, "mods": mods, "aim": Run.P.aim,
-		"tier": 0, "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "fresh": true, "still": 0.0, "inner": 0.0, "s": {}}
+	var w := {"el": el, "o": at if at != null else Run.P.position, "at": at, "t": 0.0, "ended": -1.0, "a": a, "R": d.r, "k": 1.0, "got": {}, "marks": [], "base": 0.0, "mods": mods, "aim": Run.P.aim,
+		"tier": 0, "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "fresh": true, "still": 0.0, "inner": 0.0, "s": {}, "seek": mods.get("runes", []).has("seeking")}
 	var more := 1 if M("Satellite") else 0
 	var twice: int = 2 if mods.get("runes", []).has("gemini") and not el in OrbitData.OUTSIDE else 1
 	match el:
@@ -99,14 +99,26 @@ static func spots(w: Dictionary) -> Array:
 		var s: int = g[i][1]
 		var put := func(a: float, r: float) -> void: out.append([w.o + _dir(s * a) * R, r * big(w), i])
 		match w.el:
-			"fire": for b in w.s.balls: if b.gone < 0: put.call(w.a + b.off, d.size)
-			"earth": for j in w.s.n: put.call(w.a + j * TAU / w.s.n, d.size)
-			"plant": for j in d.flowers: put.call(w.a + j * TAU / d.flowers, d.size)
-			"steel": for b in w.s.swords: put.call(w.a + b.off, d.size)
+			"fire": for b in w.s.balls:
+				if b.gone >= 0: continue
+				if w.seek and i == 0: out.append([w.o + b.get("x", Vector2.ZERO), d.size * big(w), 0, b.has("on")])
+				else: put.call(w.a + b.get("off2", b.off), d.size)
+			"earth": for j in w.s.n:
+				if w.s.has("th"): out.append([w.o + _dir(w.s.th[j]) * OrbitSeeker.sling(w, w.s.th[j]), d.size * big(w), 0])
+				else: put.call(w.a + j * TAU / w.s.n, d.size)
+			"plant": for j in d.flowers:
+				if i == 0 and w.s.get("go", {}).get("i", -1) == j: out.append([OrbitSeeker.bloom(w).tip, d.size * big(w), 0, true])
+				else: put.call(w.a + j * TAU / d.flowers, d.size)
+			"steel": for b in w.s.swords:
+				if i == 0 and b.has("stab"): out.append([OrbitSeeker.sword(w, b)[0], d.size * big(w), 0, true])
+				else: put.call(w.a + b.off, d.size)
 			"frost": for b in w.s.balls: put.call(w.a + b.off, lerpf(d.size[0], d.size[1], b.fat))
-			"light": for b in w.s.flames: put.call(w.a + b.off, d.size)
+			"light": for b in w.s.flames:
+				if i == 0 and b.has("round"): out.append([OrbitSeeker.flame(w, b), d.size * big(w), 0, true])
+				else: put.call(w.a + b.off, d.size)
 			"lightning": for b in w.s.sparks: out.append([b.p, d.size * big(w), 0])
 			"dark": for b in w.s.shades: out.append([b.p, d.size * big(w), 0])
+			"steam" when w.seek: for q in OrbitSeeker.puffs(w, 5): out.append([q[0], q[1], 0])
 			"steam": for j in w.s.arms: for r: float in [1.2, 2.4, 3.5]: if r * OrbitData.SQ < w.R: out.append([arm(w, j, r * OrbitData.SQ), puff(w, r * OrbitData.SQ), 0])
 			_: for j in 3: put.call(w.a + j * TAU / 3, d.size)
 	return out
@@ -144,15 +156,10 @@ static func _go(w: Dictionary, dt: float) -> void:
 	w.t += dt
 	if w.at == null: w.o = Run.P.position
 	var far: float = (1.3 if M("Wide orbit") else 1.0) * (1 + w.mods.range)
-	# (Seeking: it opens until it gets to the nearest)
-	var want := 1.0
-	if has_rune(w, "seeking") and not w.el in ["steam", "lightning"]:
-		var e := Run.nearest_enemy(w.o.x, w.o.y, d.r * far * 2.2)
-		if e and e.trouble == "": want = clampf(w.o.distance_to(e.position) / (d.r * far), 1, 1.5 if w.el == "sand" else 2.0)
-	w.out = move_toward(w.out, want, dt * 3)
-	w.R = d.r * far * w.out
+	w.R = d.r * far
 	if not w.el in ["wind", "dark"]: w.a += d.turn * turn(w) * dt
-	match w.el:
+	if w.seek: OrbitSeeker.go(w, d, dt)
+	else: match w.el:
 		"fire": _fire(w, d, dt)
 		"water": _water(w, d, dt)
 		"earth": _earth(w, d, dt)
@@ -326,7 +333,7 @@ static func home(w: Dictionary, b: Dictionary) -> Vector2:
 
 static func _lightning(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var pace := turn(w)
-	var reach: float = d.reach * (1.5 if has_rune(w, "seeking") else 1.0) * w.R / d.r
+	var reach: float = OrbitSeeker.reach(w) if w.seek else d.reach * w.R / d.r
 	for b in w.s.sparks:
 		b.t += dt * pace
 		var at := home(w, b)
@@ -346,7 +353,10 @@ static func _lightning(w: Dictionary, d: Dictionary, dt: float) -> void:
 				if on == null: continue
 				# (as soon as it is chosen the next one looks elsewhere)
 				w.got.get_or_add(0, {})[on] = w.t
-				b.merge({"is": "out", "t": 0.0, "on": on, "from": b.p, "start": b.p, "seed": randi() % 1000}, true)
+				b.merge({"is": "out", "t": 0.0, "on": on, "from": b.p, "start": b.p, "seed": randi() % 1000, "share": 1.0}, true)
+				if w.seek:      # (three at most, one after another: what it does is shared out, and it is longer away)
+					var n := clampi(OrbitSeeker.foes(w).size(), 1, 3)
+					b.merge({"left": n - 1, "been": [on], "share": (.83 + .17 * n) / n}, true)
 			"out":
 				if is_instance_valid(b.on): b.to = b.on.position
 				b.p = b.from.lerp(b.get("to", b.from), clampf(b.t / d.out, 0, 1))
@@ -354,11 +364,21 @@ static func _lightning(w: Dictionary, d: Dictionary, dt: float) -> void:
 				b.is = "stays"
 				b.t = 0.0
 				if _here(b.on):
-					_blow(w, b.on, d.dmg[0] / d.sparks, 0.0, 1 + b.i)
+					_blow(w, b.on, d.dmg[0] / d.sparks * b.share, 0.0, 1 + b.i)
 					w.marks.append({"k": "hit", "p": b.to, "t": Run.time, "life": .25, "seed": b.seed, "r": b.on.r})
 			"stays":
 				if is_instance_valid(b.on): b.to = b.on.position
 				b.p = b.to + b.to.direction_to(at) * 6
+				if b.t >= d.stays and b.get("left", 0) > 0:
+					var L := OrbitSeeker.foes(w).filter(func(e): return not e in b.been)
+					b.left = b.left - 1 if not L.is_empty() else 0
+					if not L.is_empty():
+						L.sort_custom(func(m, n): return b.p.distance_squared_to(m.position) < b.p.distance_squared_to(n.position))
+						b.get_or_add("bolts", []).append([b.from, b.p, Run.time, b.seed])
+						b.been.append(L[0])
+						w.got.get_or_add(0, {})[L[0]] = w.t
+						b.merge({"is": "out", "t": 0.0, "on": L[0], "from": b.p, "start": b.p, "seed": randi() % 1000}, true)
+						continue
 				if b.t >= d.stays:
 					b.is = "back"
 					b.t = 0.0
@@ -388,13 +408,13 @@ static func _steel(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var passes: float = d.turn * turn(w) / TAU
 	var them := _them(w, w.R * OrbitData.OUTER)
 	for q in spots(w):
-		for e in them: if _touch(w, e, q[0], q[1]) and _blow(w, e, d.dmg[0] / (n * d.turn / TAU), .95 / (n * passes), q[2]): w.marks.append({"k": "hit", "p": Hits.struck(e, q[0]), "t": Run.time, "life": .25, "seed": randi() % 1000})
+		if q.size() < 4: for e in them: if _touch(w, e, q[0], q[1]) and _blow(w, e, d.dmg[0] / (n * d.turn / TAU), .95 / (n * passes), q[2]): w.marks.append({"k": "hit", "p": Hits.struck(e, q[0]), "t": Run.time, "life": .25, "seed": randi() % 1000})
 
 
 ## They all go to where you aim, side by side.
 static func _loose(w: Dictionary, d: Dictionary) -> void:
 	var all := spots(w)
-	if all.is_empty(): return
+	if all.is_empty() or w.seek and OrbitSeeker.loose(w, d): return
 	var v: Vector2 = w.aim - w.o
 	var to: Vector2 = w.o + v.normalized() * clampf(v.length(), 1.6 * OrbitData.SQ, d.far)
 	var side := v.normalized().orthogonal()
@@ -412,6 +432,9 @@ static func _flying(w: Dictionary, d: Dictionary, dt: float) -> void:
 	for b in w.s.fly:
 		b.t += dt
 		if b.stuck >= 0 or b.t < .16: continue
+		var goal = b.get("goal")
+		if goal != null and is_instance_valid(goal) and _here(goal): b.to = goal.position
+		if goal != null: b.way = b.p.direction_to(b.to) if b.p.distance_to(b.to) > 4 else b.way
 		var step: float = minf(d.flies * dt, b.p.distance_to(b.to))
 		var next: Vector2 = b.p + b.way * step
 		var tip: Vector2 = next + b.way * 18
@@ -423,6 +446,7 @@ static func _flying(w: Dictionary, d: Dictionary, dt: float) -> void:
 			w.marks.append({"k": "hit", "p": Hits.struck(on, b.p), "t": Run.time, "life": .25, "seed": b.seed})
 			# (through it, and into the ground just behind)
 			next = on.position + b.way * (on.r + 7) + b.way.orthogonal() * (OrbFX.rnd(b.seed) - .5) * on.r * 1.8
+			if goal != null: next = on.position + b.way.rotated([1.0, -1.0, .1, 1.9, -1.9][b.nth % 5]) * (on.r + 11)      # (round him, none on top of another)
 		var wall: bool = Run.zone.blocks_magic(next, 4, w.storey)
 		b.p = next if not wall else b.p
 		if on != null or wall or step < d.flies * dt * .99:
@@ -443,6 +467,7 @@ static func _plant(w: Dictionary, d: Dictionary) -> void:
 	var passes: float = d.flowers * d.turn / TAU
 	var them := _them(w, w.R * OrbitData.OUTER)
 	for q in spots(w):
+		if q.size() > 3: continue
 		for e in them:
 			if not _touch(w, e, q[0], q[1]) or not _blow(w, e, d.dmg[0] / passes, .95 / passes / turn(w), q[2]): continue
 			var on := Hits.struck(e, q[0])
@@ -508,7 +533,7 @@ static func _sand(w: Dictionary, d: Dictionary) -> void:
 ## How fast time goes there for them (Creatures.update: their steps, what they are about to do; Spells: what they have thrown).
 static func clock(p: Vector2, by = null) -> float:
 	for w in Run.ORBITS:
-		if w.el != "sand" or w.ended >= 0 or p.distance_to(w.o) > circle(w): continue
+		if w.el != "sand" or w.ended >= 0 or p.distance_to(w.o) > circle(w) and not (w.seek and w.s.has("far") and p.distance_to(w.s.far.p) < OrbitSeeker.second(w)): continue
 		var strong: bool = by is Enemy and is_instance_valid(by) and by.tier != "normal"
 		return 1 - K("sand").slow * (.5 if strong else 1.0)
 	return 1.0
@@ -568,7 +593,7 @@ static func _light(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var share: float = (d.dmg[0] + d.dmg[1] * maxi(0, n - d.from)) / passes
 	var them := _them(w, w.R * OrbitData.OUTER)
 	for q in spots(w):
-		for e in them: if _touch(w, e, q[0], q[1]) and _blow(w, e, share, .95 / passes / turn(w), q[2]): w.marks.append({"k": "hit", "p": Hits.struck(e, q[0]), "t": Run.time, "life": .3, "seed": randi() % 1000})
+		if q.size() < 4: for e in them: if _touch(w, e, q[0], q[1]) and _blow(w, e, share, .95 / passes / turn(w), q[2]): w.marks.append({"k": "hit", "p": Hits.struck(e, q[0]), "t": Run.time, "life": .3, "seed": randi() % 1000})
 	for b in [P] + Mates.list.filter(func(m): return m.kind == "person" and m.standing()):
 		if b.hp > 0 and b.position.distance_to(w.o) < w.R + 20 and not Flames.near(b.position): Flames._heal(b, d.heals * dt)
 
@@ -584,7 +609,7 @@ static func lights() -> Array:
 # ---------- darkness
 
 static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
-	var them := _them(w, w.R + 40)
+	var them := _them(w, w.R + 40 if not w.seek else OrbitSeeker.reach(w) + 60)
 	var pace: float = d.turn * turn(w)
 	# (your shadow and the shield's are one and the same: raise it, and it comes and stands before you)
 	w.s.shades[0].away = move_toward(w.s.shades[0].away, 1.0 if Run.SHIELDS.any(ShieldFX.holds_shadow) else 0.0, dt / .14)
@@ -592,11 +617,16 @@ static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
 		# those within its reach: it lingers there, unless it has had enough of them and there are others
 		var near := them.filter(func(e): return Hits.touch(e, b.p.x, b.p.y, d.size * big(w)) and Channels._seen(w.o, e, w.storey))
 		if near.is_empty(): b.n = 0
-		var busy: bool = not near.is_empty() and (b.n < 3 or them.all(func(e): return e in near))
+		var busy: bool = b.get("out", 0.0) <= 0 and not near.is_empty() and (b.n < 3 or them.all(func(e): return e in near))
 		b.off += pace * (d.waits if busy else 1.0) * dt
 		b.p = w.o + _dir(w.a + b.off) * w.R
+		if w.seek:
+			if OrbitSeeker.stretch(w, b, dt):
+				near = near.filter(func(e): return not is_same(e, b.prey))
+				near.push_front(b.prey)
+			elif b.out > 0: near = []
 		var face: float = w.a + b.off + PI / 2
-		if busy: face = b.p.angle_to_point(near[0].position)
+		if busy or b.get("out", 0.0) > .1 and not near.is_empty(): face = b.p.angle_to_point(near[0].position)
 		b.look = lerp_angle(b.look, face, minf(1, dt * 11))
 		if near.is_empty() or b.away > 0 or w.t - b.claw < d.every / turn(w): continue
 		b.claw = w.t
@@ -623,7 +653,7 @@ static func copy(form: String, el: String, base: float, mods: Dictionary, to: Ve
 		m.erase("at")
 		m.merge({"runes": [], "slot": -1}, true)
 		for b in w.s.shades:
-			Run.after(K("dark").copies, func():
+			Run.after(OrbitData.SEEK.copies if w.seek else K("dark").copies, func():
 				if w.ended >= 0: return
 				var P := Run.P
 				var was := P.position
@@ -646,6 +676,7 @@ static func _let_go(w: Dictionary) -> void:
 	w.ended = w.t
 	w.gone = d.after
 	Run.fx_ctx = {"tier": w.tier, "el": w.el}
+	if w.seek and w.el in ["frost", "steam", "wind", "light"]: w.gone = {"frost": 2.0, "steam": 1.25, "wind": .75, "light": .6}[w.el]
 	match w.el:
 		"steel": _loose(w, d)
 		"light":
@@ -669,3 +700,4 @@ static func _after(w: Dictionary, dt: float) -> void:
 			Run.fx_ctx = {"tier": w.tier, "el": w.el}
 			_flying(w, K("steel"), dt)
 			Run.fx_ctx = {}
+		"frost": OrbitSeeker.fly(w, K("frost"), dt)

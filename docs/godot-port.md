@@ -559,6 +559,9 @@ v0.186: the orbits (`Orbits`, `Run.ORBITS`). While held, the state hangs from th
 
 v0.187: the orbs with Seeking (`OrbSeeker`, `OrbSeekFX`). The orb is still a projectile of `Run.PR`, struck and ended by `Spells.update_spells`; with `p.seek`, `OrbSeeker.move` moves it instead of its velocity, with its state in `p.sk` (made on its first step, so a copy of an orb must be given an empty one). `due` and `got` keep count of how far a plain orb would have come, and what it is behind makes it faster. `p.vx/vy` stay at a plain orb's speed, for whatever goes by the way it struck. What it leaves behind is an effect of type `sought` in `Run.FX`.
 
+v0.188: the orbits with Seeking (`OrbitSeeker`, `OrbitSeekFX`). `w.seek` is set when the orbit opens, and then `OrbitSeeker.go` runs each element instead of `Orbits`, calling back to it for what doesn't change. `Orbits.spots` gives the true place of what is out, with a fourth value that says so: whoever goes through the ring to strike must skip those (`q.size() > 3`), since they strike by themselves. Gemini's outer ring stays a plain ring.
+
+
 
 
 

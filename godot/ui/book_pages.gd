@@ -709,7 +709,7 @@ static func _runes(el: String, form: String) -> Control:
 				Runes.remove(el, form, id)
 				save_and_refresh(), false, T(RuneData.RUNES[id].desc)))
 		v.add_child(row)
-		for id in on: v.add_child(rich("[b]%s:[/b] %s" % [T(RuneData.RUNES[id].name), T(RuneData.RUNES[id].desc)] + (" " + Runes.pace_text(el, form) if id == "inversion" else " " + T(RuneData.SEEK_LANCE if form == "lance" else RuneData.SEEK_ORB_SAYS) if id == "seeking" and form in ["lance", "orb"] else ""), 14))
+		for id in on: v.add_child(rich("[b]%s:[/b] %s" % [T(RuneData.RUNES[id].name), T(RuneData.RUNES[id].desc)] + (" " + Runes.pace_text(el, form) if id == "inversion" else " " + T(RuneData.SEEK_LANCE if form == "lance" else OrbitData.SEEK_SAYS if form == "orbit" else RuneData.SEEK_ORB_SAYS) if id == "seeking" and form in ["lance", "orb", "orbit"] else ""), 14))
 	if on.size() >= n: return v
 	var can_put := Runes.have().filter(func(id): return not on.has(id))
 	var fit := can_put.filter(func(id): return Runes.fits(id, form))

@@ -226,6 +226,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Orbs that seek (v0.187).** With the Seeking rune, an orb used to bend a little toward whoever was near. Now each element goes after its enemy in a way of its own: a rock that bounces and puts itself right each time, a boomerang that comes back for a second one, a seed that throws a tendril and reels itself in, a crystal that stops in the air, turns its point and shoots off, or his own shadow, that takes the orb in its hand and drags it to him. None arrives later for going round, and damage is as ever.
 
+**Orbits that seek (v0.188).** With the Seeking rune, an orbit used to just open wider. Now the ring stays with you and what goes round leaves it for whoever is after you, each element in its own way: a flame that flies an eight round them and back, a river that bends and drags them in, a boulder whose lap stretches like a sling, swords that stab one by one, a flower that brings you back its fruit, or your own shadow, that stretches out to claw. Damage is as ever.
+
+
 
 
 

@@ -75,3 +75,22 @@ Los doce, con luz y oscuridad, y sus iconos, están en `C:\Users\Nogal\Documents
 - **Planta:** completa no se queda quieta: los dos tallos se deslizan en direcciones contrarias y los pétalos laten.
 - **Arena:** los dos chorros salen de ti, crecen en espiral y luego giran en el mismo sentido en que se abren.
 - **Luz:** cada bola flota a su ritmo y los hilos se doblan; no gira como una pieza rígida.
+
+## Con la runa de Búsqueda (v0.188, dibujos aprobados por el dueño el 31 de diciembre)
+
+El anillo se queda contigo y lo que gira sale a por quien ya te haya visto, a tres casillas (arena, cuatro; rayo y vapor, seis), en tu piso y sin muro en medio. El daño por segundo es el de la órbita. Ya no se abre hasta el doble. Agua, arena, vapor y oscuridad van a por uno cada vez; los demás se reparten.
+
+| Órbita | Cómo va a por él | Al soltar |
+|---|---|---|
+| Fuego | La bola que pasa a su lado sale, le da la vuelta al revés y vuelve: un ocho. Cada golpe suma una bola, hasta ocho | Se apagan donde estén |
+| Agua | El río se estira y se cierra detrás de él; al bajar la marea lo trae. La siguiente, a por otro | Se rompe en trozos que acaban en charcos |
+| Tierra | La vuelta se alarga hacia él: lejos va lenta, a tu lado muy deprisa. Sigue siendo de segundo y medio | Se parte donde esté |
+| Viento | Una racha sale, lo rodea por detrás y lo tira a un lado (30, 85 corriendo). Una cada 1,3 s al mismo | Como siempre |
+| Rayo | Una chispa va a uno, a otro y a otro, y vuelve. Los 75 se reparten entre los que toca | Vuelven a ti |
+| Acero | La espada que le pasa por delante gira la punta, pincha y vuelve a su sitio | Se reparten entre todos (35 cada una) y quedan clavadas a su lado |
+| Planta | Una flor sale en su tallo cada segundo y medio, le da y te trae el fruto | Se recoge |
+| Hielo | La bola llena sale recta y lo congela (140 y 1,5 s). Nunca dos en menos de dos segundos | La que va en camino llega |
+| Arena | Se abre un segundo círculo debajo de él, unido al tuyo por un cuello | Se vacía el cuello, se cierra el pequeño y luego el tuyo |
+| Vapor | Los dos brazos se trenzan hacia él y lo rodean, uno por cada lado, sin taparlo | Se deshace desde ti hacia él |
+| Luz | Una llama va a dar vueltas alrededor de cada uno sin soltar el hilo; siempre queda una contigo | Se quedan en el suelo donde estén |
+| Oscuridad | Tu sombra se estira hasta él y le da zarpazos de lado a lado. Repite tu hechizo tres décimas después | Vuelve a ti |

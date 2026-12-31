@@ -45,11 +45,16 @@ static func ground(fx: OrbFX, t: float) -> void:
 				"water": fx.lines(_river.bind(fx, w, g, t))
 				"steel": if w.ended < 0: fx.lines(_path.bind(fx, w, g))
 		match w.el:
+			"fire": if w.seek: fx.lines(OrbitSeekFX.scorched.bind(fx, w))
 			"earth": fx.lines(_furrow.bind(fx, w))
 			"wind": fx.lines(_wake.bind(fx, w))
-			"steel": if w.ended >= 0: fx.lines(_stuck.bind(fx, w))
-			"frost": fx.lines(_tracks.bind(fx, w))
-			"sand": fx.lines(_hourglass.bind(fx, w, t))
+			"steel": if w.ended >= 0: fx.lines((OrbitSeekFX.leaning if w.seek else _stuck).bind(fx, w))
+			"frost":
+				fx.lines(_tracks.bind(fx, w))
+				if w.seek: fx.lines(OrbitSeekFX.lanes.bind(fx, w))
+			"sand":
+				for q in OrbitSeekFX.dials(w): fx.lines(_hourglass.bind(fx, w, q, t))
+				if w.seek: fx.lines(OrbitSeekFX.strait.bind(fx, w, t))
 			"light": fx.lines(_glow.bind(fx, w))
 			"dark": fx.lines(_cord.bind(fx, w, t))
 	for f in Orbits.fruits:
@@ -61,18 +66,24 @@ static func top(fx: OrbFX, t: float) -> void:
 		if not Effects._on_view({"storey": w.storey, "x": w.o.x, "y": w.o.y}): continue
 		for g in Orbits.rings(w):
 			match w.el:
-				"fire": fx.lines(_wisps.bind(fx, w, g, t))
+				"fire": fx.lines(_wisps.bind(fx, w, g, t) if not w.seek or g[0] > 1 else OrbitSeekFX.flames.bind(fx, w, t))
 				"water": fx.lines(_crests.bind(fx, w, g, t))
 				"wind": fx.lines(_gusts.bind(fx, w, g, t))
 				"steel": if w.ended < 0: fx.lines(_swords.bind(fx, w, g, t))
 				"plant": fx.lines(_crown.bind(fx, w, g, t))
 				"light": fx.lines(_branches.bind(fx, w, g, t))
 		match w.el:
-			"earth": fx.lines(_boulders.bind(fx, w))
+			"wind": if w.seek: fx.lines(OrbitSeekFX.gusts.bind(fx, w))
+			"earth":
+				if w.seek: fx.lines(OrbitSeekFX.rush.bind(fx, w))
+				fx.lines(_boulders.bind(fx, w))
 			"lightning": fx.lines(_swarm.bind(fx, w, t))
 			"steel": if w.ended >= 0: fx.lines(_flight.bind(fx, w))
-			"frost": fx.lines(_balls.bind(fx, w))
-			"sand": fx.lines(_rim.bind(fx, w, t))
+			"frost":
+				fx.lines(_balls.bind(fx, w))
+				if w.seek: fx.lines(OrbitSeekFX.rolling.bind(fx, w))
+			"plant": if w.seek: fx.lines(OrbitSeekFX.stem.bind(fx, w, t))
+			"sand": for q in OrbitSeekFX.dials(w): fx.lines(_rim.bind(fx, w, q, t))
 			"steam": fx.lines(_arms.bind(fx, w))
 			"dark": fx.lines(_shades.bind(fx, w, t))
 		for m in w.marks: fx.lines(_mark.bind(fx, w, m))
@@ -189,10 +200,11 @@ static func _wisps(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 	var L := []
 	for i in n:
 		var b: Dictionary = all[i]
-		var gap: float = fposmod(b.off - all[i - 1].off, TAU) if n > 1 else TAU
+		var off: float = b.get("off2", b.off)
+		var gap: float = fposmod(off - all[i - 1].get("off2", all[i - 1].off), TAU) if n > 1 else TAU
 		var k: float = eo((w.t - b.t + .12) / .3) if b.gone < 0 else 1 - eo((w.t - b.gone) / .28)
 		if w.ended >= 0: k *= 1 - eio(seg(_off(w), .03 * (i * 3 % 8), .03 * (i * 3 % 8) + .2))
-		L.append([w.a + b.off, minf(.68, gap * .74) * k * (.9 + .12 * sin(t * 14 + i * 1.9)), 10.2 * k * k0, i])
+		L.append([w.a + off, minf(.68, gap * .74) * k * (.9 + .12 * sin(t * 14 + i * 1.9)), 10.2 * k * k0, i])
 	for q in L: _dot(fx, w.o + _dir(g[1] * q[0]) * R + Vector2(4, 7), q[2] * .9, Color(.05, .03, .02, .26))
 	for z: Array in [[1.0, 1.0, 1.9, _edge(w, ink[4])], [1.0, 1.0, 0.0, ink[3]], [.78, .8, 0.0, ink[2]], [.55, .58, 0.0, ink[1]], [.32, .34, 0.0, ink[0]]]:
 		for q in L:
@@ -216,7 +228,24 @@ static func _wisps(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 
 static func _bed(w: Dictionary, u: float, ph := 0.0) -> float:
 	var e := eio(_gone(w))
-	return 23.0 * Orbits.big(w) * lerpf(.1, 1, eio(w.t / .5)) * (1 - e) * (1 + .1 * lens(e * 2) * sin(u * 2 + 1)) * (1 + .06 * sin(u * 7 - w.a * 2 + ph) + .035 * sin(u * 13 + w.t * 3 + ph))
+	var dry := 1 - e
+	if w.seek and w.ended >= 0:      # (it breaks into uneven stretches, that end as puddles)
+		var q := .5 + .3 * sin(u * 3 + 1) + .2 * sin(u * 5 + 2.6)
+		var v := 1 - eio(seg(_gone(w), .05 + .42 * q, .42 + .55 * q))
+		dry = 0.0 if v <= .16 else pow((v - .16) / .84, .36)
+	return 23.0 * Orbits.big(w) * lerpf(.1, 1, eio(w.t / .5)) * dry * (1 + .1 * lens(e * 2) * sin(u * 2 + 1)) * (1 + .06 * sin(u * 7 - w.a * 2 + ph) + .035 * sin(u * 13 + w.t * 3 + ph))
+
+
+## The bend it has made toward somebody, if any (OrbitSeeker); and how much narrower it is out there.
+static func _bend(w: Dictionary, g: Array) -> Dictionary:
+	if not w.seek or g[0] > 1 or not w.s.has("bend"): return {}
+	var q: Dictionary = w.s.bend
+	var k: float = q.k
+	q.k = q.get("shown", 0.0)
+	var W := OrbitSeeker.river(w)
+	q.k = k
+	return W
+static func _thin(w: Dictionary, W: Dictionary, p: Vector2) -> float: return 1.0 if W.is_empty() else lerpf(1, .72, seg(p.distance_to(w.o), w.R + 5, w.R + SQ))
 
 
 static func _river(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
@@ -225,31 +254,35 @@ static func _river(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 	var R: float = w.R * g[0]
 	var s: int = g[1]
 	var on := _born(w) * (1 - e)
+	var W := _bend(w, g)
 	if g[0] == 1.0:
 		_dot(fx, w.o, R + 7, Color(.14, .25, .35, .2 * on))
 		_dot(fx, w.o, R + 3, Color(ink[2], .13 * on))
 	# (puddles, as it thins out)
-	if e > .2:
+	if e > .2 and not w.seek:
 		for i in 9:
 			var r: float = (5 + 6 * _rnd(i + 6)) * lens(seg(e, .15 + .15 * _rnd(i), 1))
 			var p: Vector2 = w.o + _dir(i * TAU / 9 + .5 * _rnd(i + 3)) * (R + 24 * (_rnd(i + 11) - .5))
 			_dot(fx, p, r + 1.5, Color(ink[3], .7))
 			_dot(fx, p, r, Color(ink[2], .85))
-	var n := 72
+	var n := 72 if W.is_empty() else 100
 	for z: Array in [[_edge(w, ink[4]), 1.0, 2.0, 0.0, 0.0], [ink[3], 1.0, 0.0, 0.0, 0.0], [ink[2], .86, 0.0, .6, 0.0], [Color("#57a9f0"), .42, 0.0, 2.0, 1.5]]:
 		var pts := []
 		var ws := []
 		for i in n + 1:
 			var u := i * TAU / n
-			pts.append(w.o + _dir(s * u) * (R + z[4]))
-			ws.append(maxf(0, _bed(w, u, z[3]) * z[1] + z[2]) if _bed(w, u) > .7 else 0.0)
+			pts.append(w.o + _dir(s * u) * (R + z[4]) if W.is_empty() else OrbitSeeker.bank(w, W, u, 0, z[4]))
+			ws.append(maxf(0, _bed(w, u, z[3]) * z[1] + z[2]) * _thin(w, W, pts[-1]) if _bed(w, u) > .7 else 0.0)
 		fx.ribbon(pts, ws, z[0])
-	if _bed(w, 0) < 6: return
+	if w.ended >= 0 and (w.seek and _gone(w) > .1 or _bed(w, 0) < 6) or _bed(w, 0) < 6: return
 	# threads of current, quicker in the middle than by the banks
 	for i in 18:
 		var d := (_rnd(i * 3 + 1) - .5) * .78
 		var a: float = _rnd(i * 7) * TAU + w.a * (1.15 - absf(d) * .8)
 		var pts := _arc(w.o, func(u): return R + (d + .025 * sin(u * 6 + t * 4 + i)) * 2 * _bed(w, 0), s * a, -s * (.22 + .38 * _rnd(i + 5)), 8)
+		if not W.is_empty():
+			var far: float = .22 + .38 * _rnd(i + 5)
+			pts = range(8).map(func(j): return OrbitSeeker.bank(w, W, a, -R * far * j / 7.0, (d + .025 * sin(j * .8 + t * 4 + i)) * 2 * _bed(w, 0) * .75))
 		fx.ribbon(pts, range(8).map(func(j): return (.7 + 1.0 * _rnd(i + 2)) * lens(j / 7.0)), ink[1] if i % 3 else ink[3] if i % 2 else ink[0])
 	# foam along both banks, in lumps that travel
 	for z: Array in [[1.3, Color("#2f6fb5")], [0.0, ink[0]]]:
@@ -257,7 +290,7 @@ static func _river(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 			if _rnd((i >> 3) * 5 + 2) < .4: continue
 			var a: float = (i - (i % 8) * .45) * TAU / 60 + w.a * .62
 			var b := _bed(w, a) * (1 if i % 2 else -1)
-			_dot(fx, w.o + _dir(s * a) * (R + b * .97), 1.0 + 2.5 * pow(_rnd(i + 9), 1.6) + z[0], z[1])
+			_dot(fx, w.o + _dir(s * a) * (R + b * .97) if W.is_empty() else OrbitSeeker.bank(w, W, a, 0, b * .97 * _thin(w, W, OrbitSeeker.bank(w, W, a))), 1.0 + 2.5 * pow(_rnd(i + 9), 1.6) + z[0], z[1])
 
 
 static func _crests(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
@@ -267,10 +300,12 @@ static func _crests(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 	var R: float = w.R * g[0]
 	var s: int = g[1]
 	var H := _bed(w, 0) * 1.04
+	var W := _bend(w, g)
 	for j in 3:
 		var hd: float = w.a + j * TAU / 3
 		# (the lip is bowed forward; its back climbs behind it, from bank to bank)
-		var at := func(y: float, d: float) -> Vector2: return w.o + _dir(s * (hd - d - .34 * y * y + .05 * sin(y * 5 + t * 6 + j))) * (R + H * y * (.35 + .65 * k))
+		var thin: float = 1.0 if W.is_empty() else _thin(w, W, OrbitSeeker.bank(w, W, hd))
+		var at := func(y: float, d: float) -> Vector2: return OrbitSeeker.bank(w, W, hd, -(d + .34 * y * y - .05 * sin(y * 5 + t * 6 + j)) * R * thin, H * y * thin * (.35 + .65 * k)) if not W.is_empty() else w.o + _dir(s * (hd - d - .34 * y * y + .05 * sin(y * 5 + t * 6 + j))) * (R + H * y * (.35 + .65 * k))
 		var N := 22
 		for i in 15:
 			var y := -1 + 2 * (i + .5) / 15
@@ -455,6 +490,7 @@ static func _swarm(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var tick := int(t * 22)
 	var k := Orbits.big(w)
 	for b in w.s.sparks:
+		OrbitSeekFX.bolts(fx, b, ink, rim)
 		if b.is in ["out", "stays"] or b.is == "back" and b.t < .06:
 			var a: Vector2 = b.get("start", b.from)
 			fx.zap(a, b.p, 3.6 if b.is != "back" else 1.6, int(t * 26) * 7 + b.i, ink, rim, false)
@@ -495,6 +531,12 @@ static func _swords(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 		var a: float = g[1] * (w.a + b.off)
 		var p: Vector2 = w.o + _dir(a) * w.R * g[0]
 		var d := _dir(a + g[1] * (PI / 2 - .28))
+		if w.seek and g[0] == 1.0 and b.has("stab"):
+			var q := OrbitSeeker.sword(w, b)
+			p = q[0]
+			d = _dir(q[1])
+			var x: float = (w.t - b.stab.t) * Orbits.turn(w) / OrbitData.SEEK.stab
+			if x > .1 and x < .5: for m: float in [-2.6, 2.6]: fx.ribbon([p - d * 62 + d.orthogonal() * m, p - d * 14 + d.orthogonal() * m * .6], [0.0, 1.5], Color("#eef4fa", .6))
 		if e < .42:      # (the small circle it comes out of)
 			var v := lens(e / .42)
 			for z: Array in [[4.2, gold[3]], [2.6, gold[2]], [1.2, gold[0]]]: fx.ring(p, 14.5 * (.4 + .6 * v), z[0] * v, Color(z[1], minf(1, v * 1.8)))
@@ -606,7 +648,7 @@ static func _crown(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 	for i in OrbitData.KINDS.plant.flowers:
 		var x: float = i * TAU / OrbitData.KINDS.plant.flowers
 		var o := eo(clampf((TAU * eio(w.t / .5) - x) * 1.4, 0, 1))
-		if o <= 0: continue
+		if o <= 0 or g[0] == 1.0 and w.s.get("go", {}).get("i", -1) == i: continue
 		var p: Vector2 = w.o + _dir(s * (w.a + x)) * R
 		var fall := seg(out, .05 * i, .5 + .05 * i)
 		var hit := 0.0
@@ -710,19 +752,21 @@ static func _turned(w: Dictionary) -> float: return .4 + 1.35 * Orbits.turn(w) *
 static func _mouth(w: Dictionary) -> float: return (Orbits.circle(w) if w.ended < 0 else w.R * (1 - .9 * eo(_gone(w))))
 
 ## Where a stream is: `u` 0 out at the rim, 1 at your feet.
-static func _stream(w: Dictionary, b: float, u: float, off := 0.0) -> Vector2:
-	var R := _mouth(w)
-	return w.o + _dir(b - u * 3.7) * (lerpf(R, minf(R, 28), pow(u, .85)) + off)
+static func _stream(q: Dictionary, b: float, u: float, off := 0.0) -> Vector2:
+	var R: float = q.R
+	return q.o + _dir(b - q.way * u * 3.7) * (lerpf(R, minf(R * .4, 28), pow(u, .85)) + off)
 
 
-static func _hourglass(fx: OrbFX, w: Dictionary, t: float) -> void:
+static func _hourglass(fx: OrbFX, w: Dictionary, q: Dictionary, t: float) -> void:
 	var ink := I("sand", SAND)
-	var R := _mouth(w)
-	var al := minf(1, w.t * 5) * (1 - _gone(w))
+	var R: float = q.R
+	var al: float = q.al
+	var o: Vector2 = q.o
+	var k := minf(1, R / 90)
 	if R < 4 or al <= 0: return
-	_dot(fx, w.o, R, Color("#e2c274", .28 * al))
-	for z: Array in [[.8, .07], [.64, .08], [.48, .09], [.32, .1]]: _dot(fx, w.o, R * z[0], Color("#4a3010", z[1] * al))
-	var a0 := _turned(w)
+	_dot(fx, o, R, Color("#e2c274", .28 * al))
+	for z: Array in [[.8, .07], [.64, .08], [.48, .09], [.32, .1]]: _dot(fx, o, R * z[0], Color("#4a3010", z[1] * al))
+	var a0: float = q.a
 	for z: Array in [[ink[4], 1.0, 1.7, 0.0], [ink[3], 1.0, 0.0, 0.0], [ink[2], .74, 0.0, -.5], [ink[1], .4, 0.0, -1.4]]:
 		for j in w.s.get("arms", 2):
 			for i in 3:
@@ -730,20 +774,22 @@ static func _hourglass(fx: OrbFX, w: Dictionary, t: float) -> void:
 				var ws := []
 				for n in 25:
 					var u := lerpf(.02 + .05 * _rnd(i + j * 3), 1 - .05 * _rnd(i + 4), n / 24.0)
-					pts.append(_stream(w, a0 + j * PI - (i - 1) * .05, u, (i - 1) * 4.1 * (1 - u * .75) + z[3] + sin(u * 14 + t * 7 + i)))
-					ws.append((4.1 * z[1] * (1 - .72 * u) + z[2]) * minf(1, (n + .3) / 4.0) * minf(1, (24.3 - n) / 4.0))
+					pts.append(_stream(q, a0 + j * PI - (i - 1) * .05, u, (i - 1) * 4.1 * k * (1 - u * .75) + z[3] + sin(u * 14 + t * 7 + i)))
+					ws.append((4.1 * k * z[1] * (1 - .72 * u) + z[2]) * minf(1, (n + .3) / 4.0) * minf(1, (24.3 - n) / 4.0))
 				fx.ribbon(pts, ws, Color(z[0], al))
 	for j in 2:
 		for i in 30:
 			var u := 1 - fposmod(t * (.34 + .1 * _rnd(i)) + _rnd(i + j * 50), 1.0)
-			_dot(fx, _stream(w, a0 + j * PI, u, (_rnd(i + 7) - .5) * 20 * (1 - u * .7)), .8 + .9 * _rnd(i + 3), Color(ink[0] if i % 3 else Color("#7d5c30"), al))
+			_dot(fx, _stream(q, a0 + j * PI, u, (_rnd(i + 7) - .5) * 20 * k * (1 - u * .7)), .8 + .9 * _rnd(i + 3), Color(ink[0] if i % 3 else Color("#7d5c30"), al))
 
 
-static func _rim(fx: OrbFX, w: Dictionary, t: float) -> void:
+static func _rim(fx: OrbFX, w: Dictionary, q: Dictionary, t: float) -> void:
 	var ink := I("sand", SAND)
-	var R := _mouth(w)
-	var al := minf(1, w.t * 5) * (1 - _gone(w))
+	var R: float = q.R
+	var al: float = q.al
 	if R < 4 or al <= 0: return
+	# (open where the neck comes in)
+	var open := func(a: float) -> float: return 1.0 if q.gap.is_empty() else seg(absf(angle_difference(a, q.gap[0])), q.gap[1], q.gap[1] + .08)
 	var shut := eio(seg(w.t, .5, 1.1)) if w.ended < 0 else 1.0
 	for z: Array in [[1.4, ink[4]], [0.0, null]]:
 		for i in 7:
@@ -752,9 +798,10 @@ static func _rim(fx: OrbFX, w: Dictionary, t: float) -> void:
 			if long < .1: continue
 			var r := R + 9 * (_rnd(i + 5) - .5)
 			var half := 1.1 + 1.3 * _rnd(i + 7)
-			fx.ribbon(_arc(w.o, func(u): return r + sin(u * 6 + t * 3 + i), a, long, 10), range(10).map(func(n): return (half + z[0]) * lens(.04 + .92 * n / 9.0)), Color(z[1] if z[1] != null else ink[2 if i % 2 else 1], al))
+			fx.ribbon(_arc(q.o, func(u): return r + sin(u * 6 + t * 3 + i), a, long, 10), range(10).map(func(n): return (half + z[0]) * lens(.04 + .92 * n / 9.0) * open.call(a + long * n / 9.0)), Color(z[1] if z[1] != null else ink[2 if i % 2 else 1], al))
 		for i in 60:
-			_dot(fx, w.o + _dir(t * (.7 + .3 * _rnd(i)) + i * TAU / 60) * (R + 13 * (_rnd(i + 9) - .5)), (.8 + 1.1 * _rnd(i + 1)) * shut + z[0] * .8, Color(z[1] if z[1] != null else ink[i % 3], al))
+			if open.call(t * (.7 + .3 * _rnd(i)) + i * TAU / 60) < .5: continue
+			_dot(fx, q.o + _dir(t * (.7 + .3 * _rnd(i)) + i * TAU / 60) * (R + 13 * (_rnd(i + 9) - .5)), (.8 + 1.1 * _rnd(i + 1)) * shut + z[0] * .8, Color(z[1] if z[1] != null else ink[i % 3], al))
 
 
 # ---- steam: two arms that open, until they come apart
@@ -763,6 +810,12 @@ static func _arms(fx: OrbFX, w: Dictionary) -> void:
 	var d: Dictionary = OrbitData.KINDS.steam
 	var v := Orbits.speed(w)
 	var L := []
+	if w.seek:
+		L = OrbitSeeker.puffs(w)
+		L.reverse()
+		for q in L: _dot(fx, q[0] + Vector2(5, 8), q[1], Color(.05, .04, .02, .08))
+		ShieldFX._puffs(fx, L, .86, _edge(w, Color("#7d6463")))
+		return
 	var stop: float = w.t if w.ended < 0 else w.ended
 	var gone := _gone(w)
 	var every: float = .075 * d.goes / v
@@ -794,6 +847,7 @@ static func _bob(w: Dictionary, i: int) -> Vector2:      # (each in its own time
 static func _glow(fx: OrbFX, w: Dictionary) -> void:
 	var a := _born(w) * (1 - _gone(w))
 	_dot(fx, w.o, w.R + 14, Color(LIGHT[1], .07 * a))
+	for b in w.s.flames: if b.has("round"): _dot(fx, b.round.to, b.round.r + 8, Color(LIGHT[1], .22 * eio(b.round.k) * a))
 	_dot(fx, w.o, w.R - 4, Color(LIGHT[1], (.05 + .012 * w.s.flames.size()) * a))
 
 
@@ -811,10 +865,17 @@ static func _branches(fx: OrbFX, w: Dictionary, g: Array, t: float) -> void:
 		var a: float = w.a + b.off + q.x
 		var r: float = w.R * g[0] * on + q.y
 		var gw := eo((w.t - b.t + .1) / .16) * (1 - dn)
+		var far := 0.0
+		if g[0] == 1.0 and b.has("round"):      # (gone to somebody, on its thread)
+			far = eio(b.round.k)
+			var v: Vector2 = OrbitSeeker.flame(w, b).lerp(w.o + _dir(a) * r, 1 - far) - w.o
+			a = v.angle()
+			r = v.length()
+		var side := _dir(a).orthogonal()
 		var bend := 1.5 + .28 * sin(w.t * 2.1 + i * 1.9)
 		var arm := range(18).map(func(m):
 			var u: float = m / 17.0 * gw
-			return w.o + _dir(s * (lerpf(a - 1.15, a, 1 - pow(1 - u, bend)) + .1 * lens(u) * sin(w.t * 3.1 + i * 2))) * lerpf(21 * on, r, u))
+			return w.o + _dir(s * (lerpf(a - lerpf(1.15, .45, far), a, 1 - pow(1 - u, bend)) + .1 * lens(u) * sin(w.t * 3.1 + i * 2) * (1 - far))) * lerpf(21 * on, r, u) + side * lens(u) * (4.3 * sin(u * 6.5 - w.t * 6 + i * 2) + 2.4 * sin(u * 13 - w.t * 9 + i)) * far)
 		L.append([w.o + _dir(s * a) * r, arm, fposmod(w.t * 1.05 + i * .37, 1.0), gw, b])
 	for z: Array in [[1.4, 1.6, rim], [1.4, 0.0, ink[3]], [.65, 0.0, ink[1]]]:
 		if g[0] == 1.0 and dn < 1: fx.ring(w.o, 22 * on * (1 - dn) + .1, (z[0] + z[1]) * 2.2, z[2])
@@ -856,10 +917,10 @@ static func _cord(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var k := minf(1, w.t * 5) * (1 - seg(_gone(w), .5, 1))
 	for b in w.s.shades:
 		if b.away > 0: continue
-		var to: Vector2 = w.o.lerp(b.p, eo(w.t / .3) * (1 - eio(_gone(w))))
+		var to: Vector2 = w.o.lerp(b.p, eo(w.t / .3) * (1 - eio(seg(_gone(w), .45 * b.get("out", 0.0), 1))))
 		var pts := range(14).map(func(i):
 			var u: float = i / 13.0
-			return w.o.lerp(to, u) + w.o.direction_to(to).orthogonal() * sin(u * PI) * -15)
+			return w.o.lerp(to, u) + w.o.direction_to(to).orthogonal() * sin(u * PI) * lerpf(-15, 3.0 * sin(u * 9 - w.t * 8), b.get("out", 0.0)))
 		for z: Array in [[1.4, Color(ink[2], .85)], [0.0, Color(ink[0], .92)]]:
 			fx.ribbon(pts, range(14).map(func(i): return (6.4 - 2.6 * lens(i / 13.0) + sin(i * .9 + t * 6)) * k + z[0]), z[1])
 			_dot(fx, to, (17 + 1.5 * sin(t * 5)) * k + z[0], z[1])

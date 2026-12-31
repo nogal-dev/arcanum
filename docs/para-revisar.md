@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.188: las doce órbitas con la runa de Búsqueda
+
+**Qué trae:** el anillo se queda contigo y lo que gira sale a por ellos, cada elemento a su manera, según los dibujos que aprobaste. El daño por segundo es el de siempre, y el anillo ya no se abre hasta el doble.
+
+**Las reglas:** a tres casillas (la arena, cuatro; el rayo y el vapor, seis), solo a quien ya te haya visto, en tu mismo piso y sin un muro en medio. Si no hay nadie, es la órbita normal.
+
+**Lo que decidí yo:** con Géminis, el segundo anillo se queda en anillo normal y solo sale lo del primero. El agua pega un poco más mientras está con él, porque la mitad del tiempo está volviendo. Si sueltas con una bola de nieve en camino, llega igual.
+
+**Para mirar jugando:** si la roca, que da en una vuelta y en la siguiente no llega porque lo ha empujado, se entiende; si el agua te trae a los enemigos demasiado cerca; y si el vapor tapa demasiado.
+
 ## v0.187: los doce orbes con la runa de Búsqueda
 
 **Qué trae:** cada orbe va a por el enemigo a su manera, según los dibujos que aprobaste. Daños y efectos, los de siempre.

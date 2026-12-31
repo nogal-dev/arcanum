@@ -428,7 +428,7 @@ func _orunes() -> void:
 			await t.step(2)
 			var m := _plain()
 			m.runes = [r]
-			await _turn(el, 90, _pin([e]), m)
+			await _turn(el, 90 if r == "gemini" else 240, _pin([e]), m)      # (with Seeking, frost waits for a full ball)
 			t.check(_lost(e) > 0, "%s, %s (%d)" % [el, r, _lost(e)])
 			await t.step(4)
 	# planted at a distance

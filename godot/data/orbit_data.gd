@@ -11,6 +11,14 @@ const OUTER := 1.55          # (Gemini's second ring, that goes the other way)
 const OUTSIDE := ["fire", "water", "wind", "steel", "plant", "light"]      # (who has it; the others have twice as many in the same one)
 const COPY := .35            # (what your shadow repeats)
 
+## With the Seeking rune (v0.188, OrbitSeeker): how far it goes for them; fire: how far round him, how fast; water: how much more, for the time it isn't there; earth: how near you it comes; wind: how long a gust takes,
+## how often there is one, how often for the same; steel: how long a stab takes, and between one and the next when let go; plant: how long a stem takes, and how often;
+## frost: how fast the full one rolls, and how long between two; sand: the second circle; steam: how much quicker; light: how fast it circles, how often it burns; dark: how near.
+const SEEK := {"reach": 3 * SQ, "far": {"sand": 4 * SQ, "lightning": 6 * SQ, "steam": 6 * SQ}, "round": .66 * SQ, "flies": 5.6 * SQ, "floods": 1.35, "close": 1.08 * SQ,
+	"gust": .74, "gust_every": .52, "gust_each": 1.3, "throws": 520.0, "stab": .5, "shares": .075, "stem": 1.05, "stem_every": 1.5,
+	"rolls": 4.6 * SQ, "full_every": 2.0, "second": 1.2 * SQ, "hurries": 1.37, "circles": 3.6, "sears": .44, "arm": .86 * SQ, "copies": .3}
+const SEEK_SAYS := "The ring stays with you, and what goes round goes out to them and comes back, each element in its own way."
+
 const KINDS := {
 	"fire": {"dmg": [.45, 1.0], "sep": "-", "r": 1.3 * SQ, "size": 11.0, "turn": 3.1, "from": 3, "most": 8, "loses": 1.0, "after": .4,
 		"desc": "It feeds on those it hits. It begins with three balls and each blow adds one, up to eight. After a second without hitting anybody it starts to lose them."},
