@@ -48,7 +48,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | Las rodadas (propuesta, 29 de diciembre) | 180, -280 | 210 × 280; las diez últimas filas, solo desde x 130 |
 | El bosque de la horca | 0, 418 | 210 × 250 |
 | Risco de la Horca | 0, 668 | 240 × 115 |
-| La Punta Verde (propuesta, 31 de diciembre) | 210, 520 | 140 × 230; la esquina de abajo a la izquierda la tapa el Risco |
+| La Punta Verde | 210, 520 | 140 × 230; la esquina de abajo a la izquierda la tapa el Risco |
 
 **Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.
 

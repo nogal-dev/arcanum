@@ -1,6 +1,6 @@
 # La Punta Verde
 
-31 de diciembre. **El dueño pidió algo secundario para el trozo que quedaba al este del bosque de la horca: un jefe o una caza, y algún secreto. Sin montaña que lo llene y sin misiones.** Lo de abajo es propuesta de Claude, sin aprobar ni construir. El nombre es provisional. Plano: `tools/planos/zonas/punta.py`.
+31 de diciembre. **El dueño pidió algo secundario para el trozo que quedaba al este del bosque de la horca: un jefe o una caza, y algún secreto. Sin montaña que lo llene y sin misiones.** Lo de abajo es de Claude, aprobado por el dueño el mismo día. Sin construir. El nombre es provisional. Plano: `tools/planos/zonas/punta.py`.
 
 ![El plano](zonas/punta-verde-plano.png)
 
