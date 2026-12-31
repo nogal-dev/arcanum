@@ -252,6 +252,14 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Tu pueblo** se funda con el tercer rango, hacia la 1. Empieza con la madera de las chabolas.
 - **La madera, de los leñadores del este de la capital.** No hace falta antes (dueño): cuando fundas tu pueblo ya has llegado a la capital, y el bosque lo conoces o te lo dice alguien.
 
+### Primero las ciudades, luego lo de en medio (dueño, 31 de diciembre)
+
+**Del dueño:** se define cada ciudad con su plano y sus colores antes de hacer las zonas que la rodean. Seguir el mapa hacia fuera obliga a adivinar hacia dónde va cambiando el campo; con la ciudad hecha, se sabe cómo empieza y cómo acaba. Los planos que hay son bocetos: hay que hacerlos de verdad, como el del Colegio.
+
+![Los colores](ciudades-colores.jpg)
+
+**Propuesta de Claude, por aprobar** (`tools/planos/ciudades_colores.py`): cinco colores por ciudad y cómo cambia el campo hasta ella. Orden para dibujarlas: **Tierra,** que toca dos zonas ya dibujadas; **Fuego,** al otro lado de la ceniza; y **Arena,** que es la vecina de la del fuego. Con las tres queda cerrado el este. Después, Rayo, Planta y Hielo, y al final Agua y Viento, que no tienen campo en medio.
+
 ### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
 
 **De momento, de cada ciudad solo se apunta cuál es su misión principal y final.** El cómo se piensa con tranquilidad cuando toque.
