@@ -95,6 +95,29 @@ Los doce, con sus iconos, aprobados por el dueño: `C:\Users\Nogal\Documents\Cla
 - **Relámpago:** la malla acaba en punta en los dos extremos.
 - **Oscuridad:** la sombra tiene tu forma, con tu gorro y tu capa, y vale también para la órbita.
 
+## Con Búsqueda, cada uno a su manera
+
+**Aprobado por el dueño el 31 de diciembre y montado (v0.195)**, con dibujos en `encargos/arcanum-hechizos/entrega/escudos-busqueda/`, en la carpeta del Cartógrafo. El escudo gira hasta el golpe, y se le ve ir (0,29 s; 0,16 si es perfecto). Lo que hace de cerca no cambia; lo nuevo es lo que le llega a quien te dispara de lejos. Cifras en `ShieldData.SEEK`.
+
+| Elemento | A tiempo (de 100) | Perfecto |
+|---|---|---|
+| Fuego | El estallido vuelve por donde vino el disparo: 60 | 120, y lo lanza |
+| Agua | Su propio disparo, el mismo daño | La mitad más |
+| Tierra | Una grieta hasta él y otra losa que le cae encima: 40 y 0,25 s aturdido | 60 y 0,5 s |
+| Viento | Su disparo te rodea y vuelve: la mitad | Entero |
+| Rayo | 70, a cualquier distancia | 110, y 55 a otros dos |
+| Acero | Su disparo rebota recto hacia él, el mismo daño | Igual, y tu siguiente golpe es crítico |
+| Planta | Dos tallos lo sujetan 0,5 s; te cura un 2 % | 1,5 s; un 4 % |
+| Hielo | Hielo bajo sus pies 3 s, 0,9 casillas | 1,6 casillas |
+| Arena | A él nada: una mano caza el siguiente disparo antes de que llegue | Los dos siguientes |
+| Vapor | Te pierde 1 s | Ataca tu silueta 3 s |
+| Luz | Rayos de 25, cuatro como mucho | Repartidos entre tres, y ciega |
+| Oscuridad | Tu sombra va y le da un zarpazo: 40 | 90 |
+
+- **Hasta 9 casillas**, salvo el rayo. Tierra y planta pasan bajo los muros; el resto rodea dos esquinas como mucho.
+- **Tres respuestas por escudo**; el agua las devuelve todas. Aturde o sujeta una vez a cada enemigo por escudo.
+- **A los maestros,** todo el daño; el vapor los engaña la mitad.
+
 ## Lo que hay que vigilar
 
 - **La cura de la planta** es una vez por escudo, no por proyectil. Es la única magia que cura al defenderse: si acaba siendo la mejor siempre, se baja.

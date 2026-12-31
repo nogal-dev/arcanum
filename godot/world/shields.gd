@@ -45,7 +45,7 @@ static func stops(p: Vector2, r := -1.0) -> bool:
 			return true
 	for w in all:      # (Seeking: it turns to meet it)
 		if not has_rune(w, "seeking") or w.has("twin") or r >= 0 and p.distance_to(o(w)) > w.R + r + 10: continue
-		_turns(w, (p - o(w)).angle())
+		ShieldSeeker.turn(w, (p - o(w)).angle(), .07)
 		struck = w
 		return true
 	return false
@@ -121,23 +121,6 @@ static func halts(q: Dictionary, shot := false) -> bool:
 	return false
 
 
-## Seeking: what is about to reach you, and it turns that way before it does.
-static func _looks(w: Dictionary, dt: float) -> void:
-	var c := o(w)
-	var best = null
-	var bd := ShieldData.SEES
-	for p in Run.PR:
-		if p.team != "enemy": continue
-		var v := c - Vector2(p.x, p.y)
-		if v.length() < bd and v.dot(Vector2(p.vx, p.vy)) > 0:
-			bd = v.length()
-			best = Vector2(p.x, p.y)
-	if best == null:
-		for q in Run.TE:
-			if q.t < .4 and q.kind != "ring" and (q.kind == "chain" or Hits.you_along(q.x, q.y, q.x2, q.y2, q.w) >= 0): best = Vector2(q.x, q.y)
-	if best != null: _turns(w, lerp_angle(w.ang, (best - c).angle(), 1 - exp(-20 * dt)))
-
-
 static func _turns(w: Dictionary, a: float) -> void:
 	w.ang = a
 	for q in Run.SHIELDS: if is_same(q.get("twin"), w): q.ang = a + PI
@@ -201,6 +184,7 @@ static func block(el: String, form, who: String, from: Dictionary, pf: bool, w: 
 		b.shot = {"el": el if el != "" else "steel", "form": form, "dmg": float(from.get("dmg", by.dmg if by != null else 0.0)), "r": clampf(from.get("r", 7.0) if thrown else 7.0, 5, 12)}
 	b.back = thrown and Spells.M("shield", "Reflect")      # (it goes back as it is: the element doesn't return it too)
 	_feel(w, b)
+	ShieldSeeker.sends(w, b)
 	var was := Storeys.acting
 	Storeys.acting = w.storey
 	_struck(w, b)
@@ -306,7 +290,7 @@ static func _struck(w: Dictionary, b: Dictionary) -> void:
 	match w.el:
 		"water":
 			if b.near: Combat.shove(by, v.x * d.push[i] * k, v.y * d.push[i] * k)
-			elif not b.back: b.held = true
+			elif not b.back and not b.has("far"): b.held = true
 		"earth":
 			if not w.has("fell"):
 				w.fell = {"p": c, "a": b.a, "e": 0.0, "pf": b.pf, "on": false}
@@ -314,7 +298,7 @@ static func _struck(w: Dictionary, b: Dictionary) -> void:
 		"wind":
 			if b.pf: P.dash_cd = 0.0
 			if not b.near:
-				if not b.back: b.bend = {"way": 1 if wrapf((P.aim - c).angle() - b.a, -PI, PI) > 0 else -1, "at": c + v * 50, "on": true}
+				if not b.back and not b.has("far"): b.bend = {"way": 1 if wrapf((P.aim - c).angle() - b.a, -PI, PI) > 0 else -1, "at": c + v * 50, "on": true}
 			elif by.tier == "boss" and not (by.stun > 0 and by.r <= d.huge) or by.r > d.huge:
 				# (a master holds its ground; one your size gives a step)
 				if by.r <= d.huge: Combat.shove(by, v.x * d.step * k, v.y * d.step * k)
@@ -323,9 +307,9 @@ static func _struck(w: Dictionary, b: Dictionary) -> void:
 			if b.near:
 				Combat.stun_e(by, d.open * k)
 				Combat.shove(by, v.x * d.push * k, v.y * d.push * k)
-			elif not b.back:
+			elif not b.back and not b.has("far"):
 				var side := 1 if randf() < .5 else -1
-				_throw(b.shot, c + v * 50, _dir(b.a + side * randf_range(.6, 1.05)) * d.speed, 1.0, b.shot.dmg * k, w, by)
+				_throw(b.shot, c + v * 50, _dir(b.a + side * randf_range(.6, 1.05)) * d.speed, 1.0, b.shot.dmg * k)
 			if b.pf: edge = Run.time + d.edge
 		"plant":
 			if b.near: Combat.root_e(by, d.holds[i] * k)
@@ -337,12 +321,16 @@ static func _struck(w: Dictionary, b: Dictionary) -> void:
 				Run.txt(P.x, P.y - 44, gain, "#9be07a")
 		"frost":
 			if b.near and not b.pf: Channels._slow(by, "arm", lerpf(1, d.slow, Combat.control(by, "move")), d.chills * k)
-		"sand": guard = {"n": maxi(d.blows[i], guard.get("n", 0) if Run.time < guard.get("till", 0.0) else 0), "from": Run.time, "till": Run.time + d.stays * k, "stops": [], "foe": by if is_same(w.get("foe"), by) else null}
+		"sand": guard = {"n": maxi(d.blows[i], guard.get("n", 0) if Run.time < guard.get("till", 0.0) else 0), "from": Run.time, "till": Run.time + d.stays * k, "stops": [], "foe": by if is_same(w.get("foe"), by) else null, "seek": has_rune(w, "seeking")}
 		"steam":
 			var at := c + v * 40
 			for e in Run.E:
+				if is_same(e, by) and (b.has("far") or b.has("fooled")): continue      # (Seeking: it goes there, or your shape does)
 				if _here(e) and Storeys.reaches(w.storey, e) and (is_same(e, by) or e.position.distance_to(at) < d.cloud + e.r): lose(e, d.lost * k)
 			if b.pf: _shape(w, b, d)
+			if b.has("fooled"):
+				Novas.cut(by)
+				decoy.sure = by
 		"light":
 			if not w.has("lit"):
 				w.lit = true
@@ -361,6 +349,9 @@ static func _on(w: Dictionary, b: Dictionary) -> void:
 	var by = b.by if _here(b.by) else null
 	if by != null: b.last = by.position
 	if b.only: return
+	if b.has("far"):
+		ShieldSeeker.goes(w, b)
+		return
 	match w.el:
 		"fire":
 			if _due(b, "burst", d.at):
@@ -378,9 +369,8 @@ static func _on(w: Dictionary, b: Dictionary) -> void:
 				b.held = false
 				var n: int = w.get("let", 0)
 				w.let = n + 1
-				var to: Vector2 = by.position if by != null and has_rune(w, "seeking") else P.aim
-				var a: float = (to - c).angle() + [0.0, .13, -.13, .26, -.26][n % 5]
-				_throw(b.shot, c + _dir(a) * 40, _dir(a) * d.speed, 1.15, b.shot.dmg * (d.more if b.pf else 1.0) * k, w, by)
+				var a: float = (P.aim - c).angle() + [0.0, .13, -.13, .26, -.26][n % 5]
+				_throw(b.shot, c + _dir(a) * 40, _dir(a) * d.speed, 1.15, b.shot.dmg * (d.more if b.pf else 1.0) * k)
 				if b.pf and n == 0: Channels._clap({"el": "water"})
 		"wind": if b.has("bend"): _bends(w, b, d)
 		"lightning":
@@ -435,9 +425,8 @@ static func _all(w: Dictionary) -> Array: return Run.E.filter(func(e): return _h
 
 
 ## Something they threw, thrown on: it does the damage it came with.
-static func _throw(shot: Dictionary, at: Vector2, v: Vector2, life: float, dmg: float, w := {}, by = null) -> void:
+static func _throw(shot: Dictionary, at: Vector2, v: Vector2, life: float, dmg: float) -> void:
 	Run.PR.append(Spells.proj({"x": at.x, "y": at.y, "vx": v.x, "vy": v.y, "life": life, "el": shot.el, "form": "orb", "dmg": dmg, "r": shot.r, "child": true}))
-	if by != null and has_rune(w, "seeking"): Run.PR[-1].merge({"homing": true, "mark": by, "turn": 8.0, "life": life * 1.3}, true)
 
 
 ## It has lost you. A master only holds back for a moment (blind, it may miss).
@@ -457,6 +446,7 @@ static func update(dt: float) -> void:
 	_dt = dt
 	for q in ice: q.t += dt
 	ice = ice.filter(func(q): return q.t < K("frost").lasts)
+	ShieldSeeker.hand(dt)
 	if not decoy.is_empty() and Run.time > decoy.till + .45:
 		if is_instance_valid(decoy.body): decoy.body.free()
 		decoy = {}
@@ -465,7 +455,7 @@ static func update(dt: float) -> void:
 		w.T += dt
 		if w.down < 0 and (w.t <= 0 or not w.get("extra", false) and not is_same(w, Run.shield)): w.down = w.T
 		if w.down < 0 and w.hits.is_empty() and _here(w.get("foe")): _before(w)
-		if w.down < 0 and not w.has("twin") and not w.has("fell") and has_rune(w, "seeking") and w.hits.all(func(b): return b.e > .15): _looks(w, dt)
+		if w.down < 0 and not w.has("twin") and not w.has("fell") and has_rune(w, "seeking") and w.hits.all(func(b): return b.e > .15): ShieldSeeker.looks(w)
 		if w.down < 0 and _here(w.get("foe")): _waves(w)
 		Storeys.acting = w.storey
 		Run.fx_ctx = Spells.ctx_of(w)
@@ -591,17 +581,16 @@ static func _bends(w: Dictionary, b: Dictionary, d: Dictionary) -> void:
 	if not B.on: return
 	var c := o(w)
 	var k: float = w.get("k", 1.0)
-	var by = b.by if _here(b.by) and has_rune(w, "seeking") else null
 	var v := _dir(b.a)
 	var run: float = d.speed * (1.0 if b.pf else .8) * b.e
 	var r := 50.0
-	var quarter := r * PI / 2 * (3 if b.pf and by != null else 1)      # (with Seeking it goes nearly all the way round, and back at whoever threw it)
+	var quarter := r * PI / 2
 	B.p = B.get("p", B.at)
 	if run < quarter: B.at = c + _dir(b.a + B.way * run / r) * r
 	elif b.pf:
 		# out the other side, with all its strength
 		B.on = false
-		_throw(b.shot, B.at, B.at.direction_to(by.position if by != null else c - v * 240) * d.speed, d.far / d.speed, b.shot.dmg * k, w, by)      # (straight out behind you, not to one side)
+		_throw(b.shot, B.at, B.at.direction_to(c - v * 240) * d.speed, d.far / d.speed, b.shot.dmg * k)      # (straight out behind you, not to one side)
 		return
 	else: B.at += -v * minf(1, 1.25 - (run - quarter) / d.drop) * d.speed * .8 * _dt
 	if not b.pf:
@@ -648,7 +637,7 @@ static func _shape(w: Dictionary, b: Dictionary, d: Dictionary) -> void:
 static func bait(e: Enemy, q: Body) -> Body:
 	if not is_instance_valid(decoy.get("body")) or Run.time > decoy.till or not Storeys.together(e, decoy.body): return q
 	if e.tier == "boss" and Run.time - decoy.from > K("steam").stays / 2: return q
-	return decoy.body if e.position.distance_to(decoy.p) < K("steam").fools else q
+	return decoy.body if e.position.distance_to(decoy.p) < K("steam").fools or is_same(e, decoy.get("sure")) else q
 
 
 ## (Creatures.update) It strikes at it.

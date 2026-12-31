@@ -67,7 +67,9 @@ static func _tile(fx: OrbFX, w: Dictionary, a: float, b: float, r0: float, r1: f
 
 
 static func ground(fx: OrbFX, t: float) -> void:
-	for q in Shields.ice: fx.lines(_rink.bind(fx, q))
+	for q in Shields.ice:
+		fx.lines(_rink.bind(fx, q))
+		fx.lines(ShieldSeekFX.rim_ice.bind(fx, q))
 	for w in Run.SHIELDS:
 		if not Effects._on_view({"storey": w.storey, "x": Shields.o(w).x, "y": Shields.o(w).y}): continue
 		fx.lines(_under.bind(fx, w, t))
@@ -77,7 +79,9 @@ static func top(fx: OrbFX, t: float) -> void:
 	for w in Run.SHIELDS:
 		if not Effects._on_view({"storey": w.storey, "x": Shields.o(w).x, "y": Shields.o(w).y}): continue
 		fx.lines(_shown.bind(fx, w, t))
-		for b in w.hits: _held(fx, w, b, t)
+		for b in w.hits:
+			_held(fx, w, b, t)
+			ShieldSeekFX.shot(fx, w, b, t)
 	var d: Dictionary = Shields.decoy
 	if not d.is_empty():      # (what is left of you in it, over the pale shape that LateFX.Shapes lays)
 		var ci := fx.get_parent()
@@ -95,6 +99,8 @@ static func top(fx: OrbFX, t: float) -> void:
 
 static func _under(fx: OrbFX, w: Dictionary, t: float) -> void:
 	_at = Shields.o(w)
+	w = ShieldSeekFX.view(w)
+	ShieldSeekFX.ground(fx, w, t)
 	var u := up(w)
 	var o := _o()
 	# its shadow
@@ -150,12 +156,13 @@ const K_LASTS := 3.0
 
 static func _shown(fx: OrbFX, w: Dictionary, t: float) -> void:
 	_at = Shields.o(w)
+	w = ShieldSeekFX.view(w)
 	var u := up(w)
 	if u > .02:
 		match w.el:
 			"fire": _fire(fx, w, u, t)
 			"water": _water(fx, w, u, t)
-			"earth": if not w.has("fell"): _slab(fx, w, u)
+			"earth": if not w.has("fell"): _slab(fx, w, u * ShieldSeekFX.sunk(w))
 			"wind": _wind(fx, w, u, t)
 			"lightning": _mesh(fx, w, u, t)
 			"steel": _fan(fx, w, u)
@@ -170,6 +177,7 @@ static func _shown(fx: OrbFX, w: Dictionary, t: float) -> void:
 	for b in w.hits:
 		_blow(fx, w, b, t)
 		if b.pf and u > 0 and b.e < .34 and w.el != "dark" and not w.has("fell"): _golden(fx, w, b)
+	ShieldSeekFX.top(fx, w, t)
 	if _white(w) and w.el != "dark" and not w.has("fell"): _arc(fx, w, func(_v): return .84, func(v): return .2 * ends(v), Color.WHITE)
 
 
@@ -230,7 +238,7 @@ static func _water(fx: OrbFX, w: Dictionary, u: float, t: float) -> void:
 static func _rock(w: Dictionary) -> Array: return I("tomb", TOMB) if w.fell.pf else I("slab", SLAB)
 ## A rough slab, on its edge: from above, its top and the face it turns to them.
 static func _slab(fx: OrbFX, w: Dictionary, u: float) -> void:
-	var ink := I("slab", SLAB)
+	var ink := I("tomb", TOMB) if w.has("dark") else I("slab", SLAB)
 	var c := sp(w.ang, .88)
 	var v := _dir(w.ang)
 	var o := v.orthogonal()
@@ -276,13 +284,14 @@ static func _slab_down(fx: OrbFX, w: Dictionary, below: bool) -> void:
 	var o := v.orthogonal()
 	var q := seg(f.e, .1, d.falls[i])
 	q *= q
-	var L: float = lerpf(12, d.long[i], q)
-	var foot: Vector2 = f.p + v * d.from
+	var half: float = f.get("half", d.half)      # (Seeking: the second one is smaller)
+	var L: float = lerpf(12, f.get("long", d.long[i]), q)
+	var foot: Vector2 = f.p + v * f.get("from", d.from)
 	var stays: float = d.falls[i] + d.lies[i]
 	var gone := seg(f.e, stays, stays + .45)
 	var lift := sin(q * PI) * .12      # (its far end comes nearer to you as it goes over)
 	var sd := int(f.p.x) + int(f.p.y)
-	var P := func(x: float, y: float) -> Vector2: return foot + v * x * L + o * y * d.half * (1 + lift * x)
+	var P := func(x: float, y: float) -> Vector2: return foot + v * x * L + o * y * half * (1 + lift * x)
 	if below:
 		if gone < 1:
 			var c := Color(0, 0, 0, .28 * (1 - gone))
@@ -333,7 +342,7 @@ static func _slab_down(fx: OrbFX, w: Dictionary, below: bool) -> void:
 				if k <= 0: continue
 				var p: Vector2 = P.call((r + .5 + .35 * (_rnd(s + 1) - .5)) / rows, (c - 1) * .64 + .2 * (_rnd(s + 2) - .5)) + (o * (c - 1) * 15 + v * (_rnd(s) - .3) * 14) * eo(gone)
 				var n := 4 + int(_rnd(s + 5) * 2.9)
-				var R := minf(L / rows, d.half * .64) * (.52 + .14 * _rnd(s + 7)) * k
+				var R := minf(L / rows, half * .64) * (.52 + .14 * _rnd(s + 7)) * k
 				var pts := PackedVector2Array()
 				for z in n: pts.append(p + _dir(_rnd(s) * 6 + gone * (_rnd(s + 3) - .5) * 2 + z * TAU / n + .5 * (_rnd(s + z) - .5)) * R * (.8 + .4 * _rnd(s + z * 2)))
 				ChannelFX._poly(fx, PackedVector2Array(Array(pts).map(func(z): return p + (z - p) * (1 + 2.4 / maxf(R, 2)))), _edge(w))
@@ -346,7 +355,7 @@ static func _slab_down(fx: OrbFX, w: Dictionary, below: bool) -> void:
 		var e := eo(z / .45)
 		for n in 22:
 			var side := 1 if n % 2 else -1
-			var p: Vector2 = foot + v * L * _rnd(n) + o * side * (d.half + 16 * e * _rnd(n + 9)) if n < 15 else foot + v * (L + 16 * e * _rnd(n)) + o * (_rnd(n + 1) * 2 - 1) * d.half
+			var p: Vector2 = foot + v * L * _rnd(n) + o * side * (half + 16 * e * _rnd(n + 9)) if n < 15 else foot + v * (L + 16 * e * _rnd(n)) + o * (_rnd(n + 1) * 2 - 1) * half
 			_dot(fx, p, 6.5 * (1 - e) * (.5 + .6 * _rnd(n + 4)), Color(ink[0].lerp(ink[1], _rnd(n + 6)), .9))
 
 
@@ -730,7 +739,7 @@ static func _whirl(fx: OrbFX, w: Dictionary, b: Dictionary, t: float) -> void:
 
 ## Two shoots out of the hedge that close on it.
 static func _bound(fx: OrbFX, e: Enemy, from: Vector2, b: Dictionary, t: float) -> void:
-	var holds: float = ShieldData.KINDS.plant.holds[1 if b.pf else 0]
+	var holds: float = b.get("holds", ShieldData.KINDS.plant.holds[1 if b.pf else 0])
 	var g := eo(seg(b.e, .02, .16)) * (1 - seg(b.e, holds, holds + .2))
 	if g <= 0: return
 	var ink := I("hedge", HEDGE)
@@ -788,7 +797,7 @@ static func _cold(fx: OrbFX, w: Dictionary, b: Dictionary, by, on: Vector2) -> v
 	if e < .3:
 		var q := eo(e / .3)
 		for j in (13 if b.pf else 8): _shard(fx, sp(b.a, 1.0) + _dir(b.a + (_rnd(b.seed + j) - .5) * 2.4) * q * 26 * (.4 + .6 * _rnd(j + 3)), j * 1.3 + e * 6, (2.2 + 2.6 * _rnd(j)) * (1 - q), ink[j % 2])
-	if b.only: return
+	if b.only or b.has("far"): return
 	if b.near and by != null and by.hp > 0:
 		var secs: float = ShieldData.KINDS.frost.freezes if b.pf else ShieldData.KINDS.frost.chills
 		var g := eo(seg(e, .1 if b.pf else 0.0, .22)) * (1 - seg(e, minf(secs, b.life - .2) - .15, minf(secs, b.life - .2)))
@@ -995,6 +1004,7 @@ static func _ends(fx: OrbFX, w: Dictionary, z: float) -> void:
 
 static func _rest(fx: OrbFX, t: float) -> void:
 	_at = Run.P.position
+	ShieldSeekFX.hand(fx)
 	# the sand that stays with you: thicker, and quick, where it is needed
 	var g: Dictionary = Shields.guard
 	if not g.is_empty() and Run.time < g.till + .3:
@@ -1056,7 +1066,7 @@ static func _rest(fx: OrbFX, t: float) -> void:
 
 ## Is this shield keeping your shadow before you, or off after somebody?
 static func holds_shadow(w: Dictionary) -> bool:
-	return w.el == "dark" and (w.down < 0 or w.hits.any(func(b): return b.pf and b.by != null and b.e < 1.1))
+	return w.el == "dark" and (w.down < 0 or w.hits.any(func(b): return b.e < b.far.t1 + .9 if b.has("far") else b.pf and b.by != null and b.e < 1.1))
 
 
 ## Your own shadow, up before you: {p, look, rise (0 to 1), a, white, arms}. Nothing if it isn't.
@@ -1065,6 +1075,7 @@ static func shade(w: Dictionary) -> Dictionary:
 	_at = Shields.o(w)
 	var lent := Orbits.shadow()
 	if not lent.is_empty() and lent.away <= 0: return {}
+	for h in w.hits: if h.has("far"): return ShieldSeekFX.sinks(w, h)
 	var b = null
 	for h in w.hits: if b == null or h.pf and not b.pf or h.e < b.e and not b.pf: b = h
 	var out = b != null and b.pf and b.has("gone") or b != null and b.pf and b.e < .3 and b.by != null

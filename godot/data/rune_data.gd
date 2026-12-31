@@ -47,7 +47,7 @@ const ON := {
 		"gemini": "One round you and another 3 squares away, toward where you aim, each at 60%. Whoever is in both takes both."},
 	"shield": {
 		"inversion": "It stays up for {a} s and takes {b} s to come back.",
-		"seeking": "It turns to meet the blow, wherever it comes from. What it sends back goes after whoever attacked you.",
+		"seeking": "It turns to meet the blow, wherever it comes from. What it does to whoever attacks up close, it also does to whoever throws something at you, up to 9 squares away.",
 		"distance": "You raise it in front of the enemy you aim at, and it stops their blow as it leaves, whoever it is for. It doesn't cover you.",
 		"resonance": "A second later it rises again by itself, and leaves you free to cast. It gives back half, and is never a perfect block. Its cooldown is 50% longer.",
 		"trail": "If it stops something, it leaves its element at the feet of whoever struck you, or where the shot ended.",

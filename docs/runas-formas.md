@@ -1,6 +1,6 @@
 # Qué hace cada runa en cada forma (propuesta de Claude, 31 de diciembre)
 
-**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193), y la canalización con Búsqueda en `canalizaciones.md` (v0.194). Quedan los de ola, haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
+**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193), la canalización con Búsqueda en `canalizaciones.md` (v0.194), y el escudo con Búsqueda en `escudos.md` (v0.195). Quedan los de ola, haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
 
 ![El escudo](runas-escudo.png)
 
@@ -15,7 +15,7 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 | Runa | Qué hace |
 |---|---|
 | **Inversión** | Cambia cuánto está arriba (hoy 0,6 s) y lo que tarda en volver (hoy 2 s). Rápidos, como el rayo: hasta 1,2 s, y hasta 4 de espera. Lentos, como la tierra: 0,35 s, y 1 de espera. Las dos décimas del perfecto no cambian |
-| **Búsqueda** | Se pone solo delante del golpe que llega, venga de donde venga. El momento lo pones tú. Lo que devuelve busca a quien te atacó |
+| **Búsqueda** | Gira hasta el golpe, venga de donde venga, y responde también a quien te dispara de lejos, cada elemento a su manera (`escudos.md`) |
 | **Lejanía** | Lo levantas delante de quien apuntes, hasta a 8 casillas, de cara a él. Le para el golpe al salir, vaya para quien vaya, y le hace lo suyo allí. A ti no te cubre |
 | **Resonancia** | Un segundo después se levanta otra vez él solo, donde estés, y te deja lanzar. Devuelve la mitad y nunca es perfecto. Tarda la mitad más en volver |
 | **Estela** | Deja su elemento en el suelo a los pies de quien te pegó, o donde se para el disparo |

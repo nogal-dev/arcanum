@@ -15,6 +15,20 @@ const PAUSE := .08
 const WHITE := .05
 const RUN := .35              # (perfect blocks closer together than this pause only once)
 
+## With the Seeking rune (ShieldSeeker). `runs`: [when it leaves, normal and perfect; how long it takes to somebody 4.6 squares away, normal and perfect] (wind: squares
+## a second); `short`: it never takes less than this share of it; `acts`: how long after getting there it strikes; `after`: how long there is something left of it.
+const SEEK := {
+	"far": 9 * SQ, "most": 3, "drawn": 4.6 * SQ, "from": 46.0, "round": 50.0, "turn": [.29, .16], "least": .3,
+	"runs": {"fire": [.03, .03, .39, .33], "water": [.32, .26, .55, .42], "earth": [.38, .42, .3, .3], "wind": [.0, .0, 8.5, 11.0], "steel": [.03, .03, .32, .24], "plant": [.05, .05, .41, .35],
+		"frost": [.08, .08, .38, .32], "steam": [.06, .06, .44, .44], "light": [.12, .12, .14, .22], "dark": [.38, .12, .34, .34]},
+	"short": {"steel": .6, "light": 1.0, "dark": .6},
+	"acts": {"earth": [.42, .42], "dark": [.18, .0]}, "follows": {"earth": .2, "dark": .18, "plant": 1.5},
+	"after": {"fire": 1.1, "water": .6, "earth": 1.9, "wind": .9, "steel": .5, "plant": .6, "frost": 1.5, "steam": 1.4, "light": .7, "dark": 1.1},
+	"bends": {"fire": [.05, 0.0], "water": [0.0, -.15], "plant": [0.0, .11], "frost": [.03, 0.0], "steam": [.05, 0.0], "dark": [.04, 0.0]},
+	"burst": {"long": [1.0 * SQ, 1.2 * SQ], "half": [21.0, 40.0]}, "slab": {"dmg": [.4, .6], "stun": [.25, .5], "behind": .62 * SQ, "long": [.9 * SQ, 1.13 * SQ], "half": [28.0, 33.0]},
+	"wind": [.5, 1.0], "star": [.36, 1.4 * SQ], "hand": 1.5 * SQ, "shuts": .4,
+}
+
 const KINDS := {
 	"fire": {"dmg": [.6, 1.2], "after": .7, "at": .05, "long": [1.25 * SQ, 2.5 * SQ], "half": [21.0, 40.0], "throw": 560.0,
 		"desc": "Whatever strikes it sets off a blast in front of you. A perfect block doubles its size and its damage, and throws them back."},

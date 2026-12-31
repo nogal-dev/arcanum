@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.195: los escudos con Búsqueda
+
+**Qué trae:** el escudo se ve girar hasta el golpe, y lo que hace de cerca también se lo hace a quien te dispara de lejos. Cifras en `escudos.md`, las aprobadas.
+
+**Lo que decidí yo:** el giro es solo lo que se ve; el escudo para el golpe desde el primer instante, para que nunca falle por ir tarde. Para que se le vea venir, empieza a girar cuando el disparo está a 4,6 casillas. Si quien te disparó muere antes de que llegue la respuesta, se pierde. La mano de arena no caza dos disparos con menos de 0,4 s entre ellos; el segundo lo para la arena que te rodea, como siempre. Con el agua, si la respuesta no tiene camino, sale hacia donde apuntas, como sin runa.
+
+**Para mirar jugando:** si con tres enemigos disparando a la vez se entiende qué va a quién, y si la mano de arena se ve a tiempo.
+
 ## v0.194: las canalizaciones con Búsqueda
 
 **Qué trae:** se enganchan al más cercano a la puntería, lo siguen y rodean esquinas. Cifras en `canalizaciones.md`, las aprobadas.
