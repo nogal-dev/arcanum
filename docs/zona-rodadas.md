@@ -57,6 +57,8 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 **Dibujos aprobados** (dueño con el Cartógrafo, 30 de diciembre): urraca, tejón, hormiga león y caracol, dos diseños de cada una. **Ya se pueden exportar** (Cartógrafo v1174): `rutMagpie`, `rutBadger`, `rutAntlion` con su foso `rutPit`, `rutSnail` y las piezas sueltas `rutScraps`. Los clips, sus tiempos y qué da `parts()` están en `rut-creatures.md`, en la carpeta `instructions` del Cartógrafo. También los trozos que sueltan el tejón y el gólem yunque (v1175): con `chipped: true` se pintan sin ellos; las piezas sueltas son `cornerRust` y `cornerRibbed` de `rutScraps`, y `shoulder`, `corner` y `horn` de `forgeCastings`; `parts().shed` dice de dónde salen y dónde caen. **Lo que suelta no le vuelve a salir:** se queda con el dibujo roto hasta que muere.
 
+**Las tres que faltaban, también aprobadas y listas** (dueño con el Cartógrafo; v1176, `para-arcanum-v1176.md` y `instructions/rut-beasts.md` de su carpeta), dos diseños de cada una: `rutClearer` con su autómata `rutDriver` y su ola `rutWave`, `rutRam`, y `rutWorm` con `rutHole` y los siete `rutRings`. Al volcar, el quitapiedras cae una casilla a su derecha (en espejo, a la izquierda): el juego elige el lado libre. El vapor, el polvo, las chispas y el agua los hace el juego.
+
 | Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
 |---|---|---|---|---|---|
 | Urraca de tuercas | Acero y orbe | 1 de largo, 1,6 con las alas abiertas | 45 | 11 | La chatarra, en grupos de tres o cuatro |
@@ -147,6 +149,13 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **El ataque:** golpea el suelo dos veces con la pata (0,8 segundos) y embiste cinco casillas en línea recta. **Sale tan deprisa que deja la nube atrás.**
 - **Cómo se pelea:** después de embestir va sin nube, seco y mareado, y tarda tres segundos en volver a echarla. Ese es el momento. El viento se la quita antes. El hielo le hiela la lana: anda despacio y no hay nube hasta que se le deshace. El fuego la hace más grande.
 - **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco (quieto y andando a tumbos), con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
+- **El avispado, por turnos** (idea llegada con el Cartógrafo, 31 de diciembre; números y detalles de Claude, por aprobar; `enemigos-que-aprenden.md`). El primero embiste y deja su nube atrás; el segundo se mete en ella y embiste desde dentro.
+  - **Desde cuándo:** cuando entiendes la embestida en el bestiario, y solo si van dos o más. Uno por grupo, y no más de una vez cada diez segundos.
+  - **La nube que queda** aguanta tres segundos donde estaba, lo mismo que el primero tarda en recuperarse, y también quema.
+  - **El aviso:** ves una nube meterse en otra. Dentro suenan los dos golpes de pata y asoman los cuernos, 0,8 segundos, apuntando ya hacia donde va a salir.
+  - **La embestida** es la misma: 14 de daño y cinco casillas. No pega más; lo que cambia es que te pilla yendo a por el mareado.
+  - **Cómo se le gana:** el viento se lleva las dos nubes y lo deja a la vista y seco, sin embestir. El hielo lo coge dentro. Y si te pones de modo que el mareado quede en medio, chocan los dos: el 7 % de su vida cada uno, y cinco segundos mareados en vez de tres.
+  - **Cómo se reconoce:** es el de cuatro cuernos, que se le ven por encima de la nube. Los corrientes llevan siempre los dos en espiral. No hacen falta dibujos nuevos.
 - **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda. Solo les pasa a los de este valle.
 
 ### Lombriz de aros
