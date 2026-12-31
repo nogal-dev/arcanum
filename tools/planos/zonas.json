@@ -15,5 +15,6 @@
  {"n": "Risco de la Horca", "caja": [0, 668, 240, 115], "rotulo": [120, 772], "plano": true},
  {"n": "La Punta Verde", "caja": [210, 520, 140, 230], "rotulo": [292, 548], "plano": true},
  {"n": "La ciudad de la tierra", "caja": [390, -290, 210, 260], "rotulo": [495, -262], "plano": true},
- {"n": "La ciudad del fuego", "caja": [620, -36, 210, 190], "rotulo": [750, 132], "plano": true}
+ {"n": "La ciudad del fuego", "caja": [620, -36, 210, 190], "rotulo": [750, 132], "plano": true},
+ {"n": "La ciudad de la arena", "caja": [890, -75, 240, 180], "rotulo": [1010, 92], "plano": true}
 ]}

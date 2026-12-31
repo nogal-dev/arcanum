@@ -343,9 +343,26 @@ Propuesta de Claude, por aprobar:
   - **El mineral no se acaba, y no lo sacan ellos** (dueño): lo extraen los de Tierra, que están allí por una veta sin fin. Los de acero y vapor lo trabajan.
   - **El motivo:** el daño que hace por donde pasa (abajo, «La misión grande de acero y vapor»).
 
+### El plano de la ciudad de la arena (31 de diciembre)
+
+![El plano](zonas/arena-plano.jpg)
+
+Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (890, -75). **La forma está aprobada** (dueño): larga y torcida, a las dos orillas de un río seco, en vez de grupos redondos de casas alrededor de cada pozo. Lo demás es propuesta de Claude:
+
+- **El río** venía crecido dos veces al año, con las lluvias, y se secó hace cuarenta años, cuando ataron al ave. Los pozos están cavados en su lecho, donde el agua queda más cerca. Nadie construye dentro: los viejos dicen que el río se acuerda. El puente es enorme para un río que nadie joven ha visto.
+- **Los nobles, río arriba,** amurallados y con el pozo grande dentro: un foso cuadrado con escaleras hasta el agua. Lo que queda bajo tierra les llega antes a ellos; cuanto más abajo, más secos los pozos.
+- **Los pozos de fuera que aún tienen agua** son de un noble y se paga. El segundo es el del agua que cansa (`circulo.md`). Los dos últimos, secos.
+- **Las dunas vienen del sur,** del desierto hondo, y se comen la orilla de abajo. En las calles tapadas asoman las trampillas de los tejados. Desde la torre de escucha los vulpinos oyen venir la arena y avisan de qué calle se tapa.
+- **Edificios:** el mercado de toldos, la posada con cuadras, los aventureros, la curandera, la casa de las cuentas (quién debe agua) y la cantera de arena blanca, que se vende para vidrio a la ciudad del fuego.
+- **El barrio de abajo,** medio vacío: su pozo fue el primero en secarse. Queda una casa con luz, la de alguien que se acuerda del río.
+- **Según el ave:** atada, como en el plano. Suelta, vuelve el río, los nobles ponen una compuerta en el arco de su muralla y abajo llega un hilo; si el agua acaba siendo de todos, corre entero y el barrio de abajo se llena. Con la cría entregada, no llueve más y la arena se come los últimos barrios.
+- **Salidas:** oeste, la ciudad del fuego; norte, donde para la ciudad de acero y vapor; noreste, la costa de los pozos; sur, el desierto hondo, hacia donde se pierde el río.
+
+**Por pensar:** de dónde baja el río antes de entrar aquí, qué te da de su elemento, sus misiones, sus criaturas y su vista de frente (de Claude: desde la torre, con la línea del río seca o verde).
+
 ### La ciudad de la arena, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-arena.png`)
 
-- **Varios grupos de casas, cada uno alrededor de su pozo,** con dunas en medio. Calles estrechas bajo toldos de colores.
+- **Varios grupos de casas, cada uno alrededor de su pozo,** con dunas en medio (desde el 31 de diciembre, a lo largo de un río seco: arriba, en el plano). Calles estrechas bajo toldos de colores.
 - **Las dunas tapan y destapan siempre las mismas calles.** Por eso cada casa tiene dos puertas, la de la calle y la del tejado: con la calle tapada se anda por encima y se entra por arriba.
 - **Vulpinos y gente serpiente,** y unos pocos nobles dracónidos, dueños de los pozos que aguantan. El agua se compra desde que dejó de llover, hace cuarenta años, y casi todos les deben dinero.
 - **Del boceto, aprobado también:** el pozo grande está dentro de los muros de los nobles, y varios de los otros, secos.
