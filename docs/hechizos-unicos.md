@@ -64,7 +64,7 @@ Cómo funcionan (aprobado por el dueño el 28 de diciembre):
 
 **Luz y oscuridad: Eclipse (aprobado que sea de estos).** El nombre estaba reservado para algo grande que fuera de los dos (`nombres-hechizos.md`). Falta pensar el efecto.
 
-## Los dos del Círculo (propuesta de Claude, 31 de diciembre, por aprobar; `tools/planos/circulo_unicos.py`)
+## Los dos del Círculo (de Claude, aprobados por el dueño el 31 de diciembre; los números, por ajustar jugando; `tools/planos/circulo_unicos.py`)
 
 Se ganan en el cuarto anillo (`circulo.md`), como los dos del cuarto curso del Colegio. El nombre de Titiritero y lo de manejar con hilos son del dueño, y también que haya magia de sangre pagada con vida.
 
