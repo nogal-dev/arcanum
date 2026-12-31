@@ -551,6 +551,9 @@ v0.183: the twelve chains (`world/chains.gd`, `chain_fx.gd`, `data/chain_data.gd
 
 v0.184: Inversion by spell. `RuneData.FLIP` (form, then element; row "" for waves, traps and beams) replaces `PACE`; `Runes.pace(el, form)`, `pace_text` for the book. `mods.flip` carries the factor beside `mods.speed`, which already has it: channels read `Channels.flip(w)` for what isn't a speed (fire's `shut`, water's `open`, steel, frost, darkness, steam's push; slow lightning and light join others one by one). A slowed lance lives longer, and lightning's pull waits for its end (`Lances._late`). Test `flip` measures every one with and without.
 
+v0.184.1: orb speeds of their own in `MagicData.ORB_SIG` (the browser's stay as they were, so `parity` differs there), and `RuneData.FLIP.orb` from them. An orb's life is its reach over its speed, so all still go nine squares.
+
+
 
 
 

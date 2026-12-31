@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.184.1: cada orbe, a su velocidad
+
+**Qué trae:** las velocidades que aprobaste. Sobre la normal: viento +45 %, rayo +30, luz y acero +15, fuego y hielo +10, agua y arena −10, planta y vapor −15, tierra −28, oscuridad −38. Todos llegan igual de lejos.
+
+**Lo que decidí yo:** con Inversión, el fuego y el hielo van un 15 % más lentos en vez del 12 % que salía de la cuenta, para que se note.
+
+**Para mirar jugando:** si el rayo, al +30 %, se sigue viendo bien; si la planta y el vapor cuestan de acertar.
+
 ## v0.184: la runa de Inversión, hechizo a hechizo
 
 **Qué trae:** Inversión mira lo que tarda de verdad cada hechizo. La página del hechizo dice cuánto cambia.

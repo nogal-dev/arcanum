@@ -28,7 +28,7 @@ func _f_table() -> void:
 		for el in MagicData.ELS + MagicData.LATE:
 			var f: float = RuneData.FLIP[form].get(el, 0.0)
 			t.check(f >= RuneData.FLIP_MOST[0] and f <= RuneData.FLIP_MOST[1], "%s %s within the limits (%.2f)" % [el, form, f])
-			if form != "orb": t.check(f <= .85 or f >= 1.2, "%s %s is noticed (%.2f)" % [el, form, f])
+			t.check(f <= .85 or f >= 1.2, "%s %s is noticed (%.2f)" % [el, form, f])
 
 
 func _f_lance() -> void:

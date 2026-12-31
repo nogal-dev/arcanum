@@ -4,19 +4,20 @@ class_name MagicData
 
 ## How far an orb goes: nine squares.
 const ORB_LONG := 432.0
+# (each at its own speed: owner, 31 December; before it, eight of them went alike)
 const ORB_SIG := {
-	"fire": {"dmg":1,"speed":1,"r":7,"splash":48,"splashPct":0.7,"desc":"Explodes on impact, hurting everything around it; only the enemy it hits catches fire."},
-	"lightning": {"dmg":1.05,"speed":1.15,"r":6,"splash":0,"splashPct":0,"chain":0.6,"desc":"Strikes, then jumps to the nearest other enemy."},
-	"steel": {"dmg":1.35,"speed":1,"r":6,"splash":0,"splashPct":0,"pierce":1,"desc":"A heavy slug: hits hardest, and punches through one enemy."},
+	"fire": {"dmg":1,"speed":1.1,"r":7,"splash":48,"splashPct":0.7,"desc":"Explodes on impact, hurting everything around it; only the enemy it hits catches fire."},
+	"lightning": {"dmg":1.05,"speed":1.3,"r":6,"splash":0,"splashPct":0,"chain":0.6,"desc":"Strikes, then jumps to the nearest other enemy."},
+	"steel": {"dmg":1.35,"speed":1.15,"r":6,"splash":0,"splashPct":0,"pierce":1,"desc":"A heavy slug: hits hardest, and punches through one enemy."},
 	"earth": {"dmg":1.1,"speed":0.72,"r":10,"splash":0,"splashPct":0,"knock":300,"stun":0.35,"desc":"Slow and heavy: knocks back and briefly stuns what it hits."},
 	"wind": {"dmg":0.85,"speed":1.45,"r":6,"splash":0,"splashPct":0,"lift":true,"desc":"Lifts whoever it hits into the air for a moment, and cuts short what they were doing. Strike them while they are up there and they go flying."},
-	"water": {"dmg":0.9,"speed":1,"r":8,"splash":0,"splashPct":0.55,"cone":96,"desc":"Splashes on through, hitting enemies in a cone behind its target."},
-	"sand": {"dmg":0.8,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray."},
-	"frost": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"chill":2,"desc":"Chills its target hard: twice the usual slow."},
-	"plant": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"desc":"Roots the enemy it hits, briefly."},
-	"light": {"dmg":0.7,"speed":1,"r":8,"splash":0,"splashPct":0,"desc":"A spark of it comes back and heals you, or whoever fights beside you and is worst hurt."},
+	"water": {"dmg":0.9,"speed":0.9,"r":8,"splash":0,"splashPct":0.55,"cone":96,"desc":"Splashes on through, hitting enemies in a cone behind its target."},
+	"sand": {"dmg":0.8,"speed":0.9,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray."},
+	"frost": {"dmg":0.85,"speed":1.1,"r":7,"splash":0,"splashPct":0,"chill":2,"desc":"Chills its target hard: twice the usual slow."},
+	"plant": {"dmg":0.85,"speed":0.85,"r":7,"splash":0,"splashPct":0,"desc":"Roots the enemy it hits, briefly."},
+	"light": {"dmg":0.7,"speed":1.15,"r":8,"splash":0,"splashPct":0,"desc":"A spark of it comes back and heals you, or whoever fights beside you and is worst hurt."},
 	"dark": {"dmg":0.75,"speed":0.62,"r":9,"splash":0,"splashPct":0,"desc":"Slow. It opens where it hits and drags whoever is near by their shadows onto the one it struck. Alone, that one is nailed there for an instant."},
-	"steam": {"dmg":0.85,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"puff","desc":"Leaves a small puff of steam that scalds anyone in it for a moment."},
+	"steam": {"dmg":0.85,"speed":0.85,"r":8,"splash":0,"splashPct":0,"zone":"puff","desc":"Leaves a small puff of steam that scalds anyone in it for a moment."},
 }
 
 ## Light and darkness (v0.177, docs/luz-oscuridad.md): a pair apart from the ten, learnt late. Nothing in the game gives them yet, so they are in no list of ELS:

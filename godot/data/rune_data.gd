@@ -36,8 +36,8 @@ const SLOTS_AT := [0, 30, 40]
 ## Channels are nearly instant: what changes is how fast they close, open or spread (FLIP_SAYS).
 const FLIP_MOST := [.4, 2.5]
 const FLIP := {
-	# (the orbs wait for their own speeds: these are still the element's)
-	"orb": {"lightning": .4, "wind": .53, "fire": 1.02, "steel": 1.22, "frost": 1.22, "steam": 1.34, "water": 1.47, "sand": 1.47, "plant": 1.61, "earth": 2.08, "light": 1.22, "dark": 2.5},
+	# (the orbs, from MagicData.ORB_SIG's speeds)
+	"orb": {"wind": .43, "lightning": .59, "light": .8, "steel": .8, "fire": .85, "frost": .85, "water": 1.3, "sand": 1.3, "plant": 1.45, "steam": 1.45, "earth": 1.9, "dark": 2.35},
 	"lance": {"lightning": .4, "light": .4, "steam": .4, "dark": .5, "wind": .57, "frost": .7, "plant": 1.3, "water": 1.3, "steel": 1.3, "earth": 1.4, "fire": 2.2, "sand": 2.5},
 	"chain": {"lightning": .4, "light": .55, "wind": .6, "steam": .65, "steel": .7, "plant": 1.3, "fire": 1.5, "sand": 1.5, "dark": 1.6, "earth": 1.85, "water": 2.0, "frost": 2.1},
 	"channel": {"lightning": .4, "light": .5, "wind": .6, "steam": .6, "fire": .7, "frost": 1.35, "water": 1.5, "sand": 1.5, "steel": 1.5, "dark": 1.6, "plant": 1.7, "earth": 2.1},
