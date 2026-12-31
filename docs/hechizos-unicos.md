@@ -99,6 +99,42 @@ Varias formas en una, como pide esa lección: los hilos de la cadena y el manten
 - **Con el verso del daño del Círculo** (más cuanto más herido) se llevan bien: vigilarlo jugando.
 - **Quién lo inventó: el hermano, al final,** cuando ya no quedaba nadie que pagara por él. Es el único hechizo honrado del Círculo: lo pagas tú. Morrow lo enseña sin que Noctis lo sepa, porque quien aprende a pagar lo suyo no necesita a los atados.
 
+## Los dos del Colegio (propuesta de Claude, 31 de diciembre, por aprobar; `tools/planos/colegio_unicos.py`)
+
+Se ganan en el cuarto curso (`colegio-clases.md`). La espada al rojo del dueño, de acero y fuego, se guarda para encontrarla por el mundo.
+
+![Paso a paso](colegio-unicos.jpg)
+
+### Esfera armilar (Formas)
+
+Una esfera armilar es ese aparato antiguo de aros de latón, uno dentro de otro, para estudiar el cielo. Aquí son los dos aros del Aro, en pequeño. **Tres formas en un hechizo, una por pulsación:**
+
+1. **Órbita.** Los dos aros giran a tu alrededor, cada uno hacia un lado: 40 por segundo a dos casillas, y paran hasta tres proyectiles.
+2. **Nova.** Pulsas otra vez y se abren hasta cuatro casillas y media: 70, y los echan hacia fuera.
+3. **Haz.** Pulsas y se ponen en fila delante de ti. Tu magia sale por los dos: 130 a todos los que atraviese, hasta nueve casillas. Las paredes lo paran.
+
+- **Tú decides cuándo pasar al siguiente.** Cada paso espera tres segundos; si no pulsas, los aros se deshacen.
+- **Lleva el elemento del último hechizo que lanzaste,** y se ve en las marcas de los aros. Solo pone su estado; el efecto propio de cada elemento, no.
+- 35 de maná y doce segundos de espera. Crece con la maestría más baja de órbita, nova y haz, y enseña de las tres.
+- **A un jefe** no lo empuja; lo demás le hace lo mismo.
+- **Quién lo inventó: los dos hermanos,** de jóvenes. Fue la maqueta del Aro. En el cuaderno de la clase cada aro está dibujado con una letra distinta, y el profesor dice que la fundadora escribía con las dos manos. Quien vaya a Historia sabe la verdad.
+
+### Cometa (Elementos)
+
+**Hielo y fuego,** los dos que no se deben mezclar.
+
+1. **Mantienes** y el hielo se junta delante de ti, hasta segundo y medio. De una casilla de ancho a dos y media.
+2. **Va.** Sueltas y sale recto, diez casillas. De 50 a 90 a los que se lleva por delante, y los congela segundo y medio.
+3. **Vuelve.** Al llegar al final prende y regresa por el mismo camino, ardiendo por detrás. 60 a quien pille, y **150 a quien siga congelado:** el hielo calentado de golpe estalla. El camino arde tres segundos.
+
+- 40 de maná y doce segundos de espera. Crece con la más baja de hielo y fuego, y enseña de las dos.
+- **Si choca con una pared,** vuelve desde ahí. A ti no te hace nada: se deshace al llegar.
+- **A los fuertes** los congela la mitad. **A un jefe** solo lo frena, y si sigue frenado a la vuelta recibe 110.
+- **No es el bumerán de viento ni la runa Regreso:** esos golpean igual a la vuelta. Aquí la ida prepara y la vuelta remata.
+- **Quién lo inventó: Barnaby y Noctis,** de alumnos, una noche en que mezclaron lo que está prohibido mezclar. Uno puso el fuego y el otro el hielo. En el Colegio se enseña con un solo nombre, porque el otro está raspado, como la cara del cuadro. Barnaby te lo cuenta si le enseñas el hechizo.
+
+**Los dos nacieron de una pareja que luego se rompió,** y eso no te lo dice nadie.
+
 ## Ideas que se quedaron sin sitio
 
 Efectos que ya se han hablado y no cupieron en su forma. No está decidido ninguno:

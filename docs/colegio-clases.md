@@ -45,7 +45,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 - **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
   - **Cada +1 es un nivel entero** (dueño), con lo que se elige en su árbol de maestría.
   - **Si aún no tienes una forma, la clase te la enseña** (dueño): te la abre y te quedas con su nivel 1. Al Colegio no se llega al principio del juego, así que es buen momento. Al montarlo: hoy una derivada pide nivel 3 suyo y nivel 5 en las dos de las que sale, y aprenderla en clase tiene que saltárselo.
-  - **El hechizo único de cuarto combina varias formas en uno** (dueño). Falta pensarlo.
+  - **El hechizo único de cuarto combina varias formas en uno** (dueño). Propuesta: Esfera armilar; y el de Elementos, Cometa (`hechizos-unicos.md`).
 - **Conjuros, curso a curso (dueño, 30 de diciembre):**
   - **Primero, la mano de viento** (`mano-de-viento.md`): atrae y coge cosas que están un poco lejos. Nada que rompa un puzle.
   - **Segundo, entender lo que te rodea.** Al conjurar en un problema ves cuáles ayudan (karma bueno) y cuáles lo empeoran (karma malo). **Nunca cuánto ni cuál es el mejor:** si hay cuatro buenos, te dice cuatro.
