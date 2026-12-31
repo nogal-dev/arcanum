@@ -125,7 +125,22 @@ Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado
 |---|---|
 | **La de abajo** | Un tercio de cada golpe te llega poco a poco, en cuatro segundos. Si derrotas a alguien antes, lo que falte se perdona |
 | **La de arriba** | Cada enemigo que derrotas adelanta un segundo todas tus esperas. Con un jefe, cada décima parte de su vida |
-| **El reloj entero** | Lo de las dos, en un solo hueco. Con la tecla de los artefactos, tres segundos en que lo que te golpea te cura la mitad de lo que iba a quitarte. Se rellena con tus golpes |
+| **El reloj entero** | Lo de las dos, en un solo hueco. Con la tecla de los artefactos, **para el tiempo** tres segundos (abajo) |
+
+**Parar el tiempo (idea del dueño, 31 de diciembre).** Durante tres segundos todo va casi parado menos tú. Los hechizos que lanzas se forman, pero avanzan al paso del mundo, así que se quedan esperando en el aire y salen todos de golpe cuando vuelve el tiempo. Sustituye a que los golpes te curaran, que era una vida entera de más.
+
+![Al girarlo](reloj-tiempo.jpg)
+
+Detalles de Claude, por ajustar jugando (`tools/planos/reloj_tiempo.py`):
+
+- **El mundo va a una décima parte.** También los jefes: no es sujetarlos, es el tiempo. Tus esperas corren a tu ritmo, y cada hechizo cuesta su maná de siempre, que es lo que pone el tope.
+- **Toda tu magia espera, no solo los proyectiles:** una nova se abre despacio y una trampa salta después. Si no, bastaría con ponerse al lado y pegar gratis.
+- **Un golpe que ya venía sigue viniendo,** despacio: te apartas, y si te metes en él, te da.
+- **Cada hechizo sale hacia donde apuntabas al lanzarlo,** así que puedes repartirlos andando alrededor.
+- **Se rellena con tus golpes,** como la campanilla, pero los que sueltas de golpe al volver el tiempo no cuentan.
+- **Se ve y se oye:** el color se va de todo menos de ti y tus hechizos, el sonido se apaga, y un aro en el suelo se vacía con el tiempo que queda.
+- **No vale en las pruebas de los gremios ni en los encargos de los talleres,** que van de pillar el momento.
+- **Lo que ya hay parecido:** el canario de latón frena medio segundo, tú incluido, y la órbita de arena frena a los de su círculo un tercio. Ninguno te deja a ti a tu ritmo.
 
 - **Nadie comprueba si has ido a las lecciones** (regla del dueño para los brazaletes, aplicada también aquí): quien lo sepa de otra partida entra por la cueva del charco hondo y va a la ciudad de la arena. Sin saber leer runas se lleva el reloj, pero no el verso.
 - **Quien junte los dos dobles,** brazaletes y reloj, gasta dos huecos. Es premio de quien ha jugado los dos caminos; vigilar que juntos no sean demasiado.

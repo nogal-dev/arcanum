@@ -43,7 +43,7 @@ for i,(n,a,b,p) in enumerate(S):
     else: glass(X,Y-(34 if n=='1' else -34 if n=='3' else 0),36,62,n!='1',n!='3',.82 if n=='4' else .6,.18 if n=='4' else .45,3,GOLD,0 if n!='4' else 8)
     t(910,y+30,f'{n}. {a}',25,'b',GOLD); t(910,y+88,wrap(b,W-30-910-24,20.5),20.5); t(910,y+150,p,21,'b',(255,150,110))
 y=884; t(30,y+18,'Lo que hacen',28,'b')
-for i,(a,b,q) in enumerate((('La mitad de abajo','Un tercio de cada golpe te llega poco a poco, como arena. Si derrotas a alguien antes de que caiga, se te perdona.',(0,1)),('La mitad de arriba','Cada enemigo que derrotas adelanta un segundo todas tus esperas.',(1,0)),('El reloj entero','Lo de las dos y, si lo giras, tres segundos en que la ceniza sube: lo que te golpea te cura.',(1,1)))):
+for i,(a,b,q) in enumerate((('La mitad de abajo','Un tercio de cada golpe te llega poco a poco, como arena. Si derrotas a alguien antes de que caiga, se te perdona.',(0,1)),('La mitad de arriba','Cada enemigo que derrotas adelanta un segundo todas tus esperas.',(1,0)),('El reloj entero','Lo de las dos y, si lo giras, tres segundos en que todo casi se para menos tú.',(1,1)))):
     x=30+i*585; r(x,y+46,x+570,y+206,(52,36,42),EMB if i==2 else (120,76,70),3 if i==2 else 2); glass(x+62,y+126+(-28 if q==(0,1) else 28 if q==(1,0) else 0),30,56,q[0],q[1],.6,.45)
     t(x+126,y+76,a,23,'b',GOLD); t(x+126,y+140,wrap(b,424,20),20)
 y=1112; r(30,y,W-30,H-24,(44,52,62),(130,146,160),3); t(60,y+34,'Y los brazaletes, aparte',26,'b')
