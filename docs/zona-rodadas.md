@@ -155,7 +155,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
   - **El aviso:** ves una nube meterse en otra. Dentro suenan los dos golpes de pata y asoman los cuernos, 0,8 segundos, apuntando ya hacia donde va a salir.
   - **La embestida** es la misma: 14 de daño y cinco casillas. No pega más; lo que cambia es que te pilla yendo a por el mareado.
   - **Cómo se le gana:** el viento se lleva las dos nubes y lo deja a la vista y seco, sin embestir. El hielo lo coge dentro. Y si te pones de modo que el mareado quede en medio, chocan los dos: el 7 % de su vida cada uno, y cinco segundos mareados en vez de tres.
-  - **Cómo se reconoce:** es el de cuatro cuernos, que se le ven por encima de la nube. Los corrientes llevan siempre los dos en espiral. No hacen falta dibujos nuevos.
+  - **Cómo se reconoce:** por una señal en los cuernos, que se ven por encima de la nube, y en cualquiera de los dos diseños: los corrientes salen con los dos (dueño con el Cartógrafo, 31 de diciembre). Cuál, por decidir: los cuernos chamuscados con la punta al rojo (Cartógrafo), o un aro de hierro encajado en un cuerno (Claude; el vapor no chamusca, y los colores que brillan son de los élites).
 - **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda. Solo les pasa a los de este valle.
 
 ### Lombriz de aros
