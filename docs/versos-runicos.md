@@ -19,7 +19,7 @@
 
 **Idea del dueño:** los versos del Círculo no son los mismos. Los efectos generales (área, velocidad...) pueden estar en los dos gremios, pero **cada uno los consigue a su manera**. Su ejemplo: con uno el hechizo crece según vuela o dura; con el otro sale ya más grande, pero a veces más pequeño. Algunos del Círculo son versiones retorcidas de los del Aro; cada gremio tiene además alguno muy suyo, y hay otros que se descubren por el mundo.
 
-**Las frases, los efectos y los números, propuesta de Claude, por aprobar** (`tools/planos/versos_circulo.py`):
+**Las frases y los efectos, de Claude, aprobados por el dueño el mismo día; los números, por ajustar jugando** (`tools/planos/versos_circulo.py`):
 
 ![Los del Aro y los del Círculo](versos-circulo.jpg)
 

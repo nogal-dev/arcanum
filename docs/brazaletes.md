@@ -44,4 +44,4 @@ Los libros dicen que el Aro lo levantó una sola fundadora. Lo levantaron dos he
 
 **Para cualquiera (dueño, 31 de diciembre).** No hace falta ser del Colegio ni haber ido a clase: Historia te cuenta dónde están, pero quien ya lo sepa de otra partida va a los dos sitios y los coge. Tampoco son premio del Círculo, que tiene su propia historia doble, el reloj de ceniza (`circulo.md`).
 
-- **Propuesta de Claude:** el de la estatua, si no eres del Colegio, es robar, y mejor de noche. Alinearlos se puede desde el camino, a mediodía, porque el Aro se ve de lejos.
+- **De Claude, aprobado por el dueño, 31 de diciembre:** el de la estatua, si no eres del Colegio, es robar, y mejor de noche. Alinearlos se puede desde el camino, a mediodía, porque el Aro se ve de lejos.

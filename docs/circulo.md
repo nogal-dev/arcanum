@@ -91,7 +91,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 - **La máscara** (artefacto con tecla): un minuto sin que nadie te reconozca. Entras donde te temen o te buscan, y los forajidos te toman por uno de los suyos. Se cae si atacas, y lo que hagas entonces ya es tuyo. Se diferencia de la culpa en que esta es para antes.
 - **Diezmo:** cada golpe del hechizo te devuelve un poco de su maná, con tope en la mitad. **Herencia:** si el hechizo mata, sale otra vez desde el muerto hacia el más cercano, al 60 %, dos veces como mucho.
 - **Los versos del Círculo no son los del Aro** (dueño): son los mismos retorcidos, en `versos-runicos.md`. Diezmo se lee «Sangre» y Herencia, «Ceniza».
-- **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Quien no es de ninguno la saca del cofre por su cuenta (propuesta).
+- **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Quien no es de ninguno la saca del cofre por su cuenta.
 - **Venenos.** Olfato: ves por dónde anda quien está herido, aunque haya una pared. Piel de sapo: quien te pega de cerca se envenena. Hacerse el muerto: una vez por toma, al caer te quedas tres segundos en el suelo, te dejan en paz y te levantas con un quinto de vida. La sanguijuela, un artefacto pasivo: chupa de lo que derrotas y rellena tus frascos.
 - **Los brazaletes no son premio del Círculo** (dueño, 31 de diciembre): están en el mundo para quien sepa dónde mirar. Secretos tiene su propia historia, el reloj de ceniza (abajo).
 - **Tu hilo,** el reflejo de la tesis: atas a un enemigo y, mientras siga vivo y a ocho casillas, uno de tus hechizos lo paga él con su vida en vez de tú con maná. No hace más daño a los demás. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
@@ -100,7 +100,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
 ### Alaric, el maestro de Marcas
 
-- **Las marcas se pintan con sangre** (dueño), tuya y con el dedo. El detalle, propuesta de Claude: se seca enseguida, así que en su prueba hay que acabar la runa antes de que cuaje, donde en el Colegio lo que cuenta es el pulso. En tus hechizos la marca se ve roja y gotea.
+- **Las marcas se pintan con sangre** (dueño), tuya y con el dedo. El detalle, de Claude, aprobado por el dueño, 31 de diciembre: se seca enseguida, así que en su prueba hay que acabar la runa antes de que cuaje, donde en el Colegio lo que cuenta es el pulso. En tus hechizos la marca se ve roja y gotea.
 
 Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado del juez:** hacía los postes de los ahorcados y les ponía el número con un hierro. «El hierro es para los muertos. A los vivos, con lo suyo.» Cuando el juez se encerró, los demás criados se fueron y él se quedó. Así lo encontró Noctis. Es quien poda los manzanos del castillo, por costumbre y sin decírselo a nadie: es lo que vio el explorador de la Orden.
 
@@ -110,7 +110,7 @@ Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado
 
 ### Secretos: el reloj de ceniza
 
-**Del dueño:** que el secreto del Círculo no sea la misma misión que la del Colegio. Algo doble, que tenga que ver con el zigurat doble y con algo más del mundo; su ejemplo, las dos partes de un reloj de arena. **El detalle, propuesta de Claude, por aprobar** (`tools/planos/circulo_reloj.py`).
+**Del dueño:** que el secreto del Círculo no sea la misma misión que la del Colegio. Algo doble, que tenga que ver con el zigurat doble y con algo más del mundo; su ejemplo, las dos partes de un reloj de arena. **El detalle, de Claude, aprobado por el dueño, 31 de diciembre** (`tools/planos/circulo_reloj.py`; los números, por ajustar jugando).
 
 ![El reloj de ceniza](zonas/circulo-reloj.jpg)
 
