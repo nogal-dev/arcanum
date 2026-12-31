@@ -8,7 +8,7 @@ Idea del dueño, 30 de diciembre (nos la pasó el Cartógrafo). **Es una direcci
 - En un grupo, puede que solo uno o dos sean más avispados.
 - La primera es la urraca de tuercas (`zona-rodadas.md`): al principio recoge la tuerca del suelo; la avispada la caza al vuelo.
 
-La segunda, por aprobar: el carnero de vaho, que embiste desde la nube que ha dejado otro (`zona-rodadas.md`).
+La segunda, aprobada (31 de diciembre): el carnero de vaho, que embiste desde la nube que ha dejado otro (`zona-rodadas.md`).
 
 ## Propuesta de Claude, sin aprobar
 

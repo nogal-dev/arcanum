@@ -149,7 +149,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **El ataque:** golpea el suelo dos veces con la pata (0,8 segundos) y embiste cinco casillas en línea recta. **Sale tan deprisa que deja la nube atrás.**
 - **Cómo se pelea:** después de embestir va sin nube, seco y mareado, y tarda tres segundos en volver a echarla. Ese es el momento. El viento se la quita antes. El hielo le hiela la lana: anda despacio y no hay nube hasta que se le deshace. El fuego la hace más grande.
 - **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco (quieto y andando a tumbos), con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
-- **El avispado, por turnos** (idea llegada con el Cartógrafo, 31 de diciembre; números y detalles de Claude, por aprobar; `enemigos-que-aprenden.md`). El primero embiste y deja su nube atrás; el segundo se mete en ella y embiste desde dentro.
+- **El avispado, por turnos** (idea llegada con el Cartógrafo, aprobado por el dueño con sus números, 31 de diciembre; `enemigos-que-aprenden.md`). El primero embiste y deja su nube atrás; el segundo se mete en ella y embiste desde dentro.
   - **Desde cuándo:** cuando entiendes la embestida en el bestiario, y solo si van dos o más. Uno por grupo, y no más de una vez cada diez segundos.
   - **La nube que queda** aguanta tres segundos donde estaba, lo mismo que el primero tarda en recuperarse, y también quema.
   - **El aviso:** ves una nube meterse en otra. Dentro suenan los dos golpes de pata y asoman los cuernos, 0,8 segundos, apuntando ya hacia donde va a salir.
