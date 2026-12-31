@@ -34,7 +34,7 @@ Gente de las diez ciudades, cada una con su manera de construir, en una ladera d
 
 ![El patio](capital/peoples-inn.jpg)
 
-Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio con galerías. Cada pueblo tiene allí un cuarto con su puerta. Media casa son alumnos que pagan por meses; la otra media, viajeros. La del mercado es otra cosa: de paso, para una noche.
+Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio con galerías. **Una puerta por raza, no por elemento** (dueño, 31 de diciembre): se hace a la medida de quien la cruza. Son goliat, enano, orco, gente del agua, elfo, vulpino, gnomo, mediano, gente serpiente y humano. Los dracónidos no tienen: son nobles, y no duermen en posadas. Las demás razas del Cartógrafo usan la de los humanos. Media casa son alumnos que pagan por meses; la otra media, viajeros. La del mercado es otra cosa: de paso, para una noche.
 
 **El gancho:** se llama de las Diez Puertas y hay once. La de los alados está en el tejado, donde nadie sube, y no la ha usado nadie. En los papeles de la casa pone que la pagó una elfa hace casi trescientos años. **Fue Solenne,** que se hace pasar por elfa (`torres.md`), al poco de llegar al Colegio, por si algún día bajaba uno de los suyos y no tenía dónde dormir. Es una pista más de quién es, y cuando ella vuelva a la isla, la puerta se abre: baja alguien.
 
