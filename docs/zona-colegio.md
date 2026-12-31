@@ -1,6 +1,6 @@
 # El Colegio del Cénit y su orilla
 
-30 de diciembre. **El sitio, el Aro, su entrada y el reparto general de la zona están aprobados por el dueño; lo de alrededor del Aro se ha vuelto a dibujar con lo que pidió y está por aprobar; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
+30 de diciembre. **El sitio, el Aro, su entrada y el reparto general de la zona están aprobados por el dueño; también lo de alrededor del Aro, menos la arena y el invernadero, que se están rehaciendo; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
 
 Planos: `zonas/colegio-plano.jpg`, `colegio-colina.jpg`, `colegio-cerca.jpg` y `colegio-posos.jpg` (`tools/planos/zonas/colegio.py`, `colina.py`, `colegio_cerca.py`; lo de alrededor del Aro, en `campus.py`; `tools/planos/colegio_posos.py`).
 
@@ -134,7 +134,7 @@ Los números, como en el dibujo:
 
 **Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
-## La zona (reparto general aprobado; lo de alrededor del Aro, rehecho el 31 de diciembre, por aprobar)
+## La zona (reparto general aprobado; lo de alrededor del Aro, rehecho el 31 de diciembre y aprobado en general; la arena y el invernadero, en marcha)
 
 **Lo que pidió el dueño, 31 de diciembre:**
 
@@ -165,7 +165,17 @@ Los números, como en el dibujo:
 19. **La fila de piedras** de `zona-alto.md`: pasa justo por debajo del Aro.
 20. **El campo de los viajeros.** 21. **Las huertas del río.**
 
-### La casa de los posos (propuesta de Claude)
+### La arena y el invernadero (propuesta, 31 de diciembre; sin aprobar)
+
+`zonas/colegio-arena.jpg` (`tools/planos/colegio_arena.py`). El dueño quiere que los patios de los elementos se puedan usar desde la arena, que la arena sea mayor, y que el invernadero no esté detrás de donde se lanzan hechizos. Su idea: una plaza en medio y los diez patios alrededor, como porciones.
+
+- **A, la rueda (recomendada).** Plaza de 22 casillas de ancho (la de antes, 18), diez patios en porciones y gradas encima del muro de fuera: 64 en total. Dos pasillos entran por debajo de las gradas, uno por lado. Cada patio tiene una puerta a la calle, para clase, y una compuerta a la plaza. Con todas bajadas, 52 casillas.
+- **B, la arena que cambia.** Los patios, fuera, y diez canales que sacan lo suyo al suelo de una arena de 28.
+- **En el torneo de entrada:** compuertas cerradas hasta la final, en la que bajan la de cada finalista. Lo que hay en un patio sirve a los dos.
+- **La barrera:** mientras se practica, el muro de fuera levanta un campo de maná como el de los duelos.
+- **El invernadero,** al pie de la colina por el sur, junto al paseo: sol todo el día, el Aro y la colina paran el viento del mar, y cerca del boticario y de la casa de los posos, que da la ceniza.
+
+### La casa de los posos (aprobada por el dueño, 31 de diciembre)
 
 Apartada, al borde del bosque, porque a veces algo revienta. Cada día llega un carro del Colegio con botellas, papeles y hechizos a medias. Se separan por elementos en diez pilas, y lo limpio se aprovecha: el agua va a las huertas y la ceniza, a los bancales. Por eso hay menos criaturas por aquí, no más.
 
