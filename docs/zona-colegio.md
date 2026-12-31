@@ -1,6 +1,6 @@
 # El Colegio del Cénit y su orilla
 
-30 de diciembre. **El sitio, el Aro, su entrada y el reparto general de la zona están aprobados por el dueño; también lo de alrededor del Aro, menos la arena y el invernadero, que se están rehaciendo; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
+30 de diciembre. **El sitio, el Aro, su entrada y el reparto general de la zona están aprobados por el dueño; también lo de alrededor del Aro, y la rueda de la arena; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
 
 Planos: `zonas/colegio-plano.jpg`, `colegio-colina.jpg`, `colegio-cerca.jpg` y `colegio-posos.jpg` (`tools/planos/zonas/colegio.py`, `colina.py`, `colegio_cerca.py`; lo de alrededor del Aro, en `campus.py`; `tools/planos/colegio_posos.py`).
 
@@ -134,7 +134,7 @@ Los números, como en el dibujo:
 
 **Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
-## La zona (reparto general aprobado; lo de alrededor del Aro, rehecho el 31 de diciembre y aprobado en general; la arena y el invernadero, en marcha)
+## La zona (reparto general aprobado; lo de alrededor del Aro, rehecho el 31 de diciembre y aprobado)
 
 **Lo que pidió el dueño, 31 de diciembre:**
 
@@ -152,9 +152,9 @@ Los números, como en el dibujo:
 5. **El paseo,** del pueblo a la escalinata, con árboles y faroles y nada construido.
 6. **El pueblo de los alumnos,** unas treinta casas. Medio pueblo cae en el plano de la capital, y `capital.py` lo dibuja del mismo sitio. Ahí viven casi todos.
 7. **Su plaza:** pozo, puestos, la posada, las túnicas de segunda mano, el papel y las velas, y el boticario.
-8. **Los patios de práctica:** un recinto con su muro y una galería cubierta para los días de lluvia. Diez patios, cada uno con lo suyo: braseros, estanque, rocas, banderas, dianas, setos, hielo, postes, respiraderos y dunas.
-9. **La arena,** en medio del recinto, con gradas alrededor: el torneo de entrada y los duelos.
-10. **El jardín de Alquimia:** el invernadero grande en cruz, los bancales y la casa de las calderas.
+8. **La rueda:** los diez patios de práctica, en porciones alrededor de una plaza, con gradas encima del muro de fuera.
+9. **La plaza de la rueda,** donde se hacen el torneo de entrada y los duelos. Abajo, cómo se transforma.
+10. **El jardín de Alquimia,** al pie de la colina por el sur: invernadero en cruz, bancales y calderas. Sol todo el día, la colina para el viento del mar, y nadie lanza hechizos cerca.
 11. **El manzanar.** Hierba y sombra.
 12. **El salto:** una tabla sobre el acantilado y una red debajo, donde practican los de viento. Buen sitio para Nerys (`companeros-colegio.md`).
 13. **El puerto:** una docena de casas, tres muelles, la lonja, quien hace barcas y un faro.
@@ -165,15 +165,40 @@ Los números, como en el dibujo:
 19. **La fila de piedras** de `zona-alto.md`: pasa justo por debajo del Aro.
 20. **El campo de los viajeros.** 21. **Las huertas del río.**
 
-### La arena y el invernadero (propuesta, 31 de diciembre; sin aprobar)
+### La rueda (la idea es del dueño, 31 de diciembre)
 
-`zonas/colegio-arena.jpg` (`tools/planos/colegio_arena.py`). El dueño quiere que los patios de los elementos se puedan usar desde la arena, que la arena sea mayor, y que el invernadero no esté detrás de donde se lanzan hechizos. Su idea: una plaza en medio y los diez patios alrededor, como porciones.
+`zonas/colegio-arena.jpg` y `colegio-arena-mitades.jpg` (`tools/planos/colegio_arena.py`). Plaza de 22 casillas de ancho, patios hasta 52 y gradas hasta 64. Dos pasillos entran por debajo de las gradas, uno por lado.
 
-- **A, la rueda (recomendada).** Plaza de 22 casillas de ancho (la de antes, 18), diez patios en porciones y gradas encima del muro de fuera: 64 en total. Dos pasillos entran por debajo de las gradas, uno por lado. Cada patio tiene una puerta a la calle, para clase, y una compuerta a la plaza. Con todas bajadas, 52 casillas.
-- **B, la arena que cambia.** Los patios, fuera, y diez canales que sacan lo suyo al suelo de una arena de 28.
-- **En el torneo de entrada:** compuertas cerradas hasta la final, en la que bajan la de cada finalista. Lo que hay en un patio sirve a los dos.
-- **La barrera:** mientras se practica, el muro de fuera levanta un campo de maná como el de los duelos.
-- **El invernadero,** al pie de la colina por el sur, junto al paseo: sol todo el día, el Aro y la colina paran el viento del mar, y cerca del boticario y de la casa de los posos, que da la ceniza.
+**Lo que pidió el dueño:** que los elementos se noten de verdad en el duelo.
+
+1. **Un día de clase,** diez patios sueltos.
+2. **Tiembla el suelo.** Cada patio va como en un ascensor de magia. Los que no se usan bajan unos pisos y una tapa de piedra los cierra.
+3. **Los elegidos crecen** hasta llenar media arena cada uno, y sacan más cosas suyas: de una fuente, tres y un riachuelo.
+4. **Al empezar el combate** se cierran los pasillos y queda una arena cerrada.
+
+En un dos contra dos son cuatro, un cuarto para cada uno.
+
+**Propuesto por Claude, sin aprobar:**
+
+- **La rueda gira** antes de que crezcan, para que los dos queden enfrente aunque sus patios estén juntos. Cada mago entra por su mitad. El mismo mecanismo que el Aro.
+- **Se transforma en los tres duelos del torneo,** no solo en la final: así cada rival es otra arena.
+- **Si los dos llevan el mismo elemento,** la arena entera es de ese.
+- **Lo que hay sirve a los dos,** y a los dos les molesta. Cambia la forma de pelear, casi nunca el daño (`entorno.md`):
+
+| Elemento | Su mitad |
+|---|---|
+| Fuego | Braseros que se vuelcan, grietas que queman |
+| Agua | Tres fuentes y un riachuelo: apaga y frena |
+| Tierra | Rocas para cubrirse, que se rompen |
+| Viento | Rachas marcadas que empujan |
+| Acero | Planchas hincadas que paran hechizos |
+| Planta | Setos y árboles que tapan, y arden |
+| Hielo | Placas donde se resbala, puntas que se rompen |
+| Rayo | Postes: un rayo que da en uno salta al siguiente |
+| Vapor | Chorros a su ritmo, que esconden y empujan |
+| Arena | Dunas que frenan, hoyos que tragan |
+
+- **La barrera** de las gradas es el campo de maná de los duelos.
 
 ### La casa de los posos (aprobada por el dueño, 31 de diciembre)
 

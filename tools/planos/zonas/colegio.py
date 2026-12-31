@@ -42,7 +42,7 @@ no=[(112,150,25),(166,217,13),(198,218,22),(132,48,36),(48,34,15),(319,18,8),(23
 def tree(x,y,r,c=None):
     if any(math.hypot(x-a,y-b)<z for a,b,z in no) or not mine(x,y) or ((x-HX)/70)**2+((y-HY)/52)**2<1: return
     if any(math.hypot(x-a,y-b)<r+2.4 for p in [main,street]+thin for a,b in p[::8]): return
-    if x>281 and 36<y<156 or any(math.hypot(x-h[0],y-h[1])<r+4.6 for h in campus.HOUSES+campus.PORT): return
+    if x>281 and 62<y<156 or abs(x-201.5)<17 and abs(y-148)<12 or any(math.hypot(x-h[0],y-h[1])<r+4.6 for h in campus.HOUSES+campus.PORT): return
     if y<27+(14 if 96<x<156 else 0)-(6 if x>200 else 0): return
     rnd(x,y,r,fill=c or random.choice([(74,104,58),(86,116,62),(66,96,56)]),outline=(42,62,38),width=4)
 for i in range(330): tree(random.gauss(52,15),random.gauss(118,20),R(1.6,2.5))
@@ -78,7 +78,7 @@ c=Image.open(t).convert('RGB'); k=c.width/288; c=c.crop((0,0,round(136*k),round(
 im=im.resize((ZW*8,ZH*8),Image.LANCZOS); q=8; W,H=im.size; d=ImageDraw.Draw(im); PLAN=(252,240,206); d.line([(220*q,H),(220*q,163*q),(W,163*q)],fill=PLAN,width=7)
 N=[('El Aro','de pie en su colina, mirando a la capital',181,86),('La gradería y el patio','por aquí se entra',238,110),('La loma y la puerta de atrás','aquí llega el camino del puerto',232,66),
  ('Las piedras de las horas','la luz del hueco del Aro dice qué hora es',188,51),('El paseo','árboles y faroles, y nada construido',241,146),('El pueblo de los alumnos','sale del puente y se reparte por los dos caminos',216,176),('La plaza del pueblo','la posada, las túnicas, el papel y el boticario',250,184),
- ('Los patios de práctica','diez, uno por elemento, dentro de su muro',343,106),('La arena','gradas alrededor: aquí es el torneo de entrada',323,97),('El jardín de Alquimia','el invernadero grande, los bancales y las calderas',329,41.6),('El manzanar','sombra y hierba para no estudiar',317,151),
+ ('La rueda','diez patios de práctica, y gradas en el muro',319,66.5),('La plaza de la rueda','aquí es el torneo: los patios crecen y la cierran',319,97),('El jardín de Alquimia','el invernadero, los bancales y las calderas, al sol',181,154),('El manzanar','sombra y hierba para no estudiar',317,151),
  ('El salto','los de viento se tiran con una red debajo',331,20),('El puerto','un pueblo de pescadores, con su faro',131,68.5),('La taberna del puerto','donde acaban los alumnos después de clase',146,57.4),('Las casas colgadas','bajan con cuerdas a por huevos; en una, el cartógrafo',63,30),
  ('La casa de los posos','donde se limpian los restos de magia, con lo suyo debajo',131,166),('El bosque del viento','torcido por el mar, con criaturas',52,122),('Los árboles partidos','la linde con el rayo: aquí ya cae alguno',23,104),
  ('La fila de piedras','la que viene de El Alto: pasa por debajo del Aro',150,170),('El campo de los viajeros','junto al camino que sube de El Alto',156,224),('Las huertas del río','de aquí comen el Colegio y el pueblo',184,227)]

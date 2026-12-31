@@ -1,5 +1,5 @@
 # What stands round the Aro, in the squares of the College's plan (colegio.py): the students' town, the fishing village, the grounds where they
-# practise, the greenhouses and the house of dregs. The town lies half in the capital's plan, so capital.py draws it from here too (off by 220, 163).
+# practise, the glass house and the house of dregs. The town lies half in the capital's plan, so capital.py draws it from here too (off by 220, 163).
 import math,random
 from PIL import ImageDraw
 RED,BLUE,OCHRE,PLUM,SLATE,WOOD=(150,84,58),(72,96,140),(170,120,70),(120,84,120),(108,116,126),(150,96,62)
@@ -77,7 +77,7 @@ def port(im,q):
     for x,y in((123,45.6),(126.4,46.6),(137,46.6),(140,45.6)):          # nets and fish drying on the sand
         d.rectangle([*p.P(x-1.2,y-.9),*p.P(x+1.2,y+.9)],outline=(120,90,60),width=max(1,p.L-1)); [d.line([p.P(x-1.2+j*.6,y-.9),p.P(x-1.2+j*.6,y+.9)],fill=(150,130,100),width=max(1,p.L-2)) for j in range(1,4)]
     p.disc(158,24,3,fill=(222,214,196),outline=INK,width=p.L); p.disc(158,24,1.5,fill=(250,204,110),outline=INK,width=p.L)          # the light at the mouth
-# --- the school's grounds in the east: a walk from the yard, a walled court with its ten yards and the arena, and the garden with the great glass house
+# --- the school's grounds in the east: the wheel, ten yards round a square that opens into them, with steps on its outer wall
 def fire(p,x,y): [(p.disc(x+u,y+v,.95,fill=(74,62,58),outline=INK,width=max(1,p.L-1)),p.disc(x+u,y+v,.55,fill=(250,170,60))) for u in(-3.4,3.4) for v in(-2.4,2.4)]
 def water(p,x,y): p.d.ellipse([*p.P(x-4,y-3),*p.P(x+4,y+3)],fill=(86,146,190),outline=(58,96,124),width=p.L); p.disc(x,y,1.2,fill=PAVE,outline=INK,width=max(1,p.L-1))
 def earth(p,x,y): [p.disc(x+u,y+v,r,fill=(128,112,92),outline=INK,width=max(1,p.L-1)) for u,v,r in((-3,-1.6,1.5),(0,2,1.9),(3.2,-.8,1.7),(.4,-2.6,1))]
@@ -91,35 +91,42 @@ def bolt(p,x,y): [(p.disc(x+u,y+v,.9,fill=(110,104,100),outline=INK,width=max(1,
 def steam(p,x,y): [(p.disc(x+u,y+v,1.3,fill=(240,240,240)),p.disc(x+u,y+v,.6,fill=(96,88,84),outline=INK)) for u,v in((-3,1.4),(0,-1.6),(3,1.6))]
 def sand(p,x,y): [p.d.arc([*p.P(x+u-2,y+v-1),*p.P(x+u+2,y+v+1.6)],190,350,fill=(166,134,80),width=p.L) for u,v in((-2.4,-1.6),(2.2,-.4),(-1.6,2))]
 YARDS=[(fire,(176,150,132)),(water,(196,190,172)),(earth,(172,150,116)),(wind,(168,182,116)),(steel,(182,180,174)),(plant,(146,164,96)),(frost,(196,204,206)),(bolt,(170,164,150)),(steam,(188,182,176)),(sand,(222,200,146))]
-ARENA=(323,97)
-def grounds(im,q):
-    p=Pen(im,q); d=p.d; x0,y0,x1,y1=287,60,353,134
-    for c,k in((PEDGE,.6),(PAVE,0)): p.way([(281,97),(291,97)],5+k,c)
-    d.rectangle([*p.P(x0,y0),*p.P(x1,y1)],fill=(176,186,122),outline=(92,82,72),width=p.L*3)
-    d.rectangle([*p.P(x0+.9,y0+.9),*p.P(x0+4.6,y1-.9)],fill=(150,84,58),outline=INK,width=p.L); [d.line([p.P(x0+.9,y),p.P(x0+4.6,y)],fill=(120,66,46),width=max(1,p.L-1)) for y in range(y0+4,y1-2,4)]          # the covered gallery
-    for c,k in((PEDGE,.5),(PAVE,0)):
-        p.way([(284,97),(310,97)],5+k,c); p.way([(297,97),(297,76.5),(349,76.5),(349,117.5),(297,117.5),(297,97)],2.6+k,c); p.way([(294,76.5),(294,57)],2.6+k,c); p.way([(297,76.5),(294,76.5)],2.6+k,c)
-    for i,(f,c) in enumerate(YARDS):
-        x,y=299.4+i%5*11.4,68 if i<5 else 126; x+=.6; d.rectangle([*p.P(x-5.1,y-6),*p.P(x+5.1,y+6)],fill=c,outline=(92,82,72),width=p.L*2); f(p,x,y); a=y+6 if i<5 else y-6; d.rectangle([*p.P(x-1.4,a-.5),*p.P(x+1.4,a+.5)],fill=EL[i],outline=INK,width=max(1,p.L-1))
-    X,Y=ARENA          # the arena, with its steps all round and two ways in
-    for r,c in((16.4,(150,138,118)),(15.4,(214,206,186)),(13.8,(196,186,164)),(12.2,(214,206,186)),(10.6,(196,186,164))): p.disc(X,Y,r,fill=c,outline=(110,98,82),width=max(1,p.L-1))
-    rnd=random.Random(9)
-    for i in range(34): a,r=rnd.uniform(0,6.283),rnd.choice((11.4,13,14.6)); p.disc(X+r*math.cos(a),Y+r*math.sin(a),.55,fill=rnd.choice([(70,90,160),(160,60,52),(200,160,60),(70,120,80),(120,80,150)]),outline=(48,36,34),width=1)
-    p.disc(X,Y,9.2,fill=(218,198,150),outline=(92,82,72),width=p.L)
-    for s in(-1,1): d.rectangle([*p.P(min(X+s*8.8,X+s*16.8),Y-1.7),*p.P(max(X+s*8.8,X+s*16.8),Y+1.7)],fill=(218,198,150),outline=(110,98,82),width=max(1,p.L-1))
-    p.disc(X,Y,3.6,outline=(150,128,90),width=p.L)
-    # the garden: the glass house, its beds, and the house where potions are boiled
-    d.rectangle([*p.P(286,38.6),*p.P(353,57)],fill=(158,176,98),outline=(92,112,62),width=p.L)
-    for c,k in((PEDGE,.5),(PAVE,0)): p.way([(294,60),(294,48),(303,48)],2.4+k,c)
-    G,Gl=(164,212,194),(92,138,122)
+SAND,WALL=(218,198,150),(92,82,72); R0,R1,R2=11,26,32; CW=[(200,60,52),(70,90,160),(200,160,60),(70,120,80),(120,80,150)]
+def pie(p,X,Y,r0,r1,a0,a1,c,o=WALL,w=2):
+    A=[math.radians(a0+(a1-a0)*i/40) for i in range(41)]; p.d.polygon([p.P(X+r1*math.cos(a),Y+r1*math.sin(a)) for a in A]+[p.P(X+r0*math.cos(a),Y+r0*math.sin(a)) for a in A[::-1]],fill=c,outline=o,width=p.L*w)
+def crowd(p,X,Y,r0,r1,n):
+    rnd=random.Random(5)
+    for i in range(n): a,r=rnd.uniform(0,6.283),rnd.uniform(r0,r1); abs(math.sin(a))>.2 and p.disc(X+r*math.cos(a),Y+r*math.sin(a),.6,fill=rnd.choice(CW),outline=(48,36,34),width=1)
+def mage(p,x,y,c): p.disc(x,y,1,fill=c,outline=(255,255,255),width=max(2,p.L))
+SECT=[(a,a+32) for a in [10+32*i for i in range(5)]+[190+32*i for i in range(5)]]          # ten sectors, and two ways in left between them
+def wheel(p,X,Y,openn=(),people=0):
+    p.disc(X,Y,R2,fill=(214,206,186),outline=WALL,width=p.L*2)
+    for r in(30.4,28.8,27.4): p.disc(X,Y,r,outline=(150,138,118),width=max(1,p.L-1))
+    p.disc(X,Y,R1,fill=PAVE,outline=WALL,width=p.L*2)
+    for s in(-1,1): pie(p,X,Y,0,R2+.6,(0 if s>0 else 180)-9,(0 if s>0 else 180)+9,SAND,PEDGE,1)
+    for i,(a0,a1) in enumerate(SECT):
+        pie(p,X,Y,R0,R1,a0,a1,YARDS[i][1]); m=math.radians((a0+a1)/2); YARDS[i][0](p,X+19.4*math.cos(m),Y+19.4*math.sin(m))
+        pie(p,X,Y,R1-.1,R1+1.1,(a0+a1)/2-3.4,(a0+a1)/2+3.4,EL[i],INK,1)
+    p.disc(X,Y,R0,fill=SAND,outline=PEDGE,width=p.L)
+    for i,(a0,a1) in enumerate(SECT):
+        if i in openn: pie(p,X,Y,R0-1.4,R0+1.6,a0+1.5,a1-1.5,tuple((u+v)//2 for u,v in zip(SAND,YARDS[i][1])),tuple((u+v)//2 for u,v in zip(SAND,YARDS[i][1])),1)
+        else: pie(p,X,Y,R0-.6,R0+.7,a0,a1,EL[i],INK,1)
+    p.disc(X,Y,3.6,outline=(150,128,90),width=p.L); crowd(p,X,Y,27.4,31,people)
+def garden(p,x,y):
+    d=p.d; d.rectangle([*p.P(x-14.5,y-9.6),*p.P(x+14.5,y+9.6)],fill=(158,176,98),outline=(92,112,62),width=p.L)
+    G,O=(164,212,194),(52,84,76)
     def glass(x,y,w,h):
-        d.rectangle([*p.P(x-w/2,y-h/2),*p.P(x+w/2,y+h/2)],fill=G,outline=(52,84,76),width=p.L*2); n=int(max(w,h)/2)
-        for j in range(1,n): (d.line([p.P(x-w/2+w*j/n,y-h/2),p.P(x-w/2+w*j/n,y+h/2)],fill=Gl,width=max(1,p.L-1)) if w>h else d.line([p.P(x-w/2,y-h/2+h*j/n),p.P(x+w/2,y-h/2+h*j/n)],fill=Gl,width=max(1,p.L-1)))
-    glass(316,48,27,6.4); glass(316,48,7,16.4); p.disc(316,48,5.2,fill=(184,226,208),outline=(52,84,76),width=p.L*2); [d.line([p.P(316,48),p.P(316+5*math.cos(a*.785),48+5*math.sin(a*.785))],fill=Gl,width=max(1,p.L-1)) for a in range(8)]; p.disc(316,48,1.3,fill=(86,132,70),outline=(42,62,38),width=p.L)
-    for i in range(8):
-        x,y=335.6+i%4*4.6,43.6+i//4*8.6; d.rectangle([*p.P(x-1.8,y-3.2),*p.P(x+1.8,y+3.2)],fill=(120,92,64),outline=INK,width=max(1,p.L-1)); c=((96,150,70),(190,90,120),(230,200,90),(120,100,170),(150,190,90),(220,130,70),(80,130,90),(206,206,214))[i]
-        for v in(-2.2,-.7,.8,2.2): [p.disc(x+u,y+v,.5,fill=c) for u in(-.8,.8)]
-    p.box(291,43.4,7,5.6,RED); p.box(293,42,1.4,1.4,(90,80,76),0,False)
+        d.rectangle([*p.P(x-w/2,y-h/2),*p.P(x+w/2,y+h/2)],fill=G,outline=O,width=p.L*2); n=int(max(w,h)/2)
+        for j in range(1,n): d.line([p.P(x-w/2+w*j/n,y-h/2),p.P(x-w/2+w*j/n,y+h/2)] if w>h else [p.P(x-w/2,y-h/2+h*j/n),p.P(x+w/2,y-h/2+h*j/n)],fill=(92,138,122),width=max(1,p.L-1))
+    glass(x-3,y-3.6,21,5.6); glass(x-3,y-3,6,12); p.disc(x-3,y-3.4,4.4,fill=(184,226,208),outline=O,width=p.L*2); p.disc(x-3,y-3.4,1.2,fill=(86,132,70),outline=(42,62,38),width=p.L); p.box(x+11.4,y-5.6,5,5.4,RED,1.57)
+    for i in range(5):
+        X=x-11.6+i*3.7+(4.6 if i>1 else 0); d.rectangle([*p.P(X-1.5,y+2.8),*p.P(X+1.5,y+8.4)],fill=(120,92,64),outline=INK,width=max(1,p.L-1)); [p.disc(X+u,y+3.9+k*1.15,.45,fill=((96,150,70),(190,90,120),(230,200,90),(120,100,170),(220,130,70))[i]) for u in(-.7,.7) for k in range(4)]
+ARENA=(319,97); GARDEN=(198.5,149)
+def grounds(im,q):
+    p=Pen(im,q)
+    for c,k in((PEDGE,.6),(PAVE,0)): p.way([(281,97),(292,97)],5+k,c)
+    for c,k in((EDGE,.7),(EARTH,0)): p.way([(212,152),(231,152)],1.8+k,c)
+    wheel(p,*ARENA); garden(p,*GARDEN)
     for i in range(16):          # the apple trees that were on the hill, and a lawn to lie on
         x,y=292+i%8*7.2,143+i//8*7.4; p.disc(x,y,2.1,fill=(100,140,66),outline=(46,70,38),width=p.L); [p.disc(x+u,y+v,.4,fill=(200,60,46)) for u,v in((.7,-.5),(-.8,.4),(.1,1))]
 # --- the house of dregs: ten basins round the sorting house, and what won't be parted goes down
