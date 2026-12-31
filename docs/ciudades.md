@@ -280,9 +280,10 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36). Sigue lo de aquí abajo; **lo nuevo, por aprobar:**
 
 - **La boca:** una cara, con ojos y boca, hecha en el monte con trozos de cerámica por los primeros alfareros, y por la boca sale la lava de la Forja. Con el canal frío tiene los ojos apagados.
-- **La mesa larga** (aprobada por el dueño, 31 de diciembre): una herradura de barro cocido alrededor del horno más viejo, en una plaza a un lado del canal y abierta hacia él. Come todo el mundo junto, y a ti te sientan nada más llegar. Crece un trozo cada año, cuando se cuece un barrio; el último llevará el color de tu fuego.
+- **La forma: un árbol de lava** (propuesta de Claude, el dueño dijo que se probara, 31 de diciembre; sustituye al semicírculo, que se parecía a las demás ciudades y no casaba con un monte irregular). El canal sale de la boca y se parte en ramas; para cocer hace falta lava, así que cada barrio es un racimo de casas junto a una rama, con su color. Lo más viejo se mete en los pliegues del monte, y cada rama acaba en una balsa.
+- **La mesa larga:** larga y estrecha, sigue la orilla de la lava desde el horno más viejo, en el hueco donde el tronco se parte por primera vez. Come todo el mundo junto, y a ti te sientan nada más llegar. Crece un trozo cada año, cuando se cuece un barrio; el último llevará el color de tu fuego.
 - **El canal frío:** si no desatascaste la Forja, lleva sesenta años vacío y han puesto el mercado dentro. Si la lava vuelve, lo han tenido que quitar.
-- **El mirador** (vista de frente): los barrios están puestos por colores a propósito, y desde arriba la ciudad es un plato pintado. Le falta un trozo: el barrio nuevo, que lleva el color de tu fuego.
+- **El mirador** (vista de frente): desde arriba la ciudad es un árbol de fuego con hojas de colores, y le falta una: el barrio nuevo, que lleva el color de tu fuego. Con la Forja atascada, el árbol está negro.
 - **Las barreras,** de donde sacan el barro, con el agua del fondo.
 - **La leñera,** llena de leña traída del bosque viejo. Con la lava de vuelta, sobra.
 - **El monte de los rotos:** los cacharros y casas que se han rajado en siglos. Esconde algo; qué, por pensar.
@@ -296,13 +297,13 @@ Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36)
 
 ### La ciudad del fuego, por dentro (boceto en `ciudad-fuego.png`)
 
-**Del dueño (26 de diciembre):** crece en anillos, pero **en semicírculo,** no como la capital. El centro, lo más viejo, está pegado a la ladera y a la lava, y se extiende hacia el llano. Es una ciudad de montaña distinta de la de Tierra: está en la falda, no dentro.
+**Del dueño (26 de diciembre):** lo más viejo está pegado a la ladera y a la lava, y se extiende hacia el llano. Es una ciudad de montaña distinta de la de Tierra: está en la falda, no dentro. (Iba a crecer en semicírculo; desde el 31 de diciembre, como un árbol: arriba, en el plano. El boceto es de antes.)
 
 Propuesta de Claude, por aprobar:
 
-- **Casas redondas** con cúpulas vidriadas. Cada año se cuece un barrio, un trozo de anillo, con su color.
-- **La pista que se ve andando:** los barrios viejos son grandes y de muchos colores; los de los últimos sesenta años, cocidos con leña, pequeños y pardos.
-- **El canal** sale de la montaña, cruza la ciudad y acaba en una balsa, de donde se coge la lava para cocer. Está negro y vacío hasta que se desatasca la Forja.
+- **Casas redondas** con cúpulas vidriadas. Cada año se cuece un barrio, con su color.
+- **La pista que se ve andando:** los barrios viejos son grandes y de muchos colores; los de los últimos sesenta años, cocidos con leña, pequeños, pardos y lejos de las ramas, porque sin lava daba igual dónde ponerlos.
+- **El canal** sale de la montaña, cruza la ciudad en ramas y cada una acaba en una balsa, de donde se coge la lava para cocer. Está negro y vacío hasta que se desatasca la Forja.
 - **La misión principal y final es cocer el barrio nuevo** (aprobado como objetivo; el cómo, sin definir). Idea suelta para entonces: justo antes de lanzar el fuego ves a un ladrón dentro, que solo has visto tú, y decides si lo paras todo, entras a sacarlo o te callas.
 - **Queda para siempre** un barrio con el color de tu fuego.
 
