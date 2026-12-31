@@ -1,6 +1,6 @@
 # El barrio de los pueblos
 
-31 de diciembre. **Aprobado por el dueño, con la posada y su undécima puerta. Nada está construido.** El dueño pidió su boceto antes que el castillo del Círculo: es el barrio al que llega el puente del Colegio, duermen en él algunos alumnos, y quería una posada grande cerca de la puerta para los magos, además de las cosas típicas. Lo decidido antes sobre su sitio, sus canales y su dársena está en `capital.md`.
+31 de diciembre. **Aprobado por el dueño, con la posada. Nada está construido.** El dueño pidió su boceto antes que el castillo del Círculo: es el barrio al que llega el puente del Colegio, duermen en él algunos alumnos, y quería una posada grande cerca de la puerta para los magos, además de las cosas típicas. Lo decidido antes sobre su sitio, sus canales y su dársena está en `capital.md`.
 
 ![El plano](capital/peoples.jpg)
 
@@ -34,9 +34,13 @@ Gente de las diez ciudades, cada una con su manera de construir, en una ladera d
 
 ![El patio](capital/peoples-inn.jpg)
 
-Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio con galerías. **Una puerta por raza, no por elemento** (dueño, 31 de diciembre): se hace a la medida de quien la cruza. Son goliat, enano, orco, gente del agua, elfo, vulpino, gnomo, mediano, gente serpiente y humano. Los dracónidos no tienen: son nobles, y no duermen en posadas. Las demás razas del Cartógrafo usan la de los humanos. Media casa son alumnos que pagan por meses; la otra media, viajeros. La del mercado es otra cosa: de paso, para una noche.
+Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio con galerías. **Es la posada de los extranjeros, y cada puerta es la de una ciudad** (dueño, 31 de diciembre; antes se probó por elementos y por razas).
 
-**El gancho:** se llama de las Diez Puertas y hay once. La de los alados está en el tejado, donde nadie sube, y no la ha usado nadie. En los papeles de la casa pone que la pagó una elfa hace casi trescientos años. **Fue Solenne,** que se hace pasar por elfa (`torres.md`), al poco de llegar al Colegio, por si algún día bajaba uno de los suyos y no tenía dónde dormir. Es una pista más de quién es, y cuando ella vuelva a la isla, la puerta se abre: baja alguien.
+- **Diez puertas, nueve ciudades:** la de acero y vapor son dos en una, y tiene dos, pegadas. Se hablan tan poco como sus dos sillas del cónclave (`torres.md`).
+- **La capital no tiene puerta:** su gente ya vive aquí. A la taberna entra cualquiera.
+- **Es de las caras.** Se queda quien viene de una ciudad con algo de dinero, y los alumnos de fuera cuya familia puede pagarlo por meses. La gente de los pueblos duerme en el pueblo de los alumnos, al otro lado del puente, o en la posada del mercado.
+
+**El gancho:** se llama de las Diez Puertas, y en el patio cuentas nueve. La décima, la del viento, está en el tejado, donde nadie sube, y no la ha usado nadie: los alados bajan a comerciar y se vuelven a dormir arriba. En los papeles de la casa pone que la pagó una elfa hace casi trescientos años. **Fue Solenne,** que se hace pasar por elfa (`torres.md`), al poco de llegar al Colegio, por si algún día bajaba uno de los suyos y no tenía dónde dormir. Es una pista más de quién es, y cuando ella vuelva a la isla, la puerta se abre: baja alguien.
 
 ![En la ciudad](zonas/capital-pueblos.jpg)
 

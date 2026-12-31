@@ -130,7 +130,7 @@ washing(at(107,243.8),at(107.4,249.4),8); washing(at(119,252.4),at(119.2,259),9)
 x,y=at(102.4,265.3); disc(x,y,1.1,(60,56,58),(170,164,150),3); [line([(x+u,y-.8),(x+u,y+.8)],(170,164,150),.14) for u in(-.4,0,.4)]          # the grating
 for a in(215,222,245,255.6,264.4): lamp(*at(114.8 if a<240 else 119,a)); lamp(*at(90,a))
 # --- the numbers and the list
-N=[('La puerta de los pueblos','el puente que viene del Colegio',131.6,232),('La plaza de la llegada','aquí se para todo el que viene de fuera',122,232),('La Posada de las Diez Puertas','la grande: media casa son alumnos',106.8,217),
+N=[('La puerta de los pueblos','el puente que viene del Colegio',131.6,232),('La plaza de la llegada','aquí se para todo el que viene de fuera',122,232),('La Posada de las Diez Puertas','la grande, para quien viene de otras ciudades',106.8,217),
  ('Los cuartos de alquiler','calle entera de alumnos, pegada a la muralla',122.7,247.6),('La dársena de los lavaderos','túnicas de todos los colores tendidas al sol',111.5,240),('El horno frío','la panadería de los padres de Ludo',93.6,236.6),
  ('La plaza de los fogones','diez puestos, la comida de cada tierra; de noche, abierta',78.8,225.4),('El barro cocido','fuego: casas redondas y vidriadas',94,214.8),('Las casas del muro','tierra: enanos y goliats, metidos en la ladera',95.4,246),
  ('Las casas del canal','agua: encima del canal, y las barcazas pasan por debajo',111.5,255.4),('La casa que crece','planta: lleva doce años y le falta una habitación',69.8,250),('Las dos puertas','arena: una en la calle y otra en el tejado',88.6,264.5),
