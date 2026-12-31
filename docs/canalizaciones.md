@@ -166,7 +166,7 @@ Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con s
 
 Los diez, aprobados, en `nombres-hechizos.md`.
 
-## Con Búsqueda, cada una a su manera (aprobado, dibujándose; no montado)
+## Con Búsqueda, cada una a su manera (dibujos aprobados y entregados; no montado)
 
 El dueño lo aprobó el 31 de diciembre con la sesión de los dibujos. Sustituirá a lo de la v0.191, que solo tuerce el chorro hacia quien esté a menos de 25° de la puntería. El chorro se engancha al más cercano a la puntería y lo sigue aunque te muevas, rodeando esquinas; mismo daño por segundo.
 
@@ -186,3 +186,5 @@ El dueño lo aprobó el 31 de diciembre con la sesión de los dibujos. Sustituir
 | Oscuridad | Arrancada una sombra, la mano pasa al siguiente | Sigue con él |
 
 **Cifras propuestas, sin confirmar por el dueño** (el chorro normal es 100 por segundo): engancha a 25° y 4,5 casillas de recorrido, suelta a 60°, 5,5 casillas o 0,4 s sin camino; dos esquinas; tres a la vez (rayo y planta, cuatro). Hielo: los tres de vuelta suman 50. Acero: 1,5 s entre perforaciones, y desde la segunda, la mitad. Luz devuelta: 40. Arco de vuelta del rayo: 40, una vez cada medio segundo.
+
+Los dibujos están en la carpeta del Cartógrafo, `encargos/arcanum-hechizos/entrega/canales-busqueda/` (empezar por `LEEME.md`). El taladro no mengua hasta 0,7 s sin tocar a nadie, porque pasar de uno a otro le lleva 0,62; al perforado lo aparta, menos a los maestros y a los muy grandes. El hielo contra uno solo va a ráfagas que giran y le dan por detrás.
