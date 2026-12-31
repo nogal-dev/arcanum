@@ -19,7 +19,7 @@ Y=[[('+1 en orbe, lanza, nova y canalización',0),('+1 en fuego, agua, tierra y 
    [('+1 en escudo y en sus cuatro derivadas',0),('Infundir hechizos con los básicos',0),('Echarle la culpa a otro',1),('Sus propios versos rúnicos, y la runa Géminis',1),('La sanguijuela: lo que derrotas rellena tus frascos',1),('Oír a los muertos: una pregunta a cada uno',1)],
    [('+1 en las otras seis derivadas',0),('+1 en los seis derivados',0),('El clon lanza un hechizo cuando lanzas tú',1),('Un hueco de runa más en un hechizo',0),('Piel de sapo: quien te pega se envenena. Y hacerse el muerto',1),('La otra media, en la ciudad de la arena',1)],
    [('Hechizo único: Titiritero',1),('Hechizo único de sangre, que pagas con vida',1),('La máscara: nadie te conoce, o le pones tu cara a otro',1),('La runa Herencia: el hechizo pasa del muerto al siguiente',1),('Tu veneno, y dos frascos que se rellenan solos',0),('El reloj de ceniza entero, y el verso del daño',1)]]
-E=[('Corvin va contigo','si no lo has traicionado'),('El almacén del puerto','a mitad de precio, y te compran lo robado sin preguntar'),('Tu hilo','un hechizo tuyo lo paga el enemigo que tengas atado'),('Tres iniciados','van a vivir a tu pueblo')]
+E=[('Corvin va contigo','si no lo has traicionado'),('El almacén del puerto','a mitad de precio, y te compran lo robado sin preguntar'),('El pacto de sangre','un elemento y una forma: cada poco, un hechizo gratis'),('Tres iniciados','van a vivir a tu pueblo')]
 x0,cw=196,206
 for i,(a,b) in enumerate(S): t(x0+i*cw+cw/2-3,140,a,24,an='mm'); t(x0+i*cw+cw/2-3,166,'allí, '+b,16,'',DIM,'mm')
 t(x0+6*cw+(W-34-x0-6*cw)/2,150,'Al cerrarlo',24,c=EMB,an='mm')

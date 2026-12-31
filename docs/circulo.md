@@ -82,7 +82,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 |---|---|---|---|---|---|---|---|
 | 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | El clon de ceniza | Leer, grabar y la runa Diezmo | Gotas de víbora | Media ampolla | Corvin va contigo |
 | 2 | +1 en escudo y sus derivadas | Infundir | Echarle la culpa a otro | Los versos y Géminis | La sanguijuela | Oír a los muertos | El almacén del puerto |
-| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | El clon lanza contigo | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | Tu hilo |
+| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | El clon lanza contigo | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | El pacto de sangre |
 | 4 | Titiritero, hechizo único (`hechizos-unicos.md`) | Deuda de sangre, que se paga con vida | La máscara | Herencia | Tu veneno y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
 
 - **Lo que es igual que en el Colegio:** niveles, infusiones, el hueco de runa y los frascos. Si no, un gremio saldría mejor que el otro.
@@ -111,7 +111,19 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
   Las gotas sustituyen a Olfato (ver a los heridos tras las paredes), que no servía de nada: los únicos heridos son los que ya has golpeado tú.
 - **Los brazaletes no son premio del Círculo** (dueño, 31 de diciembre): están en el mundo para quien sepa dónde mirar. Secretos tiene su propia historia, el reloj de ceniza (abajo).
-- **Tu hilo,** el reflejo de la tesis (el cómo, explicado al dueño el 31 de diciembre, por aprobar): eliges uno de tus hechizos en el libro, y se cambia cuando quieras. La primera vez que lo lanzas cuesta su maná, y a quien le da se le queda atado un hilo de ceniza. **Mientras ese enemigo siga vivo y a ocho casillas, ese hechizo no te gasta maná: lo paga él con un poco de su vida.** Uno atado a la vez; si muere o se aleja, el siguiente lanzamiento vuelve a costar y ata a otro. La tesis del Colegio son dos hechizos a mitad de maná siempre; esto es uno gratis, pero necesita a alguien vivo cerca. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
+- **El pacto de sangre (idea del dueño, 31 de diciembre),** el reflejo de la tesis. Sustituye a «Tu hilo», que obligaba a dejar vivo a un enemigo.
+  - **Un ritual te une a la magia de un elemento y de una forma,** para siempre, como en la tesis.
+  - **Con enemigos cerca, cada tantos segundos un hechizo de ese elemento o de esa forma te sale gratis del todo:** le absorbes el maná a un enemigo. La tesis es media rebaja siempre; esto se nota más, pero hay que esperar entre uso y uso.
+
+  ![El pacto](circulo-pacto.jpg)
+
+  Detalles de Claude, por aprobar (`tools/planos/circulo_pacto.py`):
+  - **Cada seis segundos, con alguien a ocho casillas.** Vale para cualquiera de ese elemento o de esa forma, sin marcar cuál, y sale con el primero que lances. En la barra, los que saldrían gratis lo ponen.
+  - **Lo paga el que esté más cerca.** Se queda pálido un momento y un hilo azul va de él a tu mano. No pierde vida ni deja de atacar.
+  - **En los que se mantienen,** gratis los tres primeros segundos.
+  - **El clon y la mano no lo gastan:** solo lo que lanzas tú.
+  - **El ritual,** en la sala de ritos y visto de frente: pintas con tu sangre el signo del elemento y el de la forma, y la magia contesta. Sale una figura hecha de ese elemento, te pide una cosa con una sola frase, distinta en cada uno, y te da la mano. Te queda la marca en la palma, de su color.
+  - **Es lo mismo que hace Noctis,** vivir de lo de otros, y nadie te lo dice.
 - **Corvin,** solo si no lo has traicionado; si no, viene otro iniciado, que cobra.
 - **El almacén:** las cosas del puerto a mitad de precio, y te compran lo robado.
 
