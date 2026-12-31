@@ -102,7 +102,7 @@ Los números, como en el dibujo:
 
 **Lo que ya se le había propuesto y no ha cambiado:** el tejado hundido en cuenco, porque el aro que gira barre una bola; el Aro, un poco más alto que en los dibujos de antes (el de dentro, a seis casillas del suelo); las runas en el techo de la sala; la escalera del centro al comedor; y las dos curvas, donde el suelo sube por la pared y cambia el peso.
 
-**Propuesta de Claude, por aprobar:**
+**Aprobado por el dueño (31 de diciembre),** la entrada por fuera y por dentro, Barnaby y la cara de Noctis:
 
 - **La puerta de atrás, en la loma,** da al almacén: por ahí entra lo que llega al muelle. Y por ahí metieron a la gente del sótano, sin pasar por la admisión.
 - **Quien da los encargos: Barnaby,** sesenta y tantos, con chaleco y un lápiz en la oreja. Se quedó en segundo curso, hace más de cuarenta años, y nunca se fue. Lo sabe todo de todos, y lo cuenta según el trato que tengáis:
@@ -161,5 +161,5 @@ El castillo del acantilado y el templo quedan en la mitad este.
 ## Por decidir
 
 - Las ideas del dueño sobre la torre, el gremio y ser mago.
-- Si Noctis estudió aquí y fue el mejor alumno de Solenne (`torres.md`), y si es la cara que falta en el cuadro.
+- Si Noctis fue el mejor alumno de Solenne (`torres.md`). Que estudió aquí ya está decidido: es la cara que falta en el cuadro.
 - Cómo queda la zona tras cada final, cuando se cierre El sótano.
