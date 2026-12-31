@@ -1,6 +1,6 @@
 # Qué hace cada runa en cada forma (propuesta de Claude, 31 de diciembre)
 
-**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193). Quedan los de ola, haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
+**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193), y la canalización con Búsqueda en `canalizaciones.md` (v0.194). Quedan los de ola, haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
 
 ![El escudo](runas-escudo.png)
 
@@ -34,7 +34,7 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 | | Canalización y haz | Salen de un círculo abierto donde apuntas y siguen hacia delante. El vapor así no te empuja |
 | **Búsqueda** | Nova | Le sale una lengua hacia cada enemigo de fuera, hasta vez y media de lejos. El remolino y el muro de arena crecen enteros |
 | | Ola | Se tuerce hacia el más cercano |
-| | Canalización | Se dobla hacia quien tengas cerca de la puntería. Con la arena, media vuelta basta para cerrar el dibujo |
+| | Canalización | Se engancha al más cercano a la puntería y lo sigue, cada elemento a su manera (`canalizaciones.md`) |
 | | Aura | Se va a por el más cercano, hasta a 5 casillas de ti, y lo sigue |
 | **Inversión** | Nova | Las que se abren de golpe tardan alrededor de un segundo; la de vapor, de 3,5 s a 1,4; luz y tierra, casi el doble de rápidas |
 | | Órbita y aura | La vuelta y lo que crece van al otro ritmo, con el mismo daño por segundo. La roca, de 1,5 s a 0,8 |

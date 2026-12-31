@@ -166,25 +166,27 @@ Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con s
 
 Los diez, aprobados, en `nombres-hechizos.md`.
 
-## Con Búsqueda, cada una a su manera (dibujos aprobados y entregados; no montado)
+## Con Búsqueda, cada una a su manera
 
-El dueño lo aprobó el 31 de diciembre con la sesión de los dibujos. Sustituirá a lo de la v0.191, que solo tuerce el chorro hacia quien esté a menos de 25° de la puntería. El chorro se engancha al más cercano a la puntería y lo sigue aunque te muevas, rodeando esquinas; mismo daño por segundo.
+**Aprobado por el dueño el 31 de diciembre y montado (v0.194)**, con dibujos en `encargos/arcanum-hechizos/entrega/canales-busqueda/`, en la carpeta del Cartógrafo. El chorro se engancha al más cercano a la puntería y lo sigue aunque te muevas, rodeando esquinas. El daño por segundo es el de siempre. Cifras en `ChannelData.SEEK`.
 
-| Elemento | Con varios | Con uno solo |
-|---|---|---|
-| Fuego | Abierto, una lengua a cada uno; al cerrarse se juntan en uno | La llama se le enrosca |
-| Agua | Al abrirse, un brazo empuja a cada uno | Le entra de lado y lo aparta de ti |
-| Tierra | El surco se divide hasta en tres | Lo persigue y le da la vuelta |
-| Viento | La punta va sola de uno a otro; se lanzan hacia donde apuntas | Lo engancha sola |
-| Rayo | Un circuito que pasa por todos y vuelve a ti; el arco de vuelta da a quien lo cruza | Va por un lado y vuelve por el otro |
-| Acero | Tras perforar a uno sigue al siguiente sin encoger | Sale por detrás, da la vuelta y repite |
-| Planta | Raíces a varios a la vez | Todas en él, y al recogerse lo acercan un paso |
-| Hielo | Cada chorro de detrás busca a uno | Dan la vuelta y le pegan a él |
-| Arena | Media vuelta basta | Igual |
-| Vapor | Va a por quien te persigue; tú sales en contra de tu puntería | Igual |
-| Luz | Tramos rectos que giran en puntos de luz | Un punto detrás de él se lo devuelve |
-| Oscuridad | Arrancada una sombra, la mano pasa al siguiente | Sigue con él |
+- **Engancha** a 25° de la puntería y 4,5 casillas de recorrido; los demás, a 45°. Entre dos casi igual de centrados, el de delante.
+- **Suelta** a más de 60°, a 5,5 casillas o tras 0,4 s sin camino. Apuntar justo a otro lo cambia.
+- **Dos esquinas** como mucho. Solo la tierra pasa bajo los muros.
 
-**Cifras propuestas, sin confirmar por el dueño** (el chorro normal es 100 por segundo): engancha a 25° y 4,5 casillas de recorrido, suelta a 60°, 5,5 casillas o 0,4 s sin camino; dos esquinas; tres a la vez (rayo y planta, cuatro). Hielo: los tres de vuelta suman 50. Acero: 1,5 s entre perforaciones, y desde la segunda, la mitad. Luz devuelta: 40. Arco de vuelta del rayo: 40, una vez cada medio segundo.
+| Elemento | Con varios | Con uno solo | Lo segundo (de 100 por segundo) |
+|---|---|---|---|
+| Fuego | Abierto, tres lenguas; al cerrarse se juntan en uno | La llama se le enrosca | nada |
+| Agua | Al abrirse, hasta tres brazos, cada uno empuja al suyo | Le entra de lado y lo aparta de ti | nada |
+| Tierra | El surco se divide hasta en tres | Le da la vuelta | nada |
+| Viento | La punta va sola de uno a otro; se lanzan hacia donde apuntas | Lo engancha sola | el lanzamiento |
+| Rayo | Un circuito por hasta cuatro que vuelve a ti | Va por un lado y vuelve por el otro | arco de vuelta: 40 a quien lo cruce, cada medio segundo |
+| Acero | Tras perforar a uno sigue al siguiente; no mengua hasta 0,7 s sin tocar | Sale por detrás, da la vuelta y repite | 1,5 s entre perforaciones; desde la segunda, la mitad |
+| Planta | Raíces a cuatro a la vez | Se trenzan, y al recogerse lo acercan media casilla | el estallido de siempre |
+| Hielo | Cada chorro de detrás busca a uno | Van a ráfagas, giran y le dan por detrás | a otros, 35 cada uno; al mismo, 50 entre los tres |
+| Arena | Media vuelta basta: los cabos corren solos 0,45 s hasta cerrarse | Igual | el aplastamiento de siempre |
+| Vapor | Va a por quien te persigue; tú sales en contra de tu puntería | Igual | el cañonazo de siempre |
+| Luz | Tramos rectos que giran en puntos de luz | Un punto detrás de él se lo devuelve | la luz devuelta: 40 |
+| Oscuridad | Arrancada una sombra, la mano pasa al siguiente | Sigue con él | las sombras de siempre |
 
-Los dibujos están en la carpeta del Cartógrafo, `encargos/arcanum-hechizos/entrega/canales-busqueda/` (empezar por `LEEME.md`). El taladro no mengua hasta 0,7 s sin tocar a nadie, porque pasar de uno a otro le lleva 0,62; al perforado lo aparta, menos a los maestros y a los muy grandes. El hielo contra uno solo va a ráfagas que giran y le dan por detrás.
+A los maestros y a los muy grandes no los lanza, ni los aparta, ni los acerca.

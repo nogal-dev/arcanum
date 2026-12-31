@@ -16,7 +16,7 @@ static func _ease(q: float) -> float:
 	return q * q * (3 - 2 * q)
 static func _here(e) -> bool: return is_instance_valid(e) and e.hp > 0 and e.yielded == "" and e.trouble == "" and not (e.sunk and not e.has_meta("entombed"))
 static func _reach(e: Enemy) -> bool: return Storeys.reaches(Storeys.yours_now(), e)
-static func tip(w: Dictionary) -> Vector2: return w.o + w.way * w.end
+static func tip(w: Dictionary) -> Vector2: return w.get("tip", w.o + w.way * w.end)
 
 
 ## (Spells.hold_slot) A frame of holding it. `per`: the mana it costs a second.
@@ -86,11 +86,11 @@ static func _go(w: Dictionary, dt: float) -> void:
 	var P := Run.P
 	var d: Dictionary = K(w.el)
 	w.t += dt
+	w.dt = dt
 	if HeldRunes.has(w, "distance"): HeldRunes.circle(w, dt)
 	else:
 		w.o = w.get("at", P.position)
 		if w.aim.distance_to(w.o) > 4: w.a = (w.aim - w.o).angle()
-	if HeldRunes.has(w, "seeking"): HeldRunes.bend(w, dt)
 	w.way = Vector2.from_angle(w.a)
 	w.full = d.reach * (1 + w.mods.range) * (1.2 if Rules.mile("channel", "Steady") else 1.0)
 	w.R = minf(w.full, w.R + MagicData.TRAVEL.channel * (1 + w.mods.speed) * dt)
@@ -107,7 +107,10 @@ static func _go(w: Dictionary, dt: float) -> void:
 		w.rows = [[w.stand, 1.0]]
 		w.glow = .7
 		if w.el == "steam": w.s.push = 0.0
+		ChannelSeeker.drop(w)
+	elif ChannelSeeker.on(w) and ChannelSeeker.go(w, d, dt): pass
 	else:
+		ChannelSeeker.drop(w)
 		match w.el:
 			"fire": _fire(w, d)
 			"water": _water(w, d, dt)
@@ -204,7 +207,7 @@ static func _strike(w: Dictionary) -> void:
 	var got: Array = w.rows.map(func(q): return q[0])
 	var c := OrbFX.inks(w.el)[1] as Color
 	for i in w.rows.size():
-		if w.rows[i][0].hp > 0: _hit(w, w.rows[i][0], w.rows[i][1] * k, {"way": w.way} if i == 0 else {})
+		if w.rows[i][0].hp > 0: _hit(w, w.rows[i][0], w.rows[i][1] * k, {"way": w.get("into", w.way)} if i == 0 else {})
 	# Gemini: another stream to the next enemy
 	if w.mods.get("runes", []).has("gemini"):
 		var o := Run.nearest_enemy(w.o.x, w.o.y, w.full, got)
@@ -214,7 +217,7 @@ static func _strike(w: Dictionary) -> void:
 			_hit(w, o, share * k)
 	if Rules.mile("channel", "Siphon"): P.mana = minf(P.max_mana, P.mana + P.max_mana * .02)
 	if Rules.mile("channel", "Penetrate"):
-		for q in _ray(w, 14, w.full):
+		for q in (_ray(w, 14, w.full) if not w.has("into") else _past(w, main)):
 			if q[0] in got or q[0].trouble != main.trouble and main.trouble == "": continue
 			got.append(q[0])
 			_hit(w, q[0], share * k * .7, {"no_proc": true})
@@ -228,6 +231,12 @@ static func _strike(w: Dictionary) -> void:
 		w.surge += 3.0
 		Run.ring(main.x, main.y, 40, c, .3)
 		_hit(w, main, 3.0)
+
+
+## (Seeking) Whoever is behind the one it has hooked.
+static func _past(w: Dictionary, main: Enemy) -> Array:
+	var to: Vector2 = main.position + w.into * 110
+	return Run.E.filter(func(e): return not is_same(e, main) and _here(e) and _reach(e) and Hits.along(e, main.x, main.y, to.x, to.y, 14) >= 0 and _seen(main.position, e, w.storey)).map(func(e): return [e, 0.0])
 
 
 # ---------- how it slows them
@@ -328,11 +337,17 @@ static func _earth(w: Dictionary, d: Dictionary, dt: float) -> void:
 		else: s.path[i] = s.path[i].lerp(q, minf(1, dt * (18 if i > 20 or i < 3 else 9)))
 	if best and s.there: w.rows = [[best, d.dmg[0]]]
 	w.glow = .5 + (.45 * pow(absf(sin(w.t * 6 * PI)), 6) if s.there else .1)
-	# whoever treads on it trips
+	_trips(w, d, [s.path], [best])
+
+
+## Whoever treads on a furrow trips.
+static func _trips(w: Dictionary, d: Dictionary, ways: Array, but: Array) -> void:
 	for e: Enemy in Run.E:
-		if is_same(e, best) or not _here(e) or Spire.flyer(e) or not _reach(e): continue
+		if e in but or not _here(e) or Spire.flyer(e) or not _reach(e): continue
 		var off := 1e9
-		for i in range(4, n): off = minf(off, e.position.distance_to(s.path[i]))
+		for k in ways.size():
+			var path: Array = ways[k]
+			for i in range(4 if k < but.size() else 0, path.size()): off = minf(off, e.position.distance_to(path[i]))
 		if off > 11 + e.r * .6: continue
 		if e.tier == "boss":
 			_slow(e, "furrow", d.boss)
@@ -360,6 +375,13 @@ static func _wind(w: Dictionary, d: Dictionary, dt: float) -> void:
 		var free := Lances._free(w.o, v.normalized(), v.length() + 14, w.storey) - 10
 		if free < v.length(): s.tip = w.o + v.normalized() * maxf(free, 14)
 	w.end = w.o.distance_to(s.tip)
+	_hooks(w, d)
+
+
+## Whoever its mouth touches is caught.
+static func _hooks(w: Dictionary, d: Dictionary) -> void:
+	var s: Dictionary = w.s
+	var n: int = s.on.size()
 	s.was.append([w.t, s.tip - w.o])
 	while s.was.size() > 2 and w.t - s.was[0][0] > d.trail: s.was.pop_front()
 	for e: Enemy in Run.E:
@@ -380,7 +402,7 @@ static func _wind(w: Dictionary, d: Dictionary, dt: float) -> void:
 			h.e.set_meta("slipped", Run.time + 3)
 			continue
 		w.rows.append([h.e, d.dmg[0]])
-	if n > 1: Run.P.mana = maxf(0, Run.P.mana - w.per * d.more * (n - 1) * dt)
+	if n > 1: Run.P.mana = maxf(0, Run.P.mana - w.per * d.more * (n - 1) * w.dt)
 	w.glow = .3 + .24 * mini(n, 4)
 
 
@@ -413,13 +435,17 @@ static func _throw(w: Dictionary) -> void:
 	if s.was.size() > 1: v = (s.was[-1][1] - s.was[0][1]) / maxf(w.t - s.was[0][0], .08)
 	var swung: bool = v.length() > d.swung
 	w.s.flown = []
+	# (Seeking: all together, where you aim)
+	var all := HeldRunes.has(w, "seeking")
+	var spot: Vector2 = s.tip + w.way * 190
 	for h in on:
 		var e: Enemy = h.e
 		e.remove_meta("hooked")
 		var u: Vector2 = v.normalized() * clampf(v.length() * 1.5, d.throw[0], d.throw[1]) if swung else w.o.direction_to(e.position) * d.shove
+		if all: u = e.position.direction_to(spot) * ChannelData.SEEK.throw
 		e.kx = u.x
 		e.ky = u.y
-		Crash.fling(e, Crash.HARD if swung else Crash.FAIR, w)
+		Crash.fling(e, Crash.HARD if swung or all else Crash.FAIR, w)
 		w.s.flown.append(e)
 	if not on.is_empty(): _clap(w)
 
@@ -577,7 +603,9 @@ static func _plant(w: Dictionary, d: Dictionary, dt: float) -> void:
 	s.a = lerp_angle(s.a, w.a, minf(1, dt * 7))
 	var near := []
 	if not full: near = Run.E.filter(func(e): return _here(e) and _reach(e) and not e in held and e.position.distance_to(w.o) < 900 and not Spire.flyer(e))
-	if not busy and not full:
+	var sought: bool = ChannelSeeker.on(w) and ChannelSeeker.roots(w, d, dt, held, tried)
+	if sought: s.L = move_toward(s.L, 0, d.runs * 3 * dt)
+	elif not busy and not full:
 		for leg in legs(w):
 			var u := Vector2.from_angle(s.a + leg[0])
 			var L := minf(leg_long(w, leg), Lances._free(w.o, u, leg_long(w, leg), w.storey))
@@ -636,6 +664,7 @@ static func _bramble(w: Dictionary) -> void:
 		h.free = most - d.gap * i / maxf(1, on.size()) if most > d.gap else most * (1 - .6 * i / on.size())
 		if h.e.tier != "boss": Combat.root_e(h.e, h.free)
 		_burst(w, h)
+	if on.size() == 1 and on[0].has("arm") and not ChannelSeeker.big(on[0].e): on[0].pull = true
 	for h in s.net: if h.free < 0: h.free = most
 	s.held = most
 	w.gone = most + d.back + .12
@@ -672,6 +701,12 @@ static func _frost(w: Dictionary, d: Dictionary, dt: float) -> void:
 			if got and not w.rows.any(func(r): return is_same(r[0], got)):
 				w.rows.append([got, d.dmg[1]])
 				chilled[got] = .5
+	_chill(w, d, dt, e, chilled)
+
+
+static func _chill(w: Dictionary, d: Dictionary, dt: float, e: Enemy, chilled: Dictionary) -> void:
+	var s: Dictionary = w.s
+	var block = _ice_of(w, e)
 	# the smoke at its end chills as well
 	for o in Run.enemies_near(tip(w).x, tip(w).y, d.smoke):
 		if _here(o) and o != e and not Combat.warm(o):
@@ -729,6 +764,10 @@ static func _sand(w: Dictionary, d: Dictionary, dt: float) -> void:
 		w.glow = .85 + .35 * clampf((Run.time - h.t) / d.holds, 0, 1)
 		if _grip(w, d): _crush(w)      # (it closes by itself, and you go on pouring)
 		return
+	if s.get("closing") != null:
+		w.glow = .7
+		if Run.time - s.closing.t >= ChannelData.SEEK.closes: _shut_in(w, d, s.closing.part + s.closing.arc)
+		return
 	var pad := Controls.device == Controls.Device.PAD
 	var free: float = w.free - 8 if w.free < w.full else w.full
 	var to: Vector2 = w.o + w.way * clampf(w.aim.distance_to(w.o), 30, maxf(30, free))
@@ -779,14 +818,14 @@ static func _closes(w: Dictionary, d: Dictionary, pad: bool) -> void:
 			from = i
 			break
 	if from < 0 and HeldRunes.has(w, "seeking"):
-		# (half a turn, wherever it began: the shortest that will do)
+		# (half a turn, wherever it began: the shortest that will do, and its ends run on by themselves)
 		for start in range(n - 12, -1, -3):
 			var part := pts.slice(start).map(func(q): return q.p)
 			var round_ := 0.0
 			for i in range(3, part.size() - 3, 3): round_ += angle_difference((part[i] - part[i - 3]).angle(), (part[i + 3] - part[i]).angle())
 			if absf(round_) > PI * .8 and _area(part) > d.area * 1.5:
-				from = start
-				break
+				ChannelSeeker.closing(w, part)
+				return
 	if from < 0 and pad:
 		# (with a stick, three quarters of the way round are enough: it goes the rest by itself)
 		for start in [0, n / 4, n / 2]:
@@ -800,7 +839,12 @@ static func _closes(w: Dictionary, d: Dictionary, pad: bool) -> void:
 				break
 	if from < 0: return
 	var ring: Array = pts.slice(from).map(func(q): return q.p)
-	if _area(ring) < d.area: return
+	if _area(ring) >= d.area: _shut_in(w, d, ring)
+
+
+## The figure is closed: whoever is inside goes under.
+static func _shut_in(w: Dictionary, d: Dictionary, ring: Array) -> void:
+	w.s.closing = null
 	var c: Vector2 = ring.reduce(func(m, q): return m + q, Vector2.ZERO) / ring.size()
 	# (its corners worn down: the sand slides)
 	var m := ring.size()
@@ -884,6 +928,7 @@ static func _steam(w: Dictionary, d: Dictionary, dt: float) -> void:
 		w.R = w.full      # (it is there at once)
 		var near: Array = _fan(w, d.wide + .22, 14).filter(func(q): return q[0].position.distance_to(w.o) - q[0].r - P.r < d.near)
 		w.R = R
+		if not w.get("arms", []).is_empty() and w.arms[0].e.position.distance_to(w.o) - w.arms[0].e.r - P.r < d.near: near = [[w.arms[0].e, 0.0]]
 		if not near.is_empty():
 			var far: float = clampf((near[0][0].position.distance_to(w.o) - near[0][0].r - P.r) / d.near, 0, 1)
 			_cannon(w, near[0][0], d.blow * (1 - .5 * far), d.throw * (1 - .5 * far))
@@ -982,6 +1027,13 @@ static func _light(w: Dictionary, d: Dictionary) -> void:
 	if e: w.end = on[0][1] + 6
 	else: w.end = minf(w.end, maxf(40, w.aim.distance_to(w.o)))
 	w.s.at = e.position if e else tip(w)
+	_lit(w, d)
+	if e: w.rows = [[e, d.dmg[0] + d.flame * w.s.from.size()]]
+	w.glow = .5 + .08 * w.s.from.size()
+
+
+## The flames on the ground that join in.
+static func _lit(w: Dictionary, d: Dictionary) -> void:
 	w.s.from = []
 	for f in Run.FLAMES:
 		if f.t >= f.life or f.storey != w.storey: continue
@@ -990,8 +1042,6 @@ static func _light(w: Dictionary, d: Dictionary) -> void:
 		if far > d.from or far > 24 and Novas.lit(h, h.direction_to(w.s.at), far - 20, f.storey) < far - 20: continue
 		w.s.from.append(h)
 		if flip(w) < 1 and w.s.from.size() > w.t * flip(w) / .15: break
-	if e: w.rows = [[e, d.dmg[0] + d.flame * w.s.from.size()]]
-	w.glow = .5 + .08 * w.s.from.size()
 
 
 # ---------- darkness
@@ -1013,14 +1063,21 @@ static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
 	if e == null: return
 	w.end = on[0][1] + 6
 	w.rows = [[e, d.dmg[0]]]
+	_tear(w, d, dt, e)
+
+
+## True when it comes off.
+static func _tear(w: Dictionary, d: Dictionary, dt: float, e: Enemy) -> bool:
+	var s: Dictionary = w.s
 	s.tear += dt * flip(w)
 	w.glow = .4 + .6 * s.tear / d.tears
 	s.pic = Umbra.shape(e)
-	if s.tear < d.tears: return
+	if s.tear < d.tears: return false
 	s.tear = 0.0
 	Umbra._raise(e, w.base * ChannelData.BLOW * _strong(w), w.mods)
 	Run.SHADES[-1].thief = w
-	Run.SHADES[-1].p = e.position.lerp(w.o, .4)
+	Run.SHADES[-1].p = e.position.lerp(w.get("tip", w.o), .4) if w.has("tip") else e.position.lerp(w.o, .4)
+	return true
 
 
 # ---------- letting go
@@ -1037,6 +1094,7 @@ static func _let_go(w: Dictionary) -> void:
 			for b in w.s.ice.duplicate(): _thaw(w, b)
 			w.s.jets = []
 		"sand":
+			if w.s.get("closing") != null: _shut_in(w, K("sand"), w.s.closing.part + w.s.closing.arc)
 			if w.s.shut != null: _crush(w)
 			w.gone = K("sand").lasts + .5
 		"steam":
@@ -1052,7 +1110,15 @@ static func _let_go(w: Dictionary) -> void:
 static func _after(w: Dictionary) -> void:
 	match w.el:
 		"sand": _strip(w, K("sand"), 0.0)
-		"plant": for h in w.s.net: if is_instance_valid(h.e) and h.free >= 0 and w.t - w.ended < h.free and h.e.hp > 0: h.p = h.e.position
+		"plant":
+			for h in w.s.net:
+				# (all four roots draw back, and he comes a step with them)
+				if h.has("pull") and w.t - w.ended >= h.free:
+					h.erase("pull")
+					if _here(h.e):
+						var u: Vector2 = h.e.position.direction_to(w.s.feet) * minf(ChannelData.SEEK.pull, maxf(0, h.e.position.distance_to(w.s.feet) - 60) * 6)
+						Combat.shove(h.e, u.x, u.y)
+			for h in w.s.net: if is_instance_valid(h.e) and h.free >= 0 and w.t - w.ended < h.free and h.e.hp > 0: h.p = h.e.position
 
 
 ## Your book claps shut, and that is what sets it off: a dull thump, a puff of dust and a touch on the controller.

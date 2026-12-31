@@ -1,6 +1,6 @@
 class_name HeldRunes
 ## What the runes do on what you hold, a channel or an orbit (v0.191, docs/runas-formas.md, numbers in RuneData).
-## Distance moves a channel's circle; Seeking bends it; Resonance plays it again by itself; Trail leaves patches; Step takes you.
+## Distance moves a channel's circle (Seeking is ChannelSeeker's); Resonance plays it again by itself; Trail leaves patches; Step takes you.
 
 static var echoes := []      # (still to sound, or sounding: {form, el, base, mods, tier, track ([[when, how far from its middle you aimed], ...]), o, storey, wait, t, long, per, w})
 static var left := {}        # (Trail's patches of each spell, the oldest first)
@@ -92,31 +92,6 @@ static func circle(w: Dictionary, dt: float) -> void:
 	w.o = w.at
 	if w.aim.distance_to(P.position) > 20: w.a = (w.aim - P.position).angle()
 	w.aim = w.o + Vector2.from_angle(w.a) * RuneData.AHEAD.get(w.el, 400.0)
-
-
-## Seeking: whom it bends to, the nearest to your aim (the one it had, while he stays near it); and it takes a moment to get there.
-static func bend(w: Dictionary, dt: float) -> void:
-	if w.el == "sand": return
-	var full: float = ChannelData.KINDS[w.el].reach * (1 + w.mods.range)
-	var on = null
-	var best: float = RuneData.SEEK_CONE
-	for e: Enemy in Run.E:
-		if not Channels._here(e) or not Channels._reach(e) or e.position.distance_to(w.o) > full + e.r: continue
-		var off := absf(angle_difference(w.a, (e.position - w.o).angle())) - (.12 if is_same(e, w.get("bent")) else 0.0)
-		if off < best and Channels._seen(w.o, e, w.storey):
-			best = off
-			on = e
-	w.bent = on
-	w.lean = lerpf(w.get("lean", 0.0), angle_difference(w.a, (on.position - w.o).angle()) if on != null else 0.0, minf(1, dt * 11))
-	w.long = lerpf(w.get("long", full), on.position.distance_to(w.o) if on != null else full, minf(1, dt * 11))
-	w.a += w.lean
-	if on != null and w.el in ["wind", "earth"]: w.aim = on.position
-
-
-## How it is seen: it leaves your hand toward where you aim, and curls. [middle, way, how far aside it goes, how long]; empty if it goes straight.
-static func curl(w: Dictionary) -> Array:
-	var lean: float = w.get("lean", 0.0)
-	return [w.o, w.way, sin(lean) * w.long * .5, w.long] if absf(lean) > .01 and w.el in RuneData.CURLS else []
 
 
 ## The circle a spell comes out of when it isn't your hand.

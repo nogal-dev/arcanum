@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.194: las canalizaciones con Búsqueda
+
+**Qué trae:** se enganchan al más cercano a la puntería, lo siguen y rodean esquinas. Cifras en `canalizaciones.md`, las aprobadas.
+
+**Lo que decidí yo:** el segundo y el tercero se enganchan hasta a 45° de la puntería. Si dos están casi igual de centrados, va al de delante. Apuntar justo a otro lo cambia de enemigo. Acero y vapor también llegan a 4,5 casillas. El vapor no suelta por el ángulo, porque apuntando eliges hacia dónde sales, y cambia a quien esté una casilla más cerca. Lo que pillen por el camino las lenguas, los brazos y el vapor también recibe. A los maestros y a los muy grandes no los lanza, ni los aparta, ni los acerca. Solo la tierra pasa bajo los muros; las raíces los rodean. La arena tarda 0,45 s en cerrarse.
+
+**Para mirar jugando:** si cuesta cambiar de enemigo cuando están juntos, y si volar con el vapor mientras él apunta solo se lleva bien.
+
 ## v0.193: las cadenas con Búsqueda
 
 **Qué trae:** doblan esquinas y, cuando no queda nadie nuevo, vuelven a los que ya han tocado, o al único que haya. Cifras en `cadenas.md`, las aprobadas.

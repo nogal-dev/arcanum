@@ -32,7 +32,7 @@ const ON := {
 		"seeking": "It goes half as far again to find the next one, and round corners. First those it hasn't touched; then it comes back to them, or to the only one there is, until its jumps run out. Each further touch does less."},
 	"trap": {"distance": "You can set it twice as far away."},
 	"channel": {
-		"seeking": "It bends to whoever is near where you aim. With sand, half a turn is enough to close what you draw.",
+		"seeking": "It hooks onto whoever is nearest your aim, follows them and goes round corners, each element in its own way. Some take on three or four at once. With sand, half a turn is enough: the two ends run on and close by themselves.",
 		"distance": "It comes out of a circle that goes where you aim, up to 8 squares away, and goes on from there. Steam doesn't push you.",
 		"resonance": "A second after you let go it repeats by itself, from the same place: the last 2 seconds of what you did, at half strength. It costs half the mana.",
 		"trail": "Every second it leaves its element on the ground where it touches. Three patches at most.",
@@ -138,14 +138,13 @@ const TWIN_NOVA := 3 * 48.0
 const TONGUES := 1.5
 const TONGUE_T := .15
 ## On what you hold (HeldRunes): how much of it Resonance repeats; how many patches Trail leaves; Step on an orbit: how far, and how near your aim they must be;
-## Distance on a channel: how fast its circle follows your aim, and how far ahead of it goes what you draw or carry; which ones Seeking curls (the rest turn whole).
+## Distance on a channel: how fast its circle follows your aim, and how far ahead of it goes what you draw or carry.
 const ECHO_LONG := 2.0
 const PATCHES := 3
 const STEP_ORBIT := 6 * 48.0
 const STEP_AIM := 90.0
 const CIRCLE := 420.0
 const AHEAD := {"sand": 70.0, "wind": 110.0, "earth": 150.0}
-const CURLS := ["fire", "water", "lightning", "frost", "steam", "light", "dark"]
 
 ## The provisional chests (until the dungeons get their secrets): one rune each.
 const CHESTS := [

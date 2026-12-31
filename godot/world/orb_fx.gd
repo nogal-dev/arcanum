@@ -114,15 +114,26 @@ func _flush() -> void:
 	_i.clear()
 
 
-## How much has been laid so far; and what has been laid since, curled: along `c` [middle, way, how far aside, how long].
+## How much has been laid so far; and what has been laid since, straight out from `o` along `way`, bent to a line: its points and how far along each is.
 func laid() -> int: return _p.size()
-func curl(from: int, c: Array) -> void:
-	var o: Vector2 = c[0]
-	var way: Vector2 = c[1]
-	var side := way.orthogonal() * float(c[2])
+func warp(from: int, o: Vector2, way: Vector2, pts: PackedVector2Array, L: PackedFloat32Array) -> void:
+	var side := way.orthogonal()
+	var n := pts.size()
+	# (evenly spaced, so the place is a sum; each point's own way, so that it turns smoothly)
+	var step: float = maxf(L[-1] / (n - 1), .01)
+	var out := PackedVector2Array()
+	for i in n: out.append(pts[maxi(0, i - 1)].direction_to(pts[mini(n - 1, i + 1)]))
 	for i in range(from, _p.size()):
-		var u: float = (_p[i] - o).dot(way) / c[3]
-		if u > 0 and u < 1: _p[i] += side * 2 * u * (1 - u)
+		var v := _p[i] - o
+		var x := v.dot(way) / step
+		var y := v.dot(side)
+		var k := clampi(int(x), 0, n - 2)
+		var f := x - k
+		var u := out[k].lerp(out[k + 1], clampf(f, 0, 1))
+		var at := pts[k].lerp(pts[k + 1], clampf(f, 0, 1))
+		if f < 0: at += out[0] * f * step
+		elif f > 1: at += out[n - 1] * (f - 1) * step
+		_p[i] = at + u.orthogonal() * y
 
 
 ## Something that keeps still is worked out once and kept: `f` draws it round the middle (0, 0), and `key` says everything it depends on.

@@ -13,7 +13,6 @@ const ROOT := ["#c79a5e", "#9a6a38", "#6e4623", "#3f2712"]
 const BARK := Color("#24140a")
 const DUNE := ["#fbe9bd", "#e6ca8f", "#cfa968", "#a57f45"]
 const HAND := 17.0
-static var CURLED := {"fire": _flame, "water": _river, "lightning": _current, "frost": _breath, "steam": _jet, "light": _choir, "dark": _thief}
 
 static var _c := {}
 static func _ink(name: String, from: Array) -> Array:
@@ -28,6 +27,7 @@ static func _dot(fx: OrbFX, p: Vector2, r: float, c: Color) -> void: if r > .3: 
 
 
 static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if ChannelSeekFX.has(w) and ChannelSeekFX.ground(fx, w, t): return
 	match w.el:
 		"earth": fx.lines(_furrow.bind(fx, w, t))
 		"wind": if w.ended < 0 or _off(w) < .3: fx.lines(_whirl.bind(fx, w, t, false))
@@ -40,13 +40,7 @@ static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
 	if w.has("at"): fx.lines(HeldRunes.mouth.bind(fx, w))
-	var curl := HeldRunes.curl(w)
-	if not curl.is_empty():
-		fx.lines(func():
-			var n := fx.laid()
-			(CURLED[w.el] as Callable).call(fx, w, t)
-			fx.curl(n, curl))
-		return
+	if ChannelSeekFX.has(w) and ChannelSeekFX.top(fx, w, t): return
 	match w.el:
 		"fire": fx.lines(_flame.bind(fx, w, t))
 		"water": fx.lines(_river.bind(fx, w, t))
@@ -116,20 +110,20 @@ static func _flame(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var off = maxf(_off(w), 0) / d.after
 	if off >= 1: return
 	var p := Channels.shut(w)
-	var h := lerpf(d.wide[0], d.wide[1], p)
+	var h: float = lerpf(d.wide[0], d.wide[1], p) * w.get("narrow", 1.0)
 	var w0 := lerpf(4.5, 6.5, p)
 	var L: float = maxf(w.end - HAND, 8)
 	var a: Array = _ink("open", OPEN)
 	var b: Array = _ink("shut", SHUT)
 	var tone := func(i: int) -> Color: return a[i].lerp(b[i], smoothstep(.35, 1.0, p))
-	var n := roundi(lerpf(11, 5, p))
+	var n := maxi(4, roundi(lerpf(11, 5, p) * sqrt(w.get("narrow", 1.0))))
 	var from := 1 - pow(1 - off, 2.0)
 	_strands(fx, w, t, n, h, w0, L * 1.03, _edge(w, CHAR), 1.8, {"from": from})
 	for q in [[3, 1.0, 1.0, .20], [2, .9, .84, .34], [1, .74, .62, .42], [0, .5, .36, .5]]:
 		var shrink: float = lerpf(q[2], q[2] * 1.12 if q[0] else .66, p)
 		_strands(fx, w, t + q[0] * .13, n, h * lerpf(q[1], 1, p * .3), w0 * q[1], L * minf(shrink, 1.0), tone.call(q[0]), 0, {"from": from, "wild": q[3], "sway": .07})
 	# loose flames that run on ahead, and sparks
-	var many := roundi(lerpf(12, 5, p))
+	var many := roundi(lerpf(12, 5, p) * sqrt(w.get("narrow", 1.0)))
 	for i in many:
 		var q := fposmod(t * (1.6 + .5 * _rnd(i)) + _rnd(i + 20), 1.0)
 		var v := _rnd(i * 7 + int(t * 1.6 + _rnd(i + 20)) * 13) * 2 - 1
@@ -159,11 +153,12 @@ static func _river(fx: OrbFX, w: Dictionary, t: float) -> void:
 	if off >= 1: return
 	var ink := LanceFX.inks("water")
 	var p := Channels.open(w)
-	var h := lerpf(d.wide[0], d.wide[1], p)
+	var slim: float = w.get("narrow", 1.0)
+	var h: float = lerpf(d.wide[0], d.wide[1], p) * slim
 	var w0: float = lerpf(d.thick[0], d.thick[1], p) + 2
 	var L: float = maxf(w.end - HAND, 8)
 	var from = off * off * (3 - 2 * off)
-	var n := roundi(lerpf(3, 12, p))
+	var n := maxi(3, roundi(lerpf(3, 12, p) * sqrt(slim)))
 	_strands(fx, w, t, n, h, w0, L * .95, _edge(w, DEEP), 1.9, {"from": from, "blunt": .22, "wild": .02, "sway": .02})
 	_strands(fx, w, t, n, h, w0, L * .95, ink[3], 0, {"from": from, "blunt": .22, "wild": .02, "sway": .02})
 	_strands(fx, w, t, n, h * .96, w0 * .8, L * .93, ink[2], 0, {"from": from, "blunt": .25, "wild": .08, "sway": .02})
@@ -172,7 +167,7 @@ static func _river(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var cuts: Array = w.get("cuts", [])
 	var far := func(v: float) -> float: return L if cuts.is_empty() else minf(L, cuts[clampi(int((v + 1) / 2 * cuts.size()), 0, cuts.size() - 1)] - HAND)
 	# streams within it, each at its own speed
-	for i in roundi(lerpf(12, 34, p)):
+	for i in roundi(lerpf(12, 34, p) * sqrt(slim)):
 		var v := _rnd(i * 5 + 1) * 2 - 1
 		var q := fposmod(t * (1.5 + .8 * _rnd(i + 7)) + _rnd(i * 3), 1.0)
 		var long := .10 + .13 * _rnd(i + 2)
@@ -190,7 +185,7 @@ static func _river(fx: OrbFX, w: Dictionary, t: float) -> void:
 		if q < from: continue
 		_dot(fx, hand + w.way.rotated(s * h * 1.04) * far.call(s) * q + side * s * w0 * .9, 1.2 + 3.2 * q * _rnd(i * 3) * (.5 + p), ink[1] if i % 3 == 0 else ink[0])
 	if off > .75: return
-	var m := roundi(lerpf(9, 26, p))
+	var m := roundi(lerpf(9, 26, p) * sqrt(slim))
 	for pass_ in 2:
 		for i in m:
 			var v := (i + .5) / m * 2 - 1
@@ -275,7 +270,7 @@ static func _furrow(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var q := fposmod(t * 1.5 + _rnd(i), 1.0)
 		_stone(fx, path[j] + Vector2(_rnd(i + 5) - .5, _rnd(i + 9) - .5) * 12, 5.6, sin(q * PI) * lv, i + 2, ink)
 	# the ground that boils under whoever it has
-	if not s.there and off <= 0: return
+	if s.has("ring") or not s.there and off <= 0: return
 	var c: Vector2 = path[-1]
 	var r := 0.0
 	if s.on != null and is_instance_valid(s.on): r = s.on.r
@@ -337,6 +332,7 @@ static func _stones(fx: OrbFX, w: Dictionary, t: float) -> void:
 # ---- wind
 
 static func _axis(w: Dictionary) -> Array:
+	if ChannelSeekFX.has(w): return range(33).map(func(i): return ChannelSeeker.at(w.arms[0], HAND + (w.arms[0].len - HAND) * i / 32.0))
 	var a: Vector2 = w.o + w.way * HAND
 	var b: Vector2 = w.s.tip
 	var c: Vector2 = w.o + w.way * w.o.distance_to(b) * .55
@@ -454,17 +450,21 @@ static func _current(fx: OrbFX, w: Dictionary, t: float) -> void:
 		for j in (3 if i == 0 else 1):
 			var m := a.lerp(b, .2 + .25 * j + .15 * _rnd(st + j))
 			fx.zap(m, m + a.direction_to(b).rotated((.8 if _rnd(st + j + i) > .5 else -.8) + .3 * _rnd(st * 5 + j)) * minf(12 + 14 * _rnd(st + j * 3), L * .4), wide * .4, st * 5 + j, ink, edge)
-		# sparks that crawl over it; round the one that is nailed, a cage
-		var m := 5 if i == 0 else 2
-		for j in m:
-			var from := j * TAU / m + st * (.6 if i == 0 else 1.7) + i
-			var pts := range(6).map(func(q): return e.position + _dir(from + q * (.2 if i == 0 else .3)) * (e.r + (7.0 if q % 2 else 1.5) + 2.5 * _rnd(st + j + q)))
-			var ws := [.2, 1.0, 1.0, 1.0, 1.0, .2].map(func(x): return x * (1.7 * k + .5))
-			fx.ribbon(pts, ws.map(func(x): return x + 1.0), edge)
-			fx.ribbon(pts, ws, ink[1])
-			fx.ribbon(pts, ws.map(func(x): return x * .45), ink[0])
+		_cage(fx, e, i, k, st, ink, edge)
 	_dot(fx, hand, 4.6 + _rnd(st), edge)
 	_dot(fx, hand, 3.6 + _rnd(st), ink[0])
+
+
+## Sparks that crawl over the i-th; round the one that is nailed, a cage.
+static func _cage(fx: OrbFX, e: Enemy, i: int, k: float, st: int, ink: Array, edge: Color) -> void:
+	var m := 5 if i == 0 else 2
+	for j in m:
+		var from := j * TAU / m + st * (.6 if i == 0 else 1.7) + i
+		var pts := range(6).map(func(q): return e.position + _dir(from + q * (.2 if i == 0 else .3)) * (e.r + (7.0 if q % 2 else 1.5) + 2.5 * _rnd(st + j + q)))
+		var ws := [.2, 1.0, 1.0, 1.0, 1.0, .2].map(func(x): return x * (1.7 * k + .5))
+		fx.ribbon(pts, ws.map(func(x): return x + 1.0), edge)
+		fx.ribbon(pts, ws, ink[1])
+		fx.ribbon(pts, ws.map(func(x): return x * .45), ink[0])
 
 
 # ---- steel
@@ -498,7 +498,7 @@ static func _drill(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var grow := minf(1, w.t * 6)
 	L *= grow
 	var fast := lerpf(1.6, 4.4, g)
-	var turns := lerpf(6, 4.5, g)
+	var turns: float = lerpf(6, 4.5, g) * maxf(1, L / 135)
 	var spin: float = w.s.g * fast + t * 1.2
 	# half its width there, stepped where each thread ends
 	var half := func(u: float) -> float:
@@ -545,10 +545,19 @@ static func _drill(fx: OrbFX, w: Dictionary, t: float) -> void:
 			var far := (8 + lerpf(22, 40, g) * _rnd(i * 5 + floori(x))) * (1 - pow(1 - q, 2.0))
 			_flake(fx, c + _dir(a) * far, _dir(a), 5.5 * (1 - q) + .8, 1.5 * (1 - q) + .7, LanceFX.OUT)
 			_flake(fx, c + _dir(a) * far, _dir(a), 5.5 * (1 - q), 1.5 * (1 - q), gold[0] if i % 3 else ink[0])
+	if not w.has("bare"): _pierces(fx, w)
+
+
+## Where it has gone through somebody.
+static func _pierces(fx: OrbFX, w: Dictionary) -> void:
+	var ink := LanceFX.inks("steel")
+	var gold := _ink("gold", LanceFX.GOLD)
 	for m in w.marks:
+		if m.k != "pierce": continue
+		var way := _dir(m.a)
 		var q: float = (Run.time - m.t) / m.life
-		fx.bits(m.p + way * m.r, q, 16, 62, 6, ink, {"seed": int(m.t * 10) % 97, "ang": w.a}, .9, 1.8)
-		if q < .3: for i in 9: _flake(fx, m.p + way * m.r, _dir(w.a + (i - 4) * .3), 34 * (1 - q * 2), 3.2 * (1 - q * 3), gold[0] if i % 2 else ink[0])
+		fx.bits(m.p + way * m.r, q, 16, 62, 6, ink, {"seed": int(m.t * 10) % 97, "ang": m.a}, .9, 1.8)
+		if q < .3: for i in 9: _flake(fx, m.p + way * m.r, _dir(m.a + (i - 4) * .3), 34 * (1 - q * 2), 3.2 * (1 - q * 3), gold[0] if i % 2 else ink[0])
 
 
 # ---- plant
@@ -611,9 +620,13 @@ static func _roots(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var foot: Vector2 = feet if h.from == null else h.from.p
 		var k: float = 1.0 if off < 0 else 1 - smoothstep(h.free, h.free + d.back, off) if h.free >= 0 else 0.0
 		if h.has("gone") and off < 0: k = 1.0
+		if h.has("arm") and h.from == null:
+			ChannelSeekFX.sought(fx, w, h, k, green, sinks, t)
+			continue
 		for i in 3:
 			var q: float = minf(1, (Run.time - h.at) / (.12 + .13 * i) + (.4 if h.from != null else .7))
 			_root(fx, foot, h.p + _dir(i * 2.1 + h.seed) * h.r * .4, k * q, [0, 13, -15][i] * minf(1, foot.distance_to(h.p) / 120), h.seed + i * 5, [3.6, 2.7, 2.4][i] * (1 + .25 * green), green, sinks, t, w)
+	if off < 0: for a in s.get("runs", []): ChannelSeekFX.running(fx, w, a, t)
 	if s.next != null and is_instance_valid(s.next.e):
 		for i in 2: _root(fx, s.next.from.p, s.next.e.position, clampf(s.next.q * (1 - .14 * i), 0, .97), [6, -9][i], s.next.seed + i, 2.6, 0, 1, t, w)
 
@@ -668,10 +681,18 @@ static func _breath(fx: OrbFX, w: Dictionary, t: float) -> void:
 				var p = c + _dir(a) * (6 + 20 * _rnd(i * 3 + 1)) + w.way * 4
 				_dot(fx, p, r + 1.6 if pass_ == 0 else r if pass_ == 1 else r * .6, Color(rim, .5) if pass_ == 0 else Color(ink[1], .62) if pass_ == 1 else Color(ink[0], .7))
 		_slivers(fx, w, t, hand, w.way, L, from, 24, 1.0, ink, 5.0)
+	if w.has("bare"): return
 	for j in s.jets:
 		_puffs(fx, w, t + j.L, j.p, j.way, j.L, 0, ink, rim, .62)
 		_slivers(fx, w, t, j.p, j.way, j.L, 0, 9, .8, ink, 3.0)
-	# frost that grows on whoever is being chilled, like the petals of a flower
+	_frozen(fx, w)
+
+
+## Frost that grows on whoever is being chilled, like the petals of a flower; and the blocks of ice.
+static func _frozen(fx: OrbFX, w: Dictionary) -> void:
+	var s: Dictionary = w.s
+	var ink := LanceFX.inks("frost")
+	var off := maxf(_off(w), 0) / ChannelData.KINDS.frost.after
 	for e in s.cold:
 		if not is_instance_valid(e) or e.hp <= 0 or s.cold[e] < .1 or off > 0: continue
 		var k: float = s.cold[e] / ChannelData.KINDS.frost.freezes
@@ -738,6 +759,7 @@ static func _strip(fx: OrbFX, w: Dictionary, _t: float) -> void:
 				continue
 			_ridge(fx, run, ink, w)
 			run = [l[i]] if i < l.size() else []
+	if s.get("closing") != null: for l in ChannelSeeker.ends(w): _ridge(fx, l.map(func(p): return {"p": p, "t": Run.time - .4}), ink, w)
 	if s.shut != null: _hollow(fx, s.shut.ring, s.shut.c, minf(1, (Run.time - s.shut.t) / .3), 1.0, ink, w)
 	for m in w.marks: if m.k == "crush": _hollow(fx, m.ring, m.p, lerpf(1, .86, minf(1, (Run.time - m.t) / .2)), 1 - smoothstep(.35, 1.0, (Run.time - m.t) / m.life), ink, w)
 
@@ -769,7 +791,8 @@ static func _dune(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var s: Dictionary = w.s
 	var ink := _ink("dune", DUNE)
 	var hand := _hand(w)
-	if w.ended < 0 and s.shut == null:
+	if s.get("closing") != null: ChannelSeekFX.runners(fx, w, t)
+	elif w.ended < 0 and s.shut == null:
 		# it is poured: grains that fall from your hand to the tip
 		var to: Vector2 = s.tip
 		var L := hand.distance_to(to)
@@ -875,12 +898,19 @@ static func _jet(fx: OrbFX, w: Dictionary, t: float) -> void:
 			_strands(fx, w, t, 3, d.wide * .3, 4.2, L * .86, ink[1], 0, {"wild": .3, "sway": .05})
 			_strands(fx, w, t * 1.3, 3, d.wide * .16, 3.0, L * .66, ink[0], 0, {"wild": .35, "sway": .05})
 			# the air behind you as you fly
-			if push > .4:
+			if push > .4 and not w.has("bare"):
 				var v := Run.P.thrust.normalized()
 				for i in 5:
 					var q := fposmod(t * 3 + i * .37, 1.0)
 					var p: Vector2 = Run.P.position + v.orthogonal() * (i - 2) * 9 - v * (30 * q - 18)
 					fx.ribbon([p, p - v * 14 * push, p - v * 30 * push], [.2, 1.3 * (1 - q), 0.0], Color(ink[0], .8))
+	if not w.has("bare"): _billows(fx, w)
+
+
+## The cannon shot, and where you crash.
+static func _billows(fx: OrbFX, w: Dictionary) -> void:
+	var ink := LanceFX.inks("steam")
+	var rim := _edge(w, Color("#8d6a68"))
 	for m in w.marks:
 		var q: float = (Run.time - m.t) / m.life
 		if m.k == "bump":
@@ -970,7 +1000,7 @@ static func _thief(fx: OrbFX, w: Dictionary, t: float) -> void:
 	LateFX._arcs(fx, a, 10, 4, 1.0, 1.7, -t * 6, LateFX.PURPLE, 4)
 	_dot(fx, a, 6.4, rim)
 	_dot(fx, a, 5.0, LateFX.INK)
-	if w.s.on != null and is_instance_valid(w.s.on) and off <= 0:
+	if w.s.on != null and is_instance_valid(w.s.on) and off <= 0 and not w.has("bare"):
 		# (it comes off by threads)
 		for i in 7:
 			var u := _dir(i * TAU / 7 + sin(t * 3 + i) * .3)
@@ -981,7 +1011,7 @@ static func _thief(fx: OrbFX, w: Dictionary, t: float) -> void:
 ## (Shapes) The shadow being pulled off whoever it is, stretched toward you, further and further.
 static func pulled(w: Dictionary) -> Vector2:
 	var e: Enemy = w.s.on
-	return e.position.direction_to(w.o) * minf(e.r * 1.2 + 62 * smoothstep(0, 1, w.s.tear / ChannelData.KINDS.dark.tears) + 2 * sin(Run.time * 17), maxf(12, e.position.distance_to(w.o) - 22))
+	return (e.position.direction_to(w.o) if not w.has("into") else -w.into) * minf(e.r * 1.2 + 62 * smoothstep(0, 1, w.s.tear / ChannelData.KINDS.dark.tears) + 2 * sin(Run.time * 17), maxf(12, e.position.distance_to(w.o) - 22))
 
 
 # ---- what the drill leaves

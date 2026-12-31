@@ -39,3 +39,15 @@ const KINDS := {
 	"dark": {"dmg": [.6], "reach": REACH, "tears": 2.5, "fights": .25, "yours": 1.6, "after": .35,
 		"desc": "You pull at their shadow until it comes off, and it fights the one you are holding. As many as you can tear off."},
 }
+
+## With the Seeking rune (v0.194, ChannelSeeker): it hooks onto the nearest to your aim within `cone`, and the others within `beside`; `reach`: how long its way may be,
+## corners and all; it lets go further aside than `keep`, beyond `loose`, or after `lost` seconds with no way. `most`: how many at once (`many`: those that take more).
+## fire, water, earth: the same to each. wind: `hunts`, how much its mouth hurries; `throw`, how hard they are thrown. lightning: `arc`, a blow of its way back to whoever
+## crosses it, every `arc_each`; `bolt`, how fast it runs. steel: `pierce`, between one time through and the next; `again`, what those do; `wait`, how long it keeps its size
+## with nobody; `inside`, how long he is on it; `aside`, the push he is left with. plant: `pull`, a push of half a square. frost: `back`, what comes back to the only one there is; `breath`, how fast.
+## sand: `closes`. steam: `nearer`, how much nearer another has to be. light: `light`, what comes back, from `beyond` him. earth: `ring`, how far round.
+const SEEK := {
+	"cone": .44, "beside": PI / 4, "keep": PI / 3, "reach": 4.5 * SQ, "loose": 5.5 * SQ, "lost": .4, "most": 3, "many": {"lightning": 4, "plant": 4},
+	"hunts": .85, "throw": 800.0, "arc": .4, "arc_each": .5, "bolt": 1500.0, "pierce": 1.5, "again": .5, "wait": .7, "inside": .3, "aside": 300.0,
+	"pull": 138.0, "back": .5, "breath": 620.0, "closes": .45, "nearer": 48.0, "light": .4, "beyond": 74.0, "ring": 66.0,
+}
