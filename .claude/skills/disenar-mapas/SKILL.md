@@ -7,7 +7,18 @@ description: Cómo diseñar y dibujar en Arcanum un plano de zona, un pueblo, un
 
 Léela una vez, al empezar. Antes de enseñarlo, repasa solo la lista del final.
 
-**Los mapas sí se dibujan aquí,** y el dueño decide mejor viéndolos: un plano con números desde el primer mensaje, con poco texto al lado.
+**Los mapas sí se dibujan aquí,** y el dueño decide mejor viéndolos: un plano con números, con poco texto al lado. Si te pide un sitio nuevo, el plano va ya en la primera propuesta; si la idea es suya, antes va tu opinión.
+
+## Primero, tu opinión
+
+**Cuando el dueño propone o cambia algo, antes de ponerte a trabajar le dices en el chat qué te parece, y esperas su respuesta.** Si no, se hace trabajo que luego no sirve (dueño, 31 de diciembre).
+
+- **Qué está bien y por qué,** en una o dos líneas concretas. «Me gusta» solo no es una opinión.
+- **Qué falla o choca** con lo que ya hay. Si nada choca, dilo.
+- **Qué harías tú:** la misma idea mejorada u otra, con el motivo. Si no estás de acuerdo, lo dices claro.
+- **Una pregunta,** la que decide por dónde se sigue.
+
+Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. Solo vas directo si es un arreglo pequeño que ha pedido tal cual, o si ya te ha dicho que sí.
 
 ## Antes de dibujar
 
@@ -83,5 +94,6 @@ Se mandan dos imágenes: **el plano de la zona y el mapa entero con ella puesta.
 - [ ] Lo grande cabe y pasa por donde dice que pasa.
 - [ ] Los números y rótulos se leen en un móvil y no tapan nada.
 - [ ] Van las dos imágenes.
+- [ ] Le diste tu opinión antes de empezar, y con el plano le dices lo que menos te convence.
 
 Si el dueño corrige algo que valga para más mapas, se cambia aquí, y no se apunta en ningún otro sitio.

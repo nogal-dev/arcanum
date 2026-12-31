@@ -117,6 +117,14 @@ def draw(cold=False):
     rock=rock.filter(ImageFilter.GaussianBlur(2)); inv=ImageChops.invert(a); m.paste((40,30,28),(0,0),ImageChops.multiply(ImageChops.offset(a,12,12),inv).filter(ImageFilter.GaussianBlur(6)).point(lambda v:v*130//255)); m.paste((84,64,58),(0,0),ImageChops.multiply(ImageChops.offset(a,0,12),inv)); m.paste(rock,(0,0),a); m.paste((46,38,40),(0,0),ImageChops.multiply(a,ImageChops.invert(a.filter(ImageFilter.MinFilter(9))))); d=ImageDraw.Draw(m)
     st=[(44,66),(36,60),(33,50),(28,44)]; d.line(P(st),fill=(60,48,46),width=26,joint='curve'); d.line(P(st),fill=(178,142,108),width=17,joint='curve')
     q=sm(st,12); [d.line(P([(x-.9,y),(x+.9,y)]),fill=(120,92,72),width=3) for x,y in q]; d.ellipse(P([(22,38),(31,46)]),fill=(196,160,122),outline=(60,46,42),width=5)
+    # the potters' gallery: a door beside the mouth, with rails, and its way inside the rock
+    q=sm([(-6,142),(8,138),(20,128),(30,117),(42,115)],20)
+    for w,c in((5.4,(30,24,26)),(3.8,(104,82,68))):
+        for x,y in q: d.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=c)
+    for x,y in q[::3]: d.line(P([(x-.6,y-1.3),(x+.6,y+1.3)]),fill=(70,52,44),width=5)
+    for u in(-.7,.7): d.line(P([(x,y+u) for x,y in q]),fill=(176,170,164),width=3)
+    for i in(14,34,54,72): x,y=q[i]; d.ellipse(P([(x-.7,y-3.2),(x+.7,y-1.8)]),fill=(255,206,110),outline=(60,40,30),width=2)
+    d.rectangle(P([(40,110.4),(44,119.6)]),fill=(150,84,56),outline=(46,32,30),width=5); [d.rectangle(P([(40.4,111+i*1.1),(41.6,111.9+i*1.1)]),fill=(TUR,AMA,CAL,TEJ)[i%4]) for i in range(8)]; d.rectangle(P([(42,112.8),(44.4,117.2)]),fill=(40,28,26))
     # the mouth: a face of glazed tiles
     d.ellipse(P([(31,83),(47,105)]),fill=(70,48,46),outline=(40,30,30),width=5)
     for i in range(22): t=math.radians(i*360/22); x,y=39+7.2*math.cos(t),94+10*math.sin(t); d.ellipse(P([(x-1.3,y-1.3),(x+1.3,y+1.3)]),fill=(TUR,AMA,TEJ,CAL)[i%4],outline=(50,36,34),width=2)
@@ -133,12 +141,12 @@ for x,y in((92,8),(182,14),(200,120),(80,182),(190,176),(152,158)): d.ellipse(P(
 im=Image.new('RGB',(X0+SZ[0]+880,Y0+SZ[1]+560),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); INK=(44,34,30)
 d.text((X0,16),'La ciudad del fuego',font=F(50),fill=INK)
 def N(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(30),fill='white',anchor='mm')
-for q in((29,94,'1'),(64,86,'2'),(85,88,'3'),(77,56,'4'),(91,46,'5'),(130,86,'6'),(142,126,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12')): N(*q)
+for q in((29,94,'1'),(64,86,'2'),(85,88,'3'),(77,56,'4'),(91,46,'5'),(130,86,'6'),(142,126,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12'),(26,113,'13')): N(*q)
 def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=INK,anchor=a)
-B(154,5,'A las tierras del acero','lm'); B(207,103,'Al desierto','rm'); B(121,185,'A la costa del vapor','lm'); B(3,10,'El volcán','lm')
+B(154,5,'A las tierras del acero','lm'); B(207,103,'Al desierto','rm'); B(121,185,'A la costa del vapor','lm'); B(3,10,'El volcán','lm'); B(3,150,'A la Forja','lm')
 X=X0+SZ[0]+70; Y=Y0+14
-for i,(a,b) in enumerate((('La boca','Una cara de azulejos en el monte. Por\nella sale la lava de la Forja'),('La mesa larga','Junto al horno más viejo. Aquí come\ntodo el mundo, y tú también'),('El canal','Cruza la ciudad con tres puentes'),('Los barrios viejos','Cocidos con lava, cada uno de su color.\nBrillan como platos'),('Los sesenta años de leña','Sin lava: casas pequeñas y pardas'),('La balsa','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: la ciudad es un plato\npintado, y le falta un trozo'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','La leña viene de muy lejos. Con la\nlava de vuelta, sobra'),('El monte de los rotos','Todo lo que se ha rajado en siglos.\nAquí hay algo escondido'),('El campo de los viajeros','Camino del desierto'))):
-    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-6),a,font=F(36),fill=INK); d.multiline_text((X+48,Y+41),b,font=F(28),fill=(96,80,66),spacing=6); Y+=104+34*b.count('\n')
+for i,(a,b) in enumerate((('La boca','Una cara de azulejos en el monte. Por\nella sale la lava de la Forja'),('La mesa larga','Junto al horno más viejo. Aquí come\ntodo el mundo, y tú también'),('El canal','Cruza la ciudad con tres puentes'),('Los barrios viejos','Cocidos con lava, cada uno de su color.\nBrillan como platos'),('Los sesenta años de leña','Sin lava: casas pequeñas y pardas'),('La balsa','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: la ciudad es un plato\npintado, y le falta un trozo'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','La leña viene de muy lejos. Con la\nlava de vuelta, sobra'),('El monte de los rotos','Todo lo que se ha rajado en siglos.\nAquí hay algo escondido'),('El campo de los viajeros','Camino del desierto'),('La galería de la Forja','Lleva por dentro del monte hasta la\nForja y el camino de ceniza'))):
+    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-6),a,font=F(36),fill=INK); d.multiline_text((X+48,Y+41),b,font=F(28),fill=(96,80,66),spacing=6); Y+=94+34*b.count('\n')
 d.ellipse([X-11,Y+12,X+11,Y+34],fill=(140,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas',font=F(30),fill=INK)
 c=draw(True); bx=(26,66,136,122); Y=Y0+SZ[1]+40
 for i,(q,t) in enumerate(((m0:=draw(),'Si desatascaste la Forja'),(c,'Si no: el canal está frío y han puesto el mercado dentro'))):

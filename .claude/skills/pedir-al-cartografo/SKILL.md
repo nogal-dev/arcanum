@@ -11,6 +11,17 @@ Léela una vez, al empezar. Antes de enviar, repasa solo la lista del final.
 
 Quien lo lee no conoce el juego ni esta conversación. Tiene que poder dibujarlo sin preguntar nada.
 
+## Primero, tu opinión
+
+**Cuando el dueño propone o cambia algo, antes de ponerte a trabajar le dices en el chat qué te parece, y esperas su respuesta.** Si no, se hace trabajo que luego no sirve (dueño, 31 de diciembre).
+
+- **Qué está bien y por qué,** en una o dos líneas concretas. «Me gusta» solo no es una opinión.
+- **Qué falla o choca** con lo que ya hay. Si nada choca, dilo.
+- **Qué harías tú:** la misma idea mejorada u otra, con el motivo. Si no estás de acuerdo, lo dices claro.
+- **Una pregunta,** la que decide por dónde se sigue.
+
+Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. Solo vas directo si es un arreglo pequeño que ha pedido tal cual, o si ya te ha dicho que sí.
+
 ## El camino
 
 1. **Mira lo que hay:** `docs/criaturas-tabla.jpg` y `criaturas-nuevas.md` si es una criatura, el documento de la zona, `docs/cadenas.md` y los demás de cada forma si es un hechizo, y las piezas que ya tiene el Cartógrafo.
@@ -89,6 +100,7 @@ Al elegirse, se apunta en `docs/criaturas-tabla.txt` y se rehace con `python too
 - [ ] ¿Tamaños, tiempos y piezas sueltas de todo?
 - [ ] ¿Tiene sentido donde vive, se ve en más de un sitio y se ha dicho qué enseña?
 - [ ] ¿Está claro qué dibuja él y qué pone el juego?
+- [ ] ¿Le diste tu opinión antes de escribirlo?
 - [ ] ¿Lo ha aprobado el dueño?
 
 Si el dueño o el Cartógrafo corrigen algo que valga para más veces, se cambia aquí, y no se apunta en ningún otro sitio.

@@ -84,6 +84,9 @@ c=plan('colegio',356,235); m=Image.new('L',c.size,255); ImageDraw.Draw(m).rectan
 d.line([(x0,jy0),(ax,jy0),(ax,ay-c.height),(ex,ay-c.height),(ex,y0)],fill=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
 c=plan('tierra',210,260); a=at(390,-290); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 c=plan('fuego',210,190); a=at(620,-36); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
+# the gallery from the Forge's drain, on the Cinder Road, to the city of fire, inside the volcano
+q=[at(541,90),at(556,92),at(575,86),at(598,96),at(620,104)]; q=[(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12) for a,b in zip(q,q[1:]) for i in range(12)]
+for i in range(0,len(q)-3,6): d.line(q[i:i+4],fill=(40,26,22),width=20,joint='curve'); d.line(q[i:i+4],fill=(255,206,110),width=10,joint='curve')
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
