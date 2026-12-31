@@ -13,7 +13,7 @@
 - **El puerto no da al mar.** Sale a un túnel inundado que sube. Las barcas van reforzadas o con un escudo de magia alrededor, y aparecen de repente en la superficie. Desde fuera es una cueva corriente con un lago dentro, y nada dice que haya algo debajo.
 - **Que no se parezca a la ciudad del rayo:** allí lo de abajo está del revés, como un reflejo. Aquí (de Claude) en los dos zigurats se anda de pie, y nada está boca abajo.
 
-## Lo que propone Claude, sin aprobar
+## Lo que propone Claude (enseñado al dueño, que dio paso a las salas)
 
 - **Quién los levantó:** el hermano que se fue del Colegio (`brazaletes.md`), hace siglos. Dos mitades iguales que se apuntan y no llegan a tocarse: su hermana y él. Se quedó vacío, el juez construyó encima sin saberlo, y Noctis lo encontró hace cuarenta años.
 - **Los rangos van hacia el centro,** así que en el de arriba asciendes bajando y en el de abajo asciendes subiendo. Arriba, iniciados y adeptos, que entran por las catacumbas. Al llegar a Heraldo te dan el ascensor y conoces el de abajo.
@@ -24,6 +24,35 @@
 - **Bajar y subir:** la burbuja flota sola. Se baja con una piedra de lastre, y para subir se suelta.
 - **Si acabas con Noctis y sueltas a los atados, la tapa cae y el mar entra.** El zigurat de abajo se queda bajo el agua. Si te quedas con su puesto, tienes que decidir quién la paga.
 - **Vista de frente:** desde el embarcadero, los dos zigurats y la luz en medio.
+
+## Las salas, piso a piso (propuesta de Claude, sin aprobar)
+
+![Las salas](zonas/circulo-salas.jpg)
+
+| | Piso | Rango | Qué hay |
+|---|---|---|---|
+| 1 | Las celdas | Iniciado | Siete camas y una mesa larga. El Contacto te da la tuya, al lado de la de Corvin |
+| 2 | El foso | Iniciado | Duelos. Los ascensos se deciden aquí, con un solo sitio |
+| 3 | La botica | Iniciado | Ilsabet: pociones y magia de sangre |
+| 4 | Las caras y los muertos | Adepto | Feyn y Vesk, media planta cada uno: «Una cara prestada» y «Preguntar a un muerto» |
+| 5 | La sala de ritos | Adepto | Morrow reparte los encargos. A los iniciados se los baja él al foso. Por la ventana se ve la sala de Noctis |
+| 6 | La sala de Noctis | Archimago | Flota en el hueco |
+| 7 | Los cuartos de los Señores | Señor | El de Morrow y el tuyo. Los hilos pasan por en medio, de suelo a techo |
+| 8 | Los que pagan | Heraldo | La gente atada |
+| 9 | Los libros robados | Heraldo | Con cadenas. Los que busca la Vela (`religion.md`) |
+| 10 | Las jaulas | Heraldo | Ghast. Criaturas vivas; no invoca hasta el robo (`maestros.md`) |
+| 11 | El puerto | Heraldo | Mercancía, y los huéspedes que vende Dorrick |
+
+- **Corvin, el aprendiz que ya está en el osario del juego, es tu compañero de «El que entró contigo».** Estaba sin nombre.
+- **Los hilos cruzan los cuartos de los Señores.** Quien llega ahí duerme junto a ellos cada noche: nadie puede decir que no lo sabía.
+- **Lo que cambia:** cada cama vacía de las celdas es alguien que no subió. Si entregas a Corvin, la suya se queda hecha y él aparece en el piso 8.
+
+### Cómo se aprende aquí: deudas, no clases (propuesta)
+
+- **Nadie da clase.** Cada maestro te enseña algo suyo si le haces algo a cambio, y el precio te lo dice antes.
+- **O se lo quitas a otro:** en el foso puedes jugarte una lección contra la de quien ya la tiene.
+- **Se aprende más deprisa que en el Colegio y sale más caro:** karma, un enemigo o algo que alguien te recordará. El provecho total tiene que ser parecido (los premios del Colegio están en `colegio-clases.md`).
+- **Falta:** qué enseña cada uno, qué pide, y qué recibe el Círculo a cambio de Géminis y los brazaletes.
 
 ## Lo que ya estaba decidido y tiene que cumplir
 
