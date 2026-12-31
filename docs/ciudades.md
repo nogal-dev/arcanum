@@ -476,6 +476,23 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
+### El plano de la ciudad del rayo (31 de diciembre)
+
+![El plano](zonas/rayo-plano.jpg)
+
+Programa: `tools/planos/zonas/rayo.py`. 190 × 170 casillas. Está en el noroeste, lejos del mapa de zonas juntas, así que solo sale en el del mundo (`mundo.py`). Entre ella y el Colegio quedan unas 122 casillas para una zona, y para eso el salar se ha ensanchado hacia la sierra. **La calle en zigzag está aprobada** (dueño). Lo demás es propuesta de Claude:
+
+- **La calle va de torre en torre.** Cerca de una torre no te cae ningún rayo, así que cada vez que levantaban una alargaban la calle hasta ella. Vista desde arriba, la ciudad tiene forma de rayo. La última torre, la más metida en la sal, es la grande.
+- **Se puede atajar por la sal** de una punta del zigzag a otra, pero en cuanto te alejas de las torres, lo más alto eres tú.
+- **En la calle:** la posada, la casa de juego, la de empeños (llena de cosas que nadie ha recogido), la ventanilla donde contratan cazadores, la tienda de varas y frascos, que te los fía, los aventureros y la curandera.
+- **Las varas:** por cada cazador que no vuelve, sus compañeros clavan la suya en la sal, junto a una torre. Son muchas más de las que nadie reconoce.
+- **La torre caída:** la primera que hubo, sola en la sal, antes de que existiera la calle. Desde ella se ve la ciudad de frente, con su reflejo (`ciudad-espejo.png`), y es donde se nota que las luces de abajo no cuadran.
+- **La caseta del cartógrafo** (`cartografos.md`), junto a la torre grande, con el único cable a tierra.
+- **Debajo de la sal,** la misma ciudad: donde arriba hay casas, abajo hay filas de gente dormida.
+- **Salidas:** este, el Colegio; sur, el paso del río; oeste, por la sal siguiendo unas banderas, la sierra, donde está la mazmorra.
+
+**Por pensar:** qué te da de su elemento, sus misiones y sus criaturas.
+
 ### La ciudad del rayo, por dentro (aprobada, 26 de diciembre; bocetos en `ciudad-rayo.png`, `ciudad-rayo-debajo.png` y `ciudad-espejo.png`)
 
 **El reflejo que no lo es (idea del dueño, 26 de diciembre):**
