@@ -5,6 +5,13 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 Image.MAX_IMAGE_PIXELS=None
 sc='tools/planos/base'; K=1.6; G=1.6; SQ=1.5*K; M='godot/assets/maps/'
+# the biggest (or smallest) in a square of n by n: the same as Pillow's MaxFilter and MinFilter, which take half a minute each at this size
+def grow(q,n,f=np.maximum):
+    a=np.asarray(q)
+    for ax in (0,1):
+        r=n//2; a=np.pad(a,[(r,r) if i==ax else (0,0) for i in (0,1)],mode='edge'); k=1
+        while k<n: t=min(k,n-k); L=a.shape[ax]; a=f(np.take(a,range(0,L-t),ax),np.take(a,range(t,L),ax)); k+=t
+    return Image.fromarray(a)
 F=lambda z: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',int(z*K))
 im=Image.open(sc+'/base.png').convert('RGB'); im=im.resize((int(1800*K*G),)*2,Image.LANCZOS)
 def whole(z): return Image.open(f'{sc}/full-{z}.png').convert('RGB')
@@ -31,11 +38,11 @@ at=lambda x,y:((hx+(x-90)*1.5)*K,(hy+(y-64)*1.5)*K)
 from PIL import ImageChops as IC
 bay=[(205,190),(232,176),(300,190),(380,220),(560,250),(760,700),(372,690),(345,660),(300,610),(255,560),(212,524),(205,418)]
 m=Image.new('L',im.size); ImageDraw.Draw(m).polygon([at(*q) for q in bay],fill=255); m=m.filter(ImageFilter.GaussianBlur(26)).point(lambda v:255 if v>127 else 0)
-land=Image.new('L',im.size); big=m.resize((im.width//4,im.height//4)).filter(ImageFilter.MaxFilter(9)).resize(im.size)
+land=Image.new('L',im.size); big=grow(m.resize((im.width//4,im.height//4)),9).resize(im.size)
 A=np.asarray(im).astype(int); issea=(abs(A-np.array(sea)).sum(-1)<14)
 im.paste((112,160,184),(0,0),IC.subtract(big,Image.fromarray((issea*255).astype('uint8')))); im.paste(sea,(0,0),m)
-Z={'q':(0,-280,180,170),'c':(-270,-147,140,224),'a':(310,0,250,112),'m':(0,228,210,190),'r':(-382,77,200,144),'p':(0,-110,180,110),'u':(-130,-20,130,148),'b':(180,-10,130,138),'d':(0,128,210,100),'v':(-182,128,182,190),'h':(0,0,180,128),'g':(-182,77,52,51),'x':(0,418,210,250),'n':(180,-280,210,280),'k':(0,668,240,115)}
-NEW='pubdvhxnk'
+Z={'q':(0,-280,180,170),'c':(-270,-147,140,224),'a':(310,0,250,112),'m':(0,228,210,190),'r':(-382,77,200,144),'p':(0,-110,180,110),'u':(-130,-20,130,148),'b':(180,-10,130,138),'d':(0,128,210,100),'v':(-182,128,182,190),'h':(0,0,180,128),'g':(-182,77,52,51),'x':(0,418,210,250),'n':(180,-280,210,280),'y':(210,520,140,230),'k':(0,668,240,115)}
+NEW='pubdvhxnky'
 e=ImageDraw.Draw(im); ice=im.getpixel(tuple(int(v) for v in at(-330,300))); print('ice',ice)
 e.polygon([at(*q) for q in ((-310,215),(-180,215),(-180,300),(5,300),(-3,352),(-45,350),(-120,385),(-250,385),(-262,330),(-310,250))],fill=ice); e.rectangle([*at(-184,75),*at(-128,130)],fill=(96,92,90))
 sh=Image.new('L',im.size); ds=ImageDraw.Draw(sh)
@@ -44,14 +51,14 @@ im.paste((60,42,28),(0,0),sh)
 for k,b in Z.items():
     q=jt.crop(((b[0]+400)*5,(b[1]+300)*5,(b[0]+b[2]+400)*5,(b[1]+b[3]+300)*5)); a,c=at(b[0],b[1]),at(b[0]+b[2],b[1]+b[3]); im.paste(q.resize((round(c[0])-round(a[0]),round(c[1])-round(a[1])),Image.LANCZOS),(round(a[0]),round(a[1])))
 gm=Image.new('L',im.size); ImageDraw.Draw(gm).polygon([(int(a*K),int(b*K)) for a,b in ((1262,935),(1300,936),(1360,915),(1450,905),(1520,1000),(1500,1120),(1400,1178),(1262,1172))],fill=255); gm=gm.filter(ImageFilter.GaussianBlur(12)).point(lambda v:255 if v>127 else 0); 
-A=np.asarray(im).astype(int); lnd=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); gm=IC.multiply(gm,lnd.filter(ImageFilter.MaxFilter(15)))
-e2=gm.filter(ImageFilter.MaxFilter(17)); nb=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); im.paste((112,86,60),(0,0),IC.multiply(e2,nb)); im.paste((134,178,192),(0,0),gm); im.paste(sea,(0,0),gm.filter(ImageFilter.MinFilter(41)).filter(ImageFilter.GaussianBlur(8)))
+A=np.asarray(im).astype(int); lnd=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); gm=IC.multiply(gm,grow(lnd,15))
+e2=grow(gm,17); nb=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); im.paste((112,86,60),(0,0),IC.multiply(e2,nb)); im.paste((134,178,192),(0,0),gm); im.paste(sea,(0,0),grow(gm,41,np.minimum).filter(ImageFilter.GaussianBlur(8)))
 ce=Image.new('L',im.size); ImageDraw.Draw(ce).ellipse([X-R-6,Y-R-6,X+R+6,Y+R+6],fill=255); pm=Image.new('L',im.size); ImageDraw.Draw(pm).rectangle([2030,1440,2130,1484],fill=255); im.paste((216,207,152),(0,0),IC.subtract(IC.subtract(pm,gm),ce))
 Z['s']=(64,-550,270,270); NEW+='s'; q=Image.open(sc+'/cam0.png').convert('RGB'); a,c=at(64,-550),at(334,-280); q=q.resize((round(c[0]-a[0]),round(c[1]-a[1])),Image.LANCZOS)
 mm=Image.new('L',q.size,255); ImageDraw.Draw(mm).ellipse([X-R-a[0],Y-R-a[1],X+R-a[0],Y+R-a[1]],fill=0); im.paste(q,(round(a[0]),round(a[1])),mm)
 d=ImageDraw.Draw(im)
 d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.line([at(180,-280),at(180,-10)],fill=PLAN,width=4)
-for k in 'bpudvhxks': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
+for k in 'bpudvhxyks': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
 r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
 # the old rise is not laid: its hill is part of El Alto's plan (tools/planos/zonas/colina.py)
 # --- the capital as a square with its corners, and what touches it: 2.4 px a square, all of it edge to edge
@@ -87,7 +94,7 @@ d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
-for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
 T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))

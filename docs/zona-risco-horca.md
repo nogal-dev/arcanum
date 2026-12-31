@@ -1,6 +1,6 @@
 # El Risco de la Horca, rehecho
 
-31 de diciembre. **Propuesta de Claude, sin aprobar ni construir.** Lo de debajo, los dos zigurats, sí está aprobado (`circulo.md`). Plano: `tools/planos/zonas/risco.py`.
+31 de diciembre. **El sitio y la misión, de Claude, aprobados por el dueño el mismo día. Sin construir.** Lo de debajo, los dos zigurats, está en `circulo.md`. Plano: `tools/planos/zonas/risco.py`.
 
 ![El plano](zonas/risco-horca-plano.png)
 
@@ -26,7 +26,7 @@ Donde vivía el juez, detrás de la montaña del bosque de la horca. Hace cuaren
 10. **La cueva del charco.** Una cueva corriente con agua. Es la salida de las barcas, y tu **atajo de vuelta** desde el puerto.
 11. **La puerta del túnel.** Se abre más adelante, cuando tu pueblo oscuro excava la montaña.
 
-**Al este, el cabo:** bosque cerrado. Lo rodean los huéspedes que vienen en barca.
+**Al este,** la montaña llega hasta el mar y cierra el paso. Al otro lado está la Punta Verde (`zona-punta-verde.md`), que rodean los huéspedes que vienen en barca.
 
 ## La misión: Nadie vive aquí
 

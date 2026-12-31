@@ -80,7 +80,7 @@ m.save(sys.argv[1]) if CLEAN else None
 if CLEAN: sys.exit()
 im=Image.new('RGB',(X0+MW*S+900,Y0+1070),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0-3,Y0-3,X0+MW*S+2,Y0+MH*S+2],outline=(70,52,40),width=5); d.text((X0,14),'El Risco de la Horca, rehecho',font=F(44),fill=(46,34,34))
 def B(x,y,t,a='mm',f=(250,244,226)): X,Y=X0+x*S,Y0+y*S; k=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([k[0]-8,k[1]-6,k[2]+8,k[3]+8],fill=f,outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=(50,38,28),anchor=a)
-B(176,3,'Al bosque de la horca','rm'); B(60,10,'Montaña que no se sube'); B(120,105,'El mar'); B(238,66,'El cabo: bosque cerrado','rm'); B(3,78,'Río','lm')
+B(176,3,'Al bosque de la horca','rm'); B(60,10,'Montaña que no se sube'); B(120,105,'El mar'); B(238,66,'Al cabo no se pasa','rm'); B(3,78,'Río','lm')
 L=[('El paso','el derrumbe queda a tu espalda'),('Las casas de los criados','vacías, y sin polvo'),('El castillo del juez','el Filo Arcano, en la puerta'),('La bajada a las catacumbas','la entrada andando'),('La torre rota','un vigía mira los barcos'),('El huerto','podado, y sin que viva nadie'),('La grieta caliente','sale humo, y huele a guiso'),('La barca con un sol','alguien de la Orden desembarcó'),('El puesto que zumba','el de ahora, en su peña'),('La cueva del charco','por aquí salen las barcas'),('La puerta del túnel','más adelante, desde tu pueblo')]
 N=[(197,12),(143,63),(124,44),(98,56.5),(106,83),(35,57),(70,32),(33,95),(224,45),(181,72),(97.5,20)]
 for i,(p,(t,s)) in enumerate(zip(N,L)):

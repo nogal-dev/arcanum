@@ -57,10 +57,17 @@ for _ in range(16000):
     if g.random()<(.45 if y<100 else .7): continue
     trees.append((x,y)); n+=1
     if n>1000: break
+# what leads to the Punta Verde, to the east: the stag's flowers and the hunters' path
+FLOW=sm([(190,137),(197,141),(204,146),(210,148)]); HUNT=sm([(189,194),(198,197),(210,198)])
+way([(189,194),(198,197),(210,198)],1.5,(150,126,88))
 for x,y in sorted(trees,key=lambda t:t[1]):
     r=g.uniform(9,16); X,Y=x*S,y*S; c=g.choice(((98,66,92),(122,74,50),(142,96,48),(84,62,76),(112,84,48))); ro=g.uniform(0,40)
     if CLEAR and CLEAR.getpixel((int(x),int(y))): continue
+    if any(math.hypot(x-a,y-b)<2.6 for a,b in FLOW+HUNT): continue
     d.ellipse([X-r+5,Y-r+6,X+r+5,Y+r+6],fill=(62,52,42)); d.regular_polygon((X,Y,r),9,rotation=ro,fill=c,outline=tuple(v-30 for v in c))
+gf=random.Random(3)
+for x,y in FLOW:
+    for _ in range(3): a,b=x+gf.gauss(0,.8),y+gf.gauss(0,.8); d.ellipse([a*S-3,b*S-3,a*S+3,b*S+3],fill=gf.choice(((226,110,130),(240,214,110),(240,240,244),(150,120,210),(236,150,80))))
 def box(x,y,w,h,a,c,o=(44,32,26)):
     a=math.radians(a); q=[((x+p*math.cos(a)-r*math.sin(a))*S,(y+p*math.sin(a)+r*math.cos(a))*S) for p,r in((-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2))]; d.polygon(q,fill=c,outline=o); d.line(q+[q[0]],fill=o,width=3)
 # gallows
@@ -94,12 +101,12 @@ def crow(x,y):
     X,Y=x*S,y*S; d.line([X-9,Y-5,X,Y,X+9,Y-5],fill=(20,18,22),width=4)
 for a in range(7): crow(63+11*math.cos(a*.9),88+8*math.sin(a*.9))
 for x,y in((80,45),(97,46),(90,42),(76,49)): crow(x,y)
-for x,y in((58,30),(118,80),(156,108),(30,56),(180,154),(120,34),(70,118)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
+for x,y in () if __import__('os').environ.get('CLEAN') else ((58,30),(118,80),(156,108),(30,56),(180,154),(120,34),(70,118)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
 im=Image.new('RGB',(W,H),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im)
 d.rectangle([X0-3,Y0-3,X0+MW*S+2,Y0+MH*S+2],outline=(70,52,40),width=5); d.text((X0,16),'El bosque de la horca',font=F(42),fill=(46,34,34))
 def B(x,y,t,a='mm'):
     X,Y=T(x,y); k=d.textbbox((X,Y),t,font=F(24),anchor=a); d.rectangle([k[0]-8,k[1]-6,k[2]+8,k[3]+8],fill=(250,244,226),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(24),fill=(50,38,28),anchor=a)
-B(23,3,'A la marisma','lm'); B(2,83,'A la Estrella Hueca (cortado)','lm'); B(180,34,'El mar'); B(104,242,'Al otro lado, el castillo del Círculo'); B(189,246,'Al castillo'); B(2,162,'Al mar, río abajo','lm')
+B(23,3,'A la marisma','lm'); B(2,83,'A la Estrella Hueca (cortado)','lm'); B(180,34,'El mar'); B(104,242,'Al otro lado, el castillo del Círculo'); B(189,246,'Al castillo'); B(208,157,'A la Punta Verde','rm'); B(2,162,'Al mar, río abajo','lm')
 L=['El paso de los juncos','El cruce de la horca','La casa de Averil y su jardín','La posada','La cala, y la barcaza','El campo de los números','El tribunal, en ruinas','La hoya: aquí empieza tu pueblo','El roble del búho','La casa con guardián','El camino de los faroles','La espalda de la colina de Halla','Montaña que no se sube','El paso, cerrado por un derrumbe','La ladera: hasta aquí crecerá tu ciudad']
 N=[(26,14),(101,51),(53,45),(157,53),(172,60),(80,84),(122,211),(33,177),(146,84),(33,96),(48,74),(72,6),(60,240),(176,237),(90,152)]
 for i,(p,t) in enumerate(zip(N,L)):
@@ -107,5 +114,7 @@ for i,(p,t) in enumerate(zip(N,L)):
     X,Y=X0+MW*S+60,Y0+40+i*88; d.ellipse([X-24,Y-24,X+24,Y+24],fill=(166,30,34),outline='white',width=4); d.text((X,Y-2),str(i+1),font=F(26),fill='white',anchor='mm'); d.text((X+44,Y-2),t,font=F(32),fill=(46,34,34),anchor='lm')
 Y=Y0+40+15*88; d.ellipse([X-10,Y-10,X+10,Y+10],fill=(140,44,40),outline='white',width=3); d.text((X+44,Y-2),'Criaturas',font=F(32),fill=(46,34,34),anchor='lm')
 
+import os,sys
+if len(sys.argv)>1 and os.environ.get('CLEAN'): m.save(sys.argv[1]); sys.exit()
 if not globals().get('NOSAVE'): im.save('docs/zonas/horca-plano.png')
 print(im.size,len(trees))

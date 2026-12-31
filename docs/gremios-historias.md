@@ -146,7 +146,7 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 | El Montón | Marisma | De lejos es un animal enorme. Son cien pequeños juntos. Si los separas, no saben qué hacer | Va tierra adentro |
 | La de Abajo | Rimewater | Vive bajo el hielo y ves pasar su sombra. Sale por donde se rompe, así que eliges tú dónde | Lleva días dando golpes en la misma orilla |
 | La que Vuelve | Camino de Ceniza | La matas y al día siguiente está otra vez. Hay que encontrar las brasas de donde nace | Cada vez nace un poco más lejos |
-| El Viejo Verde | Un bosque | Un ciervo con un huerto en el lomo. Donde duerme, brota todo. Lo quieren muerto por los cuernos, y sin él se seca el valle | Se cayó de arriba: lleva las mismas plantas que ella. Si lo dejaste vivo, te enseña por dónde se sube |
+| El Viejo Verde | La Punta Verde (propuesta, `zona-punta-verde.md`) | Un ciervo con un huerto en el lomo. Donde duerme, brota todo. Lo quieren muerto por los cuernos, y sin él se seca el valle | Se cayó de arriba: lleva las mismas plantas que ella. Si lo dejaste vivo, te enseña por dónde se sube |
 
 ### Cacerías menores: la que ya conoces, pero distinta
 
