@@ -10,17 +10,17 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
-		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "beam", "shield"]},
+		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "orbit", "beam", "shield"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["orb", "lance", "nova", "chain", "trap", "orbit", "beam", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "beam", "shield"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
-		"forms": ["orb", "lance", "nova", "chain", "trap", "aura", "wave", "orbit", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "aura", "wave", "orbit", "shield"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
-		"forms": ["orb", "lance", "nova", "chain", "trap", "wave", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "shield"]},
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
-		"forms": ["orb", "lance", "chain", "nova", "wave", "trap", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "orbit", "wave", "trap", "shield"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["orb", "lance", "nova", "chain", "trap", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "shield"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
 		"forms": ["orb", "lance", "nova", "wave", "chain", "trap", "orbit", "beam", "channel", "shield"]},
 }
@@ -30,6 +30,16 @@ const ON := {
 	"lance": {"distance": "It starts where you aim, up to 8 squares away, and goes its whole way from there. It gets there over rocks and walls."},
 	"chain": {"distance": "It starts at the enemy you aim at, even with a wall in between."},
 	"trap": {"distance": "You can set it twice as far away."},
+	"channel": {
+		"seeking": "It bends to whoever is near where you aim. With sand, half a turn is enough to close what you draw.",
+		"distance": "It comes out of a circle that goes where you aim, up to 8 squares away, and goes on from there. Steam doesn't push you.",
+		"resonance": "A second after you let go it repeats by itself, from the same place: the last 2 seconds of what you did, at half strength. It costs half the mana.",
+		"trail": "Every second it leaves its element on the ground where it touches. Three patches at most.",
+		"step": "When you let go, you appear beside the last one it was hitting. Once every 3 seconds."},
+	"orbit": {
+		"resonance": "A second after you let go it repeats by itself, from the same place, for as long as you held it, up to 2 seconds, at half strength. It costs half the mana.",
+		"trail": "Every second it leaves its element on the ground where you tread. Three patches at most.",
+		"step": "When you light it, you appear beside the enemy you aim at, up to 6 squares away. Once every 3 seconds."},
 	"nova": {
 		"seeking": "It reaches out to each enemy just outside it, up to half as far again. Water's whirlpool and sand's wall grow whole.",
 		"step": "If it hits anyone, you appear at its edge, toward where you aim. Once every 3 seconds.",
@@ -67,6 +77,8 @@ const FLIP := {
 	"lance": {"lightning": .4, "light": .4, "steam": .4, "dark": .5, "wind": .57, "frost": .7, "plant": 1.3, "water": 1.3, "steel": 1.3, "earth": 1.4, "fire": 2.2, "sand": 2.5},
 	"chain": {"lightning": .4, "light": .55, "wind": .6, "steam": .65, "steel": .7, "plant": 1.3, "fire": 1.5, "sand": 1.5, "dark": 1.6, "earth": 1.85, "water": 2.0, "frost": 2.1},
 	"channel": {"lightning": .4, "light": .5, "wind": .6, "steam": .6, "fire": .7, "frost": 1.35, "water": 1.5, "sand": 1.5, "steel": 1.5, "dark": 1.6, "plant": 1.7, "earth": 2.1},
+	# (how long a lap takes, and what grows; the damage a second is the same: Orbits._strong)
+	"orbit": {"lightning": .5, "wind": .55, "fire": .6, "water": 1.45, "steel": 1.5, "dark": 1.5, "frost": 1.6, "sand": 1.6, "steam": 1.6, "light": 1.7, "plant": 1.8, "earth": 1.9},
 	# (how long it takes to open: Novas)
 	"nova": {"fire": .42, "wind": .42, "lightning": .6, "steel": .5, "plant": .42, "frost": .4, "sand": .42, "dark": .4, "water": 1.5, "steam": 2.5, "light": 1.9, "earth": 1.8},
 	"": {"lightning": .4, "wind": .53, "light": .6, "fire": .75, "steel": 1.25, "frost": 1.25, "steam": 1.35, "water": 1.45, "sand": 1.45, "plant": 1.6, "earth": 2.1, "dark": 2.5},
@@ -124,6 +136,15 @@ const TWIN_NOVA := 3 * 48.0
 ## Seeking on a nova: how much farther its tongues reach, and how long each takes.
 const TONGUES := 1.5
 const TONGUE_T := .15
+## On what you hold (HeldRunes): how much of it Resonance repeats; how many patches Trail leaves; Step on an orbit: how far, and how near your aim they must be;
+## Distance on a channel: how fast its circle follows your aim, and how far ahead of it goes what you draw or carry; which ones Seeking curls (the rest turn whole).
+const ECHO_LONG := 2.0
+const PATCHES := 3
+const STEP_ORBIT := 6 * 48.0
+const STEP_AIM := 90.0
+const CIRCLE := 420.0
+const AHEAD := {"sand": 70.0, "wind": 110.0, "earth": 150.0}
+const CURLS := ["fire", "water", "lightning", "frost", "steam", "light", "dark"]
 
 ## The provisional chests (until the dungeons get their secrets): one rune each.
 const CHESTS := [

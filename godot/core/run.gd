@@ -162,7 +162,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); ORBITS = []; Orbits.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); ORBITS = []; Orbits.wipe(); HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})

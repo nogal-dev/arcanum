@@ -114,6 +114,17 @@ func _flush() -> void:
 	_i.clear()
 
 
+## How much has been laid so far; and what has been laid since, curled: along `c` [middle, way, how far aside, how long].
+func laid() -> int: return _p.size()
+func curl(from: int, c: Array) -> void:
+	var o: Vector2 = c[0]
+	var way: Vector2 = c[1]
+	var side := way.orthogonal() * float(c[2])
+	for i in range(from, _p.size()):
+		var u: float = (_p[i] - o).dot(way) / c[3]
+		if u > 0 and u < 1: _p[i] += side * 2 * u * (1 - u)
+
+
 ## Something that keeps still is worked out once and kept: `f` draws it round the middle (0, 0), and `key` says everything it depends on.
 static var _kept := {}
 func baked(key: String, at: Vector2, f: Callable) -> void:

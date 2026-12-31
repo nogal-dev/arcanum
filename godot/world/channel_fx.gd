@@ -13,6 +13,7 @@ const ROOT := ["#c79a5e", "#9a6a38", "#6e4623", "#3f2712"]
 const BARK := Color("#24140a")
 const DUNE := ["#fbe9bd", "#e6ca8f", "#cfa968", "#a57f45"]
 const HAND := 17.0
+static var CURLED := {"fire": _flame, "water": _river, "lightning": _current, "frost": _breath, "steam": _jet, "light": _choir, "dark": _thief}
 
 static var _c := {}
 static func _ink(name: String, from: Array) -> Array:
@@ -38,6 +39,14 @@ static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
 
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if w.has("at"): fx.lines(HeldRunes.mouth.bind(fx, w))
+	var curl := HeldRunes.curl(w)
+	if not curl.is_empty():
+		fx.lines(func():
+			var n := fx.laid()
+			(CURLED[w.el] as Callable).call(fx, w, t)
+			fx.curl(n, curl))
+		return
 	match w.el:
 		"fire": fx.lines(_flame.bind(fx, w, t))
 		"water": fx.lines(_river.bind(fx, w, t))
@@ -588,7 +597,8 @@ static func _roots(fx: OrbFX, w: Dictionary, t: float) -> void:
 	if off >= 0:
 		# (they come back to where you are now; from too far, they go under)
 		var far: float = Run.P.position.distance_to(s.feet)
-		if far < 5 * ChannelData.SQ: feet = s.feet.lerp(Run.P.position, smoothstep(0, d.back, off - s.get("held", 0.0) + d.gap * .6))
+		if w.has("at"): pass
+		elif far < 5 * ChannelData.SQ: feet = s.feet.lerp(Run.P.position, smoothstep(0, d.back, off - s.get("held", 0.0) + d.gap * .6))
 		elif s.has("held"): sinks = 1 - smoothstep(s.held, s.held + .3, off)
 	var L: float = s.L * (1.0 if off < 0 else maxf(0, 1 - off / .3))
 	if L > 4:

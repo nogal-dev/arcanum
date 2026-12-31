@@ -165,3 +165,24 @@ Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con s
 ## Nombres
 
 Los diez, aprobados, en `nombres-hechizos.md`.
+
+## Con Búsqueda, cada una a su manera (aprobado, dibujándose; no montado)
+
+El dueño lo aprobó el 31 de diciembre con la sesión de los dibujos. Sustituirá a lo de la v0.191, que solo tuerce el chorro hacia quien esté a menos de 25° de la puntería. El chorro se engancha al más cercano a la puntería y lo sigue aunque te muevas, rodeando esquinas; mismo daño por segundo.
+
+| Elemento | Con varios | Con uno solo |
+|---|---|---|
+| Fuego | Abierto, una lengua a cada uno; al cerrarse se juntan en uno | La llama se le enrosca |
+| Agua | Al abrirse, un brazo empuja a cada uno | Le entra de lado y lo aparta de ti |
+| Tierra | El surco se divide hasta en tres | Lo persigue y le da la vuelta |
+| Viento | La punta va sola de uno a otro; se lanzan hacia donde apuntas | Lo engancha sola |
+| Rayo | Un circuito que pasa por todos y vuelve a ti; el arco de vuelta da a quien lo cruza | Va por un lado y vuelve por el otro |
+| Acero | Tras perforar a uno sigue al siguiente sin encoger | Sale por detrás, da la vuelta y repite |
+| Planta | Raíces a varios a la vez | Todas en él, y al recogerse lo acercan un paso |
+| Hielo | Cada chorro de detrás busca a uno | Dan la vuelta y le pegan a él |
+| Arena | Media vuelta basta | Igual |
+| Vapor | Va a por quien te persigue; tú sales en contra de tu puntería | Igual |
+| Luz | Tramos rectos que giran en puntos de luz | Un punto detrás de él se lo devuelve |
+| Oscuridad | Arrancada una sombra, la mano pasa al siguiente | Sigue con él |
+
+**Cifras propuestas, sin confirmar por el dueño** (el chorro normal es 100 por segundo): engancha a 25° y 4,5 casillas de recorrido, suelta a 60°, 5,5 casillas o 0,4 s sin camino; dos esquinas; tres a la vez (rayo y planta, cuatro). Hielo: los tres de vuelta suman 50. Acero: 1,5 s entre perforaciones, y desde la segunda, la mitad. Luz devuelta: 40. Arco de vuelta del rayo: 40, una vez cada medio segundo.

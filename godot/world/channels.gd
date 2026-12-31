@@ -24,7 +24,9 @@ static func hold(ch: Dictionary, el: String, base: float, mods: Dictionary, to: 
 	var w: Dictionary = ch.get("w", {})
 	if w.is_empty() or w.ended >= 0 or w.el != el or not Run.CHANS.any(func(o): return is_same(o, w)):
 		if not w.is_empty() and w.ended < 0: _let_go(w)
-		w = _open(el, to)
+		var P := Run.P
+		var from: Vector2 = Spells._free_point(Spells.far_point(to, mods)) if mods.get("runes", []).has("distance") else P.position
+		w = _open(el, from + (to - P.position), from)
 		ch.w = w
 		Sound.play("cast", Run.P.position)
 	w.fresh = true
@@ -34,20 +36,23 @@ static func hold(ch: Dictionary, el: String, base: float, mods: Dictionary, to: 
 	w.aim = to
 	w.per = per
 	_go(w, dt)
+	var on = null
+	if not w.rows.is_empty(): on = w.rows[0][0].position
+	HeldRunes.held(w, dt, on, per)
+	if not w.rows.is_empty() and w.stand == null: w.last = [w.rows[0][0], w.t]
 
 
-static func _open(el: String, to: Vector2) -> Dictionary:
-	var P := Run.P
-	var w := {"el": el, "o": P.position, "a": (to - P.position).angle(), "way": Vector2.RIGHT, "aim": to, "t": 0.0, "ended": -1.0, "full": 0.0, "R": 0.0, "end": 0.0, "rows": [], "tick": 0.0,
+static func _open(el: String, to: Vector2, from: Vector2) -> Dictionary:
+	var w := {"el": el, "o": from, "a": (to - from).angle(), "way": Vector2.RIGHT, "aim": to, "t": 0.0, "ended": -1.0, "full": 0.0, "R": 0.0, "end": 0.0, "rows": [], "tick": 0.0,
 		"stand": null, "fresh": true, "base": 0.0, "mods": {}, "per": 15.0, "tier": 0, "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "surge": 3.0, "glow": .3, "marks": [], "s": {}}
 	match el:
-		"earth": w.s = {"head": P.position, "path": [], "on": null, "there": false}
-		"wind": w.s = {"tip": P.position, "was": [], "on": [], "len": 0.0}
+		"earth": w.s = {"head": from, "path": [], "on": null, "there": false}
+		"wind": w.s = {"tip": from, "was": [], "on": [], "len": 0.0}
 		"lightning": w.s = {"on": [], "from": []}
 		"steel": w.s = {"on": null, "g": 0.0, "through": -1.0, "out": 0.0}
-		"plant": w.s = {"net": [], "L": 0.0, "a": w.a, "next": null, "last": 0.0, "feet": P.position}
+		"plant": w.s = {"net": [], "L": 0.0, "a": w.a, "next": null, "last": 0.0, "feet": from}
 		"frost": w.s = {"cold": {}, "ice": [], "jets": []}
-		"sand": w.s = {"tip": P.position + Vector2.from_angle(w.a) * 40, "pts": [], "shut": null, "old": []}
+		"sand": w.s = {"tip": from + Vector2.from_angle(w.a) * 40, "pts": [], "shut": null, "old": []}
 		"steam": w.s = {"push": 0.0, "shots": [], "near": {}, "hit": -9.0, "touch": null, "fast": 0.0, "puffs": []}
 		"light": w.s = {"from": []}
 		"dark": w.s = {"on": null, "tear": 0.0}
@@ -56,7 +61,7 @@ static func _open(el: String, to: Vector2) -> Dictionary:
 
 
 static func update(dt: float) -> void:
-	Run.P.thrust = Run.P.thrust.move_toward(Vector2.ZERO, 620 * dt) if not Run.CHANS.any(func(w): return w.el == "steam" and w.ended < 0) else Run.P.thrust
+	Run.P.thrust = Run.P.thrust.move_toward(Vector2.ZERO, 620 * dt) if not Run.CHANS.any(func(w): return w.el == "steam" and w.ended < 0 and not w.has("at")) else Run.P.thrust
 	Run.P.propelled = false
 	if Run.CHANS.is_empty():
 		Run.book_glow = 1.0
@@ -65,8 +70,8 @@ static func update(dt: float) -> void:
 		if w.ended < 0:
 			if not w.fresh: _let_go(w)
 			else:
-				if w.el == "steam": Run.P.propelled = w.s.push > .1
-				Run.book_glow = clampf(w.glow, .12, 1.35)
+				if w.el == "steam" and not w.has("at"): Run.P.propelled = w.s.push > .1
+				if not w.has("echo"): Run.book_glow = clampf(w.glow, .12, 1.35)
 				# (the last second of mana trembles)
 				if Run.P.mana < w.per: Run.book_glow *= .72 + .28 * sin(Run.time * 21)
 			w.fresh = false
@@ -81,8 +86,11 @@ static func _go(w: Dictionary, dt: float) -> void:
 	var P := Run.P
 	var d: Dictionary = K(w.el)
 	w.t += dt
-	w.o = P.position
-	if w.aim.distance_to(w.o) > 4: w.a = (w.aim - w.o).angle()
+	if HeldRunes.has(w, "distance"): HeldRunes.circle(w, dt)
+	else:
+		w.o = w.get("at", P.position)
+		if w.aim.distance_to(w.o) > 4: w.a = (w.aim - w.o).angle()
+	if HeldRunes.has(w, "seeking"): HeldRunes.bend(w, dt)
 	w.way = Vector2.from_angle(w.a)
 	w.full = d.reach * (1 + w.mods.range) * (1.2 if Rules.mile("channel", "Steady") else 1.0)
 	w.R = minf(w.full, w.R + MagicData.TRAVEL.channel * (1 + w.mods.speed) * dt)
@@ -199,9 +207,9 @@ static func _strike(w: Dictionary) -> void:
 		if w.rows[i][0].hp > 0: _hit(w, w.rows[i][0], w.rows[i][1] * k, {"way": w.way} if i == 0 else {})
 	# Gemini: another stream to the next enemy
 	if w.mods.get("runes", []).has("gemini"):
-		var o := Run.nearest_enemy(P.x, P.y, w.full, got)
+		var o := Run.nearest_enemy(w.o.x, w.o.y, w.full, got)
 		if o and _seen(w.o, o, w.storey):
-			Run.line(P.x, P.y, o.x, o.y, c, 3 + Run.rand() * 2, .1)
+			Run.line(w.o.x, w.o.y, o.x, o.y, c, 3 + Run.rand() * 2, .1)
 			got.append(o)
 			_hit(w, o, share * k)
 	if Rules.mile("channel", "Siphon"): P.mana = minf(P.max_mana, P.mana + P.max_mana * .02)
@@ -770,6 +778,15 @@ static func _closes(w: Dictionary, d: Dictionary, pad: bool) -> void:
 		if L > d.least and pts[i].p.distance_to(last) < d.near[1 if pad else 0]:
 			from = i
 			break
+	if from < 0 and HeldRunes.has(w, "seeking"):
+		# (half a turn, wherever it began: the shortest that will do)
+		for start in range(n - 12, -1, -3):
+			var part := pts.slice(start).map(func(q): return q.p)
+			var round_ := 0.0
+			for i in range(3, part.size() - 3, 3): round_ += angle_difference((part[i] - part[i - 3]).angle(), (part[i + 3] - part[i]).angle())
+			if absf(round_) > PI * .8 and _area(part) > d.area * 1.5:
+				from = start
+				break
 	if from < 0 and pad:
 		# (with a stick, three quarters of the way round are enough: it goes the rest by itself)
 		for start in [0, n / 4, n / 2]:
@@ -854,7 +871,7 @@ static func _loaded(w: Dictionary) -> bool: return Run.time - pressure >= K("ste
 static func _steam(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var P := Run.P
 	var s: Dictionary = w.s
-	var still: bool = Run.zone.id == "glass"      # (in Ilvo's workshop it doesn't move you)
+	var still: bool = Run.zone.id == "glass" or w.has("at")      # (in Ilvo's workshop it doesn't move you, nor from a circle of its own)
 	var on := _fan(w, d.wide, d.thick)
 	w.end = w.R
 	for q in on:
@@ -872,7 +889,10 @@ static func _steam(w: Dictionary, d: Dictionary, dt: float) -> void:
 			_cannon(w, near[0][0], d.blow * (1 - .5 * far), d.throw * (1 - .5 * far))
 			P.thrust = -w.way * d.kick
 			v = P.thrust
-	if still: return
+	if still:
+		w.glow = .7
+		if w.has("at"): s.push = minf(2, s.push + dt * flip(w))
+		return
 	s.push = minf(2, s.push + dt * flip(w))
 	var fast: float = d.walk * s.push if s.push < 1 else lerpf(d.walk, d.run, s.push - 1)
 	# (you turn at once; your body takes a moment)
@@ -1008,6 +1028,8 @@ static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
 static func _let_go(w: Dictionary) -> void:
 	w.ended = w.t
 	w.gone = K(w.el).after
+	HeldRunes.let_go(w, "channel")
+	if w.has("last") and w.t - w.last[1] < .35 and is_instance_valid(w.last[0]) and Run.P.hp > 0 and Run.P.stun <= 0 and Run.P.frozen <= 0: Spells.step_by(w.mods, w.last[0])
 	match w.el:
 		"wind": _throw(w)
 		"plant": _bramble(w)
@@ -1035,6 +1057,7 @@ static func _after(w: Dictionary) -> void:
 
 ## Your book claps shut, and that is what sets it off: a dull thump, a puff of dust and a touch on the controller.
 static func _clap(w: Dictionary) -> void:
+	if w.has("echo"): return      # (it isn't your book that sounds)
 	slam = Run.time
 	slam_el = w.el
 	Sound.play("book_close", Run.P.position, 4, .75)

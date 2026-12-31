@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.191: las siete runas en canalización y órbita
+
+**Qué trae:** todas valen ya en las dos (`docs/runas-formas.md`).
+
+**Lo que decidí yo:** con Lejanía, el círculo de la canalización no salta adonde apuntas: va hacia allí, a casi nueve casillas por segundo. La órbita con Inversión hace el mismo daño por segundo: el pedrusco va casi al doble y cada golpe pega la mitad. El eco de la Resonancia no lleva ni Estela ni Paso, y la sombra del eco no copia tus hechizos.
+
+**Para mirar jugando:** si la Búsqueda de la canalización se tuerce demasiado o demasiado poco (es provisional: la definitiva se está dibujando), y si se maneja bien el círculo de Lejanía.
+
 ## v0.190: runas de la nova, y Lejanía en orbe, lanza, cadena y trampa
 
 **Qué trae:** la nova acepta también Inversión, Búsqueda, Paso y Géminis. Con Lejanía, el orbe y la lanza nacen donde apuntas, la cadena empieza en el enemigo al que apuntas y la trampa llega el doble de lejos.

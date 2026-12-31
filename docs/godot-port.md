@@ -565,6 +565,9 @@ v0.189: the runes of the shield. There may be more than one up: `Run.shield` is 
 
 v0.190: runes on what is cast at once. A nova has two clocks: `w.t`, that Inversion makes run at `w.pace` while it opens (`Novas._opens`), and `w.age`, in real seconds, for what must not change; to give somebody something that lasts until a moment of the nova, ask `Novas.secs`. Seeking's tongues are `w.tongues`, sent once it has opened and drawn by `NovaFX._tongues`. Distance on what flies is `mods.born`: whatever makes an orb or a lance starts there, never at your position.
 
+v0.191: runes on what is held (`HeldRunes`). A channel or an orbit no longer always starts from you: its middle is `w.o`, and with `w.at` it is somewhere else, so anything that draws or strikes for one uses `w.o`, never your position. Resonance's echo is an ordinary entry of `Run.CHANS` or `Run.ORBITS` with `w.echo`, driven by `HeldRunes.update` before the channels: it must not touch your book, your steps or your shadow. How an orbit's pace changes with Inversion without changing its damage: `Orbits._strong` divides by `flip`, and what isn't tied to its turning puts it back. A channel's curve is a warp of the vertices it has just laid (`OrbFX.laid`, `curl`).
+
+
 
 
 

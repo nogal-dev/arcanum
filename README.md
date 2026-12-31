@@ -232,6 +232,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **More runes on the nova, and Distance on nearly everything (v0.190).** A nova can reach out to those just outside it, take you to its edge, come in a pair or open at another pace. An orb or a lance can start where you aim, past the rock somebody is hiding behind; a chain, at whoever you point at; and a trap can be set twice as far.
 
+**Runes on what you hold (v0.191).** A channel can bend to whoever is near your aim, come out of a circle eight squares away, leave its element where it touches, take you beside the last one it hit and, a second after you let go, do it all again by itself. An orbit can go at another pace, leave its element where you tread, take you beside an enemy as you light it, and stay turning by itself where you let it go.
+
+
 
 
 

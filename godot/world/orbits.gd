@@ -29,6 +29,7 @@ static func hold(ch: Dictionary, el: String, base: float, mods: Dictionary, to: 
 	var w: Dictionary = ch.get("orbit", {})
 	if w.is_empty() or w.ended >= 0 or w.el != el or not Run.ORBITS.any(func(o): return is_same(o, w)):
 		if not w.is_empty() and w.ended < 0: _let_go(w)
+		if mods.get("runes", []).has("step"): _step(mods, to)
 		w = _open(el, mods, ch.get("at"))
 		ch.orbit = w
 		Sound.play("cast", w.o)
@@ -38,13 +39,33 @@ static func hold(ch: Dictionary, el: String, base: float, mods: Dictionary, to: 
 	w.tier = int(mods.get("tier", 0))
 	w.aim = to
 	_go(w, dt)
+	HeldRunes.held(w, dt, w.o if w.trods.is_empty() or w.trods[-1].distance_to(w.o) > 34 or w.get("trod", 0.0) > 3 else null, MagicData.FORM_BASE.orbit.mana)
+	if w.get("trod", 1.0) == 0.0: w.trods = [w.o]
+
+
+## (Step) As you light it, beside whoever you aim at.
+static func _step(mods: Dictionary, to: Vector2) -> void:
+	var P := Run.P
+	var on = null
+	var best := RuneData.STEP_AIM
+	for e: Enemy in Run.E:
+		if not _here(e) or not Storeys.reaches(Storeys.yours_now(), e) or e.position.distance_to(P.position) > RuneData.STEP_ORBIT + e.r: continue
+		var far: float = e.position.distance_to(to) - e.r
+		if far < best and Channels._seen(P.position, e, Storeys.yours_now() if Storeys.on() else -1):
+			best = far
+			on = e
+	Spells.step_by(mods, on)
+
+
+## (Inversion) How much faster or slower it all goes; each blow does that much less or more.
+static func flip(w: Dictionary) -> float: return w.mods.get("flip", 1.0)
 
 
 static func _open(el: String, mods: Dictionary, at) -> Dictionary:
 	var d := K(el)
 	var a: float = (Run.P.aim - Run.P.position).angle()
 	var w := {"el": el, "o": at if at != null else Run.P.position, "at": at, "t": 0.0, "ended": -1.0, "a": a, "R": d.r, "k": 1.0, "got": {}, "marks": [], "base": 0.0, "mods": mods, "aim": Run.P.aim,
-		"tier": 0, "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "fresh": true, "still": 0.0, "inner": 0.0, "s": {}, "seek": mods.get("runes", []).has("seeking")}
+		"tier": 0, "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "fresh": true, "trods": [], "still": 0.0, "inner": 0.0, "s": {}, "seek": mods.get("runes", []).has("seeking")}
 	var more := 1 if M("Satellite") else 0
 	var twice: int = 2 if mods.get("runes", []).has("gemini") and not el in OrbitData.OUTSIDE else 1
 	match el:
@@ -86,7 +107,7 @@ static func _strong(w: Dictionary) -> float:
 	var k := (1.3 if M("Heavy orbit") else 1.0) * (2.0 if M("Planetary") else 1.0) * (RuneData.TWIN_K if has_rune(w, "gemini") else 1.0)
 	if M("Satellite") and w.el in ["water", "wind", "plant", "sand", "steam", "dark"]: k *= OrbitData.SATELLITE
 	if has_rune(w, "gemini") and w.el == "sand": k *= 2      # (twice the sand, in the same circle)
-	return k
+	return k / flip(w)
 
 
 ## Where everything that can be counted is: [[where, how big, which ring], ...].
@@ -193,7 +214,7 @@ static func _within(w: Dictionary, dt: float) -> void:
 	for i in 3:
 		var p: Vector2 = w.o + _dir(w.inner + i * TAU / 3) * R
 		Run.orbs.append({"x": p.x, "y": p.y, "r": 8.0 * big(w), "el": w.el, "tier": w.tier})
-		for e in _them(w, R): if Hits.touch(e, p.x, p.y, 8 * big(w)): _blow(w, e, .3, .4, 9)
+		for e in _them(w, R): if Hits.touch(e, p.x, p.y, 8 * big(w)): _blow(w, e, .3, .4 / flip(w), 9)
 
 
 ## The Shield milestone: what they throw is lost on what goes round.
@@ -243,8 +264,8 @@ static func _fire(w: Dictionary, d: Dictionary, dt: float) -> void:
 		var at := 0
 		for i in s.balls.size(): if absf(angle_difference(w.a + s.balls[i].off, (struck - w.o).angle())) < absf(angle_difference(w.a + s.balls[at].off, (struck - w.o).angle())): at = i
 		s.balls.insert(at, {"off": s.balls[at].off - .12, "t": w.t, "gone": -1.0})
-	if s.quiet >= d.loses and n > d.from + more:
-		s.quiet -= d.loses
+	if s.quiet >= d.loses / flip(w) and n > d.from + more:
+		s.quiet -= d.loses / flip(w)
 		var least = on[0]
 		for b in on: if b.t > least.t: least = b
 		least.gone = w.t
@@ -398,7 +419,7 @@ static func _steel(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var most: int = d.most + (1 if M("Satellite") else 0)
 	s.next -= dt * (1 + w.mods.cdr)
 	if s.next <= 0 and s.swords.size() < most:
-		s.next += d.every
+		s.next += d.every / flip(w)
 		var i: int = s.swords.size()
 		# (one across from the last)
 		s.swords.append({"off": ([0, 4, 2, 6, 1, 5, 3, 7][i] if most == 8 else i * 4 % 9) * TAU / most, "t": w.t})
@@ -424,7 +445,7 @@ static func _loose(w: Dictionary, d: Dictionary) -> void:
 		var on: Vector2 = to + side * ((i - (all.size() - 1) / 2.0) * 7.0 + (OrbFX.rnd(w.seed + i) - .5) * 5) + v.normalized() * (OrbFX.rnd(w.seed * 3 + i) - .5) * 34
 		w.s.fly.append({"p": all[i][0], "to": on, "way": all[i][0].direction_to(on), "from": (all[i][0] - w.o).angle() + PI / 2 * (1 if all[i][2] == 0 else -1), "t": -.02 * (i % 4), "stuck": -1.0, "seed": randi() % 1000})
 	w.gone = d.far * 1.5 / d.flies + d.stuck + .6
-	if all.size() >= d.claps: Channels._clap({"el": "steel"})
+	if all.size() >= d.claps and not w.has("echo"): Channels._clap({"el": "steel"})
 	Sound.play("hit_steel", w.o, 0, 1.2)
 
 
@@ -442,7 +463,7 @@ static func _flying(w: Dictionary, d: Dictionary, dt: float) -> void:
 		for e in _them(w, 700):
 			if Hits.along(e, b.p.x, b.p.y, tip.x, tip.y, 6) >= 0 and (on == null or b.p.distance_squared_to(e.position) < b.p.distance_squared_to(on.position)): on = e
 		if on != null:
-			Combat.hit_enemy(on, w.base * OrbitData.HIT * d.dmg[1] * _strong(w) * (1.5 if M("Fling") else 1.0), "steel", w.mods, {"form": "orbit"})
+			Combat.hit_enemy(on, w.base * OrbitData.HIT * d.dmg[1] * _strong(w) * flip(w) * (1.5 if M("Fling") else 1.0), "steel", w.mods, {"form": "orbit"})
 			w.marks.append({"k": "hit", "p": Hits.struck(on, b.p), "t": Run.time, "life": .25, "seed": b.seed})
 			# (through it, and into the ground just behind)
 			next = on.position + b.way * (on.r + 7) + b.way.orthogonal() * (OrbFX.rnd(b.seed) - .5) * on.r * 1.8
@@ -522,7 +543,7 @@ static func _frost(w: Dictionary, d: Dictionary, dt: float) -> void:
 
 # ---------- sand
 
-static func circle(w: Dictionary) -> float: return w.R * (1 - pow(1 - clampf(w.t / K("sand").opens, 0, 1), 2)) if w.ended < 0 else 0.0
+static func circle(w: Dictionary) -> float: return w.R * (1 - pow(1 - clampf(w.t * flip(w) / K("sand").opens, 0, 1), 2)) if w.ended < 0 else 0.0
 
 static func _sand(w: Dictionary, d: Dictionary) -> void:
 	var R := circle(w)
@@ -640,7 +661,7 @@ static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
 
 ## The shadow that goes round you, if there is one: the shield borrows it.
 static func shadow() -> Dictionary:
-	for w in Run.ORBITS: if w.el == "dark" and w.ended < 0: return w.s.shades[0]
+	for w in Run.ORBITS: if w.el == "dark" and w.ended < 0 and not w.has("echo"): return w.s.shades[0]
 	return {}
 
 
@@ -648,7 +669,7 @@ static func shadow() -> Dictionary:
 static func copy(form: String, el: String, base: float, mods: Dictionary, to: Vector2) -> void:
 	if form == "shield": return
 	for w in Run.ORBITS:
-		if w.el != "dark" or w.ended >= 0: continue
+		if w.el != "dark" or w.ended >= 0 or w.has("echo"): continue
 		var m := mods.duplicate()
 		m.erase("at")
 		m.merge({"runes": [], "slot": -1}, true)
@@ -675,6 +696,7 @@ static func _let_go(w: Dictionary) -> void:
 	var d := K(w.el)
 	w.ended = w.t
 	w.gone = d.after
+	HeldRunes.let_go(w, "orbit")
 	Run.fx_ctx = {"tier": w.tier, "el": w.el}
 	if w.seek and w.el in ["frost", "steam", "wind", "light"]: w.gone = {"frost": 2.0, "steam": 1.25, "wind": .75, "light": .6}[w.el]
 	match w.el:

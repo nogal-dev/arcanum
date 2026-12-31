@@ -999,6 +999,7 @@ static func update_spells(dt: float) -> void:
 	Traps.update(dt)
 	Novas.update(dt)
 	Lances.update(dt)
+	HeldRunes.update(dt)
 	Channels.update(dt)
 	Shields.update(dt)
 	Chains.update(dt)
