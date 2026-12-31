@@ -80,19 +80,36 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
 | Anillo | Puntería | Desborde | Estragos | Marcas | Venenos | Secretos | Al cerrarlo |
 |---|---|---|---|---|---|---|---|
-| 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | La mano de ceniza | Leer, grabar y la runa Diezmo | Olfato | Media ampolla | Corvin va contigo |
+| 1 | +1 en las cuatro básicas de ataque | +1 en los cuatro básicos | El clon de ceniza | Leer, grabar y la runa Diezmo | Gotas de víbora | Media ampolla | Corvin va contigo |
 | 2 | +1 en escudo y sus derivadas | Infundir | Echarle la culpa a otro | Los versos y Géminis | La sanguijuela | Oír a los muertos | El almacén del puerto |
-| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | La mano agarra | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | Tu hilo |
-| 4 | Titiritero, hechizo único (`hechizos-unicos.md`) | Deuda de sangre, que se paga con vida | La máscara | Herencia | Tu poción y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
+| 3 | +1 en las otras seis derivadas | +1 en los seis derivados | El clon lanza contigo | Un hueco más de runa | Piel de sapo y hacerse el muerto | La otra media | Tu hilo |
+| 4 | Titiritero, hechizo único (`hechizos-unicos.md`) | Deuda de sangre, que se paga con vida | La máscara | Herencia | Tu veneno y dos frascos que se rellenan | El reloj entero y el verso del daño | Tres iniciados |
 
 - **Lo que es igual que en el Colegio:** niveles, infusiones, el hueco de runa y los frascos. Si no, un gremio saldría mejor que el otro.
-- **La mano de ceniza:** a seis casillas apaga una luz pequeña o tira algo ligero para hacer ruido, y los forajidos van a mirar. No rompe nada, no mueve palancas ni coge cosas. En el tercero, cada ocho segundos sujeta un segundo al que esté más cerca de darte; a los jefes, no.
+- **El clon de ceniza (idea del dueño, 31 de diciembre).** Sustituye a la mano. En el Colegio la mano lanza sola; aquí el clon lanza cuando lanzas tú, y se prepara. Los detalles, propuesta de Claude, por aprobar (`tools/planos/circulo_clon.py`):
+
+![El clon de ceniza](circulo-clon.jpg)
+
+  - **Primer anillo, fuera de las peleas.** Sale donde apuntas, a seis casillas como mucho, y anda por donde le digas ocho segundos. De lejos se te parece: quien lo ve cree que eres tú y va a por él, y si mientras haces algo malo sin que te vean, juran que estabas en otra parte. Apaga una luz, llama a una puerta y te trae cosas pequeñas, como la mano de viento; si lo ven, es robar igual. No pasa por paredes, no abre nada ni mueve palancas. Si lo tocan, es ceniza.
+  - **Tercer anillo.** Le das un hechizo tuyo. **Cada siete segundos está listo** (la mano, cada ocho) y espera lo que haga falta. Cuando lanzas, aparece al otro lado de quien apuntas, a unas cuatro casillas, y medio segundo después lanza el suyo contra el mismo sitio. Así tú encierras y él remata, sin gastar lo de lanzar a dos manos.
+  - **En el libro eliges con cuál de tus cuatro hechizos sale,** o con cualquiera. Sin eso se gastaría con el primer orbe que tirases.
+  - **Las mismas reglas que la mano:** el hechizo sale entero y gasta su maná, valen las mismas formas, no sale por debajo de la cuarta parte del maná y enseña la mitad. Se ve que está listo porque la ceniza te da vueltas a los pies.
 - **Echarle la culpa a otro:** cuando te ven hacer algo malo, una vez por sitio, señalas a otro que estuviera allí. Tu fama no lo nota y la suya sí, para siempre. El karma lo nota igual: es lo que eres.
-- **La máscara** (artefacto con tecla): un minuto sin que nadie te reconozca. Entras donde te temen o te buscan, y los forajidos te toman por uno de los suyos. Se cae si atacas, y lo que hagas entonces ya es tuyo. Se diferencia de la culpa en que esta es para antes.
+- **La máscara** (artefacto con tecla). Fuera de una pelea, un minuto sin que nadie te reconozca: entras donde te temen o te buscan, y los forajidos te toman por uno de los suyos. Se cae si atacas. Se diferencia de la culpa en que esta es para antes. **En una pelea (propuesta de Claude del 31 de diciembre, por aprobar), le pones tu cara al enemigo al que apuntas,** y los demás van a por él seis segundos, con sus golpes de verdad. A un jefe no se le pone. Es para que valga lo mismo que la cinta del Colegio, que es un artefacto de pelea; se recarga igual, en 40 segundos. El hierro de marcar hace que se peleen todos entre sí, flojo; aquí van todos contra uno.
 - **Diezmo:** cada golpe del hechizo te devuelve un poco de su maná, con tope en la mitad. **Herencia:** si el hechizo mata, sale otra vez desde el muerto hacia el más cercano, al 60 %, dos veces como mucho.
 - **Los versos del Círculo no son los del Aro** (dueño): son los mismos retorcidos, en `versos-runicos.md`. Diezmo se lee «Sangre» y Herencia, «Ceniza».
 - **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Quien no es de ninguno la saca del cofre por su cuenta.
-- **Venenos.** Olfato: ves por dónde anda quien está herido, aunque haya una pared. Piel de sapo: quien te pega de cerca se envenena. Hacerse el muerto: una vez por toma, al caer te quedas tres segundos en el suelo, te dejan en paz y te levantas con un quinto de vida. La sanguijuela, un artefacto pasivo: chupa de lo que derrotas y rellena tus frascos.
+- **Venenos: todo lo que te tomas es veneno de verdad** (el dueño pidió que se explicara; el detalle, propuesta de Claude, por aprobar). Ilsabet lo dice el primer día: «Un veneno y una medicina son lo mismo. Lo que cambia es cuánto». Son como las pociones de hoguera del Colegio (`maestros.md`): una puesta cada vez, dura un día, y cada una tiene su efecto tonto.
+
+  | Anillo | Qué te tomas | Qué te hace | El efecto tonto |
+  |---|---|---|---|
+  | 1 | **Gotas de víbora** | El cuerpo se acostumbra: arder, el veneno, el frío y lo demás que te echen encima te duran la mitad | Se te escapan las eses |
+  | 2 | **La sanguijuela,** en su frasco (artefacto) | Chupa de lo que derrotas y rellena poco a poco tus frascos de vida y maná | |
+  | 3 | **Piel de sapo** | Sudas veneno: quien te pega de cerca se lleva una dosis, hasta tres, como las zarzas | Verrugas, y croas al esquivar |
+  | 3 | **Hacerse el muerto,** de pez globo | Una vez por toma, al caer te quedas tres segundos en el suelo, te dejan en paz y te levantas con un quinto de vida | Ronquera |
+  | 4 | **El tuyo,** mezclando dos, y dos frascos que se rellenan | Lo de los dos | El de los dos |
+
+  Las gotas sustituyen a Olfato (ver a los heridos tras las paredes), que no servía de nada: los únicos heridos son los que ya has golpeado tú.
 - **Los brazaletes no son premio del Círculo** (dueño, 31 de diciembre): están en el mundo para quien sepa dónde mirar. Secretos tiene su propia historia, el reloj de ceniza (abajo).
 - **Tu hilo,** el reflejo de la tesis: atas a un enemigo y, mientras siga vivo y a ocho casillas, uno de tus hechizos lo paga él con su vida en vez de tú con maná. No hace más daño a los demás. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
 - **Corvin,** solo si no lo has traicionado; si no, viene otro iniciado, que cobra.
