@@ -84,7 +84,7 @@ c=plan('colegio',356,235); m=Image.new('L',c.size,255); ImageDraw.Draw(m).rectan
 d.line([(x0,jy0),(ax,jy0),(ax,ay-c.height),(ex,ay-c.height),(ex,y0)],fill=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
 c=plan('tierra',210,260); a=at(390,-290); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 c=plan('fuego',210,190); a=at(620,-36); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
-c=plan('arena',240,180); a=at(890,-75); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
+c=plan('arena',240,180); a=at(1010,-70); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 # the gallery from the Forge's drain, on the Cinder Road, to the city of fire, inside the volcano
 q=[at(541,90),at(556,92),at(575,86),at(598,96),at(620,104)]; q=[(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12) for a,b in zip(q,q[1:]) for i in range(12)]
 for i in range(0,len(q)-3,6): d.line(q[i:i+4],fill=(40,26,22),width=20,joint='curve'); d.line(q[i:i+4],fill=(255,206,110),width=10,joint='curve')
@@ -100,7 +100,7 @@ d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
-for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1010,92,'La ciudad de la arena')): U(*a,26,(255,222,120))
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1130,97,'La ciudad de la arena')): U(*a,26,(255,222,120))
 T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 for a in ((1195,634,'Agua'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))

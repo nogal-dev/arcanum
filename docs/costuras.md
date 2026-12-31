@@ -50,7 +50,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | Risco de la Horca | 0, 668 | 240 × 115 |
 | La ciudad de la tierra | 390, -290 | 210 × 260; propuesta. El túnel sale de Las rodadas por la misma casilla, y al norte solo la toca el paso del golfo |
 | La ciudad del fuego | 620, -36 | 210 × 190; propuesta. Al oeste, la falda del volcán, que no se sube |
-| La ciudad de la arena | 890, -75 | 240 × 180; propuesta. Entre ella y la del fuego quedan 60 casillas de desierto por dibujar. El río seco entra por arriba (x 22) y sale por la derecha (y 146) |
+| La ciudad de la arena | 1010, -70 | 240 × 180; aprobada (31 de diciembre). Entre ella y la del fuego quedan 180 casillas, para una zona entera de desierto, por dibujar (el dueño vio que con 60 parecían vecinas). El río seco entra por arriba (x 22) y sale por la derecha (y 146) |
 | La Punta Verde | 210, 520 | 140 × 230; la esquina de abajo a la izquierda la tapa el Risco |
 
 **Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.
