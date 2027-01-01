@@ -422,7 +422,9 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **En el centro, un árbol gigante,** parte de la fuente de la vida del continente. Los elfos están allí sobre todo para protegerlo.
 - **El árbol se llama Eloreiddyn** (elegido por el dueño): *elo*, vida en finés, y *gwreiddyn*, raíz en galés. **Se conserva la escritura original, con «dd»** (dueño): con «th» parece inglés, y así suena a un pueblo que no se mezcla y se siente superior. **Los nombres élficos se hacen así** (dueño): juntando finés y galés, los idiomas reales que inspiraron los élficos conocidos, y sin que se vea dentro una palabra inglesa conocida.
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
-- **El tronco son varios troncos enormes que se trenzan en uno.**
+- **El tronco son tres troncos enormes que se trenzan en uno** (tres, dicho el 1 de enero).
+- **Gigante de verdad** (dueño, 1 de enero): como Yggdrasil o el árbol de Elbaf, aunque no tanto como ese. Cubre medio bosque, y debajo de él crecen árboles. Está en el centro, pero **central no quiere decir redondo:** las ramas salen como quieran y las casas no lo rodean en círculo.
+- **Está en un cruce de líneas ley** (dueño, 1 de enero; `mundo.md`), como la veta de la ciudad de la tierra.
 - **La ciudad va por alturas:**
   - **Abajo, los gnomos** (y los medianos), en el suelo, en casitas metidas en montículos.
   - **En medio, las avenidas,** que son caminos de ramas. Hasta aquí sí suben los de abajo.
