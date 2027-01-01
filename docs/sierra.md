@@ -12,7 +12,7 @@
 
 1. **La grieta del prado (Risco).** Ya está en el juego: es donde casi cae la caravana de Odo. El techo de una galería se hundió ahí. Abajo hay un carro viejo con su cuerda. Se baja de un salto, y duele; para volver a subir hay que colgar la cuerda desde arriba o hacer crecer un tallo.
 2. **La boca helada (Rimewater).** Se vuelve a cerrar con cada latido. La abres con fuego o vapor, o rompiéndola, y tienes medio minuto para pasar. Dentro está el hogar de piedra de los pastores: con fuego encendido, no se cierra más. La manada que había que mover de esa esquina vive aquí.
-3. **La boca de Las cuestas.** La tapan unas piedras, y la que sujeta a las demás está por dentro: solo se abre desde ahí.
+3. **La boca de Las cuestas.** La tapan unas piedras, y la que sujeta a las demás está por dentro: desde ahí se quita esa y caen todas. Desde fuera también se abre, con más trabajo: hay que sacarlas una a una y sujetar las que bajan detrás (norma del dueño, 1 de enero: todo paso cerrado se abre desde los dos lados).
 4. **La boca del valle,** detrás de las tiendas de los bandidos.
 5. **La sala grande.** A oscuras, con columnas de piedra y una charca del deshielo de arriba. Se juntan todas las galerías. El techo está lleno de murciélagos: huyen de la luz y salen volando hacia el cielo, así que siguiéndolos se encuentran la grieta y la chimenea.
 6. **El redil.** Una pared con las marcas de los rebaños, en rojo, una por familia y una raya por año. Todas se acaban en el mismo.

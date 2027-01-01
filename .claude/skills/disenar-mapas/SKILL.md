@@ -34,7 +34,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 4. **Si se puede llegar, hay algo,** también en las alturas. Si no hay nada, se dibuja como límite.
    - **Ninguna montaña grande está vacía** (dueño, 1 de enero de 2027). Si no se cruza, tiene algo arriba, cuevas dentro o un paso con sus cosas, aunque sea con una cueva pequeña al lado. Nunca 200 × 150 casillas de roca negra para tapar un hueco. Eso vale también para los huecos entre zonas: antes de diseñar una, se mira qué hay alrededor. **La excepción es la cordillera del oeste,** la que corta el continente: esa no se cruza nunca (`docs/mundo.md`).
 5. **El peligro tiene motivo:** por qué hay criaturas ahí y por qué no llegan al pueblo. Se ponen por manadas, lejos de donde vive o acampa gente.
-6. **Hay vuelta:** un atajo que se abre desde el fondo.
+6. **Hay vuelta:** un atajo. **Y se abre desde los dos lados** (dueño, 1 de enero de 2027): en un mundo abierto cada uno llega por donde quiere. Un derrumbe, un puente caído o una boca tapada se resuelven desde cualquiera de los dos, aunque de distinta manera o con más trabajo desde uno. De un solo lado, solo si la razón se ve (una tranca por dentro) o si al otro no se puede llegar antes.
 7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
 8. **Secretos con verbos distintos:** conjurar, saltar, mover, seguir un rastro. El premio no se alcanza sin resolverlos.
 9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas.
@@ -93,6 +93,7 @@ Se mandan dos imágenes: **el plano de la zona y el mapa entero con ella puesta.
 
 - [ ] Los cuatro bordes mirados de cerca con `bordes`: caminos, ríos, paredes, alturas y colores siguen.
 - [ ] Se llega andando a todo lo que tiene número, y nada importante está detrás de un límite.
+- [ ] Cada paso cerrado se puede abrir llegando por cualquiera de sus lados, o se ve por qué no.
 - [ ] Cada camino lleva a algo, y cada sitio tiene algo que hacer.
 - [ ] Cada montaña grande tiene algo dentro, encima o a través.
 - [ ] Alguien habría puesto cada cosa ahí: agua cerca del pueblo, trabajo pesado en llano, camino para quien vive arriba (`sentido-comun`).

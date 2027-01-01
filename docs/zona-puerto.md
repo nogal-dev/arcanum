@@ -1,6 +1,6 @@
 # El Risco más ancho y el puerto de montaña
 
-**El dueño (1 de enero de 2027)** pidió ensanchar el Risco del Vendaval, que quedaba como una montañita suelta con vacío a la izquierda, y llenar el hueco entre el Risco, Las peñas y Las cuestas antes de pensar La bajada del Risco. Aprobó dibujarlos juntos. **El contenido es propuesta de Claude, sin aprobar ni construir.** «El puerto» es un nombre provisional.
+**El dueño (1 de enero de 2027)** pidió ensanchar el Risco del Vendaval, que quedaba como una montañita suelta con vacío a la izquierda, y llenar el hueco entre el Risco, Las peñas y Las cuestas antes de pensar La bajada del Risco. Aprobó dibujarlos juntos. **Al dueño le parece bien todo** (1 de enero); el contenido es de Claude, sin construir. «El puerto» es un nombre provisional.
 
 ![El plano](zonas/puerto.jpg)
 
@@ -21,7 +21,7 @@ De 140 a 210 casillas de ancho: 50 nuevas por la izquierda, hasta pegarse a la c
 - **El refugio de la Vela,** en lo alto. La llama que nunca se apaga está en la ventana y guía a los viajeros con niebla; una campana y unos perros grandes para buscar a los perdidos; una charca y siete tumbas de los que no se encontraron a tiempo. Solo queda una persona, que duerme a ratos para que la llama no se apague. Es la primera vez que se ve la Vela, y por su lado bueno.
 - **El monte que se sube,** dos escalones y una vista arriba.
 - **La cueva del nevero,** pequeña, al lado del paso: ahí se guardaba la nieve. El otro monte no se sube.
-- **El atajo al valle del Risco:** un derrumbe que solo se abre desde el puerto.
+- **El atajo al valle del Risco:** un derrumbe que se abre desde los dos lados. Desde el puerto, que está encima, las piedras se empujan cuesta abajo. Desde el valle, al quitar las de abajo caen más, así que antes hay que sujetar las de arriba.
 - **Postes rojos con cascabel** a lo largo del camino, para no perderlo con nieve.
 - **El campo de los viajeros,** a mitad de cuesta, y un carro caído.
 
