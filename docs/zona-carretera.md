@@ -81,12 +81,20 @@ Si primero las arreglaste y te fuiste, todavía puedes volver y hacer el bueno h
 
 | Criatura | Dónde |
 |---|---|
-| **La enlosada** (nueva, tierra y trampa): una raya de piedra que se tumba en la calle y parece tres losas más. La pisas, se levanta y te lanza, y entonces enseña la tripa. Encima no le crece hierba | La carretera rota, de una en una. **En el trozo de Greta no hay: las echa a escobazos.** También, en el camino de la piedra, en el camino viejo del Risco y en otras calles abandonadas |
+| **La enlosada** (nueva, tierra y trampa): una raya de piedra que se tumba en la calle y parece tres losas más. La pisas, se levanta y te lanza, y entonces enseña la tripa. Encima no le crece hierba | La carretera rota, de una en una. **En el trozo de Greta no hay: las echa a escobazos.** Dónde más, abajo |
 | **Urraca de tuercas** (`zona-rodadas.md`) | Cerca de la mina |
 | **Erizo de roca** (`criaturas-nuevas.md`) | Los prados del norte |
 | **El farolero,** un autómata que enciende las lámparas y no te hace nada | La mina. Sabe la ronda y se mete en los huecos antes de que pase el taladro: mirándolo se aprende |
 
 La enlosada y las máquinas, descritas para el Cartógrafo en `zonas/pedido-carretera.md`.
+
+**Diseños elegidos por el dueño** (1 de enero de 2027, con el Cartógrafo; sin animar: antes van las formas de ataque):
+
+- **Enlosada:** las tres, y cada una en el camino que le pega. El reparto es de Claude: **caliza clara** aquí, en el camino de la piedra y en El Alto; **adoquines grises** en el camino viejo del Risco y en otras calles abandonadas de pueblo; **arenisca con un sol** en los caminos viejos del desierto, en La travesía y cerca de la ciudad de la arena.
+- **Taladro:** el barril de cobre remachado. Cuatro iguales, con número y abolladuras; con la Primera, cinco máquinas.
+- **La Primera:** dos barriles de hierro negro con la caldera atravesada.
+- **Farolero:** latón y sombrero de hojalata. Uno solo.
+- **Guardados para otra zona** (las tierras del acero): un taladro de placas de cobre verde, otro de jaula con la caldera a la vista y dos faroleros.
 
 | De quién | Qué te da |
 |---|---|

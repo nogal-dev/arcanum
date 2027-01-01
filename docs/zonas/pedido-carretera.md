@@ -22,14 +22,14 @@
 |---|---|---|
 | Tumbada | Hasta que la pisas o te paras a menos de una casilla | Solo losas. Los ojos, cerrados |
 | Aviso | 0,6 s | Las losas tiemblan y abre los ojos |
-| El golpe | 0,25 s | Dobla de golpe la mitad de delante hacia atrás, como una trampilla que gira por el medio del cuerpo, y lanza a quien tiene encima por encima de su cola |
-| Vendida | 1,6 s | La mitad de delante queda echada hacia atrás, pasada la vertical y apoyada en la cola: la tripa mira al cielo, con la boca en medio. La zona de golpe es lo que se ve, la tripa y lo que asoma debajo; donde estaba la mitad de delante queda el suelo vacío |
+| El golpe | 0,25 s | Dobla de golpe la parte de delante hacia atrás, como una trampilla que gira un poco por delante de las alas, y lanza a quien tiene encima por encima de su cola |
+| Vendida | 1,6 s | La parte de delante queda echada hacia atrás, pasada la vertical y apoyada en la cola: la tripa mira al cielo, con la boca en medio. La zona de golpe es lo que se ve, la tripa y lo que asoma debajo; donde estaba la parte de delante queda el suelo vacío |
 | Cae | 0,3 s | Vuelve a tumbarse, y el borde da contra el suelo |
 | Se desliza | Anda | Pegada al suelo, con los bordes ondulando, hasta otro sitio de la calle |
 | Se coloca | 0,8 s | Se remueve hasta encajar |
 | Muerta | | Las losas sueltas y separadas, como una calle rota |
 
-**Variantes:** dos, una de losas claras y otra de adoquines pequeños y grises.
+**Variantes:** tres, elegidas: losas de caliza clara, adoquines pequeños y grises, y lajas de arenisca naranja con un sol grabado.
 
 **Para saber cómo se pelea:** si la ves antes, le lanzas algo desde lejos y se levanta sin nadie encima. Vida 110 y daño 16 (un bruto de piedra tiene 70 y 14). Enseña tierra y trampa.
 
@@ -42,7 +42,7 @@ Una máquina que llena la galería entera: 10 de ancho con las orugas, y 17 de l
 - **Las orugas,** aparte o en tira, porque ruedan.
 - **El farol** de delante, aparte y encendido.
 - **Estados:** en marcha; parado, con el farol apagado; atascado, con el cono torcido.
-- **Tres,** con números y abolladuras distintas. El hueco del número, vacío: lo escribimos nosotros.
+- **Cuatro** (el pedido decía tres por error), iguales, con número y abolladuras distintas. Con la Primera, cinco máquinas. El hueco del número, vacío: lo escribimos nosotros.
 
 ## 3. La Primera
 
