@@ -107,6 +107,9 @@ func _again() -> void:
 	t.check(not Run.trouble.is_empty(), "the rebuilt farmhouse can burn again")
 	await _cast_until(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 30)
 	t.check(Save.d.troubles.farmfire.state == "done", "put out this time")
+	for i in 90:      # (once it is over)
+		if not Run.card.is_empty(): break
+		await t.step(10)
 	t.check(Save.d.deeds.size() == 1 and not Run.card.is_empty() and Run.card.good, "the deed was already written: a card instead")
 	await t.step(80)
 	await t.shot("v054-card.png")

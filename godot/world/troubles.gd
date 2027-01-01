@@ -71,9 +71,9 @@ static func update(dt: float) -> void:
 		if Run.card.t > Run.card.life: Run.card = {}
 	if not Run.snap_after.is_empty():
 		Run.snap_after.t -= dt
-		if Run.snap_after.trouble == "rockslide" and SlideScene.moving() or Run.snap_after.trouble == "cartmud" and CartScene.moving() or EndingScene.moving(Run.snap_after.trouble):      # (neither the picture nor the book before it is over)
+		if _playing(Run.snap_after.trouble):      # (neither the picture nor the book before it is over)
 			Run.snap_after.t = maxf(Run.snap_after.t, .5)
-			if not Run.open_deed.is_empty(): Run.open_deed.t = maxf(Run.open_deed.t, 1.2)
+			if not Run.open_deed.is_empty(): Run.open_deed.t = maxf(Run.open_deed.t, 2.6)      # (they thank you first)
 		if Run.snap_after.t <= 0 and not Run.snap_busy and Run.snap_req.is_empty(): _snap_aftermath()
 	if not Run.open_deed.is_empty() and CartScene.going(): Run.open_deed.t = maxf(Run.open_deed.t, .5)      # (you see them off)
 	var P := Run.P
@@ -100,6 +100,12 @@ static func update(dt: float) -> void:
 		return
 	if t.after >= 0:
 		t.after += dt
+		if t.has("thank"):
+			# (not before there is something to thank you for: the scene plays to its end)
+			if t.after < .3: return
+			t.thank += dt
+			if _playing(t.def.id) and t.thank < 15: t.after = .3
+			else: _thanked(t)
 		if t.after > 4: Run.trouble = {}
 		return
 	var k := kind_of(t.def)
@@ -544,12 +550,25 @@ static func _solve(t: Dictionary) -> void:
 		rows2.append(total)
 		_record(t, "saved", after, cap(T("You {helped} by {doing}.").format({"helped": T(t.def.helped), "doing": T(did_b[1])})), rows2)
 	else:
-		Run.card = {"title": cap(T("{name} saved!").format({"name": T(t.def.name)})), "sub": "%s: %s" % [who_name(t.def), T(t.def.thanks)], "rows": rows, "c": c, "good": true, "big": false, "t": 0.0, "life": 5.0}
+		t.card = {"title": cap(T("{name} saved!").format({"name": T(t.def.name)})), "sub": "%s: %s" % [who_name(t.def), T(t.def.thanks)], "rows": rows, "c": c, "good": true, "big": false, "t": 0.0, "life": 5.0}
 	# (no rings round it: what the scene does, and their thanks, already say it)
-	say(t, T(t.def.thanks))
+	Run.bubble = {}
+	t.thank = 0.0
 	_end(t)
 	t.after = 0.0
 	Save.save()
+
+
+## Is its scene still on its way to how it ends?
+static func _playing(id: String) -> bool:
+	return id == "rockslide" and SlideScene.moving() or id == "cartmud" and CartScene.moving() or EndingScene.moving(id)
+
+
+## It is all there to be seen: now they thank you.
+static func _thanked(t: Dictionary) -> void:
+	t.erase("thank")
+	if t.has("card"): Run.card = t.card
+	say(t, T(t.def.thanks))
 
 
 static func _lose(t: Dictionary) -> void:
@@ -638,6 +657,7 @@ static func leave() -> void:
 		else: _solve(Run.trouble)
 		# (there is nothing here to take a picture of)
 		Run.snap_after = {}
+	if Run.trouble.has("card") and Run.trouble.has("thank"): Run.card = Run.trouble.card
 	Run.trouble = {}
 	Run.bubble = {}
 	said.clear()

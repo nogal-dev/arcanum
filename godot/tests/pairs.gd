@@ -112,6 +112,12 @@ func _pairs(kind: String) -> void:
 		t.check(not Save.d.deeds[0].rows.any(func(r): return str(r[1]).begins_with("-")), "%s: and costs no karma" % id)
 		await t.step(150)
 		await t.shot("look/pair-%s-%s.jpg" % [kind, id.replace("+", "-")])
+		var talked := func(): return Run.bubble.get("text", "") == tr(d.thanks)
+		var early: bool = Troubles._playing(d.id) and talked.call()
+		for i in 90:
+			if talked.call(): break
+			await t.step(10)
+		t.check(not early and talked.call() and not Troubles._playing(d.id), "%s: they thank you once it is over, not before" % id)
 		if p.has("look"):
 			t.check(st.pair == p.look and _look(d) == p.look, "%s: with an ending of its own (%s)" % [id, _look(d)])
 			t.check(Troubles._told(d, st) == tr(p.soon) and Troubles._told(d, st, false) == tr(p.later) and tr(p.soon) != p.soon, "%s: and they tell it as it was" % id)
