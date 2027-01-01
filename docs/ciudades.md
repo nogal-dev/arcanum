@@ -521,7 +521,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
   - **Dónde** (propuesta de Claude, en `continente-boceto.png`): en los acantilados del este, detrás del desierto. Nadie pasa por allí, la isla sí, por encima, en cada vuelta, y los que llegan a vender son los vulpinos y la gente serpiente de la ciudad de la arena.
 - **Algunos de sus hijos vuelan** (propuesta de Claude): en el pueblo se mezclan familias que arriba nunca se habrían casado. En la isla nadie lo sabe.
 - **Objetivo final: que la isla deje de esconder a los suyos y vuelvan los que echó.** Tres finales aprobados (dueño); se definen bien cuando toque hacerlos:
-  - **Se reconcilian,** con tu ayuda: dejan de echar gente, vuelven los de abajo y se hacen puentes de verdad. Se fían un poco más y comercian más con el mundo.
+  - **Se reconcilian,** con tu ayuda: dejan de echar gente, vuelven los de abajo y las islas se unen otra vez en una, con las perdidas (1 de enero; antes se hacían puentes). Se fían un poco más y comercian más con el mundo.
   - **Siguen siendo unos elitistas:** guardas el secreto, y de los de fuera solo te dejan subir a ti. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
   - **Los de abajo suben a la fuerza,** con tu ayuda, y derrocan a los que mandan. Se parece al primero, pero sin reconciliación. **Por decidir:** qué pasa con los que ya estaban arriba. Matarlos, probablemente no.
 
@@ -537,6 +537,12 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 ![Desde arriba](zonas/viento-plano.jpg)
 
 ![De lado, con la isla grande abierta](zonas/viento-corte.jpg)
+
+![El final bueno](zonas/viento-final.jpg)
+
+**Fue una sola isla, y se rompió** (idea del dueño, 1 de enero): los bordes de cada trozo casan con los de al lado, las medianas con la grande y las pequeñas con las medianas. Quien se fije lo ve sin que nadie se lo cuente. Un arroyo seco se corta en un borde y sigue en la isla de enfrente. Encajándolas quedan tres huecos: las tres islas perdidas.
+
+**El final bueno es recuperarlas todas, también las perdidas, y que la isla quede unida** (dueño): una reconciliación total. Ya no hacen falta puentes. **De Claude, hablado con él:** las traen de vuelta los que nacieron sin alas, los únicos con magia para mover una isla; las grietas quedan a la vista, llenas de tierra nueva; el arroyo vuelve a correr; y del suelo desaparecen las tres sombras quietas. Si siguen igual, en cada visita se ha soltado otro trozo. Si la toman a la fuerza, se queda rota, pero con puentes de verdad.
 
 **Aprobado por el dueño antes de dibujarla:**
 
