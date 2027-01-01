@@ -158,4 +158,8 @@ Así los que viven en la costa no saben que falta lluvia, y los de dentro creen 
 
 Los caminos por los que corre el maná, de punta a punta del continente. **Donde se cruzan hay zonas de poder:** ahí puede haber una mazmorra, o más enemigos y más fuertes, y así tiene sentido que estén donde están. La primera: la ciudad de la tierra, donde los primeros enanos tallaron su verso de cuatro runas (`ciudades.md`).
 
+**La segunda** (dueño, 1 de enero): el árbol gigante de la ciudad de la planta está en otro cruce. De Claude, por aprobar: se cruzan tres, y cada uno de sus tres troncos nació sobre una; las raíces las siguen muy lejos y alguna podría asomar en otra zona.
+
+**Hay libertad** (dueño, 1 de enero): es algo nuevo y no hay nada escrito que lo ate. Se va apuntando aquí cada sitio que salga, y los recorridos se trazan cuando haya bastantes.
+
 **Por pensar:** por dónde pasan (deberían unir las mazmorras que ya hay), cómo se notan andando, qué les pasa a tus hechizos encima (`entorno.md`), y si a alguien le falta el maná que otro se queda.
