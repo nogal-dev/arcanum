@@ -415,6 +415,34 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
 - **Ninguna de estas criaturas es la del núcleo:** esa es única y va con la historia de la ciudad.
 
+### El plano de la ciudad del agua (1 de enero)
+
+![El plano](zonas/agua-plano.jpg)
+![Mientras bajas en la campana](zonas/agua-corte.jpg)
+
+Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 250 × 210 casillas, en mitad del golfo.
+
+**Aprobado por el dueño (1 de enero):**
+
+- **La cúpula tiene lados** (idea suya), y **cada lado era de un mago. Al principio eran doce; ahora quedan seis,** porque se han ido muriendo y el conjuro no se ha podido enseñar.
+- **Cada pared mide siempre lo mismo.** Con una menos, las demás se tienen que juntar: de doce a seis queda menos de la cuarta parte del suelo. Si muere otro, un pentágono.
+- **Por qué no hay aprendices que valgan:** cada mago aprendió solo su pared, de memoria, de la voz de un monje. La de un aprendiz aguanta un rato y se cae. Lo que falta está en el libro.
+- **Cada pared la llevan dos, uno de día y otro de noche** (doce magos en total). Cuando muere uno, el otro aguanta lo que puede.
+- **Ahora hay una pared con uno solo,** que lleva semanas casi sin dormir. Por eso la misión empieza cuando llegas tú.
+- **Los finales, en la forma:** con el libro se enseña a aprendices y los lados van volviendo entre visitas, hasta doce. Con el núcleo, los magos duermen por fin una noche entera.
+- **En el borde de un abismo:** media ciudad en llano y media en terrazas que bajan por la pared. La criatura del núcleo vive en ese fondo.
+
+**Puesto por Claude al dibujarla, sin hablar:**
+
+- **Las calles siguen el borde del abismo,** no rodean el centro. Dos calles de agua sobre arcos se cruzan en la torre.
+- **Seis pilares perdidos,** cada uno donde estaba la pared el día que murió su mago, con su nombre y una luz. El primero se cayó al abismo, y allí está, junto a la criatura.
+- **La campana no cuelga de una isla que flota:** hay una aguja de roca que sube del fondo, con el puerto encima, y de ella sale un muelle sobre postes que alargan cada vez que la cúpula encoge.
+- **Casas partidas por la pared:** media cocina seca y media en el agua, y los vecinos siguen comiendo juntos.
+- **La torre por dentro, de noche:** seis sosteniendo y, detrás, las camas de quienes los relevan. Una está hecha y vacía.
+- **Una fuente de agua dulce** que sale de la roca, **las tiendas** de las familias que tenían la casa fuera, **las huertas de algas** de las que comen los dos pueblos, la sucursal del gremio y la casa del cartógrafo, pegada a la pared que mira al abismo.
+- **Vistas de frente:** la bajada en la campana y la sala de la torre.
+- **Criaturas:** todas fuera de la cúpula. Dentro no hay.
+
 ### El plano de la ciudad de la planta (aprobado por el dueño, 1 de enero)
 
 ![El plano](zonas/planta-plano.jpg)
