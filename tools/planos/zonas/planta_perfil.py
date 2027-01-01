@@ -169,9 +169,15 @@ for p_ in(((hx+96,hy-300),(hx+148,hy-384)),((hx+200,hy-318),(hx+262,hy-226))): d
 po([(hx+212,hy-352),(hx+236,hy-352),(hx+236,hy-270),(hx+212,hy-262)],(92,84,82),(44,38,38),5); [d2.ellipse([(hx+224+i*16-r)*q,(hy-384-i*36-r)*q,(hx+224+i*16+r)*q,(hy-384-i*36+r)*q],fill=(226,226,216)) for i,r in enumerate((14,20,27))]
 d2.ellipse([(hx-118)*q,(hy-196)*q,(hx+4)*q,(hy-2)*q],fill=(112,70,44),outline=(58,38,28),width=int(8*q)); d2.ellipse([(hx-30)*q,(hy-104)*q,(hx-16)*q,(hy-90)*q],fill=(240,200,100))
 for x,y,r in((hx+170,hy-130,44),(hx-70,hy-280,30)): d2.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=(255,222,132),outline=(70,46,30),width=int(8*q)); d2.line(V([(x-r,y),(x+r,y)]),fill=(70,46,30),width=int(6*q)); d2.line(V([(x,y-r),(x,y+r)]),fill=(70,46,30),width=int(6*q))
-lx=1985; ly=top(lx)+8; L1,L2=(lx-40,ly),(lx+44,322); dx=46                                                  # the ladder toward the crown, a good piece too short
-for o in(0,dx): li([(L1[0]+o,L1[1]),(L2[0]+o,L2[1])],(70,46,30),17); li([(L1[0]+o,L1[1]),(L2[0]+o,L2[1])],(188,142,90),10)
-for j in range(1,8): u=j/8; x,y=L1[0]+(L2[0]-L1[0])*u,L1[1]+(L2[1]-L1[1])*u; li([(x-4,y),(x+dx+4,y)],(70,46,30),13); li([(x-4,y),(x+dx+4,y)],(206,162,104),7)
+def lad(a,b,dx,n):                                                         # what he has been building for years: stage on stage up to the crown, hidden under leaves, and nearly there
+    for o in(0,dx): li([(a[0]+o,a[1]),(b[0]+o,b[1])],(70,46,30),15); li([(a[0]+o,a[1]),(b[0]+o,b[1])],(188,142,90),9)
+    for j in range(1,n): u=j/n; x,y=a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u; li([(x-3,y),(x+dx+3,y)],(70,46,30),11); li([(x-3,y),(x+dx+3,y)],(206,162,104),6)
+lx=1990; ly=top(lx)+10
+for a,b in(((1930,ly-12),(1966,196)),((2112,ly+22),(2070,196)),((1938,470),(2092,330)),((2102,470),(1950,330))): li([a,b],(64,44,30),17); li([a,b],(146,104,66),10)
+for y,a,b in((466,1916,2124),(326,1930,2106),(196,1944,2092)): po([(a,y),(b,y+5),(b,y+22),(a,y+17)],(188,142,90),(70,46,30),5); [d2.ellipse([(x-9)*q,(y-4)*q,(x+9)*q,(y+26)*q],outline=(226,206,160),width=int(5*q)) for x in(a+22,b-22)]
+lad((1976,ly+2),(1962,470),42,5); lad((2040,466),(2050,328),38,5); lad((1972,326),(1984,198),36,5)
+for x,y,r in((1912,462,34),(2128,470,40),(1922,330,30),(2112,322,32),(1940,186,34),(2098,192,36),(2126,410,22)): k=mix((52,106,66),(108,150,74),g.random()); po(bb(x,y,r,12,.18),k,(34,64,40),4); po(bb(x-r*.2,y-r*.25,r*.4,8),mix(k,(200,216,120),.25))
+li([(2030,196),(2030,140)],(120,96,70),6)
 s0,s1=(780,330),(hx-150,hy-250); li([(780,top(780)+10),(780,322)],(96,68,46),14); cat=[(s0[0]+(s1[0]-s0[0])*t,s0[1]+(s1[1]-s0[1])*t+70*math.sin(math.pi*t)) for t in(v/20 for v in range(21))]; d2.line(V(cat),fill=(70,56,44),width=int(5*q),joint='curve')   # maps drying on a line
 for k,(i,w,h) in enumerate(((3,104,128),(8,130,104),(13,98,134),(17,76,96))):
     x,y=cat[i]; po([(x-w/2,y),(x+w/2,y+4),(x+w/2-4,y+h),(x-w/2+3,y+h-5)],(244,232,198),(116,94,66),4); d2.line(V([(x-w*.36+u*w*.18,y+h*(.34+.16*math.sin(u*1.7+k))) for u in range(5)]),fill=(76,126,150),width=int(5*q),joint='curve'); d2.line(V([(x-w*.3+u*w*.2,y+h*(.68+.1*math.sin(u*2+k))) for u in range(4)]),fill=(160,84,56),width=int(4*q),joint='curve'); [po([(x+e-4,y-9),(x+e+4,y-9),(x+e+4,y+13),(x+e-4,y+13)],(190,70,56)) for e in(-w*.36,w*.36)]
@@ -179,5 +185,5 @@ x,y=1830,top(1830); [li([(x,y-116),(x+e,y+6)],(84,58,40),9) for e in(-44,4,46)];
 x,y=590,top(590)+6; po([(x-46,y),(x+46,y),(x+22,y-122),(x-22,y-122)],(150,60,62),(70,30,36),5); po([(x-22,y-112),(x-54,y-52),(x-36,y-44),(x-10,y-90)],(128,50,54),(70,30,36),4); d2.ellipse([(x-26)*q,(y-172)*q,(x+26)*q,(y-118)*q],fill=(232,190,150),outline=(90,60,44),width=int(4*q)); po([(x-58,y-146),(x+58,y-146),(x+20,y-162),(x+6,y-226),(x-20,y-162)],(104,44,54),(54,24,32),5)
 gw=Image.new('RGB',c.size); gd2=ImageDraw.Draw(gw)
 for x,y,r in((hx+170,hy-130,120),(hx-70,hy-280,90)): gd2.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=(92,64,22))
-c=ImageChops.screen(c,gw.filter(ImageFilter.GaussianBlur(44))).resize((WW,HH),Image.LANCZOS); Y=Y0+SS[1]+60+B+LO; sh.paste(c,(X0,Y+B)); d.rectangle([X0,Y+B,X0+WW,Y+B+LO],outline=(66,48,38),width=5); d.text((X0,Y),'La casa del cartógrafo, al final de la rama más alta',font=F(38),fill=INK); d.text((X0,Y+48),'Estaba creciendo sola y a medias. La terminó él. La escalera se le queda corta',font=F(30),fill=(96,80,66))
+c=ImageChops.screen(c,gw.filter(ImageFilter.GaussianBlur(44))).resize((WW,HH),Image.LANCZOS); Y=Y0+SS[1]+60+B+LO; sh.paste(c,(X0,Y+B)); d.rectangle([X0,Y+B,X0+WW,Y+B+LO],outline=(66,48,38),width=5); d.text((X0,Y),'La casa del cartógrafo, al final de la rama más alta',font=F(38),fill=INK); d.text((X0,Y+48),'Crecía sola, a medias, y la terminó él. Lleva años construyendo a escondidas hacia la copa',font=F(30),fill=(96,80,66))
 sh.save(sys.argv[1],quality=90); print(sh.size)

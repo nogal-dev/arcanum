@@ -415,12 +415,12 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
 - **Ninguna de estas criaturas es la del núcleo:** esa es única y va con la historia de la ciudad.
 
-### El plano de la ciudad de la planta (propuesta de Claude, 1 de enero)
+### El plano de la ciudad de la planta (aprobado por el dueño, 1 de enero)
 
 ![El plano](zonas/planta-plano.jpg)
 ![El árbol desde el barco](zonas/planta-perfil.jpg)
 
-Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casillas: la mayor después de la capital, porque casi todo es bosque. Solo sale en el mapa del mundo (`mundo.py`), con la copa puesta. **Las medidas del árbol están aprobadas** (dueño, 1 de enero): 75 metros de tronco, 350 de alto y unos 400 de copa, sobre un bosque corriente de 15 a 25. Lo demás es propuesta:
+Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casillas: la mayor después de la capital, porque casi todo es bosque. Solo sale en el mapa del mundo (`mundo.py`), con la copa puesta. **Las medidas del árbol están aprobadas** (dueño, 1 de enero): 75 metros de tronco, 350 de alto y unos 400 de copa, sobre un bosque corriente de 15 a 25. Lo demás lo propuso Claude, salvo lo que dice otra cosa, y está aprobado con el plano:
 
 - **Ciudad y bosque en el mismo mapa** (idea del dueño, 1 de enero; recogida en el plano el 1 de enero): que el árbol sea enorme no hace enorme la ciudad. Vive gente en lo alto (los nobles), en lo de dentro de las ramas más cercanas al tronco, en el propio tronco y en las raíces de alrededor. Más allá es bosque puro, con sus criaturas: la zona de explorar y combatir está debajo y alrededor de la ciudad. También hay caza o enemigos en algunas ramas bajas. La mazmorra no va aquí, sino en el bosque viejo.
 - **El límite lo marcan los farolillos** (Claude): encendidos, ciudad; donde se acaban, empieza lo salvaje.
@@ -429,7 +429,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Restos de ciudad fuera** (Claude): un huerto abandonado al sureste y dos casas vacías en las puntas. Antes llegaba más lejos; falta decidir por qué se encogió.
 - **Cuatro avenidas, todas distintas:** hacia el puerto, hacia los leñadores, hacia el bosque viejo y una corta al noreste. Son ramas bajas que se apoyan en los hijos del árbol, como las encinas muy viejas, y tres de ellas acaban tocando el suelo: por ahí se sube. Entre una y otra hay bosque, sin ciudad.
 - **La plaza del tronco,** a 60 metros de altura, donde se juntan las cuatro. Aquí se cruzan todos, y aquí está la única puerta a lo alto.
-- **La casa del cartógrafo,** en la punta de la rama del noreste, que es la más alta y la única que no baja al suelo (dueño, 1 de enero; su historia, en `cartografos.md`). De Claude: los maderos y la vela con que tapó el lado que no se cerró, los mapas tendidos a secar, el catalejo, y una escalera hacia la copa que se le queda corta. Para llegar a él se cruza toda la rama salvaje.
+- **La casa del cartógrafo,** en la punta de la rama del noreste, que es la más alta y la única que no baja al suelo (dueño, 1 de enero; su historia, en `cartografos.md`). De Claude: los maderos y la vela con que tapó el lado que no se cerró, los mapas tendidos a secar, el catalejo, y su obra tapada con hojas. **La obra secreta** (dueño, 1 de enero): lleva años construyendo una forma de subir a la copa sin que se enteren los nobles, y casi llega. De ahí saldrá una misión suya: ayudarle a colarse, o contarle tú cómo es si a ti te dejan subir. Para llegar a él se cruza toda la rama salvaje.
 - **Las casas no se construyen, crecen:** capullos, hojas dobladas y vainas. Las pequeñas están en **el vivero,** cada una con su dueño esperando años.
 - **Los nobles viven en flores blancas** en las ramas altas, de 220 a 340 metros. Lo alto es un mapa aparte.
 - **Abajo casi no llega el sol.** Los únicos huertos están en cuatro claros junto a las raíces, y los de arriba deciden qué ramas se podan: deciden quién come.
