@@ -4,14 +4,14 @@
 //   <ending>-<layer>.webp   how it stays: ground, plants, over; <ending>.json says where (96 pixels a square)
 //   <ending>-live-N.webp    the water of the furrows and of the headland, where there is any left running: 30 drawings each, twelve a second; the json says where
 //   stuck-ground-N, stuck-plants-N   drier and drier (nobody helps)
-// Ours: "deshielo", a frosted field thawed by fire; and what spells do to it, which is not what the book does: "helado" (frost), "barrido" (wind), "segado" (steel).
+// Ours: "helado" (frost), "deshielo", a frosted field thawed by fire, and "segado", what steel does to it thrown as a spell, which is not what the book does.
 const fs = require('node:fs'), path = require('node:path');
 const { launch } = require('../pw.cjs');
 const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/field.cjs <the Cartographer's encargos folder> [ending ...]"); process.exit(1); }
 const OUT = path.join(__dirname, '../../godot/assets/field'), FPS = 30, BLOCK = 32, PX = 96, LEVELS = 9, LIVE = [30, 12, 7], BOX = [10.4, 7], MID = [5.6, 3.3];
 // ending: [its drawing, seconds of it, what runs in it for ever: the headland's spring or the gutter]
-const KEYS = { agua: ['f_water', 5.1, 'spring'], acero: ['f_steel', 6.3, 'gutter'], viento: ['f_wind', 4.9], vapor: ['f_steam', 4.9], hielo: ['f_frost', 4.9], planta: ['f_plant', 4.9], tierra: ['f_earth', 4.3], rayo: ['f_bolt', 4.7], fuego: ['f_fire', 4.9], arena: ['f_sand', 4.7], absorber: ['f_take', 4.3], deshielo: ['f_thaw', 4.6], helado: ['f_hoar', 3.2], barrido: ['f_blow', 3.9], segado: ['f_slash', 3] };
+const KEYS = { agua: ['f_water', 5.1, 'spring'], acero: ['f_steel', 6.3, 'gutter'], viento: ['f_wind', 5.5], vapor: ['f_steam', 4.9], planta: ['f_plant', 4.9], tierra: ['f_earth', 4.3], rayo: ['f_bolt', 4.7], fuego: ['f_fire', 4.9], arena: ['f_sand', 4.7], absorber: ['f_take', 4.3], deshielo: ['f_thaw', 4.6], helado: ['f_hoar', 3.2], segado: ['f_slash', 3] };
 const OURS = `
 /* ---------- what frost leaves thrown over it: white ground, and needles on the leaves ---------- */
 SOIL.rime=['#a9babf','#cbd9dd','#f4fafc','#82959d','#5f727b'];
@@ -27,16 +27,6 @@ fieldScene('f_thaw',{el:'fire',L:5.7,to:null,S:s=>({wet:(x,y)=>eio(seg(s,thT(x,y
   plant(p,s){ const u=1-thawed(s)(p.x,p.y); return u>.01?{col:iced(p.l0,u)}:{}; },
   ground(g,s){ maskBed(g,'rime',(x,y)=>1-thawed(s)(x,y),3,.88); }, low(g,s){ needles(g,(x,y)=>1-seg(s,thT(x,y)-.25,thT(x,y)+.1)); },
   over(g,s,t){ const on=eo(seg(s,0,.3))*(1-seg(s,2.5,2.85)),L=[]; if(on>0) for(let i=0;i<24;i++){ const y=-2.05+4.1*(i+.5*rnd(i*3))/23.5,x=thX(y,s); if(Math.abs(x)<FW+.05) L.push([x,y,(.1+.06*rnd(i*7))*on,i*1.7]); } fire(g,L,t); for(let i=0;i<26;i++){ const x=(rnd(i*3.3+1)-.5)*2*FW*.95,y=(rnd(i*5.7+1)-.5)*2*FH_*.9; smokeUp(g,x,y,s-thT(x,y)-.1,1.3,.17,'#f1f7fb'); } } });
-/* ---------- wind thrown at it: the good soil goes, and the plants with it ---------- */
-const blT=(x,y)=>.2+.3*(x+FW)+.22*no1(y*1.9+x*.5), blown=p=>rnd(p.sd*23)<.5;
-const STN5=Array.from({length:60},(_,i)=>[(rnd(i*3.9+7)-.5)*2*(FW-.15),(rnd(i*6.1+3)-.5)*2*(FH_-.1),.03+.055*rnd(i*9)**2,i]);
-fieldScene('f_blow',{el:'wind',L:5,to:null,S:s=>({pale:(x,y)=>after(blT,.9)(x,y,s),life:(p,s)=>p.l0*(1-.75*seg(s,blT(p.x,p.y),blT(p.x,p.y)+.8))}),
-  plant(p,s){ const T=blT(p.x,p.y)+.25; if(blown(p)) return s>T+.12?null:{}; const u=eo(seg(s,T,T+.5)); return {k:1-.4*u,dx:.05*u}; },
-  ground(g,s){ for(let i=0;i<70;i++){ const x=(rnd(i*2.7+5)-.5)*2*(FW-.6),y=(rnd(i*8.3+1)-.5)*2*(FH_-.1),l=(.3+.55*rnd(i*5))*eo(seg(s,blT(x,y)+.2,blT(x,y)+.9)); if(l>.03) al(g,.6,()=>rib(g,Array.from({length:7},(_,j)=>[(x+l*j/6)*C,(y+.03*Math.sin(j*.9+i))*C]),p=>1.6*lens(p)+.2,i%3?'#efe2c8':'#937f60')); } for(const [x,y,r,i] of STN5){ const k=eo(seg(s,blT(x,y)+.3,blT(x,y)+1)); if(k<=.03) continue; clump(g,x+.02,y+.025,r*k+.012,i,'#6f5c44'); clump(g,x,y,r*k,i,['#948b80','#a89e92','#857a6c'][i%3]); clump(g,x-r*.25,y-r*.3,r*.45*k,i+2,'#cdc5ba'); } },
-  over(g,s,t){ for(let i=0;i<46;i++){ const T=.05+2.5*rnd(i*3.7),u=(s-T)/.95; if(u<=0||u>=1) continue; const y=(rnd(i*5.3)-.5)*4.1,x0=lerp(-3.3,2.2,cl((T-.05)/2.5*.9+.25*(rnd(i*9)-.5))),x=x0+1.9*u,l=.9+.8*rnd(i*7); al(g,.5*lens(u),()=>rib(g,Array.from({length:12},(_,j)=>{ const v=j/11; return [(x-l*(1-v))*C,(y+.09*Math.sin(v*4+i+s*3))*C]; }),p=>(.03+.05*rnd(i))*C*lens(.03+.94*p),i%3?'#d9bd8c':'#efdcb4')); }
-    for(let i=0;i<620;i++){ const T=.02+2.7*rnd(i*3.1),u=(s-T)/.6; if(u<=0||u>=1) continue; const y=(rnd(i*7.7)-.5)*4.1-.12*lens(u),x=lerp(-3,2.5,cl((T-.02)/2.7+.3*(rnd(i*5)-.5)))+1.5*u; al(g,lens(u),()=>rib(g,[[(x-.1)*C,y*C],[x*C,(y-.01)*C]],p=>(1+1.6*rnd(i))*(.2+.8*p),['#b28d5c','#8f6c43','#e0c08c'][i%3])); }
-    for(const p of PLTf){ if(!blown(p)) continue; const u=(s-blT(p.x,p.y)-.25)/.9; if(u<=0||u>=1) continue; al(g,1-u*u*u,()=>{ for(let i=0;i<4;i++){ const a=p.sd+i*1.6+u*7,x=p.x+(1.1+.5*rnd(p.sd+i))*u,y=p.y+(rnd(p.sd*3+i)-.5)*.5*u-.25*lens(u); leafF(g,x,y,a,.17,.024,lfCol(p.l0),1.2); } }); }
-    for(let i=0;i<6;i++) al(g,i%2?.8:.5,()=>{ g.save(); g.translate([-1.5,-.5,.4,-.9,.8,.1][i]*C,0); gustC(g,[1.3,-1.4,.3,-.6,1.7,-.1][i],seg(s,.05+.42*i,.95+.42*i),i*3+1); g.restore(); }); } });
 /* ---------- steel thrown at it: each blade goes across and leaves its cut ---------- */
 const CUT5=[[-2.6,1.5,2.3,.1],[-2.3,-1.7,2.5,-.3],[-2.55,-.2,1.5,1.9],[-.6,-1.95,2.6,1.5],[-2.6,-1.2,.9,1.1],[-1.5,2,1.7,-1.9],[-.2,1.9,2.6,.55]].map((q,i)=>({a:[q[0],q[1]],b:[q[2],q[3]],T:.1+.28*i,i}));
 const cutAt=(x,y)=>{ let b=null; for(const q of CUT5){ const dx=q.b[0]-q.a[0],dy=q.b[1]-q.a[1],u=cl(((x-q.a[0])*dx+(y-q.a[1])*dy)/(dx*dx+dy*dy)),d=Math.hypot(x-q.a[0]-dx*u,y-q.a[1]-dy*u); if(d<.34&&!b) b=q.T+.16*u; } return b; }, CTP5=new Map(PLTf.map(p=>[p.sd,cutAt(p.x,p.y)]));
@@ -61,12 +51,6 @@ fieldScene('f_deep',{el:'fire',L:5,to:null,S:()=>({pale:(x,y)=>window.DEEP*(.75+
   js = only(js, 'sw=.05*Math.sin(t*1.5+p.sd)*(.3+u)', 'sw=0');
   let k = read(S, 'fieldends.js');
   k = only(k, 'a0=q.sd+.08*Math.sin(t*1.3+q.sd)', 'a0=q.sd');
-  // the cloud gathers over one side and comes apart over the other, inside the sheet
-  k = only(k, 'cloudX=s=>lerp(-5.2,5.6,seg(s,.15,4.9));', 'cloudX=s=>lerp(-2.9,3,seg(s,.15,4.9)), cloudK=s=>eo(seg(s,.05,.8))*(1-eio(seg(s,4.1,4.85)));');
-  k = only(k, 'eio(seg(s,.15+4.75*(x-.9+5.2+.3*no1(y*3))/10.8,.95+4.75*(x-.9+5.2+.3*no1(y*3))/10.8))', 'eio(seg(s,.75+3.7*(x+2.8+.3*no1(y*3))/5.9,1.45+3.7*(x+2.8+.3*no1(y*3))/5.9))');
-  k = only(k, 'cloudSh(g,cloudL(cloudX(s)),.3)', 'cloudSh(g,cloudL(cloudX(s),.3+.7*cloudK(s)),.3*cloudK(s))');
-  k = only(k, '(x,y)=>1-Math.min(1,Math.abs(x-cx+.85)/1.75)**4,700)', '(x,y)=>cloudK(s)*(1-Math.min(1,Math.abs(x-cx+.85)/1.75)**4),700)');
-  k = only(k, 'cloudG(g,t,cloudL(cx),1)', 'cloudG(g,t,cloudL(cx,.3+.7*cloudK(s)),cloudK(s))');
   // no flash over the whole sheet, which has an end
   k = only(k, "if(u<.1&&u>=0) al(g,.5*(1-u/.1),()=>{ g.fillStyle='#fffbe0'; g.fillRect(-9*C,-9*C,18*C,18*C); });", '');
   // the game knows where you are: the sand comes over the near edge, and what runs to your hands is the game's own

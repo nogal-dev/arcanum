@@ -152,7 +152,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "cvia": {}, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	# the cry comes from where the person is, not from the notifications (owner, 21 December)
 	var who := who_of(d)
 	Run.call_out(who_name(d), T(d.cry), Vector2(who.x, who.y) if who else Vector2(d.x, d.y))
@@ -232,7 +232,10 @@ static func answers(el: String, verb: String) -> Dictionary:
 	var t: Dictionary = Run.trouble
 	if t.is_empty() or t.after >= 0: return {}
 	if Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) > t.def.r + TroubleData.CONJURE.reach: return {}
-	return kind_of(t.def).get("conjure", {}).get(verb, {}).get(el, {})
+	var k := kind_of(t.def)
+	# (what was done to it before can change what an element does: fire on a field that is white with frost)
+	var then: Dictionary = k.get("states", {}).get(t.state, {}).get("conjure", {}).get(verb, {}).get(el, {})
+	return then if not then.is_empty() else k.get("conjure", {}).get(verb, {}).get(el, {})
 
 
 ## Whether you already know that this element (or "absorb:<el>") harms this kind of trouble: your field notes say
@@ -265,6 +268,9 @@ static func conjure(el: String, verb: String) -> bool:
 	t.v = clampf(t.v + dv, 0, 100)
 	var key := "%s:%s" % [verb, el]
 	t.cdid[key] = t.cdid.get(key, 0.0) - dv
+	var then: bool = k.get("states", {}).get(t.state, {}).get("conjure", {}).get(verb, {}).has(el)
+	if then: t.cvia[key] = t.state
+	else: t.cvia.erase(key)
 	t.did[el] = t.did.get(el, 0.0) - dv
 	# what a creation leaves shows on the scene (an absorbing takes something away and leaves nothing of its own)
 	if verb == "create": t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + maxf(absf(dv), 15.0) / MARK_FULL)
@@ -282,7 +288,7 @@ static func conjure(el: String, verb: String) -> bool:
 	Run.txt(t.def.x, a[1] - 96, T(cj.line), MagicData.ELEMENTS[el].c if dv < 0 else "#ff9a7a", true)
 	if t.fx.size() < 8: t.fx.append({"el": el, "help": dv < 0, "at": Vector2(t.def.x, t.def.y)})
 	var note := "%s:%s" % [k.id, key]
-	if not Save.d.notes.has(note):
+	if not then and not Save.d.notes.has(note):
 		var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
 		Save.d.notes.append(note)
 		Rules.gain(el, n, false)
@@ -302,7 +308,8 @@ static func _conjured(t: Dictionary, el: String) -> Dictionary:
 	for key in t.get("cdid", {}):
 		if key.ends_with(":" + el) and absf(t.cdid[key]) > absf(t.cdid.get(top, 0.0)): top = key
 	if top == "" or absf(t.cdid[top]) * 2 <= absf(t.did.get(el, 0.0)): return {}
-	return kind_of(t.def).conjure[top.get_slice(":", 0)][el]
+	var k := kind_of(t.def)
+	return (k.states[t.cvia[top]] if t.cvia.has(top) else k).conjure[top.get_slice(":", 0)][el]
 
 
 ## The element's look on the scene: "c:fire" when creating with it did most of what it did there, else the element.

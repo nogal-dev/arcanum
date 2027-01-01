@@ -1,9 +1,9 @@
 extends "res://tests/slide.gd"
 ## Wenna's dry field (v0.205, FieldScene): node tools/godot/test.mjs field <part>
 ## green1, green2, green3: every ending that waters it, conjured; bits: with spells, bit by bit; bad1, bad2, bad3: what ruins it, lost, and mended before that;
-## thaw: frost, and then fire; alone: nobody comes; back: as you left it; feet: the pump stops them;
+## thaw: frost, and then fire; book: the same with the book; alone: nobody comes; back: as you left it; feet: the pump stops them;
 ## film-<element>[-absorb|-orb|-thaw]: one of them, filmed.
-const FIELD := ["green1", "green2", "green3", "bits", "bad1", "bad2", "bad3", "thaw", "alone", "back", "feet", "price"]
+const FIELD := ["green1", "green2", "green3", "bits", "bad1", "bad2", "bad3", "thaw", "book", "alone", "back", "feet", "price"]
 
 
 func run(runner) -> void:
@@ -61,8 +61,8 @@ func _greens(list: Array) -> void:
 		await t.shot("look/fd-%s.jpg" % q[1])
 
 
-func _p_green1() -> void: await _greens([["water", "agua"], ["steel", "acero"], ["wind", "viento"]])
-func _p_green2() -> void: await _greens([["steam", "vapor"], ["frost", "hielo"], ["plant", "planta"]])
+func _p_green1() -> void: await _greens([["water", "agua"], ["steel", "acero"]])
+func _p_green2() -> void: await _greens([["steam", "vapor"], ["plant", "planta"]])
 func _p_green3() -> void: await _greens([["earth", "tierra"], ["lightning", "rayo"]])
 
 
@@ -113,8 +113,8 @@ func _bad(list: Array) -> void:
 
 
 func _p_bad1() -> void: await _bad([["fire", "create", "fuego"], ["sand", "create", "arena"]])
-func _p_bad2() -> void: await _bad([["plant", "absorb", "absorber"], ["wind", "spell", "barrido"]])
-func _p_bad3() -> void: await _bad([["frost", "spell", "helado"], ["steel", "spell", "segado"]])
+func _p_bad2() -> void: await _bad([["plant", "absorb", "absorber"], ["wind", "spell", "viento"], ["wind", "create", "viento"]])
+func _p_bad3() -> void: await _bad([["frost", "create", "helado"], ["steel", "spell", "segado"]])
 
 
 func _p_thaw() -> void:
@@ -133,6 +133,25 @@ func _p_thaw() -> void:
 	var st = Troubles.state("dryfield")
 	t.check(st.state == "done" and _shows(s, "deshielo"), "fire turns it into water (%s, %s)" % [st.state, s._look])
 	await t.shot("look/fd-thaw.jpg")
+
+
+func _p_book() -> void:
+	var s := await _field()
+	_conj("frost", "create", 50.0)
+	t.check(Run.trouble.state == "frosted" and absf(Run.trouble.v - 70) < 2, "frost conjured makes it worse (%.0f)" % Run.trouble.v)
+	await t.step(150)
+	t.check(s._look == "helado", "and it is white (%s)" % s._look)
+	t.check(Troubles.answers("fire", "create").fit == "good", "now fire would help")
+	for i in 4:
+		if Run.trouble.is_empty() or Run.trouble.after >= 0: break
+		Troubles.conjure("fire", "create")
+		await t.step(60)
+		if i == 0: t.check(s._look == "deshielo", "the frost melts (%s)" % s._look)
+	await _roll(s)
+	var st = Troubles.state("dryfield")
+	t.check(st != null and st.state == "done" and st.el == "fire" and st.fit == "good" and _shows(s, "deshielo"), "and that water saves it")
+	t.check(tr("thawed the frost into water with fire") in Save.d.deeds[0].after.to_lower(), "the deed says how")
+	t.check(not Save.d.notes.has("drought:create:fire"), "the notes don't take it for what fire does to a field")
 
 
 func _p_alone() -> void:
@@ -178,7 +197,7 @@ func _p_feet() -> void:
 
 
 func _p_price() -> void:
-	for e in ["viento", "vapor", "barrido", "arena"]:
+	for e in ["viento", "vapor", "arena"]:
 		var f := SlideFilm.new()
 		f.open(e, "field")
 		var all := 0.0
@@ -225,8 +244,16 @@ func _movie(q: PackedStringArray) -> void:
 			await _shoot(s, "frost", func(): return Run.trouble.state == "frosted" and s._look == "helado")
 			for i in 50: await _frame()
 			await _shoot(s, "fire", func(): return false)
+		"book":
+			Run.trouble.blessed = true
+			Run.trouble.v = 50.0
+			for el in ["frost", "fire", "fire", "fire", "fire"]:
+				if Run.trouble.is_empty() or Run.trouble.after >= 0: break
+				Run.P.mana = Run.P.max_mana
+				t.conjure(el, "create")
+				for i in 190: await _frame()
 		_:
-			var bad := way == "absorb" or q[0] in ["fire", "sand"]
+			var bad := way == "absorb" or q[0] in ["fire", "sand", "wind"]
 			Run.trouble.v = 58.0 if bad else 14.0
 			Run.trouble.blessed = true
 			Run.P.mana = Run.P.max_mana
