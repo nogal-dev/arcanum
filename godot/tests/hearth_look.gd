@@ -2,7 +2,7 @@ extends RefCounted
 ## The campfire and the lights from close (v0.199), one at a time: node tools/godot/test.mjs hearth_look <what>
 ## what: one of ALL below. Takes a frame every other step (test/look/hl-<what>-000.jpg...).
 
-const ALL := ["fire", "wall", "water", "fount", "wind", "whole", "night", "mates", "stalk", "torch", "shrooms", "wisp", "lantern", "rock", "cost"]
+const ALL := ["fire", "wall", "water", "fount", "wind", "whole", "night", "mates", "stalk", "torch", "shrooms", "wisp", "lantern", "rock", "cost", "cast1", "cast2", "cast3", "cast4"]
 const OPEN := Vector2(1680, 5680)
 var t
 var main
@@ -29,6 +29,9 @@ func run(runner) -> void:
 	main.world.camera.zoom = Vector2.ONE * 1.5
 	main.world.test_input = {"aim": Run.P.position + Vector2(0, -200)}
 	await t.step(60)
+	if _what.begins_with("cast"):
+		await _cast(int(_what[4]))
+		return
 	await call("_" + ("camp" if _what in ["fire", "wall", "water", "fount", "wind", "whole", "night", "mates"] else _what))
 
 
@@ -135,3 +138,15 @@ func _cost() -> void:
 	await t.step(200)
 	print("      and the camp %.2f" % await took.call())
 	t.check(true, "measured")
+
+
+## The circle while you conjure a campfire with this many elements.
+func _cast(n: int) -> void:
+	for i in 4: Save.d.xp[["fire", "earth", "water", "wind"][i]] = Rules.xp_for_level(["fire", "earth", "water", "wind"][i], 6) if i < n else 0.0
+	Rules.invalidate()
+	for e in ["earth", "water", "wind"].slice(n - 1): Save.d.seen.erase(e)
+	t.check(Rest.parts().size() == n - 1, "%d elements: %s" % [n, Rest.parts()])
+	await _roll(10)
+	await _do("fire", "campfire")
+	t.check(not Hearth.camp.is_empty(), "and the fire is lit")
+	await _roll(80)

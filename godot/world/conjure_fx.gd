@@ -21,6 +21,11 @@ const GREY := Color("#8a84b0")
 var layer := Layer.GROUND
 
 
+## With several elements (the campfire, v0.199.1: the owner's idea) the circle is shared out in slices, one each, from the top round: this is
+## whose slice an angle falls in.
+static func share(els: Array, a: float) -> String: return els[mini(int(fposmod(a + PI / 2, TAU) / TAU * els.size()), els.size() - 1)]
+
+
 static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c)
 
 
@@ -31,12 +36,12 @@ static func reset() -> void:
 # ---------- what Conjure asks for ----------
 
 ## The circle closed and something answers: flash, and send the stream. `land` runs when it arrives.
-static func release(el: String, verb: String, at: Vector2, scene: Vector2, land: Callable) -> void:
+static func release(el: String, verb: String, at: Vector2, scene: Vector2, land: Callable, els := []) -> void:
 	var from := at if verb == "create" else scene
 	var to := scene if verb == "create" else at
 	var mid := (from + to) / 2 + Vector2(0, -minf(140, from.distance_to(to) * .35))
-	Run.cfx.stream = {"el": el, "verb": verb, "from": from, "to": to, "ctl": mid, "t": 0.0, "life": STREAM[verb], "land": land, "shed": 0.0}
-	Run.cfx.done = {"el": el, "at": at, "t": 0.0}
+	Run.cfx.stream = {"el": el, "verb": verb, "from": from, "to": to, "ctl": mid, "t": 0.0, "life": STREAM[verb], "land": land, "shed": 0.0, "els": els if els.size() else [el]}
+	Run.cfx.done = {"el": el, "at": at, "t": 0.0, "els": els if els.size() else [el]}
 	Run.cfx.land = scene
 
 
@@ -46,18 +51,18 @@ static func fizzle(el: String, at: Vector2) -> void:
 
 
 ## Moved or hit while it formed: the circle (as far as it had got) breaks into pieces that fly off.
-static func broken(el: String, at: Vector2, f: float) -> void:
-	_shatter(at, C(el), f, 150.0, .55)
+static func broken(els: Array, at: Vector2, f: float) -> void:
+	_shatter(at, els.map(C), f, 150.0, .55)
 
 
-static func _shatter(at: Vector2, col: Color, f: float, speed: float, life: float) -> void:
+static func _shatter(at: Vector2, cols: Array, f: float, speed: float, life: float) -> void:
 	var n := maxi(3, int(18 * f))
 	for i in n:
 		var a0 := -PI / 2 + TAU * f * i / n
 		var a1 := -PI / 2 + TAU * f * (i + 1) / n
 		var mid := (a0 + a1) / 2
 		Run.cfx.shards.append({"at": at, "a0": a0 - mid, "a1": a1 - mid, "ang": mid, "d": R, "v": speed * randf_range(.5, 1.0),
-			"fall": randf_range(10, 40), "spin": randf_range(-3, 3), "t": 0.0, "life": life * randf_range(.8, 1.2), "c": col})
+			"fall": randf_range(10, 40), "spin": randf_range(-3, 3), "t": 0.0, "life": life * randf_range(.8, 1.2), "c": cols[mini(int(f * (i + .5) / n * cols.size()), cols.size() - 1)]})
 
 
 # ---------- moving on (GROUND node only, real time) ----------
@@ -73,11 +78,11 @@ func _process(dt: float) -> void:
 	X.busy_t = 0.0 if charging or not X.stream.is_empty() else X.busy_t + dt
 	# motes gather while the circle forms
 	if charging and P != null:
-		var el := Conjure.element()
+		var els := Conjure.blend()
 		var f: float = clampf(Cj.cast / TroubleData.CONJURE.cast, 0, 1)
 		var want := dt * (26 + 30 * f)
 		while want > 0:
-			if randf() < want: X.motes.append(_gather_mote(el, Cj.at))
+			if randf() < want: X.motes.append(_gather_mote(els, Cj.at))
 			want -= 1
 	# the stream runs, sheds motes, and lands
 	var S: Dictionary = X.stream
@@ -89,7 +94,7 @@ func _process(dt: float) -> void:
 		while S.shed >= 1:
 			S.shed -= 1
 			var p := head + Vector2.from_angle(randf() * TAU) * randf() * 10
-			X.motes.append({"el": S.el, "p": p, "v": Vector2.from_angle(randf() * TAU) * randf_range(10, 40), "t": 0.0, "life": randf_range(.3, .6), "s": randf(), "to": null})
+			X.motes.append({"el": S.els.pick_random(), "p": p, "v": Vector2.from_angle(randf() * TAU) * randf_range(10, 40), "t": 0.0, "life": randf_range(.3, .6), "s": randf(), "to": null})
 		if u >= 1:
 			X.stream = {}
 			var land: Callable = S.land
@@ -103,7 +108,7 @@ func _process(dt: float) -> void:
 	if not X.crack.is_empty():
 		X.crack.t += dt
 		if X.crack.t >= .28:
-			_shatter(X.crack.at, GREY, 1.0, 35.0, .9)
+			_shatter(X.crack.at, [GREY], 1.0, 35.0, .9)
 			for i in 26: X.motes.append({"el": "_dust", "p": X.crack.at + Vector2.from_angle(randf() * TAU) * R * randf_range(.8, 1.05), "v": Vector2(randf_range(-12, 12), randf_range(10, 34)), "t": 0.0, "life": randf_range(.6, 1.1), "s": randf(), "to": null})
 			X.crack = {}
 	for m in X.motes:
@@ -128,10 +133,10 @@ func _process(dt: float) -> void:
 	X.shards = X.shards.filter(func(s): return s.t < s.life)
 
 
-static func _gather_mote(el: String, at: Vector2) -> Dictionary:
+static func _gather_mote(els: Array, at: Vector2) -> Dictionary:
 	var a := randf() * TAU
 	var p := at + Vector2.from_angle(a) * randf_range(95, 160)
-	return {"el": el, "p": p, "v": Vector2.ZERO, "t": 0.0, "life": 1.4, "s": randf(), "to": at + Vector2.from_angle(a + randf_range(-.4, .4)) * R}
+	return {"el": share(els, a), "p": p, "v": Vector2.ZERO, "t": 0.0, "life": 1.4, "s": randf(), "to": at + Vector2.from_angle(a + randf_range(-.4, .4)) * R}
 
 
 ## A secret that waits for an element shows a small sign to whoever comes close: a few motes of it, from a to b (the
@@ -145,15 +150,14 @@ static func whisper(el: String, a: Vector2, b: Vector2) -> void:
 
 ## Where the stream arrives: a burst of the element, a ring, a little shake and a short pause.
 static func _landing(S: Dictionary) -> void:
-	var col := C(S.el)
 	var at: Vector2 = S.to
-	Run.ring(at.x, at.y, 120 if S.verb == "create" else 80, col, .6)
+	for i in S.els.size(): Run.ring(at.x, at.y, (120 if S.verb == "create" else 80) - 14 * i, C(S.els[i]), .6)
 	Run.ring(at.x, at.y, 60, Color(1, 1, 1, .7), .35)
 	for i in 30:
 		var v := Vector2.from_angle(randf() * TAU) * randf_range(60, 220)
 		if S.verb == "absorb": v *= .5
-		Run.cfx.motes.append({"el": S.el, "p": at, "v": v, "t": 0.0, "life": randf_range(.35, .7), "s": randf(), "to": null})
-	if S.verb == "absorb": Run.cfx.done = {"el": S.el, "at": at, "t": 0.0, "fill": true}
+		Run.cfx.motes.append({"el": S.els[i % S.els.size()], "p": at, "v": v, "t": 0.0, "life": randf_range(.35, .7), "s": randf(), "to": null})
+	if S.verb == "absorb": Run.cfx.done = {"el": S.el, "els": S.els, "at": at, "t": 0.0, "fill": true}
 	Run.shake = maxf(Run.shake, .18)
 	Run.hitstop = maxf(Run.hitstop, .1)
 
@@ -174,8 +178,7 @@ func _draw() -> void:
 	if layer == Layer.GROUND:
 		var Cj: Dictionary = Run.conj
 		if Cj.cast >= 0:
-			var el := Conjure.element()
-			_circle(Cj.at, clampf(Cj.cast / TroubleData.CONJURE.cast, 0, 1), C(el), 1.0, el, 0.0)
+			_circle(Cj.at, clampf(Cj.cast / TroubleData.CONJURE.cast, 0, 1), Conjure.blend().map(C), 1.0, Conjure.blend(), 0.0)
 		elif Cj.open and Run.P != null and not Conjure.offering() and X.stream.is_empty():
 			# under you, on the ground, what you have chosen so far (the element, or before it the place): the ring stands round it (hud.gd)
 			var el := Conjure.element()
@@ -193,7 +196,7 @@ func _draw() -> void:
 			var t: float = X.done.t
 			var flash := clampf(1 - t / .25, 0, 1)
 			var a := clampf(1 - (t - .25) / .65, 0, 1)
-			_circle(X.done.at, 1.0, C(X.done.el), a, X.done.el, flash)
+			_circle(X.done.at, 1.0, X.done.els.map(C), a, X.done.els, flash)
 			if X.done.get("fill", false): draw_circle(X.done.at, R * (.6 + .4 * t), Color(C(X.done.el), .35 * a))
 		if not X.crack.is_empty(): _cracked(X.crack)
 		for s in X.shards:
@@ -212,7 +215,15 @@ func _draw() -> void:
 		var pts := PackedVector2Array()
 		for i in 17: pts.append(_bez(S, lerpf(tail, u, i / 16.0)))
 		draw_polyline(pts, Color(col, .25), 16, true)
-		draw_polyline(pts, Color(col, .8), 6, true)
+		# (several elements run plaited, each its own strand)
+		var n: int = S.els.size()
+		for k in n:
+			var way := PackedVector2Array()
+			for i in 17:
+				var q := i / 16.0
+				var side := (pts[mini(i + 1, 16)] - pts[maxi(i - 1, 0)]).normalized().orthogonal()
+				way.append(pts[i] + side * (0.0 if n == 1 else 9 * sin(PI * q) * sin(q * 7 - Run.time * 14 + k * TAU / n)))
+			draw_polyline(way, Color(C(S.els[k]), .8 if n == 1 else .95), 6 if n == 1 else 4, true)
 		draw_polyline(pts, Color(1, 1, 1, .85), 2, true)
 		var head := _bez(S, u)
 		draw_circle(head, 14, Color(col, .3))
@@ -220,44 +231,70 @@ func _draw() -> void:
 	for m in X.motes: _mote(m)
 
 
-## The magic circle, drawn as far as f (0..1), in colour col, with alpha a, flashing white by `flash`.
-func _circle(at: Vector2, f: float, col: Color, a: float, el: String, flash: float) -> void:
+## The magic circle, drawn as far as f (0..1), with alpha a, flashing white by `flash`. cols and els: its elements, a slice each.
+func _circle(at: Vector2, f: float, cols: Array, a: float, els: Array, flash: float) -> void:
 	if a <= 0: return
-	var c := col.lerp(Color.WHITE, flash * .7)
+	var n := cols.size()
+	var c: Array = cols.map(func(q: Color) -> Color: return q.lerp(Color.WHITE, flash * .7))
 	var spin := Run.time * .5
 	var top := -PI / 2
-	draw_circle(at, R + 8, Color(c, (.05 + .1 * flash) * a * f))
+	var whose := func(ang: float) -> Color: return c[mini(int(fposmod(ang - top, TAU) / TAU * n), n - 1)]
 	# outer ring, sweeping round; a thinner ring inside it, the other way
-	draw_arc(at, R, top, top + TAU * f, 64, Color(c, .95 * a), 2.6 + 2 * flash, true)
-	draw_arc(at, R - 7, top, top - TAU * f, 64, Color(c, .55 * a), 1.2, true)
+	for i in n:
+		var from := float(i) / n
+		var to := float(i + 1) / n
+		if n == 1: draw_circle(at, R + 8, Color(c[0], (.05 + .1 * flash) * a * f))
+		elif f > from:
+			var pie := PackedVector2Array([at])
+			for k in 17: pie.append(at + Vector2.from_angle(top + TAU * lerpf(from, minf(to, f), k / 16.0)) * R)
+			draw_colored_polygon(pie, Color(c[i], (.34 + .1 * flash) * a))
+		_arc(at, R, from, minf(to, f), Color(c[i], .95 * a), 2.6 + 2 * flash)
+		_arc(at, R - 7, maxf(from, 1 - f), to, Color(c[i], .55 * a), 1.2)
 	for i in 36:
 		var g := TAU * i / 36.0
 		if g > TAU * f: break
 		var ga := top + g - spin * .4
 		var r1 := R - 7 if i % 3 == 0 else R - 4
-		draw_line(at + Vector2.from_angle(ga) * r1, at + Vector2.from_angle(ga) * R, Color(c, .6 * a), 1.2, true)
-	# the six-pointed star, each line growing from its corner
+		draw_line(at + Vector2.from_angle(ga) * r1, at + Vector2.from_angle(ga) * R, Color(whose.call(ga), .6 * a), 1.2, true)
+	# the six-pointed star, each line growing from its corner, and changing colour where it goes into another slice
 	var g := clampf((f - .3) / .55, 0, 1)
 	if g > 0:
 		for tri in 2:
 			for k in 3:
-				var p0 := at + Vector2.from_angle(spin + tri * PI / 3 + k * TAU / 3 + top) * (R - 9)
-				var p1 := at + Vector2.from_angle(spin + tri * PI / 3 + (k + 1) * TAU / 3 + top) * (R - 9)
-				draw_line(p0, p0.lerp(p1, g), Color(c, .7 * a), 1.6, true)
-	# the inner ring, then the element's rune at the centre and small ones on the star's points
+				var p0 := Vector2.from_angle(spin + tri * PI / 3 + k * TAU / 3 + top) * (R - 9)
+				var p1 := p0.lerp(Vector2.from_angle(spin + tri * PI / 3 + (k + 1) * TAU / 3 + top) * (R - 9), g)
+				var cuts := [0.0, 1.0]
+				if n > 1:
+					for i in n:
+						var x = Geometry2D.segment_intersects_segment(p0, p1, Vector2.ZERO, Vector2.from_angle(top + TAU * i / n) * R)
+						if x != null: cuts.append(p0.distance_to(x) / maxf(.01, p0.distance_to(p1)))
+					cuts.sort()
+				for i in cuts.size() - 1:
+					var q0 := p0.lerp(p1, cuts[i])
+					var q1 := p0.lerp(p1, cuts[i + 1])
+					if q0.distance_to(q1) > .2: draw_line(at + q0, at + q1, Color(whose.call(((q0 + q1) / 2).angle()), (.7 if n == 1 else .9) * a), 1.6, true)
+	# the inner ring, then the element's rune at the centre and small ones on the star's points; several, each in its slice
 	var h := clampf((f - .35) / .4, 0, 1)
-	if h > 0: draw_arc(at, R * .5, top, top + TAU * h, 48, Color(c, .6 * a), 1.4, true)
+	for i in n: _arc(at, R * .5, float(i) / n, minf(float(i + 1) / n, h), Color(c[i], .6 * a), 1.4)
 	var r := clampf((f - .6) / .3, 0, 1)
-	if r > 0:
-		Icons.draw(self, el, at, 30, Color(c, .55 * a * r))
-		for k in 3: Icons.draw(self, el, at + Vector2.from_angle(spin + k * TAU / 3 + top) * (R - 9), 13, Color(c, .9 * a * r))
+	if r <= 0: return
+	if n > 1:
+		for i in n: Icons.draw(self, els[i], at + Vector2.from_angle(top + TAU * (i + .5) / n) * R * .7, 24, Color(c[i].lerp(Color.WHITE, .25), a * r))
+		return
+	Icons.draw(self, els[0], at, 30, Color(c[0], .55 * a * r))
+	for k in 3: Icons.draw(self, els[0], at + Vector2.from_angle(spin + k * TAU / 3 + top) * (R - 9), 13, Color(c[0], .9 * a * r))
+
+
+## A piece of a ring: from and to are shares of the whole turn, from the top.
+func _arc(at: Vector2, r: float, from: float, to: float, col: Color, w: float) -> void:
+	if to - from > .001: draw_arc(at, r, TAU * from - PI / 2, TAU * to - PI / 2, maxi(3, int(64 * (to - from)) + 2), col, w, true)
 
 
 ## A circle that nothing answered: grey, with cracks running through it.
 func _cracked(K: Dictionary) -> void:
 	var at: Vector2 = K.at
 	var k := clampf(K.t / .2, 0, 1)
-	_circle(at, 1.0, C(K.el).lerp(GREY, minf(1, K.t / .12)), 1.0, K.el, 0.0)
+	_circle(at, 1.0, [C(K.el).lerp(GREY, minf(1, K.t / .12))], 1.0, [K.el], 0.0)
 	for i in 5:
 		var a: float = K.seed + i * TAU / 5
 		var pts := PackedVector2Array([at + Vector2.from_angle(a) * R * .3])

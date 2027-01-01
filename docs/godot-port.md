@@ -571,6 +571,8 @@ v0.196: the crossings' final art. `Crossing` keeps the rules and two clocks per 
 
 v0.196.1: the crust of ice over lava. Its pieces are the drawing's own floes (`CrossingArt.floe_at`): `c.trod` says how long ago each was stepped on and `c.from` by which bank each one came on. Neither is saved: a crust is whole again when you come back.
 
+v0.199.1: `ConjureFX` takes a list of elements (`Conjure.blend`): each has its slice of the circle, its motes and its strand of the stream. Only the campfire has more than one.
+
 v0.199: how the campfire and the lights look. `HearthArt` (`world/hearth_art.gd`) decides nothing: it plays the strips of `assets/hearth` by the seconds it is told, and paints what must never repeat as one mesh a call (`band`, `blob`, `_flush`). A wall that is up is worked out once and kept (`_wall`). `Rest._pieces` counts from the side farthest from your seat, `Rest._water` chooses the joint; `Hearth._ends` holds what is coming undone and `_since` when each light was lit, only while you are in the zone (a kept light with no entry is long grown). `Hearth._flame` stays for whoever else asks for a flame.
 
 v0.198: the nova with Seeking. `NovaSeeker` (`world/nova_seeker.gd`) finds whoever is outside once the nova opens and keeps an entry of `w.tongues` for each, with its way and when it sets off and lands; `Novas._met` does to them what it does to the rest. Sand's wall is no longer a circle: `NovaSeeker.bulge` and `off` say where it is, for what stops you and for the shader (`OrbFX.bent`). `NovaSeekFX` draws it; fire's piece is the ring's own shader laid along a line (`OrbFX.strip`).

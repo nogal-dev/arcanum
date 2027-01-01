@@ -31,13 +31,17 @@ static func lay(zone: Zone) -> void:
 
 # ---------------------------------------------------------------- down, and up
 
+## What a fire of yours is made with, besides fire: the base elements you have.
+static func parts() -> Array: return ["earth", "water", "wind"].filter(func(e): return Rules.unlocked(e))
+
+
 ## A fire, and you beside it. own: one you have conjured (a travellers' one gives warmth, and nothing that is yours).
 static func sit(p: Vector2, own := true) -> void:
 	var P := Run.P
 	var u := p.direction_to(P.position) if p.distance_to(P.position) > 4 else Vector2.DOWN
 	var seat := p + u * HearthData.SEAT
 	if Run.zone.bad_step(seat, P.r): seat = P.position
-	var els := ["earth", "water", "wind"].filter(func(e): return Rules.unlocked(e)) if own else []
+	var els := parts() if own else []
 	var wall := _pieces(p, (seat - p).angle()) if els.has("earth") else []
 	Hearth.camp = {"p": p, "age": 0.0, "rest": 0.0, "els": els, "own": own, "seat": seat, "from": P.position, "wall": wall, "up": 0.0, "wt": 0.0, "warned": false, "foe": null,
 		"water": _water(p, (seat - p).angle(), wall) if els.has("water") else {}, "on_ash": not ash.is_empty() and ash.zone == Run.zone.id and ash.p == p}

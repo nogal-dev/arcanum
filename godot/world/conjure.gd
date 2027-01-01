@@ -17,6 +17,8 @@ static func wheel() -> Array:
 
 
 static func element() -> String: return Run.conj.el
+## Every element in what you have chosen: the campfire takes each base one you have.
+static func blend() -> Array: return [element()] + (Rest.parts() if Run.conj.get("act", "") == "campfire" and element() == "fire" else [])
 
 
 static func is_open() -> bool: return Run.conj.open
@@ -358,13 +360,14 @@ static func update(dt: float) -> void:
 	if not C.open or C.cast < 0: return
 	var P := Run.P
 	if P.position.distance_to(C.at) > TroubleData.CONJURE.move or P.hp < C.hp - .01:
-		ConjureFX.broken(element(), C.at, clampf(C.cast / TroubleData.CONJURE.cast, 0, 1))
+		ConjureFX.broken(blend(), C.at, clampf(C.cast / TroubleData.CONJURE.cast, 0, 1))
 		C.fizzle = .6
 		close()
 		return
 	C.cast += dt
 	if C.cast >= TroubleData.CONJURE.cast:
 		var el := element()
+		var els := blend()
 		var o: Array = options(el).filter(func(x): return x.id == C.act and x.place == C.place)
 		# it is done: the ring goes, and your hands are free for spells
 		close()
@@ -387,7 +390,7 @@ static func update(dt: float) -> void:
 		else:
 			P.mana -= TroubleData.CONJURE.mana
 			# the circle flashes and a stream runs to it (or from it, absorbing); it takes hold where it arrives
-			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run)
+			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run, els)
 
 
 ## Offer two blessings for an element, from a source (a trouble): two different ones, drawn from the pool.
