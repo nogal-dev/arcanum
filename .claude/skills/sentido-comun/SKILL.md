@@ -48,6 +48,8 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 
 ## La misión
 
+- **¿Se parece a otra que ya tenemos?** Resúmela en una frase sin nombres propios («vigilas algo mientras alguien duerme, y fuera gritan») y busca esa frase en los documentos y en el juego, también por lo que haces y por cómo acaba. Cambiar el carbón por una llama no la hace otra.
+- ¿Lo que cambia según dónde estés o lo que lleves **se avisa antes** de hacerlo?
 - ¿Se puede empezar por otro sitio, o con algo ya hecho o roto? ¿Qué pasa entonces?
 - ¿El nombre se entiende cuando aparece?
 - ¿Cada elemento hace lo que haría de verdad? ¿Y las criaturas y los animales? (Un lobo huye del fuego.)
