@@ -24,7 +24,7 @@ def put(n):
     dx,dy=CAP if k=='cap' else (fx((a+c)/2)-(a+c)/2,fy((b+e)/2)-(b+e)/2)
     if n=='El Risco de la Horca' or n=='La Punta Verde': q=put('El bosque de la horca'); dx,dy=q[0]-407,q[1]-1215
     return a+dx,b+dy,c+dx,e+dy
-FREE={12:(398,352),13:(1030,140),14:(938,222),15:(1052,330)}                 # those out in the new land are put by hand
+FREE={3:(220,1138),12:(398,352),13:(1030,140),14:(938,222),15:(1052,330)}                 # those out in the new land are put by hand
 def move(p):                                                               # a village goes with the zone it is in
     x,y=((p[0]-90)*2.4+1466.9)/3.072,((p[1]-64)*2.4+2882.6)/3.072
     for n in reversed(list(Z)):
@@ -42,15 +42,16 @@ def near(out):
 NEW=[
  ('El salar y el río', 'Entre la ciudad del rayo y el Colegio', (352, 152, 242, 180)),
  ('Los llanos altos', 'Entre el hielo y el campo de batalla', (268, 472, 146, 191)),
- ('La bajada del Risco', 'Del Risco a Los molinos', (268, 799, 177, 197)),
+ ('La bajada del Risco', 'Del Risco a Los molinos', (268, 799, 185, 241)),
  ('La carretera vieja', 'De la cantera al pueblo de la luz', (583, 681, 180, 264)),
  ('La costa del norte', 'Con el puerto y las afueras de la capital', (887, 160, 158, 178)),
  ('El camino de los elfos', 'Campo abierto hasta los leñadores', (1050, 160, 150, 187)),
  ('La orilla del golfo', 'El camino largo al este, con su pueblo', (971, 700, 270, 93)),
  ('La salida del fuego', 'De la ciudad del fuego a La travesía', (1327, 1192, 194, 137)),
  ('Las dunas', 'De La travesía a la ciudad de la arena', (1674, 1176, 163, 135)),
- ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169))]   # the new land, shared out: name, where, and its box
-DONE={'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
+ ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169)),
+ ('El puerto', 'El paso de montaña, junto al Risco', (306, 1040, 147, 156))]   # the new land, shared out: name, where, and its box
+DONE={'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-ancho.jpg',(142,1087,306,1262)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
 COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
 ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
  [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)]]   # the last three branch off
@@ -101,6 +102,7 @@ def draw(out,u=1.6):
         o=m.crop([int(v*u) for v in(x,y,x+ww,y+hh)]); m.paste(Image.blend(o,Image.new('RGB',o.size,(120,232,150)),.55),(int(x*u),int(y*u))); d.rectangle([x*u,y*u,(x+ww)*u,(y+hh)*u],outline=(20,110,60),width=5); d.text(((x+ww/2)*u,(y+hh*(.7 if i==9 else .3))*u),chr(65+i),font=F(46),fill=(14,80,44),anchor='mm')
     for n,(f_,q) in DONE.items(): t=Image.open(f_).convert('RGB').resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214),width=3); d.text(((q[0]+q[2])/2*u,(q[3]-9)*u),n,font=F(int(14*u)),fill=(255,222,120),stroke_width=int(3*u),stroke_fill=(40,28,20),anchor='ms')
     for n in list(Z):
+        if n in DONE: continue
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)
     for i,v in enumerate(PO.V if u==1.6 else []): x,y=FREE.get(i+1) or move(v[2]); x*=u; y*=u; d.ellipse([x-17,y-17,x+17,y+17],fill=(255,255,255),outline=(30,24,22),width=4); d.text((x,y-1),str(i+1),font=F(19),fill=(30,24,22),anchor='mm')
     if u!=1.6: return m

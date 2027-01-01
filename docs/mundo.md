@@ -90,7 +90,9 @@
 
 **El continente ha crecido** (tamaño aprobado por el dueño, 1 de enero de 2027): el doble de terreno, con las zonas hechas a su tamaño y diez trozos de tierra nueva, de la A a la J, sin pensar todavía menos la D, La carretera vieja (`zona-carretera.md`). Se hace ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo.
 
-**La cordillera del oeste no se cruza** (dueño, 1 de enero de 2027): es lo que corta el paso al resto del continente. Como mucho, alguna cueva escondida a lo largo, o un sitio donde se pueda subir arriba del todo, con un mirador de todo el continente. Es la única montaña grande que puede estar vacía.
+**La cordillera del oeste no se cruza** (dueño, 1 de enero de 2027): es lo que corta el paso al resto del continente. Como mucho, alguna cueva escondida a lo largo, o un sitio donde se pueda subir arriba del todo, con un mirador. **Varios miradores, no uno** (dueño): la cordillera va de norte a sur y desde un solo punto no se ve todo, con montañas en medio. Cada uno enseña mejor unas zonas. Difíciles de encontrar o de alcanzar, alguno con cierta magia. Solo apuntado: cuántos y dónde, más adelante.
+
+**El Risco se ensancha hasta pegarse a esa cordillera, y a su lado hay un puerto de montaña** (1 de enero de 2027; dibujado, el contenido propuesta): `zona-puerto.md`. Es la única montaña grande que puede estar vacía.
 
 - **Lo dibuja `tools/planos/grande.py`** en `mundo-con-dibujos.jpg`. Las zonas tal como se tocaban antes de crecer siguen en `tools/planos/base/continente-junto.jpg`, de `mundo.py`, y de ahí las toma.
 - **Las distancias se miden corriendo** y con todas las mejoras de velocidad: 8,45 casillas por segundo; 5,5 al empezar. De punta a punta, unos cinco minutos. Tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo.
