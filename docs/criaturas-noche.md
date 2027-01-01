@@ -49,3 +49,10 @@ Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*k
 - **La pelea:** 55 de vida cada una (la Sorda tiene 150). La primera te tira (4), la segunda corta (14) y la tercera cura a las otras un 15 % cada 6 segundos. Si le das mientras cura, se le corta. El viento le quita el tarro un rato.
 - **Los dos finales:** matarlas; o, cuando la tercera se te acerca con el tarro, quedarte quieto y dejarte curar. Entonces paran, y desde esa noche siguen a quien pasa herido y lo curan. Al gremio le llevas el tarro vacío como prueba.
 - **La frase del bestiario:** «En una tierra muy al este cuentan lo mismo: una tira, otra corta y otra cura, tan deprisa que lo tomas por el viento».
+
+## Cómo van los dibujos de las otras cuatro zonas
+
+Los ocho de la v1177 del Cartógrafo no valen: se rehacen uno a uno. **No montar ninguno que no salga aquí como listo.**
+
+- **Gusano de escarcha: listo** (v1187, 1 de enero de 2027). `frostWorm`, lienzo de 2,8 casillas, y `frostHole`, 1,3. Clips (segundos/fotogramas): idle 2.4/24 y seek 1.2/12 en bucle, warn .9/10, bite .5/14 (golpea a los .2 s), hide .4/6, rise .5/8, melt 1.2/10 (se derrite en su agujero). Ataca desde `parts().mouth`. Se golpea en el cuerpo; derretido o con el agujero solo, en un círculo sobre el agujero.
+- Araña de carámbano: en ello. Las otras seis, después.
