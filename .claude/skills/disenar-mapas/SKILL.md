@@ -32,6 +32,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 2. **Primero la escena, luego el sitio donde va.** Nunca poner algo porque queda un hueco o porque ahí acaba un camino.
 3. **Todo ramal lleva a algo con nombre:** un sitio, una persona, un secreto, una vista. Nunca a un claro con criaturas y ya.
 4. **Si se puede llegar, hay algo,** también en las alturas. Si no hay nada, se dibuja como límite.
+   - **Ninguna montaña grande está vacía** (dueño, 1 de enero de 2027). Si no se cruza, tiene algo arriba, cuevas dentro o un paso con sus cosas, aunque sea con una cueva pequeña al lado. Nunca 200 × 150 casillas de roca negra para tapar un hueco. Eso vale también para los huecos entre zonas: antes de diseñar una, se mira qué hay alrededor.
 5. **El peligro tiene motivo:** por qué hay criaturas ahí y por qué no llegan al pueblo. Se ponen por manadas, lejos de donde vive o acampa gente.
 6. **Hay vuelta:** un atajo que se abre desde el fondo.
 7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
@@ -93,6 +94,7 @@ Se mandan dos imágenes: **el plano de la zona y el mapa entero con ella puesta.
 - [ ] Los cuatro bordes mirados de cerca con `bordes`: caminos, ríos, paredes, alturas y colores siguen.
 - [ ] Se llega andando a todo lo que tiene número, y nada importante está detrás de un límite.
 - [ ] Cada camino lleva a algo, y cada sitio tiene algo que hacer.
+- [ ] Cada montaña grande tiene algo dentro, encima o a través.
 - [ ] Alguien habría puesto cada cosa ahí: agua cerca del pueblo, trabajo pesado en llano, camino para quien vive arriba (`sentido-comun`).
 - [ ] Lo grande cabe y pasa por donde dice que pasa.
 - [ ] Los números y rótulos se leen en un móvil y no tapan nada.
