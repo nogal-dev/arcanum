@@ -144,4 +144,4 @@ Criatura corriente de los trigales de abajo, y también de Los molinos, el campo
 
 ## Por decidir
 
-En qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+En qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, por donde se mete el arroyo, está el valle escondido (`zona-valle-escondido.md`).

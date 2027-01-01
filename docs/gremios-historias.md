@@ -129,7 +129,7 @@ Los nombres son provisionales; ninguno está usado en el juego.
 | | Qué haces | Qué queda |
 |---|---|---|
 | **Cazarla** | Es la hazaña más grande del gremio, y no es una maldad: a su paso aplasta lo que pilla | Cae en el camino de la piedra. Una costilla suya es la puerta nueva del gremio. Las bestias se quedan sin rumbo, y el tablón se llena de encargos peores |
-| **Acompañarla** (lo difícil) | La cacería se vuelve escolta. La proteges de las bestias que quieren comérsela y de los tuyos, que venían a cobrar | Se conoce el valle donde van a morir, al que no había llegado nadie. Las bestias se van con ella. No hay trofeo, y medio gremio no te lo perdona |
+| **Acompañarla** (lo difícil) | La cacería se vuelve escolta. La proteges de las bestias que quieren comérsela y de los tuyos, que venían a cobrar | Llega al valle donde van a morir, que no sale en ningún mapa (`zona-valle-escondido.md`). Tú puedes haber estado antes sin saber qué era. Las bestias se van con ella. No hay trofeo, y medio gremio no te lo perdona |
 | **Venderla viva** (lo malo) | Lo propone quien lleva las cuentas: tarda meses en morir, y cada placa vale una casa. Se le monta un campamento encima | Nadie pasa hambre ese invierno y el barrio se hace rico. Se la oye desde lejos hasta que deja de andar |
 
 **Después, el maestre se retira y tú dices quién le sigue:** el jefe de los Sin Tumba, Iskra o uno de los tuyos. No tú: bastante tienes con una torre y un pueblo.

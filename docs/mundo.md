@@ -92,7 +92,7 @@
 
 **La cordillera del oeste no se cruza** (dueño, 1 de enero de 2027): es lo que corta el paso al resto del continente. Como mucho, alguna cueva escondida a lo largo, o un sitio donde se pueda subir arriba del todo, con un mirador. **Varios miradores, no uno** (dueño): la cordillera va de norte a sur y desde un solo punto no se ve todo, con montañas en medio. Cada uno enseña mejor unas zonas. Difíciles de encontrar o de alcanzar, alguno con cierta magia. Solo apuntado: cuántos y dónde, más adelante.
 
-**El Risco se ensancha hasta pegarse a esa cordillera, y a su lado hay un puerto de montaña** (1 de enero de 2027; aprobado): `zona-puerto.md`. Por encima de los dos, hasta Los molinos, La bajada del Risco, la cuesta de los carros de vela: `zona-bajada.md`. La cordillera es la única montaña grande que puede estar vacía.
+**El Risco se ensancha hasta pegarse a esa cordillera, y a su lado hay un puerto de montaña** (1 de enero de 2027; aprobado): `zona-puerto.md`. Por encima de los dos, hasta Los molinos, La bajada del Risco, la cuesta de los carros de vela: `zona-bajada.md`. A su derecha, encerrado entre montañas, el valle escondido: `zona-valle-escondido.md`. La cordillera es la única montaña grande que puede estar vacía.
 
 - **Lo dibuja `tools/planos/grande.py`** en `mundo-con-dibujos.jpg`. Las zonas tal como se tocaban antes de crecer siguen en `tools/planos/base/continente-junto.jpg`, de `mundo.py`, y de ahí las toma.
 - **Las distancias se miden corriendo** y con todas las mejoras de velocidad: 8,45 casillas por segundo; 5,5 al empezar. De punta a punta, unos cinco minutos. Tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo.
