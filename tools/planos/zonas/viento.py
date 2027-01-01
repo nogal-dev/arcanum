@@ -34,9 +34,13 @@ A=((130,57),(106,54),(112,66),(124,68)); B=((118,159),(94,160),(98,146),(113,146
 CUT=dict(big=piece(O1,'o',(178,57),'o',(212,67),'o',(236,86),'o',(251,106),'o',(235,128),'o',(206,147),'o',(170,160),'o',O7,I2,I1),farm=piece(O2,'o',A[1],A[2],A[3],A[0],'o',O1,I1,I3),young=piece(I4,I2,O7,'o',B[0],B[3],B[2],B[1],'o',O6),
     guest=piece(O3,'o',O2,I3,C[0],C[3],C[2],C[1],I5),a=piece(A[1],'o',A[0],A[3],A[2]),b=piece(B[2],B[3],B[0],'o',B[1]),c=piece(*C),d=piece(I6,I4,O6,'o',DW),e=piece(O4,I5,I6,EW,'o'),f=piece(EW,I6,DW,'o',(37,140),'o'),
     l1=piece(I3,I1,I2,I4),l2=piece(I5,C[1],C[0],I3,I4,I6),l3=piece(O4,'o',O3,I5))
+def split(q,a,b):                                                          # a piece broken in two, from one of its corners to another
+    n=lambda p:min(range(len(q)),key=lambda i:math.dist(q[i],p)); i,j=n(a),n(b); c=crack(q[i],q[j]); return q[i:j+1]+c[::-1][1:-1],q[j:]+q[:i+1]+c[1:-1]
+CUT['rayo'],CUT['horca']=split(CUT.pop('l1'),(108,91),(102,123)); CUT['feria'],CUT['planta']=split(CUT.pop('l2'),(82,107),(56,111)); CUT['exilio']=CUT.pop('l3')     # the five that were lost, one in each group of islands
+SOIL=dict(rayo=(172,176,200),horca=(132,124,112),feria=(228,200,138),planta=(128,172,98),exilio=(200,202,162))      # each comes back with something of where it was
 OFF=dict(big=(0,0),farm=(-26,-30),young=(-20,32),guest=(-44,-46),a=(-20,-47),b=(-8,49),c=(-36,-16),d=(-31,48),e=(-27,12),f=(-30,20))
-THICK=dict(big=9,farm=6,young=6,guest=5,a=3,b=3,c=3,d=4,e=3,f=3,l1=6,l2=4,l3=3); HIGH=dict(big=0,farm=18,young=-12,guest=30,a=8,b=-6,c=14,d=-20,e=-26,f=-24)
-LOST=('l1','l2','l3'); at=lambda nm:[(x+OFF[nm][0],y+OFF[nm][1]) for x,y in CUT[nm]]
+THICK=dict(big=9,farm=6,young=6,guest=5,a=3,b=3,c=3,d=4,e=3,f=3,rayo=6,horca=6,feria=4,planta=4,exilio=3); HIGH=dict(big=0,farm=18,young=-12,guest=30,a=8,b=-6,c=14,d=-20,e=-26,f=-24)
+LOST=tuple(SOIL); at=lambda nm:[(x+OFF[nm][0],y+OFF[nm][1]) for x,y in CUT[nm]]
 IS={k:(at(k),THICK[k],HIGH[k]) for k in OFF}                               # edge, how thick it looks, how much higher than the great one
 BROOK=sm([(158,80),(150,76),(139,76),(124,80),(112,77),(103,91),(101,104),(93,114),(87,124),(83,138),(84,159)])   # a stream from when it was one; dry now, and cut at every edge
 HOLE=(168,106); ROOF=((88,132,186),(120,160,204),(140,118,180),(92,160,172)); PATH=sm([(145,121),(140,117),(135,120),(130,113)])
@@ -85,10 +89,10 @@ def draw(whole=False):
         q,h=edge(nm),THICK[nm]; cx=sum(p[0] for p in q)/len(q); cy=sum(p[1] for p in q)/len(q)
         for i in range(h*3,-1,-1): t=i/(h*3); k=1-.10*t; d.polygon(P([(cx+(x-cx)*k,cy+(y-cy)*k+i/3+.6) for x,y in q]),fill=mix((132,112,98),(74,62,62),t) if i%4 else (92,78,74))
     def top(nm):
-        q,h=edge(nm),THICK[nm]; d.polygon(P(q),fill=(170,200,126)); d.line(P(q+q[:1]),fill=(118,84,58) if whole else (232,240,214),width=11 if whole else 6,joint='curve')
+        q,h=edge(nm),THICK[nm]; d.polygon(P(q),fill=SOIL.get(nm,(170,200,126))); d.line(P(q+q[:1]),fill=(118,84,58) if whole else (232,240,214),width=11 if whole else 6,joint='curve')
         gg=random.Random(nm)
-        for _ in range(int(h*h*3)): x,y=gg.uniform(min(p[0] for p in q),max(p[0] for p in q)),gg.uniform(min(p[1] for p in q),max(p[1] for p in q)); inside(x,y,q) and d.line(P([(x,y),(x+gg.uniform(-.5,.9),y-.9)]),fill=(128,168,96),width=3)
-        if nm in('big','farm','young','l1'):                               # the stream, as much of it as this piece has
+        for _ in range(int(h*h*3)): x,y=gg.uniform(min(p[0] for p in q),max(p[0] for p in q)),gg.uniform(min(p[1] for p in q),max(p[1] for p in q)); inside(x,y,q) and d.line(P([(x,y),(x+gg.uniform(-.5,.9),y-.9)]),fill=mix(SOIL[nm],(60,70,50),.25) if nm in SOIL else (128,168,96),width=3)
+        if nm in('big','farm','young','horca'):                               # the stream, as much of it as this piece has
             o=(0,0) if whole else OFF[nm]; l=Image.new('L',SZ); ImageDraw.Draw(l).polygon(P(q),fill=255); w=Image.new('RGB',SZ); wd=ImageDraw.Draw(w); lm=Image.new('L',SZ); ld=ImageDraw.Draw(lm); b=P([(x+o[0],y+o[1]) for x,y in BROOK])
             wd.line(b,fill=(150,134,96),width=28,joint='curve'); wd.line(b,fill=(96,172,208) if whole else (204,190,146),width=18,joint='curve'); ld.line(b,fill=255,width=28,joint='curve'); m.paste(w,(0,0),ImageChops.multiply(l,lm))
             if not whole: [d.ellipse([x-5,y-4,x+5,y+4],fill=(168,160,140)) for x,y in b[6::11] if inside(x/S,y/S,q)]
@@ -127,7 +131,10 @@ def draw(whole=False):
     house(*mv('guest',25,26))                                              # the only house with a door on the ground
     if whole:                                                              # houses with doors, for those who came back, and what had grown on the lost ones
         for x,y,c in((113,99,(196,110,82)),(91,100,(110,140,90)),(112,117,(206,160,84)),(66,136,(196,110,82)),(44,115,(110,140,90))): house(x,y,c)
-        for x,y in((64,104),(70,118),(76,112),(64,119),(48,86),(52,80),(46,93),(74,101)): tree(x,y,None,1.15)
+        for x,y in((64,103),(70,106),(76,100),(64,97),(72,97),(48,86),(52,80)): tree(x,y,None,1.15)
+        for x,y in((62,117),(72,114),(70,120)): d.line(P(sm([(x-4,y),(x,y-1.2),(x+4,y)])),fill=(250,228,172),width=7); d.line(P(sm([(x-4,y+.9),(x,y-.3),(x+4,y+.9)])),fill=(202,166,104),width=6)
+        for x,y in((106,106),(119,107),(104,118)): d.polygon(P([(x-1.5,y+1.4),(x-.2,y-3.6),(x+1.5,y+1.4)]),fill=(92,88,122),outline=(44,42,66),width=3)
+        for x,y in((88,112),(99,112),(84,119)): [d.line(P([(x,y),(x+2.6*math.cos(t),y+2.6*math.sin(t))]),fill=(52,42,44),width=5) for t in(-2.4,-1.9,-1.45,-1.1,-.6)]; d.line(P([(x,y+2),(x,y-.4)]),fill=(52,42,44),width=8)
     shade=Image.new('L',SZ); e=ImageDraw.Draw(shade); gr_=Image.new('L',SZ); gr=ImageDraw.Draw(gr_); [gr.polygon(P(edge(nm)),fill=255) for nm in names]
     tw=[(*mv(t[4],t[0],t[1]),t[2],t[3]) for t in TW]; AIDES=[(RULE[0]+12*math.cos(a),RULE[1]+11*math.sin(a),2.4,0) for a in(1.2,-1.2,3.9,2.4)]
     for x,y,r,_ in tw+[(*RULE,9.5,2)]+AIDES: h=r*2.1; u=(.62,.5); w=r*.96; n=(-u[1]*w*1.25,u[0]*w*1.25); e.polygon(P([(x+n[0],y+n[1]),(x+n[0]+u[0]*h,y+n[1]+u[1]*h),(x-n[0]+u[0]*h,y-n[1]+u[1]*h),(x-n[0],y-n[1])]),fill=90); e.ellipse(P([(x+u[0]*h-w,y+u[1]*h-w),(x+u[0]*h+w,y+u[1]*h+w)]),fill=90)
@@ -155,11 +162,11 @@ if __name__=='__main__':
     WH='whole' in sys.argv
     if CLEAN: draw(WH).save(sys.argv[1]); sys.exit()
     LIST=(('El hueco','Atraviesa la isla. Debajo se ve pasar el suelo'),('Lo que las hace volar','A todas, no solo a esta. Sin nombre todavía'),('Las cestas','Por aquí bajan a comerciar, y por aquí subes tú'),('Las torres','Sin puerta abajo: se entra volando'),('La torre de los que mandan','La más alta, delante del todo'),('Los puentes tapados','«Son adornos». ¿Y por qué tienen peldaños?'),('Las corrientes','Te llevan de una isla a otra'),('El arroyo seco','Se corta en un borde y sigue en la isla de enfrente'),('La trampilla','Baja a las casas de los escondidos'),('El salto','Por aquí los echan todavía. Alguien deja flores'),('La isla de los huertos','Con redes que beben de las nubes'),('La isla de los pequeños','Una red sobre el vacío, para aprender a volar'),('La casa de los de fuera','La única con puerta en el suelo, y la más lejana'),('La cola','Islotes salvajes'),('Las amarras rotas','De la última que se soltó'))
-    AFTER=(('Las grietas','Llenas de tierra nueva: se nota dónde estuvo rota'),('La pieza del medio','La más grande de las tres perdidas'),('La segunda','Años sola: vuelve hecha un bosque'),('La tercera','La que dejó las amarras rotas'),('El arroyo','Vuelve a correr, y cae por el borde'),('Casas con puerta','Para los que volvieron'),('El salto','Ya no da al vacío. Ahora es un jardín de flores'),('La trampilla','Abierta: abajo ya no se esconde nadie'),('Caminos','Se va andando a todas partes, sin puentes'))
+    AFTER=(('Las grietas','Llenas de tierra nueva: se nota dónde estuvo rota'),('La que estaba en Rayo','La más grande'),('La que estaba en la Horca','Trae su trozo de arroyo'),('La que estaba en Planta','Vuelve hecha un bosque'),('La que estaba en la feria','Vuelve llena de arena'),('La de los desterrados','La que dejó las amarras rotas'),('El arroyo','Vuelve a correr, y cae por el borde'),('Casas con puerta','Para los que volvieron'),('El salto','Ya no da al vacío. Ahora es un jardín de flores'),('La trampilla','Abierta: abajo ya no se esconde nadie'),('Caminos','Se va andando a todas partes, sin puentes'))
     m=draw(WH); X0,Y0=44,96; im=Image.new('RGB',(X0+SZ[0]+850,Y0+SZ[1]+40),(252,246,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'Viento, el final bueno: la isla entera otra vez' if WH else 'La ciudad de Viento, desde arriba',font=F(54),fill=INK)
     q=foot('farm'); fx,fy=OFF['farm']
     AT=((168,87),(168,114),(181,117),(160.5,54),(226,90),((q[0][0]+q[1][0])/2+6,(q[0][1]+q[1][1])/2-2),(44,118),(58,172),(147.5,113.5),(114,118),(68,31),(93,160),(18,40),(27,189),(14,93))
-    if WH: AT=((139,66),(106,109),(70,125),(48,76),(84,164),(105.5,96),(127,106),(147.5,113.5),(141,90)); LIST=AFTER
+    if WH: AT=((139,66),(112,108),(90,92),(66,92),(66,124),(44,80),(84,164),(105.5,98),(127,106),(147.5,113.5),(141,90)); LIST=AFTER
     def Nn(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-27,Y-27,X+27,Y+27],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(31),fill='white',anchor='mm')
     def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(32),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(32),fill=INK,anchor=a)
     if not WH:
@@ -169,9 +176,9 @@ if __name__=='__main__':
     for i,(x,y) in enumerate(AT): Nn(x,y,str(i+1))
     X=X0+SZ[0]+62; Y=Y0+8
     for i,(a,b) in enumerate(LIST): d.ellipse([X-28,Y,X+28,Y+56],fill=(166,28,34),outline='white',width=3); d.text((X,Y+26),str(i+1),font=F(30),fill='white',anchor='mm'); d.text((X+48,Y-9),a,font=F(36),fill=INK); d.text((X+48,Y+35),b,font=F(28),fill=(96,80,66)); Y+=112
-    if WH:                                                                 # how the pieces were, small: the three that were missing in blue
+    if WH:                                                                 # how the pieces were, small: the five that were missing in blue
         k=2.9; ox,oy=X-10,Y+70; d.text((X-20,Y+6),'Cómo encajan las piezas',font=F(36),fill=INK)
         for nm in CUT: d.polygon([(ox+(x-30)*k,oy+(y-50)*k) for x,y in CUT[nm]],fill=(112,186,214) if nm in LOST else (176,200,134),outline=(70,56,46),width=4)
-        d.rectangle([X-20,oy+350,X+20,oy+380],fill=(112,186,214),outline=(70,56,46),width=3); d.text((X+36,oy+342),'Las tres perdidas',font=F(32),fill=INK)
+        d.rectangle([X-20,oy+350,X+20,oy+380],fill=(112,186,214),outline=(70,56,46),width=3); d.text((X+36,oy+342),'Las cinco perdidas',font=F(32),fill=INK)
     else: d.ellipse([X-13,Y+12,X+13,Y+38],fill=(170,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas',font=F(34),fill=INK)
     im.save(sys.argv[1],quality=90); print(im.size)

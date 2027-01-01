@@ -99,6 +99,7 @@ def whole():
     for a,b in((0,5),(3,9),(7,12)): a,b=SPIKES[a],min((p for p in SPIKES if p!=SPIKES[a]),key=lambda p:abs(math.dist(p,SPIKES[a])-22)); bolt(d,(a[0],a[1]-5),(b[0],b[1]-5),3)
     puffs(m,GROUP==1,9,(92,96,128),120,8); puffs(m,GROUP==5,15,(178,182,196),130,9)
     return m
+HIDE=dict(rayo=(.8,.72),planta=(.13,.25),exilio=(.85,.22),feria=(.84,.74),horca=(.2,.84))
 def group(k,W,H,ground):
     """a group as it is now: its pieces, each pushed away from the middle, over the country where it stays"""
     n=G.index(k)+1; ids=[i+1 for i,(q,_) in enumerate(ALL) if q==k]; m=ground(W,H); ys,xs=np.nonzero(GROUP==n); z=min(.74,1000/(np.ptp(xs)*1.3),730/(np.ptp(ys)*1.27)); cx,cy=xs.mean(),ys.mean(); r=random.Random(k); put=[]
@@ -112,6 +113,8 @@ def group(k,W,H,ground):
     while len(IN)<len(put): a,b=min(((a,b) for a in IN for b in range(len(put)) if b not in IN),key=lambda e:math.dist(mid(put[e[0]]),mid(put[e[1]]))); IN.append(b); LINK.append((mid(put[a]),mid(put[b])))
     at=lambda a,b,t:(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
     sh=Image.new('L',(W,H)); [sh.paste(120,(int(x+70),int(y+64)),M) for _,a,M,x,y,i in put]; m.paste((34,46,58),(0,0),sh.filter(ImageFilter.GaussianBlur(14)))
+    mm=Image.new('L',SZ); ImageDraw.Draw(mm).polygon(P([(x+OX,y+OY) for x,y in V.CUT[k]]),fill=255); bb=mm.getbbox(); w,h=int((bb[2]-bb[0])*z),int((bb[3]-bb[1])*z); fx,fy=HIDE[k]      # the lost piece of the city, among them
+    put.append([bb[1]+9999,ART.crop(bb).resize((w,h),Image.LANCZOS),mm.crop(bb).resize((w,h),Image.LANCZOS),fx*W-w/2,fy*H-h/2,0])
     for _,a,M,x,y,i in sorted(put,key=lambda p:p[0]):
         for j in range(38,0,-2): m.paste(mix((132,112,98),(70,58,58),j/38) if j%4 else (92,78,74),(int(x),int(y+j)),M)
         if k=='feria':                                                     # sand over the edges
@@ -147,8 +150,8 @@ def dot(d,x,y,r=12): d.ellipse([x-r,y-r,x+r,y+r],fill=(170,40,40),outline='white
 def num(d,x,y,t): d.ellipse([x-30,y-30,x+30,y+30],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(34),fill='white',anchor='mm')
 if __name__=='__main__':
     PAPER=(252,246,228); m=whole(); X0,Y0=44,96; im=Image.new('RGB',(X0+SZ[0]+860,Y0+SZ[1]+40),PAPER); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'Viento, el final bueno: la isla entera, con sus cinco tierras salvajes',font=F(54),fill=INK)
-    LIST=(('La ciudad','En el centro. Ya se va andando a todas partes'),('Lo de Rayo','Roca cargada, charcas de espejo y tormenta'),('Lo de Planta','El bosque que colgaba del gran árbol'),('Lo de los desterrados','Acantilados, nidos y alas de madera: la proa'),('Lo de la feria','Dunas y torres enterradas'),('Lo del Risco de la Horca','Árboles muertos y niebla'),('El arroyo','Ahora cruza hasta el borde de verdad'),('Las grietas','Las gruesas separan los cinco grupos'),('Torres viejas','En las cinco: todo era la misma ciudad'))
-    AT=((240,142),(100,44),(232,62),(412,150),(290,270),(66,222),(150,300),(166,40),None); r=random.Random(5); T=[]
+    LIST=(('La ciudad','En el centro. Ya se va andando a todas partes'),('Lo de Rayo','Roca cargada, charcas de espejo y tormenta'),('Lo de Planta','El bosque que colgaba del gran árbol'),('Lo de los desterrados','Acantilados, nidos y alas de madera: la proa'),('Lo de la feria','Dunas y torres enterradas'),('Lo del Risco de la Horca','Árboles muertos y niebla'),('El arroyo','Ahora cruza hasta el borde de verdad'),('Las grietas','Las gruesas separan los cinco grupos'),('Las cinco perdidas','Lo que le faltaba a la ciudad: había una en cada grupo'),('Torres viejas','En las cinco: todo era la misma ciudad'))
+    AT=((240,142),(100,44),(232,62),(412,150),(290,270),(66,222),(150,300),(166,40),(160,173),None); r=random.Random(5); T=[]
     for i,p in enumerate(AT):
         if p: num(d,X0+p[0]*S,Y0+p[1]*S,str(i+1))
     for k in G: [dot(d,X0+x*S,Y0+y*S) for x,y in spots(k,6,4,26,T)]
@@ -160,9 +163,11 @@ if __name__=='__main__':
     dot(d,X,Y,14); d.text((X+50,Y-24),'Criaturas',font=F(36),fill=INK); d.text((X+50,Y+18),'Las salvajes lo siguen siendo',font=F(28),fill=(96,80,66))
     Y+=110; d.line([X-20,Y,X-20+100*S,Y],fill=INK,width=8); d.text((X-20,Y+14),'100 casillas',font=F(30),fill=INK); im.save(sys.argv[1],quality=90); print(im.size)
     W,H=1180,900; im=Image.new('RGB',(3*W+4*40,110+2*(H+200)+20),PAPER); d=ImageDraw.Draw(im); d.text((40,20),'Las cinco tierras salvajes, como están ahora: una en cada parada',font=F(56),fill=INK)
+    d.ellipse([2590,24,2644,78],outline=(38,120,190),width=9); d.text((2664,26),'La pieza perdida de la ciudad',font=F(42),fill=INK)
     for i,k in enumerate(G):
         p,put=group(k,W,H,LAND[k]); x,y=40+(i%3)*(W+40),110+(i//3)*(H+200); im.paste(p,(x,y)); d.rectangle([x,y,x+W,y+H],outline=(66,48,38),width=6); num(d,x+46,y+46,str(i+1)); a,b,c=SAY[k]; d.text((x+4,y+H+10),a,font=F(44),fill=INK); d.text((x+4,y+H+66),b,font=F(33),fill=(96,80,66)); d.text((x+4,y+H+106),c,font=F(33),fill=(96,80,66))
-        for _,A,M,px,py,j in put: a=np.asarray(M)>200; v=np.argwhere(a); q=v[random.Random(j).randrange(len(v))]*.4+v.mean(0)*.6; dot(d,x+px+q[1],y+py+q[0])
+        px,py,w,h=put[-1][3],put[-1][4],put[-1][1].width,put[-1][1].height; t=max(w,h)*.5+38; u,v=x+px+w/2,y+py+h/2+8; d.ellipse([u-t,v-t,u+t,v+t],outline='white',width=15); d.ellipse([u-t+4,v-t+4,u+t-4,v+t-4],outline=(38,120,190),width=8)
+        for _,A,M,px,py,j in put[:-1]: a=np.asarray(M)>200; v=np.argwhere(a); q=v[random.Random(j).randrange(len(v))]*.4+v.mean(0)*.6; dot(d,x+px+q[1],y+py+q[0])
     x,y=40+2*(W+40),110+H+200; z=.37; a=m.resize((int(SZ[0]*z),int(SZ[1]*z)),Image.LANCZOS); im.paste(a,(x+40,y+20)); d.rectangle([x+40,y+20,x+40+a.width,y+20+a.height],outline=(66,48,38),width=5)
     for i,p in enumerate(((84,66),(246,58),(410,160),(292,276),(84,240))): num(d,x+40+p[0]*S*z,y+20+p[1]*S*z,str(i+1))
     d.text((x+40,y+30+a.height),'Así encajan, con la ciudad en medio',font=F(40),fill=INK); im.save(sys.argv[2],quality=88); print(im.size)

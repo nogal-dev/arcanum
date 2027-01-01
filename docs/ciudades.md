@@ -525,7 +525,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
   - **Siguen siendo unos elitistas:** guardas el secreto, y de los de fuera solo te dejan subir a ti. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
   - **Los de abajo suben a la fuerza,** con tu ayuda, y derrocan a los que mandan. Se parece al primero, pero sin reconciliación. **Por decidir:** qué pasa con los que ya estaban arriba. Matarlos, probablemente no.
 
-**Las islas perdidas (idea del dueño, 26 de diciembre; cuántas y qué hay, sin definir):**
+**Las islas perdidas (idea del dueño, 26 de diciembre; desde el 1 de enero son cinco grupos, uno por parada, con una pieza de la ciudad en cada uno: más abajo):**
 
 - **Hace muchos años era un archipiélago flotante mucho más grande.** Con el tiempo, al construir tanto o por lo que sea, las islas más pequeñas se fueron soltando de la principal y se perdieron.
 - **Se han quedado en ciertos puntos del recorrido,** sin conexión con la ciudad.
@@ -540,9 +540,9 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 
 ![El final bueno](zonas/viento-final.jpg)
 
-**Fue una sola isla, y se rompió** (idea del dueño, 1 de enero): los bordes de cada trozo casan con los de al lado, las medianas con la grande y las pequeñas con las medianas. Quien se fije lo ve sin que nadie se lo cuente. Un arroyo seco se corta en un borde y sigue en la isla de enfrente. Encajándolas quedan tres huecos: las tres islas perdidas.
+**Fue una sola isla, y se rompió** (idea del dueño, 1 de enero): los bordes de cada trozo casan con los de al lado, las medianas con la grande y las pequeñas con las medianas. Quien se fije lo ve sin que nadie se lo cuente. Un arroyo seco se corta en un borde y sigue en la isla de enfrente. Encajándolas quedan cinco huecos: las cinco piezas perdidas.
 
-**El final bueno es recuperarlas todas, también las perdidas, y que la isla quede unida** (dueño): una reconciliación total. Ya no hacen falta puentes. **De Claude, hablado con él:** las traen de vuelta los que nacieron sin alas, los únicos con magia para mover una isla; las grietas quedan a la vista, llenas de tierra nueva; el arroyo vuelve a correr; y del suelo desaparecen las tres sombras quietas. Si siguen igual, en cada visita se ha soltado otro trozo. Si la toman a la fuerza, se queda rota, pero con puentes de verdad.
+**El final bueno es recuperarlas todas, también las perdidas, y que la isla quede unida** (dueño): una reconciliación total. Ya no hacen falta puentes. **De Claude, hablado con él:** las traen de vuelta los que nacieron sin alas, los únicos con magia para mover una isla; las grietas quedan a la vista, llenas de tierra nueva; el arroyo vuelve a correr; y del suelo desaparecen las cinco sombras quietas. Si siguen igual, en cada visita se ha soltado otro trozo. Si la toman a la fuerza, se queda rota, pero con puentes de verdad.
 
 #### Las cinco tierras salvajes (1 de enero; la idea es del dueño; dibujadas, a falta de que las vea)
 
@@ -555,12 +555,14 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 **De Claude:**
 
 - **Rayo:** roca cargada y charcas de espejo; los rayos saltan de una isla a otra. **Planta:** el bosque al que llegaron las ramas más altas del gran árbol, que hacen de puente. **Los desterrados:** acantilados, nidos y, tiradas por ahí, **alas de madera y tela** (al dueño le gusta, 1 de enero): las fabrican abajo los que nacieron sin ellas, se tiran con el viento que sube por el acantilado, y los pocos que llegaron se estrellaron. Puede ser tu manera de subir a ese grupo: te hacen unas. **La feria:** dunas que caen por el borde, y torres enterradas. **El Risco de la Horca:** niebla, árboles muertos y charcas negras.
-- **Por qué siguen en el aire:** se soltaron justo encima de un cruce de líneas fuertes, y de él beben.
+- **Por qué siguen en el aire:** se soltaron junto a un cruce de líneas fuertes, y de él beben.
 - **En las cinco hay torres viejas,** de cuando todo era la misma ciudad.
 - **El arroyo** acaba en lo de la Horca: también allí se ve cortado en los bordes.
 - **El jefe del aire (propuesta):** desde el suelo se ven cinco sombras quietas, y una sexta que se mueve y no es de ninguna isla.
 - **El Risco de la Horca:** los alados ven desde arriba lo que hace el Círculo y les da igual; alguno lo cuenta como si nada.
-- **Por hablar:** dónde caen las tres piezas perdidas de la ciudad (pueden estar entre los cinco grupos), y que arriba se pueda descansar hasta la parada siguiente, para no esperar a la isla.
+- **Las cinco piezas perdidas de la ciudad** (dueño, 1 de enero: escondidas en los grupos, y cinco en vez de tres, una por grupo): la de Rayo, la más grande; la de la Horca, con su trozo de arroyo; la de Planta, hecha un bosque; la de la feria, llena de arena; la de los desterrados, pequeña, la que dejó las amarras rotas. Cada una vuelve con el color de donde estuvo. Con las cinco, el final bueno.
+- **Los grupos están al lado de la parada,** no encima: si no, su sombra no se iría nunca de esa ciudad (`zonas/lineas-ley.jpg`).
+- **Por hablar:** que arriba se pueda descansar hasta la parada siguiente, para no esperar a la isla.
 
 **Aprobado por el dueño antes de dibujarla:**
 
@@ -568,7 +570,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Sigue las líneas ley fuertes** del continente: va por una hasta que la cruza otra fuerte, se para ahí a recargar y sigue por la nueva (`mundo.md`). No hay una línea que dé la vuelta. El mercado vino después, porque siempre se paraba ahí.
 - **Una bandada:** la grande delante y las demás detrás, cada una a su altura. Sustituye al boceto, que era un plato con tres alrededor.
 - **Dos caras:** arriba, torres y sol; por debajo, colgadas de la roca, las cinco casas donde las familias que mandan esconden a los suyos. Subes en la cesta por el hueco, así que es lo primero que ves.
-- **Las islas perdidas** que siguen en el aire son las que se soltaron encima de un cruce.
+- **Las islas perdidas** que siguen en el aire son las que se soltaron junto a un cruce.
 - **El pueblo de los desterrados** está debajo de una parada: ahí los bajaban.
 - **No hay misión de robar ni de arreglar lo que la hace volar:** taparía la historia de los que nacen sin alas.
 
