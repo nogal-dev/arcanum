@@ -404,6 +404,7 @@ static func update(dt: float) -> void:
 			# the circle flashes and a stream runs to it (or from it, absorbing); it takes hold where it arrives
 			var falls: Array[Vector2] = []
 			if o[0].id == "trouble": falls = LandData.of(Run.trouble, el)
+			elif o[0].id == "crossing" and o[0].verb == "create": falls = [Crossing.falls(Crossing.answers(el, "create"), el, C.at)] as Array[Vector2]
 			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run, els, falls, o[0].id == "trouble" and o[0].verb == "create" and falls.is_empty())
 
 

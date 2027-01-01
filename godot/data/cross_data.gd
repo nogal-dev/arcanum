@@ -3,6 +3,8 @@ class_name CrossData
 ## three crossings: a river, a river of lava and a chasm. The tables are the ones the owner approved
 ## (docs/conjurar-en-el-mundo.md): every element does something at every place. World/crossing.gd plays them.
 
+## What begins in the middle of a crossing and not on your bank, where no way across comes of it.
+const MIDDLE := {"river": ["fire", "steam", "water"], "lava": ["fire", "steam"], "chasm": ["fire", "steam"]}
 ## path: the middle of the water, lava or gap (from the map's own stroke, in units); w: its width; wood: the map's own
 ## bridge over it (nothing is conjured on top of it); most: how many crossings it holds before the oldest comes undone.
 const SITES := {

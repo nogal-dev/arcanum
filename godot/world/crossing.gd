@@ -283,6 +283,13 @@ func _swell() -> float: return clampf(minf((CrossData.GROW_SECS - grow) / 3.0, g
 
 # ---------------------------------------------------------------- conjuring
 
+## Where what you conjure arrives: on your bank, since nearly all of it grows from there to the other; in the middle, what begins there.
+static func falls(cr: Dictionary, el: String, from: Vector2) -> Vector2:
+	if not cr.does.has("as") and cr.mix.is_empty() and CrossData.MIDDLE[cr.by.site.kind].has(el): return cr.p
+	var d: Vector2 = cr.n * cr.by.reach() * .85
+	return cr.p - d if from.distance_to(cr.p - d) < from.distance_to(cr.p + d) else cr.p + d
+
+
 ## What answers this element here: {} or {does, p, n, mix (the crossing it changes)}.
 static func answers(el: String, verb: String) -> Dictionary:
 	if not here(): return {}
