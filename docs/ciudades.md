@@ -554,7 +554,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 
 **De Claude:**
 
-- **Rayo:** roca cargada y charcas de espejo; los rayos saltan de una isla a otra. **Planta:** el bosque al que llegaron las ramas más altas del gran árbol, que hacen de puente. **Los desterrados:** acantilados, nidos y las alas rotas de los que intentaron volver a subir. **La feria:** dunas que caen por el borde, y torres enterradas. **El Risco de la Horca:** niebla, árboles muertos y charcas negras.
+- **Rayo:** roca cargada y charcas de espejo; los rayos saltan de una isla a otra. **Planta:** el bosque al que llegaron las ramas más altas del gran árbol, que hacen de puente. **Los desterrados:** acantilados, nidos y, tiradas por ahí, **alas de madera y tela** (al dueño le gusta, 1 de enero): las fabrican abajo los que nacieron sin ellas, se tiran con el viento que sube por el acantilado, y los pocos que llegaron se estrellaron. Puede ser tu manera de subir a ese grupo: te hacen unas. **La feria:** dunas que caen por el borde, y torres enterradas. **El Risco de la Horca:** niebla, árboles muertos y charcas negras.
 - **Por qué siguen en el aire:** se soltaron justo encima de un cruce de líneas fuertes, y de él beben.
 - **En las cinco hay torres viejas,** de cuando todo era la misma ciudad.
 - **El arroyo** acaba en lo de la Horca: también allí se ve cortado en los bordes.
