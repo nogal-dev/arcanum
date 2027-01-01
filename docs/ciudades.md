@@ -424,6 +424,7 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
 - **El tronco son tres troncos enormes que se trenzan en uno** (tres, dicho el 1 de enero).
 - **Gigante de verdad** (dueño, 1 de enero): como Yggdrasil o el árbol de Elbaf, aunque no tanto como ese. Cubre medio bosque, y debajo de él crecen árboles. Está en el centro, pero **central no quiere decir redondo:** las ramas salen como quieran y las casas no lo rodean en círculo.
+- **Se ve desde todo el continente** (dueño, 1 de enero): tiene una o dos vistas de frente propias, y además asoma a lo lejos en muchas de las de otras zonas (`vista-de-frente.md`).
 - **Está en un cruce de líneas ley** (dueño, 1 de enero; `mundo.md`), como la veta de la ciudad de la tierra.
 - **La ciudad va por alturas:**
   - **Abajo, los gnomos** (y los medianos), en el suelo, en casitas metidas en montículos.

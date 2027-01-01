@@ -43,6 +43,10 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 **Una herramienta más al pensar un puzle (dueño):** antes de complicar algo para que se entienda desde arriba, preguntarse si no sería más claro y mejor visto de frente. Vale para cualquier puzle, secreto o misión, y sigue la regla de siempre: donde tenga sentido, no porque sí.
 
+### El árbol gigante, al fondo (dueño, 1 de enero)
+
+El árbol de la ciudad de la planta (`ciudades.md`) se ve desde todo el continente. **En cada vista de frente que mire hacia él a cielo abierto, sale a lo lejos,** más pálido cuanto más lejos. Falta en la del Risco, que ya está hecha.
+
 ### Los miradores (boceto en `vista-de-frente-mirador.png`)
 
 - **Se ve el mundo como está en tu partida:** la lava corriendo o apagada, el faro encendido de tu color, la casa de Halla con humo o quemada. Por eso vale la pena volver a subir.
