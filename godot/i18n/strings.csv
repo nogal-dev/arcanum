@@ -1591,11 +1591,11 @@ The hawks go for the shiny things. I've lost three mirrors this month.,The hawks
 A rockslide across the road,A rockslide across the road,Un desprendimiento en el camino
 Slipping,Slipping,Se desliza
 The hill above {name} is coming down! {n}s,The hill above {name} is coming down! {n}s,¡El monte sobre {name} se viene abajo! {n} s
-The earth rolls the rocks aside.,The earth rolls the rocks aside.,La tierra aparta las rocas rodando.
-Steel wedges split the rocks apart.,Steel wedges split the rocks apart.,Las cuñas de acero parten las rocas.
-Lightning blasts a rock to gravel.,Lightning blasts a rock to gravel.,El rayo reduce una roca a grava.
+Stone rises and shoves the rocks aside.,Stone rises and shoves the rocks aside.,La piedra se alza y aparta las rocas.
+Steel chains haul the rocks off the road.,Steel chains haul the rocks off the road.,Unas cadenas de acero se llevan las rocas del camino.
+Lightning splits a rock down the middle.,Lightning splits a rock down the middle.,El rayo parte una roca por la mitad.
 A rush of mud washes the rocks off the road.,A rush of mud washes the rocks off the road.,Una riada de barro arrastra las rocas fuera del camino.
-Sand fills the gaps into a ramp.,Sand fills the gaps into a ramp.,La arena rellena los huecos y hace una rampa.
+Sand grinds a way through the rocks.,Sand grinds a way through the rocks.,La arena desgasta las rocas hasta abrir paso.
 Steam only makes the rocks slippery!,Steam only makes the rocks slippery!,¡El vapor solo hace que las rocas resbalen!
 Fire cracks the rocks red hot!,Fire cracks the rocks red hot!,¡El fuego agrieta las rocas al rojo!
 Frost glues the rocks together!,Frost glues the rocks together!,¡El hielo pega las rocas entre sí!
@@ -1617,16 +1617,16 @@ What kind of mage are you?!,What kind of mage are you?!,¿¡Qué clase de [mago|
 The hill's giving way!,The hill's giving way!,¡El monte cede!
 "Get back, it's coming down!","Get back, it's coming down!","¡Atrás, que se viene abajo!"
 "Hurry, before the rest falls!","Hurry, before the rest falls!","¡Deprisa, antes de que caiga el resto!"
-rolled the rocks off the road,rolled the rocks off the road,apartaste las rocas del camino rodando
-rolling the rocks off the road,rolling the rocks off the road,apartando las rocas del camino rodando
-split the rocks with steel wedges,split the rocks with steel wedges,partiste las rocas con cuñas de acero
-splitting the rocks with steel wedges,splitting the rocks with steel wedges,partiendo las rocas con cuñas de acero
-blasted the rocks to gravel,blasted the rocks to gravel,reventaste las rocas en grava
-blasting the rocks to gravel,blasting the rocks to gravel,reventando las rocas en grava
+shoved the rocks off the road with stone,shoved the rocks off the road with stone,apartaste las rocas del camino a fuerza de piedra
+shoving the rocks off the road with stone,shoving the rocks off the road with stone,apartando las rocas del camino a fuerza de piedra
+hauled the rocks off with steel chains,hauled the rocks off with steel chains,te llevaste las rocas con cadenas de acero
+hauling the rocks off with steel chains,hauling the rocks off with steel chains,llevándote las rocas con cadenas de acero
+split the rocks with lightning,split the rocks with lightning,partiste las rocas con un rayo
+splitting the rocks with lightning,splitting the rocks with lightning,partiendo las rocas con un rayo
 washed the rocks away in a rush of mud,washed the rocks away in a rush of mud,arrastraste las rocas con una riada de barro
 washing the rocks away in a rush of mud,washing the rocks away in a rush of mud,arrastrando las rocas con una riada de barro
-filled the gaps with sand into a ramp,filled the gaps with sand into a ramp,rellenaste los huecos con arena hasta hacer una rampa
-filling the gaps with sand into a ramp,filling the gaps with sand into a ramp,rellenando los huecos con arena hasta hacer una rampa
+ground a way through with sand,ground a way through with sand,abriste paso desgastando las rocas con arena
+grinding a way through with sand,grinding a way through with sand,abriendo paso a fuerza de arena
 made the rocks slippery with steam,made the rocks slippery with steam,hiciste resbalar las rocas con vapor
 making the rocks slippery with steam,making the rocks slippery with steam,haciendo resbalar las rocas con vapor
 cracked the rocks with fire,cracked the rocks with fire,agrietaste las rocas con fuego
@@ -1705,17 +1705,17 @@ Buried. It'll be weeks before we dig it out.,Buried. It'll be weeks before we di
 "You found the quarry road blocked by a rockslide, and Dunstan staring up at the hill as it kept moving.","You found the quarry road blocked by a rockslide, and Dunstan staring up at the hill as it kept moving.","Encontraste el camino de la cantera cortado por un desprendimiento, y a Dunstan mirando el monte, que seguía moviéndose."
 helped Dunstan clear the rockslide off the quarry road,helped Dunstan clear the rockslide off the quarry road,ayudaste a Dunstan a despejar el desprendimiento del camino de la cantera
 Rolled them aside like pebbles! They're still lined up by the road.,Rolled them aside like pebbles! They're still lined up by the road.,¡Las apartaste como si fueran guijarros! Siguen en fila junto al camino.
-"Split clean in two, every one! The quarrymen want to know your trick.","Split clean in two, every one! The quarrymen want to know your trick.","¡Partidas limpias en dos, todas! Los canteros quieren saber tu truco."
-Blasted to gravel! We've been using it to mend the road.,Blasted to gravel! We've been using it to mend the road.,¡Hechas grava! La estamos usando para arreglar el camino.
+"Hauled off on chains, like sacks of flour! The quarrymen want to know your trick.","Hauled off on chains, like sacks of flour! The quarrymen want to know your trick.","¡Arrastradas con cadenas, como sacos de harina! Los canteros quieren saber tu truco."
+Split clean in two! Ansel keeps running his hand over the cut.,Split clean in two! Ansel keeps running his hand over the cut.,¡Partidas limpias en dos! Ansel no deja de pasar la mano por el corte.
 "A river of mud, and the rocks just went with it! Messy, but it worked.","A river of mud, and the rocks just went with it! Messy, but it worked.","¡Un río de barro, y las rocas se fueron con él! Un desastre, pero funcionó."
-A ramp of sand right over them! The carts roll over it now.,A ramp of sand right over them! The carts roll over it now.,¡Una rampa de arena por encima! Ahora los carros pasan por ella.
+"Ground to nothing, right where they lay! The carts roll over the sand now.","Ground to nothing, right where they lay! The carts roll over the sand now.",¡Desgastadas hasta no quedar nada! Ahora los carros pasan por la arena.
 "All buried... You tried, mage.","All buried... You tried, mage.","Todo enterrado... Lo intentaste, [mago|maga]."
 The road's been clear ever since you came by.,The road's been clear ever since you came by.,El camino está despejado desde que pasaste.
 The rocks are still where you lined them up.,The rocks are still where you lined them up.,Las rocas siguen donde las pusiste en fila.
-We kept one of your wedges at the quarry gate.,We kept one of your wedges at the quarry gate.,Guardamos una de tus cuñas en la puerta de la cantera.
-Best gravel on the road came from that day.,Best gravel on the road came from that day.,La mejor grava del camino salió de aquel día.
+You can still see where your chains bit into the big ones.,You can still see where your chains bit into the big ones.,Aún se ve dónde mordieron tus cadenas en las grandes.
+"Your two halves are still there, one on each side.","Your two halves are still there, one on each side.","Tus dos mitades siguen ahí, una a cada lado."
 There's still a mud fan down the slope.,There's still a mud fan down the slope.,Aún queda un abanico de barro ladera abajo.
-"Your ramp's still there, packed hard now.","Your ramp's still there, packed hard now.","Tu rampa sigue ahí, ya bien apisonada."
+"Your sand's still there, packed hard now.","Your sand's still there, packed hard now.","Tu arena sigue ahí, ya bien apisonada."
 We dug the road out in the end. Took us a month.,We dug the road out in the end. Took us a month.,Al final desenterramos el camino. Nos llevó un mes.
 You brought the hill down on our road!,You brought the hill down on our road!,¡Tiraste el monte encima de nuestro camino!
 Get away from the quarry!,Get away from the quarry!,¡Lejos de la cantera!
@@ -1908,18 +1908,18 @@ cracking a boulder with heat,cracking a boulder with heat,partiendo una roca con
 "Water pours down the slope, and mud slides onto the road!","Water pours down the slope, and mud slides onto the road!",¡El agua baja por la ladera y el barro cae sobre el camino!
 brought a mudslide down,brought a mudslide down,provocaste un alud de barro
 bringing a mudslide down,bringing a mudslide down,provocando un alud de barro
-A retaining wall rises against the slope. It will never slide again.,A retaining wall rises against the slope. It will never slide again.,Se alza un muro de contención contra la ladera. No volverá a caerse.
-raised a wall to hold the slope,raised a wall to hold the slope,levantaste un muro que sujeta la ladera
-raising a wall to hold the slope,raising a wall to hold the slope,levantando un muro que sujeta la ladera
+Two stone walls rise through the rockslide and push it off the road.,Two stone walls rise through the rockslide and push it off the road.,Dos muros de piedra se alzan en medio del derrumbe y lo apartan del camino.
+raised two walls that pushed the rocks aside,raised two walls that pushed the rocks aside,alzaste dos muros que apartaron las rocas
+raising two walls that push the rocks aside,raising two walls that push the rocks aside,alzando dos muros que apartan las rocas
 "A gust slams into the slope, and more rocks come down!","A gust slams into the slope, and more rocks come down!",¡Una ráfaga golpea la ladera y caen más rocas!
 brought more rocks down with a gust,brought more rocks down with a gust,hiciste caer más rocas con una ráfaga
 bringing more rocks down with a gust,bringing more rocks down with a gust,haciendo caer más rocas con una ráfaga
-A steel winch drags the boulders off the road.,A steel winch drags the boulders off the road.,Un torno de acero arrastra las rocas fuera del camino.
-dragged the boulders off with a winch,dragged the boulders off with a winch,arrastraste las rocas con un torno
-dragging the boulders off with a winch,dragging the boulders off with a winch,arrastrando las rocas con un torno
-Roots grow over the slope and hold it in place.,Roots grow over the slope and hold it in place.,Las raíces cubren la ladera y la sujetan.
-bound the slope with roots,bound the slope with roots,sujetaste la ladera con raíces
-binding the slope with roots,binding the slope with roots,sujetando la ladera con raíces
+Steel winches drag the boulders off the road.,Steel winches drag the boulders off the road.,Unos tornos de acero arrastran las rocas fuera del camino.
+dragged the boulders off with winches,dragged the boulders off with winches,arrastraste las rocas con tornos
+dragging the boulders off with winches,dragging the boulders off with winches,arrastrando las rocas con tornos
+Roots grab the boulders and haul them off the road.,Roots grab the boulders and haul them off the road.,Unas raíces agarran las rocas y las sacan del camino.
+hauled the rocks off the road with roots,hauled the rocks off the road with roots,sacaste las rocas del camino con raíces
+hauling the rocks off the road with roots,hauling the rocks off the road with roots,sacando las rocas del camino con raíces
 An ice ramp forms over the rocks. It won't last.,An ice ramp forms over the rocks. It won't last.,Se forma una rampa de hielo sobre las rocas. No durará.
 built an ice ramp over the rocks,built an ice ramp over the rocks,hiciste una rampa de hielo sobre las rocas
 building an ice ramp over the rocks,building an ice ramp over the rocks,haciendo una rampa de hielo sobre las rocas
@@ -8836,3 +8836,9 @@ Wait,Wait,Esperar
 Get up,Get up,Levantarse
 Press {key} to rest by the fire,Press {key} to rest by the fire,Pulsa {key} para descansar junto al fuego
 Press {key} to light your fire again and rest,Press {key} to light your fire again and rest,Pulsa {key} para volver a encender tu hoguera y descansar
+Roots! They picked them up like turnips and set them down just so.,Roots! They picked them up like turnips and set them down just so.,"¡Raíces! Las cogieron como nabos y las dejaron ahí, bien colocadas."
+They burst like chestnuts! Nobody's gone near the black ones yet.,They burst like chestnuts! Nobody's gone near the black ones yet.,¡Reventaron como castañas! Todavía nadie se acerca a las negras.
+"Carts, over ice! It won't last, so we're hauling the stones out from under it while it does.","Carts, over ice! It won't last, so we're hauling the stones out from under it while it does.","¡Carros por encima del hielo! No va a durar, así que mientras dura vamos sacando las piedras de debajo."
+You can still see the scratches where the roots held them.,You can still see the scratches where the roots held them.,Aún se ven los arañazos por donde las agarraron las raíces.
+The black ones are still there. The frost never settles on them.,The black ones are still there. The frost never settles on them.,Las negras siguen ahí. La escarcha nunca cuaja en ellas.
+Your ice held until the last stone was out.,Your ice held until the last stone was out.,Tu hielo aguantó hasta que sacamos la última piedra.

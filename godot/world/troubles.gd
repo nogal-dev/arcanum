@@ -71,6 +71,9 @@ static func update(dt: float) -> void:
 		if Run.card.t > Run.card.life: Run.card = {}
 	if not Run.snap_after.is_empty():
 		Run.snap_after.t -= dt
+		if Run.snap_after.trouble == "rockslide" and SlideScene.moving():      # (neither the picture nor the book before it is over)
+			Run.snap_after.t = maxf(Run.snap_after.t, .5)
+			if not Run.open_deed.is_empty(): Run.open_deed.t = maxf(Run.open_deed.t, 1.2)
 		if Run.snap_after.t <= 0 and not Run.snap_busy and Run.snap_req.is_empty(): _snap_aftermath()
 	var P := Run.P
 	var t: Dictionary = Run.trouble
@@ -388,7 +391,7 @@ static func _solve(t: Dictionary) -> void:
 	if first: Save.d.solved.append(key)
 	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
 	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.via.get(best, t.state), "show": look_el(t, best)}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.via.get(best, t.state), "show": look_el(t, best), "out": SlideScene.drawn_out(t, best), "worse": t.get("worse", "")}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -447,7 +450,7 @@ static func _lose(t: Dictionary) -> void:
 	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
 	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "show": look_el(t, worst), "mark": t.marks.get(worst, 0.0), "wind": t.wind,
-		"look": "overdone" if t.overdone != "" else t.state}
+		"look": "overdone" if t.overdone != "" else t.state, "worse": t.get("worse", "")}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
 	rows.append_array(_found_rows(t))

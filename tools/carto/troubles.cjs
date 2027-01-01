@@ -28,9 +28,7 @@ const SCENES = [
   { id: 'dryfield', scene: 'dryField', seed: 3, stages: ['dry', 'dead'], pieces: [], states: { frosted: ['fire', 'steam'] } },
   { id: 'frozenwell', scene: 'frozenWell', seed: 4, stages: ['frozen'], pieces: ['winch'], states: { vined: ['fire'] },
     overdone: ['earth', 'lightning'] },
-  // the big rocks are a list of pieces (rock0, rock1...): earth rolls them aside, lightning blasts them (gone)
-  { id: 'rockslide', scene: 'rockslide', seed: 6, stages: ['blocked'], pieces: [], lists: { rock: 'rocks' },
-    states: { frozen: ['fire', 'steam'], bound: ['fire'] } },
+  // (the rockslide is slide.cjs's)
   // the fog itself is drawn by Godot; the scene is the road and what each element leaves on it
   { id: 'fogroad', scene: 'foggyRoad', seed: 2, stages: ['foggy'], pieces: [] },
 ];

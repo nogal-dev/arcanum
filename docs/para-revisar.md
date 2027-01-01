@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.202: el derrumbe de Dunstan, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo: cuarenta y dos piedras que cierran el camino de pared a pared. Tierra levanta dos muros que se abren; acero, cuatro tornos con cadenas; rayo parte la grande; planta tira con raíces; arena desgasta el centro; fuego las revienta; hielo hace una rampa que luego se derrite; absorbiendo tierra se deshacen. Agua, viento y vapor conjurados traen más monte. Lo que dejas se queda para siempre.
+
+**Lo que decidí yo:** con hechizos avanza a tramos, uno por golpe, y espera a medias sin quedarse quieto del todo. El agua lanzada sí ayuda, como antes: se lleva las piedras en una riada de barro. Ese final y el del monte que se cae solo los hice yo con las piezas del Cartógrafo. Si lo empeoras, se puede arreglar, y lo que cayó de más se aparta a los lados. Se puede pasar por encima, a la mitad de velocidad, para que nadie se quede nunca sin entrar en la cantera. El rayo conjurado pasa a ser «bueno» y las raíces conjuradas ya no atan: sacan las rocas. Dunstan tiene frases nuevas. El libro espera a que acabe.
+
+**Dudas:** si subir por las piedras a media velocidad se nota lo bastante, o parece que no estorban.
+
 ## v0.201: las piedras pequeñas, también las nuevas
 
 **Qué trae:** las piedras sueltas, las nevadas y los guijarros de las seis zonas son ya como las grandes: unas 1.150. Las nevadas conservan su nieve.

@@ -215,7 +215,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else 1.0) * Grip.slow()
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else SlideData.CLIMB if SlideScene.slows(position) else 1.0) * Grip.slow()
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	# (the plumb line: what pushes you doesn't; your own dash is another matter)
 	if kx == 0 and ky == 0: _own = Vector2.ZERO

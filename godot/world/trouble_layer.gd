@@ -43,17 +43,21 @@ func _process(_dt: float) -> void:
 
 
 var _scene_zone := ""
+var _scene_save: Dictionary = {}
 
 
-## The zone's scene troubles (the cart in the mud...), each its own node, made again when you change zones.
+## The zone's scene troubles (the cart in the mud...), each its own node, made again when you change zones or games.
 func _scenes() -> void:
-	if Save.d.zone == _scene_zone: return
+	if Save.d.zone == _scene_zone and is_same(Save.d, _scene_save): return
 	_scene_zone = Save.d.zone
+	_scene_save = Save.d
 	for c in get_children():
-		if c is TroubleScene: c.queue_free()
+		if c is TroubleScene:
+			c.remove_from_group("marked")
+			c.queue_free()
 	for d in TroubleData.TROUBLES:
-		if d.zone == Save.d.zone and d.has("scene") and TroubleArt.has_scene(d.id):
-			var s := TroubleScene.new()
+		if d.zone == Save.d.zone and d.has("scene") and (d.id == "rockslide" or TroubleArt.has_scene(d.id)):
+			var s := SlideScene.new() if d.id == "rockslide" else TroubleScene.new()
 			add_child(s)
 			s.setup(d)
 

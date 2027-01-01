@@ -1,7 +1,7 @@
 class_name TroubleScene
 extends Node2D
 ## A trouble that is a whole little scene rather than a building (Cartographer v891+: the cart in the mud, and
-## later the dry field, the frozen well, the rockslide, the foggy road): its ground under everything, and its loose
+## later the dry field, the frozen well, the foggy road; the rockslide is SlideScene): its ground under everything, and its loose
 ## pieces (the cart, the mule) over the ground, where the Cartographer says they go for the scene's stage, state and
 ## the element that has done most to it. The ground changes by cross-fading, the pieces glide to their new places;
 ## a solved cart drives away down the road, a mule that bolts runs off. Laid along the road at the trouble's angle.
@@ -258,7 +258,7 @@ func _update(dt: float, now: bool) -> void:
 			if h[2] == null:
 				s.position = to
 				s.scale = Vector2.ONE
-				_marks.add(s, load(MarkData.FACES % p) if ResourceLoader.exists(MarkData.FACES % p) else null)
+				_marks.add(s, null)
 				h[2] = _marks.parts[-1]
 			elif other: _marks.redo(h[2])
 			_home[p] = h

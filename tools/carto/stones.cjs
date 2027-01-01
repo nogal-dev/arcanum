@@ -1,13 +1,10 @@
-// The Cartographer's new boulders (cut by planes, each face with its light) into the game: node tools/carto/stones.cjs <encargos folder>
-// 1. The five big ones of Dunstan's rockslide, in every state of the trouble, in place of the old ones (run it after troubles.cjs scenes), with
-//    which way each of their faces looks (godot/assets/rocks/slide-rockN-faces.png, for world/hit_marks.gd).
-// 2. Forty of each size to choose from, for the rocks, stones and pebbles of the zones (test/stones/): then python tools/carto/rocks.py.
+// The Cartographer's new boulders (cut by planes, each face with its light) into the game (those of the slide are in slide.cjs): node tools/carto/stones.cjs <encargos folder>
+// Forty of each size to choose from, for the rocks, stones and pebbles of the zones (test/stones/): then python tools/carto/rocks.py.
 const fs = require('node:fs'), path = require('node:path');
 const { launch } = require('../pw.cjs');
 const [src] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/stones.cjs <the Cartographer's encargos folder>"); process.exit(1); }
-const ROOT = path.join(__dirname, '../..'), TR = path.join(ROOT, 'godot/assets/troubles'), ROCKS = path.join(ROOT, 'godot/assets/rocks'), PICK = path.join(ROOT, 'test/stones');
-const SLIDE = [[21, .36], [12, .5], [3, .52], [5, .74], [8, .58]];      // rock0 to rock4: which one, and its radius in squares
+const ROOT = path.join(__dirname, '../..'), PICK = path.join(ROOT, 'test/stones');
 const COUNT = 40, PX = 160;
 
 (async () => {
@@ -34,25 +31,9 @@ window.stone=(sd,r,px,n,o={})=>{ const c=mk(Math.round(px*n),Math.round(px*n)),g
     if (errs.length) throw new Error(errs.join('\n'));
     const put = (f, u) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); };
     const draw = (...a) => p.evaluate(a => stone(...a), a);
-    const F = path.join(TR, 'art.json'), art = JSON.parse(fs.readFileSync(F, 'utf8')), sc = art.scenes.rockslide; let n = 0;
-    for (const [key, look] of Object.entries(sc.looks)) {
-      const [, state, el] = key.match(/^blocked-([a-z]*)-(?:c:)?([a-z]*)/), made = key.includes('c:'), k = made ? 1 : (+key.match(/(\d+)$/)?.[1] || 0) / 100;
-      for (let i = 0; i < 5; i++) {
-        const q = look.parts['rock' + i]; if (!q || !look['rock' + i]) continue;
-        const o = { webp: 1, split: q.split };
-        if (el === 'fire' && state !== 'frozen') o.burnt = k;
-        if (state === 'frozen' && !el || el === 'frost' && !made) o.frost = state ? 1 : k;
-        if (el === 'steam' || el === 'water') o.wet = k;
-        if (o.burnt && o.burnt < .5) { delete o.burnt; o.wet = .6; }
-        put(path.join(TR, look['rock' + i]), await draw(...SLIDE[i], sc.px || art.px || 70, 2, o)); n++;
-        q.r = SLIDE[i][1]; q.rot = 0;      // (their light is painted on: they never turn)
-      }
-    }
-    fs.writeFileSync(F, JSON.stringify(art, null, 1));
-    for (let i = 0; i < 5; i++) put(path.join(ROCKS, `slide-rock${i}-faces.png`), await draw(...SLIDE[i], 70, 2, { faces: 1 }));
     for (let i = 0; i < COUNT; i++) { put(path.join(PICK, i + '.png'), await draw(100 + i, 1, PX, 2.5, { bare: 1 })); put(path.join(PICK, i + '-faces.png'), await draw(100 + i, 1, PX, 2.5, { faces: 1 })); }
     // the small ones, at their own size (their outline is as wide as the big ones'): loose stones, those that lie in the snow, and pebbles
     for (let i = 0; i < COUNT; i++) { put(path.join(PICK, 'small-' + i + '.png'), await draw(200 + i, .42, 320, 1.25, { bare: 1 })); put(path.join(PICK, 'cold-' + i + '.png'), await draw(300 + i, .42, 320, 1.25, { bare: 1, cold: 1 })); put(path.join(PICK, 'coldbig-' + i + '.png'), await draw(300 + i, .84, 160, 2.5, { bare: 1, cold: 1 })); put(path.join(PICK, 'bit-' + i + '.png'), await draw(400 + i, .118, 640, .375, { bare: 1, ink: 2.6 })); }
-    console.log('wrote', n, 'pictures of the slide and', COUNT, 'to choose from');
+    console.log('wrote', COUNT, 'to choose from');
   } finally { await b.close(); }
 })();

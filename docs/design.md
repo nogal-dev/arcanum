@@ -390,7 +390,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.201: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.202: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -496,6 +496,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.201
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.202 | Godot: Dunstan's rockslide in the Cartographer's new drawing: forty-two stones that close the road from wall to wall, and an ending of its own for each element, a stretch with each spell; what makes it worse brings down more, and stays. |
 | v0.201 | Godot: the small stones, those in the snow and the pebbles of the six zones are the Cartographer's new ones too, some 1,150 of them; and the marsh's big ones, which its own picture was hiding, are seen. |
 | v0.200 | Godot: magic leaves its mark on solid things: rocks, Dunstan's rockslide and Corbin's cart burn, freeze, crack and get wet where you hit them. And the big rocks are the Cartographer's new ones, in the six zones that have them and in the slide. |
 | v0.199.1 | Godot: the magic circle of a campfire is shared out in slices, one for each element you put into it. |

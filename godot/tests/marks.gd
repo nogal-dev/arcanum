@@ -166,16 +166,19 @@ func _p_slide() -> void:
 	var s: TroubleScene
 	for el in _some():
 		s = await _trouble("quarry", "rockslide", Vector2(-230, 0))
-		t.check(s != null and s._marks.parts.size() == 5 and s._marks.parts.all(func(p): return p.faces), "the rocks of the slide take marks")
+		t.check(s != null and s._marks.parts.size() == 42 and s._marks.parts.all(func(p): return p.faces), "the rocks of the slide take marks")
 		var v: float = Run.trouble.v
 		await _cast(el, "orb", .1, .5)
+		if s._look != "antes":
+			t.check(s._look in [SlideScene.ending(el), SlideData.WORSE.get(el, "")], "%s: it is already on its way (%s)" % [el, s._look])      # (how, is slide.gd's)
+			continue
 		for p in s._marks.parts: most = maxf(most, p.out[0].length())
 		t.check(s._marks.list.any(func(m): return m.el == el), "%s, on them (%d marks)" % [el, s._marks.list.size()])
 		if el in MagicData.LATE: t.check(absf(Run.trouble.v - v) < 3, "%s: and it solves nothing" % el)
 		await t.shot("look/mk-slide-%s.jpg" % el)
 	t.check(most <= HitMarks.MOST * TroubleArt.PX + .5, "they never go far (%.1f)" % most)
 	await t.step(240)
-	t.check(s._marks.parts.all(func(p): return p.out[0].length() < 1), "and come back to their places")
+	t.check(s._marks == null or s._marks.parts.all(func(p): return p.out[0].length() < 1), "and come back to their places")
 
 
 func _p_cart() -> void:
