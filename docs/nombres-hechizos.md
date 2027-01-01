@@ -171,7 +171,7 @@ Efectos en `orbitas.md`. Elegidos el 28 de diciembre, montados en la v0.186.
 
 ### Ola: un frente ancho que avanza
 
-Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
+Efectos en `olas.md`. Elegidos el 28 de diciembre, montados en la v0.211.
 
 | Elemento | Español | Inglés |
 |---|---|---|

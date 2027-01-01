@@ -94,7 +94,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var slot: Dictionary = Save.d.slots[i]
 	var P := Run.P
 	# No casting while your shield is up.
-	if slot.el == null or slot.form == null or Run.cds[i] > 0 or P.stun > 0 or P.frozen > 0 or Run.shield.t > 0: return
+	if slot.el == null or slot.form == null or Run.cds[i] > 0 or P.stun > 0 or P.frozen > 0 or Run.shield.t > 0 or Waves.riding(): return
 	var el: String = slot.el
 	var form: String = slot.form
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
@@ -106,7 +106,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
 	mods.slot = i
-	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
+	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim) + HeightData.RANGE * Waves.up(Run.P)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
 	# A cast-level milestone runs if it is the spell's own element, or one its infusion carries.
 	var em := func(x: String, n: String) -> bool: return carried(el, mods, x, n)
 	if Rules.char_stat("overflow") > 0 and P.mana >= P.max_mana * .9: mods.dmg += Rules.char_stat("overflow")
@@ -540,22 +540,7 @@ static func wave(o: Dictionary) -> Dictionary:
 	return w
 
 
-static func _wave(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
-	var P := Run.P
-	var a := atan2(ty - P.y, tx - P.x)
-	var fan := M("wave", "Fan")
-	var k := .6 if fan and not Rules.merged("wave", 14) else 1.0
-	var wm := mods.duplicate()
-	wm.speed = mods.speed + (.4 if M("wave", "Swift wave") else 0.0)
-	wm.statusDur = mods.statusDur + (1 if M("wave", "Erode") else 0)
-	var o: Vector2 = mods.get("at", P.position)  # where you aimed, with the Distance rune (v0.69)
-	var send := func():
-		for da in ([-.5, 0.0, .5] if fan else [0.0]):
-			Run.WV.append(wave({"x": o.x, "y": o.y, "dx": cos(a + da), "dy": sin(a + da), "max": 300 * (1 + mods.range),
-				"w": 45 * (1 + mods.area) * (1.3 if M("wave", "Broad") else 1.0), "el": el, "dmg": base * k, "mods": wm,
-				"grow": M("wave", "Tsunami"), "push": M("wave", "Momentum"), "crash": M("wave", "Crash")}))
-	send.call()
-	if M("wave", "Double"): Run.after(.3, send)
+static func _wave(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void: Waves.cast(el, base, mods, Vector2(tx, ty))
 
 
 # ---------- held spells: Channel, Orbit, Beam, Aura ----------
@@ -575,7 +560,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	Run.gem_el = el
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
-	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
+	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim) + HeightData.RANGE * Waves.up(Run.P)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
 	var drain: float = MagicData.FORM_BASE[form].mana * maxf(.2, 1 + mods.mana) * (.7 if M("channel", "Efficient") else 1.0) * dt
 	# (light calls its flames at a cost, and has to be started)
 	if form == "orbit" and el == "light" and not ch.on:
@@ -1010,6 +995,7 @@ static func update_spells(dt: float) -> void:
 	Shields.update(dt)
 	Chains.update(dt)
 	Orbits.update(dt)
+	Waves.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:

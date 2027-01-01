@@ -257,6 +257,7 @@ func _physics_process(dt: float) -> void:
 			enter_zone(Run.escort.zone, Run.escort.at)
 			return
 	var slots: Array = t.get("slots", range(4).map(func(i: int) -> bool: return Input.is_action_pressed("cast_%d" % (i + 1)) and not Run.eat_slots[i]))
+	Waves.aim = t.get("aim", player.aim)
 	if walked: Grip.let_go()
 	Grip.drive(player, dt, player.move != Vector2.ZERO and player.dash_cd <= 0 and t.get("dash", Input.is_action_just_pressed("dash")), slots.has(true) and not Run.eat_click)
 	player.step(dt, false if walked or (Grip.busy() and not Grip.delicate()) else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else Rest.dashes(t.get("dash", Input.is_action_pressed("dash"))))
@@ -264,7 +265,7 @@ func _physics_process(dt: float) -> void:
 	# casting: one action per slot; held forms run while their button is down
 	var out := [false, false, false, false]      # (a chain already out answers to its own key: caught, or torn off)
 	if not Conjure.is_open() and not Run.eat_click:
-		for i in 4: out[i] = Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])
+		for i in 4: out[i] = (Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])) or (Save.d.slots[i].form == "wave" and Waves.button(i, slots[i]))
 	var unbroken := 1.0
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
@@ -272,7 +273,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	var tied: bool = Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands()
+	var tied: bool = Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands() or Waves.riding()
 	if player.running or tied:
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4:

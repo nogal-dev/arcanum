@@ -12,7 +12,7 @@ const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
 		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "orbit", "beam", "shield"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "beam", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
 		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "aura", "wave", "orbit", "shield"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
@@ -20,7 +20,7 @@ const RUNES := {
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
 		"forms": ["orb", "lance", "nova", "channel", "chain", "orbit", "wave", "trap", "shield"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "shield"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "shield"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
 		"forms": ["orb", "lance", "nova", "wave", "chain", "trap", "orbit", "beam", "channel", "shield"]},
 }
@@ -30,6 +30,8 @@ const ON := {
 	"lance": {"distance": "It starts where you aim, up to 8 squares away, and goes its whole way from there. It gets there over rocks and walls."},
 	"chain": {"distance": "It starts at the enemy you aim at, even with a wall in between.",
 		"seeking": "It goes half as far again to find the next one, and round corners. First those it hasn't touched; then it comes back to them, or to the only one there is, until its jumps run out. Each further touch does less."},
+	"wave": {"seeking": "It bends toward the nearest enemy as it goes, and then toward the next.",
+		"step": "When it breaks, you appear beside the last one it hit. Once every 3 seconds."},
 	"trap": {"distance": "You can set it twice as far away."},
 	"channel": {
 		"seeking": "It hooks onto whoever is nearest your aim, follows them and goes round corners, each element in its own way. Some take on three or four at once. With sand, half a turn is enough: the two ends run on and close by themselves.",
@@ -69,7 +71,7 @@ const SLOTS_AT := [0, 30, 40]
 ## Inversion: what it multiplies each spell's speed by (owner, 30 December: by spell, not by element). It comes from how long
 ## each one really takes: the fast go as slow as the slow ones, and the other way round, up to FLIP_MOST, so that nothing
 ## is too quick to follow. Those in the middle got a push by hand, one way or the other, so that it always shows (nothing
-## between .85 and 1.2). Waves, traps and beams all take the same whatever their element, so there it goes by its nature.
+## between .85 and 1.2). Traps and beams all take the same whatever their element, so there it goes by its nature.
 ## Channels are nearly instant: what changes is how fast they close, open or spread (FLIP_SAYS).
 const FLIP_MOST := [.4, 2.5]
 const FLIP := {
@@ -82,6 +84,8 @@ const FLIP := {
 	"orbit": {"lightning": .5, "wind": .55, "fire": .6, "water": 1.45, "steel": 1.5, "dark": 1.5, "frost": 1.6, "sand": 1.6, "steam": 1.6, "light": 1.7, "plant": 1.8, "earth": 1.9},
 	# (how long it takes to open: Novas)
 	"nova": {"fire": .42, "wind": .42, "lightning": .6, "steel": .5, "plant": .42, "frost": .4, "sand": .42, "dark": .4, "water": 1.5, "steam": 2.5, "light": 1.9, "earth": 1.8},
+	# (how fast it goes along the ground: WaveData)
+	"wave": {"lightning": .4, "steel": .5, "wind": .55, "fire": .65, "dark": .7, "frost": .75, "light": .8, "water": 1.35, "earth": 1.4, "plant": 1.6, "sand": 1.9, "steam": 2.2},
 	"": {"lightning": .4, "wind": .53, "light": .6, "fire": .75, "steel": 1.25, "frost": 1.25, "steam": 1.35, "water": 1.45, "sand": 1.45, "plant": 1.6, "earth": 2.1, "dark": 2.5},
 }
 ## What the book says under it on each spell.

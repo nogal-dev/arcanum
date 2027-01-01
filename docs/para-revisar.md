@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.211: las doce olas
+
+**Qué trae:** lo aprobado en `olas.md`, con luz y oscuridad, sus nombres, sus iconos y las siete runas.
+
+**Lo que decidí yo:** la luz y la oscuridad siguen solo en el panel F1. Montado en la ola de agua no puedes lanzar nada, y si hay un muro te baja antes. En un pasillo la ola se estrecha y no da a quien está detrás de la pared. Con Búsqueda se tuercen hacia el más cercano, y luego al siguiente. Con Inversión cambia lo rápido que avanzan, no lo que dura lo que dejan.
+
+**Por mirar jugando:** si el segundo toque del agua se hace bien con el mando; si la niebla esconde demasiado; y si la guadaña se encadena demasiado contra grupos débiles.
+
+**Por decidir:** cuatro maestrías de la ola repiten lo que ya hace algún elemento: «Momentum» con el agua, «Tsunami» con la tierra, «Rebound» con el viento y la planta, «Crash» con la planta. Van al repaso de maestrías.
+
 ## v0.210: las tres parejas que faltaban
 
 **Qué trae:** en la niebla, el agua convierte la polvareda en lluvia de barro, y la brisa se lleva la niebla calentada por el fuego hasta que cae por el precipicio. En la granja, el hielo enfría la nube de vapor y llueve sobre el tejado.

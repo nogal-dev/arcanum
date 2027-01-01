@@ -1,6 +1,6 @@
 # Las olas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** Los nombres, también, abajo.
+**Efectos aprobados por el dueño, montados en la v0.211** (`world/waves.gd`, `data/wave_data.gd`). Los nombres, también, abajo.
 
 ![Boceto](olas.png)
 

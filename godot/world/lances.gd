@@ -488,6 +488,7 @@ static func buried(e: Body) -> bool: return e.has_meta("buried") and Run.time < 
 static func borne(e: Enemy, dt: float, zone: Zone) -> bool:
 	var m: Dictionary = e.get_meta("borne")
 	if m.has("chain"): return Chains.borne(e, m, dt, zone)
+	if m.has("wave"): return Waves.borne(e, m, dt, zone)
 	var w: Dictionary = m.w
 	if e.hp <= 0 or not Run.LANCES.any(func(o): return is_same(o, w)):
 		_drop(e)

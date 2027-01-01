@@ -10,6 +10,7 @@ Del escudo coge que para golpes; de la nova, que sale de ti hacia todos lados. *
 
 - **Se queda donde la pones,** de dos casillas de radio, cinco segundos. Nadie puede entrar y tú puedes lanzar desde dentro.
 - **Aguanta tres golpes,** de cerca o de lejos, y cada uno la hace más fuerte.
+- **Cubre también por arriba** (aprobado por el dueño, 2 de enero). Lo que cae de arriba cuenta como un golpe más, y la barrera contesta donde le han dado: huevo, medusa, plasma, campana de acero, roble, iglú, globo y diamante. La tortuga también cubre, pero sin contarlo. En la de viento se puede entrar también por arriba: quien vuela cae al suelo y anda a la mitad, y los disparos de arriba caen. Arena y murciélagos, como estaban. Nadie se queda posado encima: golpea y sale despedido.
 - **La abres pulsando otra vez.** Con el tercer golpe se abre sola, y con toda la fuerza. Si se acaba el tiempo, también se abre.
 - **Puedes salir:** se queda cerrada sin ti, y la abres desde donde estés.
 - **Al abrirla llega a cuatro casillas,** si no se dice otra cosa. Vuelve a los doce segundos.

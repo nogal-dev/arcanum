@@ -290,6 +290,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if not Run.SHADES.is_empty() and e.after == null: Q = Umbra.bait(e, Q)
 		if not Shields.decoy.is_empty() and e.after == null: Q = Shields.bait(e, Q)
 		if e.has_meta("mirage"): Q = Chains.bait(e, Q)
+		if not Run.WAVES.is_empty(): Q = Waves.bait(e, Q)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
@@ -309,6 +310,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
 		if e.has_meta("hooked") and Channels.hooked(e, dt, zone): continue
 		if e.has_meta("spun") and Shields.spun(e, dt, zone): continue
+		if e.has_meta("scared") and not e.has_meta("aloft") and Waves.scared(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
 		if e.has_meta("whirl") and Novas.whirled(e, dt, zone): continue
 		# people think for themselves first (yielding, hiding, friendly outlaws)

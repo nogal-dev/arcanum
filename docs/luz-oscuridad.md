@@ -1,6 +1,6 @@
 # Luz y oscuridad, como elementos (propuesta de Claude, 28 de diciembre)
 
-**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los dieciocho hechizos, aprobados también, con sus nombres. Orbe, lanza y nova, montados en la v0.177, y la canalización, en la v0.181, el escudo, en la v0.182, la cadena, en la v0.183, y la órbita, en la v0.186 (solo desde F1); lo demás, no.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
+**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los dieciocho hechizos, aprobados también, con sus nombres. Orbe, lanza y nova, montados en la v0.177, y la canalización, en la v0.181, el escudo, en la v0.182, la cadena, en la v0.183, la órbita, en la v0.186, y la ola, en la v0.211 (solo desde F1); lo demás, no.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
 
 ![Boceto](luz-oscuridad.png)
 

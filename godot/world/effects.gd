@@ -80,6 +80,7 @@ func _ground() -> void:
 	ShieldFX.ground(fx, t_now)
 	ChainFX.ground(fx, t_now)
 	OrbitFX.ground(fx, t_now)
+	WaveFX.ground(fx, t_now)
 	ArtifactFX.ground(fx, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
@@ -168,6 +169,7 @@ func _air() -> void:
 	ShieldFX.top(fx, Run.time)
 	ChainFX.top(fx, Run.time)
 	OrbitFX.top(fx, Run.time)
+	WaveFX.top(fx, Run.time)
 	ArtifactFX.top(fx, Run.time)
 	fx.lines(LateFX.top.bind(fx, Run.time))
 	fx.lines(Poison.draw.bind(fx))

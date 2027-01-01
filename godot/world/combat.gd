@@ -130,6 +130,7 @@ static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	var f := Crossing.pace(e.position) * Sinking.pace(e.position) * Pulse.pace(e.position) * Artifacts.winds(e)
 	if e.held > 0: f *= .25
 	if e.has_meta("paced"): f *= Channels.pace(e)
+	if not Run.WAVES.is_empty(): f *= Waves.pace(e)
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
 	if e.st.water > 0 and by_player_milestones and M("water", "Waterlogged"): f *= .75
 	if e.st.earth > 0 and by_player_milestones and M("earth", "Anchor"): f *= .6
@@ -243,7 +244,7 @@ static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: b
 			if by_player and _seal("tides"): dur *= 1.5
 		"frost":
 			if pm.call("frost", "Deep freeze") and not Channels.breathing:
-				t.chill_n += 1
+				t.chill_n += Waves.chills(t)
 				if t.chill_n >= 3:
 					t.chill_n = 0
 					freeze_e(t, 1.5 * (1.5 if pm.call("frost", "Permafrost") else 1.0))
@@ -466,7 +467,8 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return
 	# your magic from higher ground hits harder (v0.68)
-	if Heights.has(Run.zone): base *= Heights.adv(Storeys.height(Run.P), Storeys.height(e))
+	var dune := Waves.up(Run.P) - Waves.up(e)      # (up on your own dune)
+	if Heights.has(Run.zone) or dune > 0: base *= Heights.adv(Storeys.height(Run.P) + maxf(0, dune), Storeys.height(e))
 	if Forge.is_mother(e): Forge.strike_mother(e, el, opts.get("form"))
 	var no_proc: bool = opts.get("no_proc", false)
 	var no_status: bool = opts.get("no_status", false)

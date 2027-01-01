@@ -1,6 +1,6 @@
 # Qué hace cada runa en cada forma (propuesta de Claude, 31 de diciembre)
 
-**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193), la canalización con Búsqueda en `canalizaciones.md` (v0.194), el escudo con Búsqueda en `escudos.md` (v0.195) y la nova con Búsqueda en `novas.md` (v0.198). Quedan los de ola, haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
+**Aprobado por el dueño el 31 de diciembre. Montado: el escudo (v0.189), con las piedras sueltas y el charco de sombra de la Estela, y nova, orbe, lanza, cadena y trampa (v0.190), y canalización y órbita (v0.191). La cadena con Búsqueda, una por elemento, en `cadenas.md` (v0.193), la canalización con Búsqueda en `canalizaciones.md` (v0.194), el escudo con Búsqueda en `escudos.md` (v0.195) y la nova con Búsqueda en `novas.md` (v0.198). Los de la ola, montados con ella (v0.211). Quedan los de haz y aura, que llegarán con esas formas.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
 
 ![El escudo](runas-escudo.png)
 
@@ -51,6 +51,6 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 ## Lo que hay que vigilar
 
 - **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.
-- **Ola, haz y aura** tienen sus doce efectos diseñados y sin montar. Sus cruces se montan con ellas, no antes.
+- **Haz y aura** tienen sus doce efectos diseñados y sin montar. Sus cruces se montan con ellas, no antes.
 - **Los versos** (`versos-runicos.md`) decían que una runa que no le va a un hechizo cuenta solo como palabra. Si esto se aprueba, ya no pasa nunca.
 - **«Retorno», la maestría de la cadena, y la runa «Regreso»** suenan a lo mismo. Mejor cambiarle el nombre a la maestría cuando se repasen.

@@ -43,6 +43,8 @@ var edge_t := 0.0
 var hop := {}
 ## Falling through the cloud (Peaks.falling); {} when you are not.
 var drop := {}
+## Up on your own wave (Waves.carry); {} when you are not.
+var ride := {}
 ## Where you aim, in world coordinates.
 var aim := Vector2.ZERO
 ## What you want to do this frame (set by the world from the input, or by tests).
@@ -227,6 +229,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want
 	velocity = slide * (.45 if propelled else 1.0) + Vector2(kx, ky) + thrust
+	if not ride.is_empty(): velocity = Waves.carry(self, dash_held and dash_cd <= 0)
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
 	var over = Storeys.over(self, mv) if moving and hop.is_empty() else null
 	var out := Storeys.outdoors(self)
