@@ -22,7 +22,7 @@ El viento del Risco soplaba siempre cuesta abajo, y la gente bajaba en **carros 
 4. **El establo,** a media subida.
 5. **Los cruces,** dos.
 6. **La Galana,** la mazmorra (abajo).
-7. **Las huellas que se van.** Un par de rodadas sale del carril y acaba en una grieta. Dentro hay un carro entero, con su vela. Es el secreto: qué lleva y quién iba, por pensar.
+7. **Las huellas que se van.** Un par de rodadas sale del carril y acaba en una grieta. Dentro hay un carro entero, con su vela. Es el secreto: «Los que se fueron» (abajo).
 8. **El bosque de mástiles,** los que tiraron las primeras rachas. Hay criaturas.
 9. **El puerto sin mar.** Muelles de tabla, carros amarrados y una lámpara al final.
 10. **La casa de las velas.** Ranveig sigue cosiéndolas; su nieto Iver nunca ha visto navegar ninguna.
@@ -37,13 +37,13 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 
 **En una frase:** una mujer cree que su costura mató a su marido, y dentro del carro descubres que esa costura salvó a los demás.
 
-**La historia.** Ranveig cosió la vela de La Galana. Con la primera racha se abrió su costura y el carro acabó en la roca. Salieron todos menos su marido, **Halvor,** que llevaba el freno. Lleva cuarenta años cosiendo una vela, descosiéndola y diciendo que aún no está. Su nieto **Iver,** de diecinueve, tiene un carro escondido arriba y va a bajar con ella. Los que salieron saben que se abrió la costura, y por no hacerle daño nunca se lo han mencionado. Por eso nadie le ha dicho lo otro.
+**La historia.** Ranveig cosió la vela de La Galana. Con la primera racha se abrió su costura y el carro acabó en la roca. Salieron todos menos su marido, **Gudmar,** que llevaba el freno. Lleva cuarenta años cosiendo una vela, descosiéndola y diciendo que aún no está. Su nieto **Iver,** de diecinueve, tiene un carro escondido arriba y va a bajar con ella. Los que salieron saben que se abrió la costura, y por no hacerle daño nunca se lo han mencionado. Por eso nadie le ha dicho lo otro.
 
 **Lo que se hace:**
 
 1. Ranveig te pide que pares a Iver. Él te pide que le ayudes.
 2. **El bosque de mástiles:** las velas están enteras y los mástiles, partidos. De esos carros no salió nadie. Se puede ver antes de que nadie te pida nada.
-3. **La Galana,** inclinándola con las rachas, con peso o con tu viento. Al fondo, junto al freno, Halvor dejó escrito en la madera: «Se ha abierto la costura. Frenamos». Nadie lo ha leído: solo se llega a esa puerta con el carro inclinado.
+3. **La Galana,** inclinándola con las rachas, con peso o con tu viento. Al fondo, junto al freno, Gudmar dejó escrito en la madera: «Se ha abierto la costura. Frenamos». Nadie lo ha leído: solo se llega a esa puerta con el carro inclinado.
 4. Decides qué cuentas, y bajas la cuesta con Iver llevando tú la vela.
 
 **El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta es pálida, con alas de vela remendada y seis casillas de ala a ala. **Aprobada por el dueño** (2 de enero); entera en `zonas/pedido-bajada-criaturas.md`, pedidos los bocetos.
@@ -61,6 +61,27 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 
 **Parecidos vigilados:** Aldous también carga con una culpa antigua; aquí su fallo fue lo que salvó a los demás.
 
+## El secreto: «Los que se fueron» (aprobado por el dueño, 2 de enero de 2027)
+
+**Lo que se cuenta.** El día de las primeras rachas desapareció también **Sunna,** la hermana de Ranveig, con un carretero. Nunca se encontró su carro y los dan por muertos.
+
+**Lo que pasó.** Se escaparon juntos esa mañana, en un carro que era del puerto. Lo sacaron del carril y lo bajaron con cuerdas a la grieta, para que no los siguieran. Cuando llegaron las rachas ya estaban lejos. No saben que los lloran; **no han escrito en cuarenta años porque creen que los buscan por ladrones** (esto último, de Claude).
+
+**Cómo se descubre:**
+
+1. Las rodadas salen del carril limpias, sin derrape. Siguen marcadas porque el carro iba cargado y la piedra de ahí es blanda.
+2. Se baja a la grieta conjurando. Abajo está el carro entero, con la vela doblada, las cuerdas y ningún hueso.
+3. Detrás, en barro seco donde no llueve ni sopla, las pisadas de dos personas y un buey, que salen por el otro lado.
+4. En el carro, **un pañuelo bordado** con dos iniciales (`tesoros.md`).
+
+**Qué se hace con él:**
+
+- **Se lo enseñas a Ranveig.** Reconoce la puntada, porque la enseñó ella. Se enfada, se ríe y te pide que, si la ves, le digas que vuelva y que nadie echó de menos el carro.
+- **Mucho después,** en una zona lejana, una anciana reconoce el pañuelo. Si se lo cuentas, vuelve, y las dos cosen juntas. Si Ranveig ya no cose, es ella quien la hace volver a empezar.
+- **Lo vendes o te lo callas:** Ranveig la sigue dando por muerta.
+
+Por decidir: en qué zona vive Sunna y cómo se llama él.
+
 ## Según lo que hiciste en el Risco
 
 | El ave | La cuesta |
@@ -77,4 +98,4 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 
 ## Por decidir
 
-El secreto; las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.

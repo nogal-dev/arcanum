@@ -39,6 +39,7 @@
 | **Un trozo de la piel del Corazón** (propuesta) | Entre los restos de la riada, si lo matas | Muy bien | En la ciudad del hielo, a nadie le gusta verla |
 | **La chapa de la cuadrilla,** de cobre, con un taladro grabado | La mina de La carretera vieja, con el final bueno | No | Los guardas del túnel de Las rodadas te dejan pasar |
 | **Una medalla de la Vela,** con un nombre detrás | La repisa del monte, en el puerto | Una corona | En la catedral lo tienen por desertor. Con ella le limpias el nombre, y mandan a otro al refugio |
+| **Un pañuelo bordado** con dos iniciales | El carro de la grieta, en La bajada del Risco | Una corona | Ranveig reconoce la puntada. Y mucho después, lejos, la que lo bordó |
 | **Una semilla** del tamaño de un puño | El árbol de la islita, en La carretera vieja | Dos coronas | Plantada en tu pueblo, crece. Mucho después, el bosque que la Andariega lleva en el lomo resulta ser de esos árboles |
 
 ## Lo que hay que vigilar
