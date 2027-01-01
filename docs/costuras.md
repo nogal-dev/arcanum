@@ -30,6 +30,8 @@
 
 **Desde el 28 de diciembre son doce:** se añadió el bosque de la horca debajo de la marisma, del mismo ancho y más largo, para que quepa tu ciudad (`zona-horca-misiones.md`). Casan el camino de los juncos (x 17), la colina de Halla (x 29 a 106), el acantilado y el mar. **Regla del dueño:** cada zona nueva se añade a este mapa al proponerla, y se le mandan los dos. **El 29 de diciembre, trece:** Las rodadas, el valle entre la cantera y las montañas de Tierra (`zona-rodadas.md`). **El 31, catorce:** el Risco de la Horca, detrás de la montaña del bosque (`zona-risco-horca.md`). Casan el paso (x 189), la montaña y su espolón, y el río, que sale del bosque por el oeste y desemboca aquí. **El mismo día, quince:** la Punta Verde, el final de la tierra al este del bosque (`zona-punta-verde.md`).
 
+**El continente ha crecido** (1 de enero de 2027, `mundo.md`): al rehacer estas cinco, Las peñas pasan a unas 179 × 169 casillas, Las cuestas a 189 × 158, El último bosque a 191 × 142, Los prados bajos a 224 × 160 y El valle del río a 241 × 251. Las esquinas de abajo y `anillo-junto.jpg` siguen con las de antes, y valen para ver cómo casan los bordes; dónde está ahora cada zona, en `tools/planos/grande.py`.
+
 Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jpg`). Mirado borde a borde el 28 de diciembre. **Estas esquinas sustituyen a las de «El plano en casillas»:**
 
 | Zona | Esquina (x, y) | Tamaño |

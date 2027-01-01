@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 Image.MAX_IMAGE_PIXELS=None; random.seed(4)
 OX,OY,S=1300,350,1.5; F=lambda z,b='b': ImageFont.truetype(f'C:/Windows/Fonts/segoeui{b}.ttf',z)
-im=Image.open('docs/mundo-con-dibujos.jpg').convert('RGB').crop((OX,OY,OX+1080,OY+740)); im=im.resize((round(1080*S),round(740*S)),Image.LANCZOS)
+im=Image.open('tools/planos/base/continente-junto.jpg').convert('RGB').crop((OX,OY,OX+1080,OY+740)); im=im.resize((round(1080*S),round(740*S)),Image.LANCZOS)
 P=lambda x,y:((x-OX)*S,(y-OY)*S); q=2.4*S
 # the new ground, east of the hill as far as the capital's middle
 (x0,y0),(x1,y1)=map(lambda p:tuple(map(round,p)),(P(1870,434),P(2196,791))); w,h=x1-x0,y1-y0

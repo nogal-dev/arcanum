@@ -85,9 +85,14 @@
 | 6 | La costa sur del desierto | Lo primero que ves al salir vivo de la costa del vapor | Sí |
 | 7 | Donde el río oscuro llega al mar | El puerto que necesita tu pueblo oscuro para comerciar | Sí |
 
-**Todos en un mapa, con lo que se tarda entre ellos** (1 de enero; `tools/planos/poblacion.py`): `zonas/poblacion.jpg`. Del dueño: tiene que haber más pueblos, aunque sean pequeños (una plaza, cuatro casas y una taberna, sin sucursal), y nunca pegados a la salida de una ciudad; si no cabe, se agranda la zona. Propuesta de Claude, sin decidir: ensanchar 150 casillas la costa del norte entre la capital y los elfos, y dos pueblos nuevos, el de las caravanas (entre la feria, la arena y los desterrados) y el del golfo.
+**Tiene que haber más pueblos** (dueño, 1 de enero de 2027), aunque sean pequeños: una plaza, cuatro casas y una taberna, sin sucursal. Nunca pegados a la salida de una ciudad. Los veinte están numerados en `mundo-con-dibujos.jpg`; dos son propuesta de Claude, el de las caravanas y el del golfo.
 
-**El continente crece** (dueño, 1 de enero de 2027): se hace más grande ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo. Las distancias se miden corriendo y con todas las mejoras de velocidad (8,45 casillas por segundo; 5,5 al empezar), y tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo. Primer reparto, por aprobar: `zonas/continente-grande.jpg` (`tools/planos/grande.py`), con el doble de terreno, las zonas hechas a su tamaño y diez trozos de tierra nueva sin pensar todavía. Los demás mapas del continente siguen con el tamaño de antes hasta que se apruebe.
+**El continente ha crecido** (tamaño aprobado por el dueño, 1 de enero de 2027): el doble de terreno, con las zonas hechas a su tamaño y diez trozos de tierra nueva, de la A a la J, sin pensar todavía. Se hace ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo.
+
+- **Lo dibuja `tools/planos/grande.py`** en `mundo-con-dibujos.jpg`. Las zonas tal como se tocaban antes de crecer siguen en `tools/planos/base/continente-junto.jpg`, de `mundo.py`, y de ahí las toma.
+- **Las distancias se miden corriendo** y con todas las mejoras de velocidad: 8,45 casillas por segundo; 5,5 al empezar. De punta a punta, unos cinco minutos. Tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo.
+- **Las costas se retocan al hacer cada zona** (dueño): que no queden tan redondas, sobre todo el cabo grande del sureste, que parece una pelota.
+- **Con más sitio caben más mazmorras** (dueño), además de la grande de cada elemento. De Claude, por aprobar: pequeñas, cada una alrededor de una sola idea, y mejor donde se cruzan líneas ley.
 
 **Alrededor de la capital, por todos los lados** (dueño, 27 de diciembre): en una ciudad tan grande tiene que vivir gente en todas las afueras, no solo en una dirección. Además del pueblo del trigo, al oeste (`zona-alto.md`), harán falta aldeas pequeñas al norte, al otro lado del río, y al este, junto a los muelles. Los sitios justos, al hacer cada zona. Por todas pasa el hilo de las piedras.
 

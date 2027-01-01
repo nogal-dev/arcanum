@@ -1,4 +1,4 @@
-"""Every village on the continent and how long it is on foot to the nearest city and village: python tools/planos/poblacion.py <out.jpg>   (reads docs/mundo-con-dibujos.jpg)
+"""Every village on the continent and how long it is on foot to the nearest city and village: python tools/planos/poblacion.py <out.jpg>   (reads tools/planos/base/continente-junto.jpg)
 Places are in squares from Hollowmere's corner. On foot, four squares a second."""
 import sys,math
 from PIL import Image,ImageDraw,ImageFont
@@ -16,7 +16,7 @@ def near(i):
     x,y=V[i][2]; c=min(((math.hypot(max(b[0]-x,0,x-b[2]),max(b[1]-y,0,y-b[3])),n,(min(max(x,b[0]),b[2]),min(max(y,b[1]),b[3]))) for n,b in CITY.items() if n!='Agua' and(n,i)!=('Planta',15))); v=min((math.dist(V[i][2],o[2]),j) for j,o in enumerate(V) if j!=i); return c,v
 t=lambda s:f'{round(s/4)} s' if s<240 else f'{int(s/240)} min'+(f' {round(s/4%60/10)*10} s' if round(s/4%60/10)%6 else '')
 if __name__=='__main__':
-    m=Image.open('docs/mundo-con-dibujos.jpg').convert('RGB'); m=m.resize((int(m.width*q),int(m.height*q)),Image.LANCZOS); raw=m.copy(); m=Image.blend(m,Image.new('RGB',m.size,(40,44,54)),.42); d=ImageDraw.Draw(m)
+    m=Image.open('tools/planos/base/continente-junto.jpg').convert('RGB'); m=m.resize((int(m.width*q),int(m.height*q)),Image.LANCZOS); raw=m.copy(); m=Image.blend(m,Image.new('RGB',m.size,(40,44,54)),.42); d=ImageDraw.Draw(m)
     for n,b in CITY.items(): d.rectangle([*W(b[0],b[1]),*W(b[2],b[3])],outline=(226,90,80),width=6)
     rows=[]
     for i,(n,w,p,c) in enumerate(V):

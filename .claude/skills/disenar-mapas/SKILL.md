@@ -43,7 +43,7 @@ Una zona de paso no lleva misión principal: un sitio propio, un par de secundar
 
 ## Tamaños
 
-- **Se mide en casillas.** Andando se hacen unas cuatro por segundo: 200 casillas son 50 segundos en línea recta.
+- **Se mide en casillas, y los tiempos, corriendo** (dueño): 5,5 por segundo al empezar y 8,45 con todas las mejoras. Un cuarto más de camino, porque nunca es recto. Entre pueblos, unos 40 segundos con todas las mejoras, y nunca uno a la puerta de una ciudad.
 - **Zonas:** entre 130 y 250 de lado. De tamaños distintos, y las que se tocan comparten bien el borde. Las de paso, 100 a 190.
 - **Camino,** 2 de ancho; sendero, 1,2 a 1,8. Casa corriente, unas 6 × 5. Lo que tenga que caber (una ciudad que anda, cinco carros) se dibuja a su tamaño dentro del plano, para ver que cabe y que gira.
 - **Las mazmorras, lejos del pueblo.** Solo la capital es enorme; las demás ciudades, un tercio o menos.
@@ -75,7 +75,8 @@ Los programas están en `tools/planos/`, y se lanzan desde la raíz:
 - **`zonas.json`:** la caja de cada zona, en casillas desde la esquina de Hollowmere. La nueva se añade ahí y en la tabla de `docs/costuras.md`.
 - **`anillo.py meter "<zona>" plano.png`:** la mete en el mapa junto. El plano va limpio: sin marco, números ni rótulos.
 - **`anillo.py bordes "<zona>"`:** saca sus cuatro bordes de cerca, con las casillas numeradas.
-- **`anillo.py rotular`** rehace `anillo-junto.jpg`, y **`mundo.py`**, el del continente.
+- **`anillo.py rotular`** rehace `anillo-junto.jpg`, y **`mundo.py`**, las zonas del continente tal como se tocaban antes de crecer (`base/continente-junto.jpg`).
+- **`grande.py docs/mundo-con-dibujos.jpg`** hace el continente de verdad: toma de ahí cada zona y la pone en su sitio (`Z`). Una zona nueva, también ahí.
 
 **Cómo se ve un plano:** ocho píxeles por casilla; título arriba; círculos rojos numerados y a la derecha su nombre con una línea; en cada borde, un cartelito con adónde va; puntos rojos pequeños para las criaturas. Los números no tapan lo que señalan. Entre sitios que cambian, dos planos al lado: antes y después, o uno por final.
 

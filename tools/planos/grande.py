@@ -1,5 +1,5 @@
-"""The continent grown: every zone at its own size, further apart, with new land in between: python tools/planos/grande.py <out.jpg>
-Places are those of docs/mundo-con-dibujos.jpg seen at 1500 pixels; one of those pixels is 1.28 squares."""
+"""The continent grown: every zone at its own size, further apart, with new land in between: python tools/planos/grande.py docs/mundo-con-dibujos.jpg [docs/zonas/bosques.jpg]
+Places are those of tools/planos/base/continente-junto.jpg seen at 1500 pixels; one of those pixels is 1.28 squares."""
 import sys,math
 import numpy as np
 import random
@@ -92,7 +92,7 @@ def woods(m,u):                                                            # the
 def draw(out,u=1.6):
     w,h=fx(1500),fy(1500); W,H=int(w*u),int(h*u); base=np.asarray(Image.open('tools/planos/base/base.png').convert('RGB')); g=np.linspace(0,1500,6001)
     X=np.interp((np.arange(W)+.5)/u,[fx(v) for v in g],g)*1.2; Y=np.interp((np.arange(H)+.5)/u,[fy(v) for v in g],g)*1.2
-    m=Image.fromarray(base[Y.astype(int).clip(0,1799)][:,X.astype(int).clip(0,1799)]); m=Image.blend(m,Image.new('RGB',m.size,(250,244,226)),.18); src=Image.open('docs/mundo-con-dibujos.jpg').convert('RGB'); d=ImageDraw.Draw(m)
+    m=Image.fromarray(base[Y.astype(int).clip(0,1799)][:,X.astype(int).clip(0,1799)]); m=Image.blend(m,Image.new('RGB',m.size,(250,244,226)),.18); src=Image.open('tools/planos/base/continente-junto.jpg').convert('RGB'); d=ImageDraw.Draw(m)
     woods(m,u)
     d.polygon([(x*u,y*u) for x,y in [(627, 1402), (656, 1404), (758, 1405), (812, 1456), (870, 1443), (870, 1896), (611, 1896), (611, 1402)]],fill=m.getpixel((int(W*.62),int(H*.96))))           # the sea comes up to the marsh, as in the zones' own maps
     for i,(_,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
@@ -101,7 +101,7 @@ def draw(out,u=1.6):
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)
     for i,v in enumerate(PO.V if u==1.6 else []): x,y=FREE.get(i+1) or move(v[2]); x*=u; y*=u; d.ellipse([x-17,y-17,x+17,y+17],fill=(255,255,255),outline=(30,24,22),width=4); d.text((x,y-1),str(i+1),font=F(19),fill=(30,24,22),anchor='mm')
     if u!=1.6: return m
-    O=Image.new('RGB',(W+1120,H+120),(252,244,228)); O.paste(m,(30,90)); d=ImageDraw.Draw(O); d.text((30,14),'El continente, el doble de grande',font=F(54),fill=(44,34,30)); x=W+80; y=90
+    O=Image.new('RGB',(W+1120,H+120),(252,244,228)); O.paste(m,(30,90)); d=ImageDraw.Draw(O); d.text((30,14),'El continente',font=F(54),fill=(44,34,30)); x=W+80; y=90
     d.text((x,y),'Tierra nueva',font=F(42),fill=(44,34,30)); y+=70
     for i,(a,b,q) in enumerate(NEW): d.rounded_rectangle([x,y,x+56,y+56],8,fill=(160,228,180),outline=(20,110,60),width=4); d.text((x+28,y+27),chr(65+i),font=F(34),fill=(14,80,44),anchor='mm'); d.text((x+76,y-9),a,font=F(35),fill=(44,34,30)); d.text((x+76,y+33),b,font=F(27),fill=(96,80,66)); y+=98
     d.rectangle([x,y+8,x+52,y+46],outline=(255,180,40),width=6); d.text((x+76,y-2),'Zonas de paso que crecen un poco',font=F(33),fill=(44,34,30)); y+=100
@@ -109,7 +109,10 @@ def draw(out,u=1.6):
     now=lambda n:((Z[n][0]+Z[n][2])/2,(Z[n][1]+Z[n][3])/2); mid=lambda n:((put(n)[0]+put(n)[2])/2,(put(n)[1]+put(n)[3])/2); f=lambda s:f'{round(s)} s' if s<60 else f'{int(s/60)} min {int(round(s%60/5)*5)} s'
     for a,b in(('Hollowmere','La cantera'),('Hollowmere','La marisma'),('Hollowmere','La capital'),('El Risco','Los molinos'),('La capital','Planta'),('La capital','Rayo'),('Fuego','Arena'),('Hollowmere','Arena'),('El Risco de la Horca','Planta')):
         s0,s1=(math.dist(g_(a),g_(b))*SQ*1.25/8.45 for g_ in(now,mid)); d.text((x,y),f'De {a} a {b}'.replace('De El ','Del ').replace(' a El ',' al ').replace('Planta','los elfos').replace('a Rayo','al rayo').replace('De Fuego','Del fuego').replace('a Arena','a la arena').replace('La ','la '),font=F(31),fill=(44,34,30)); d.text((x+660,y),f(s0),font=F(31),fill=(96,80,66)); d.text((x+830,y),f(s1),font=F(31),fill=(20,110,60)); y+=52
-    d.text((x,y+14),'De centro a centro, sin contar el impulso',font=F(26),fill=(96,80,66)); return O
+    d.text((x,y+14),'De centro a centro, sin contar el impulso',font=F(26),fill=(96,80,66)); y+=80
+    d.text((x,y),'Pueblos',font=F(42),fill=(44,34,30)); y+=66
+    for i,v in enumerate(PO.V): cx=x+22+(i//10)*520; cy=y+20+(i%10)*56; d.ellipse([cx-22,cy-22,cx+22,cy+22],fill=(255,255,255),outline=(30,24,22),width=4); d.text((cx,cy-1),str(i+1),font=F(23),fill=(30,24,22),anchor='mm'); d.text((cx+36,cy-2),v[0],font=F(28),fill=(44,34,30),anchor='lm')
+    return O
 if __name__=='__main__':
     R=4.158; u=1.5; w,h=fx(1500),fy(1500); print('continente',round(w),round(h),'veces',round(w*h/2.25e6,2)); V=[(v[0],FREE.get(i+1) or move(v[2]),v[3]) for i,v in enumerate(PO.V)]; cities=[c for c in('Rayo','La capital','Planta','Hielo','Tierra','Fuego','Arena')]; D=[]
     for i,(n,p,_) in enumerate(V):

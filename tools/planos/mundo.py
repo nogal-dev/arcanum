@@ -1,4 +1,4 @@
-# The whole continent with every zone drawn on it: python tools/planos/mundo.py (from the root). Writes docs/mundo-con-dibujos.jpg.
+# The whole continent with every zone drawn on it: python tools/planos/mundo.py (from the root). Writes tools/planos/base/continente-junto.jpg: the zones as they touched before the continent grew; grande.py takes them from there and sets them apart.
 # A new zone of the ring goes in Z and in NEW, and its name in the list of U().
 import sys,glob,re
 import numpy as np
@@ -140,4 +140,4 @@ def tun(p):
         for x,y in q: d.ellipse([x-w,y-w,x+w,y+w],fill=c)
     for i in range(3,len(q)-6,12): d.line(q[i:i+6],fill=(196,40,40),width=8)
 d=ImageDraw.Draw(im); g0=at(495,-291); d.line([g0,(g0[0]+16,g0[1]-70),(g0[0]-20,g0[1]-130)],fill=(150,130,100),width=11,joint='curve'); e0=at(627,-64); tun([e0,(e0[0]+60,e0[1]),(2785,2582)])
-im.save('docs/mundo-con-dibujos.jpg',quality=88); print(im.size)
+im.save('tools/planos/base/continente-junto.jpg',quality=88); print(im.size)

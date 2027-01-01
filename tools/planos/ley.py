@@ -1,7 +1,8 @@
-"""The ley lines over the continent, and the way the islands of wind go: python tools/planos/ley.py <out.jpg>   (needs docs/mundo-con-dibujos.jpg, by mundo.py)"""
+"""The ley lines over the continent, and the way the islands of wind go: python tools/planos/ley.py <out.jpg>   (over the continent of grande.py)"""
 import sys,math
+sys.path.insert(0,'tools/planos'); import grande as G
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-W=2400; K=W/1600; F=lambda s:ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf',s) if s<40 else ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',s); INK=(40,34,30)
+K=1.25; F=lambda s:ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf',s) if s<40 else ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',s); INK=(40,34,30)
 def sm(p,n=24,shut=False):
     o=[]; q=[p[-1]]+list(p)+[p[0],p[1]] if shut else [p[0]]+list(p)+[p[-1]]
     for a,b,c,d in zip(q,q[1:],q[2:],q[3:]):
@@ -13,9 +14,16 @@ STRONG=[[(40,120),(150,178),RAYO,(640,175),PLANTA,(1420,365),(1590,400)],[(960,3
 WAY=[(0,RAYO,PLANTA),(1,PLANTA,EXILE),(2,EXILE,FAIR),(3,FAIR,GALLOWS),(4,GALLOWS,RAYO)]   # the islands: along a strong one until another crosses it, and on by that one
 SURE=[[(1290,60),PLANTA,(980,560),EARTH,(700,1080),(585,1240),GALLOWS,(510,1600)],[(560,40),(650,210),(764,402),EARTH,(905,975),(1000,1262),(1050,1420)]]      # the two of the city of earth; the first reaches the great tree
 MAYBE=[[ICE,(330,700),(509,765),(680,905),(960,900),FAIR],[(40,930),(268,905),(509,1000),(862,990),(1092,1010),(1375,962),(1590,930)],[(1330,1270),(1333,1190),(1375,962),(1310,866),(1262,700),(1250,540)],[(30,1500),(200,1462),GALLOWS,(760,1590)],[RAYO,(300,520),(268,905),(195,1068),(200,1462)]]
-LOST=[(165,183),(1195,310),(1535,705),(1215,850),(625,1500)]   # a group of wild islands by each stop, never over a town: their shadow would never leave it
-LOST=[min([p for q in STRONG for p in sm(q)],key=lambda a:math.dist(a,p)) for p in LOST]; STOP=[('Rayo',RAYO),('Planta',PLANTA),('Los desterrados',EXILE),('La feria, junto al desierto',FAIR),('El Risco de la Horca',GALLOWS)]
-im=Image.open('docs/mundo-con-dibujos.jpg').resize((W,W),Image.LANCZOS); ImageDraw.Draw(im).rectangle([int(1028*K),int(1402*K),int(1480*K),int(1578*K)],fill=im.getpixel((int(1540*K),int(1500*K)))); im=Image.blend(im,Image.new('RGB',im.size,(18,22,48)),.58); gl=Image.new('RGB',im.size); g=ImageDraw.Draw(gl); d=ImageDraw.Draw(im); P=lambda q:[(x*K,y*K) for x,y in q]
+# the points above are on the old map, 1600 across: taken to where each place is now
+def T(p):
+    x,y=p[0]*.9375,p[1]*.9375
+    for n,(a,b,c,e,k) in G.Z.items():
+        if k!='stretch' and a<=x<=c and b<=y<=e: q=G.put(n); return q[0]+x-a,q[1]+y-b
+    return G.fx(x),G.fy(y)
+STRONG,SURE,MAYBE=[[[T(p) for p in q] for q in L] for L in(STRONG,SURE,MAYBE)]; WAY=[(k,T(a),T(b)) for k,a,b in WAY]; RAYO,PLANTA,EXILE,FAIR,GALLOWS,ICE,EARTH=map(T,(RAYO,PLANTA,EXILE,FAIR,GALLOWS,ICE,EARTH))
+LOST=[(165,183),(1290,330),(1535,705),(1215,850),(625,1500)]   # a group of wild islands by each stop, never over a town: their shadow would never leave it
+LOST=[min([p for q in STRONG for p in sm(q)],key=lambda a:math.dist(a,p)) for p in map(T,LOST)]; STOP=[('Rayo',RAYO),('Planta',PLANTA),('Los desterrados',EXILE),('La feria, junto al desierto',FAIR),('El Risco de la Horca',GALLOWS)]
+im=G.draw(None,K); W,H=im.size; im=Image.blend(im,Image.new('RGB',im.size,(18,22,48)),.58); gl=Image.new('RGB',im.size); g=ImageDraw.Draw(gl); d=ImageDraw.Draw(im); P=lambda q:[(x*K,y*K) for x,y in q]
 for q in MAYBE:
     s=sm(q); run=0; g.line(P(s),fill=(16,40,52),width=22,joint='curve')
     for a,b in zip(s,s[1:]):
@@ -38,7 +46,7 @@ for i,(t,p) in enumerate(STOP): ring(p,34,(190,60,40),'white',7); d.text((p[0]*K
 tag(RAYO,'Rayo',0,66); tag(PLANTA,'Planta, el gran árbol',0,68); tag(EXILE,'Los desterrados',-6,-150); tag(FAIR,'La feria',90,-62); tag(GALLOWS,'El Risco de la Horca',0,-62)
 for p in LOST: ring(p,15,(120,220,230),'white',4); isle(p[0]*K+4,p[1]*K-50,1.5)
 ring(EARTH,30,(120,220,230),'white',7); tag(EARTH,'La ciudad de la tierra',0,64)
-X,Y=int(1040*K),int(1290*K); d.rectangle([X,Y,X+800,Y+424],fill=(252,246,228),outline=(92,70,48),width=5)
+X,Y=W-840,H-464; d.rectangle([X,Y,X+800,Y+424],fill=(252,246,228),outline=(92,70,48),width=5)
 def row(k,t,f): y=Y+44+k*57; f(X+62,y); d.text((X+128,y-2),t,font=F(32),fill=INK,anchor='lm')
 row(0,'Líneas fuertes',lambda x,y:(d.line([x-44,y,x+44,y],fill=(226,160,50),width=20),d.line([x-44,y,x+44,y],fill=(255,244,206),width=7))); row(1,'El camino de la isla, de una fuerte a otra',lambda x,y:(d.line([x-44,y,x+44,y],fill=(214,92,30),width=10),d.polygon([(x+24,y),(x-12,y-18),(x-12,y+18)],fill=(214,92,30)))); row(2,'Cruce de fuertes: se para y cambia',lambda x,y:d.ellipse([x-22,y-22,x+22,y+22],fill=(190,60,40),outline=(92,70,48),width=3)); row(3,'Medianas: las dos de la ciudad de la tierra',lambda x,y:d.line([x-44,y,x+44,y],fill=(40,160,180),width=10)); row(4,'Débiles, sin decidir',lambda x,y:[d.line([x-44+i*32,y,x-24+i*32,y],fill=(90,140,160),width=6) for i in range(3)]); row(5,'Islas salvajes: no se mueven',lambda x,y:isle(x,y-8,1.1)); d.text((X+18,Y+388),'Recuadro blanco: sitio para una zona',font=F(27),fill=(96,80,66),anchor='lm')
-out=Image.new('RGB',(W+88,W+150),(252,246,228)); out.paste(im,(44,106)); e=ImageDraw.Draw(out); e.rectangle([44,106,44+W,106+W],outline=(66,48,38),width=6); e.text((44,20),'Las primeras líneas ley, y el camino de la isla del viento',font=F(56),fill=INK); out.save(sys.argv[1],quality=90); print(out.size)
+out=Image.new('RGB',(W+88,H+150),(252,246,228)); out.paste(im,(44,106)); e=ImageDraw.Draw(out); e.rectangle([44,106,44+W,106+H],outline=(66,48,38),width=6); e.text((44,20),'Las primeras líneas ley, y el camino de la isla del viento',font=F(56),fill=INK); out.save(sys.argv[1],quality=90); print(out.size)
