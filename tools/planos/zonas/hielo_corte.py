@@ -12,7 +12,7 @@ def sm(p,n=14):
 def at(q,x): return next(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]) for a,b in zip(q,q[1:]) if a[0]<=x<=b[0])
 TOP=sm([(-6,172),(30,164),(70,152),(120,143),(180,136),(240,128),(290,118),(318,112)]); BED=sm([(-6,92),(40,74),(90,58),(150,49),(210,45),(270,41),(330,38)])
 FL=sm([(52,78),(90,64),(150,55),(210,50),(262,47),(318,45)]); CE=sm([(52,84),(80,95),(120,112),(170,119),(210,116),(262,107),(318,99)]); FRONT=[(318,112),(323,104),(317,96),(324,84),(318,72),(325,60),(319,50),(322,38)]
-HX,FX=202,196; WL=47                                                       # where the sun comes in, the fire, and the water of the lake
+HX,FX=196,196; WL=47                                                       # where the sun comes in, the fire, and the water of the lake
 def scene(sun=None,night=False):
     im=Image.new('RGB',SS); d=ImageDraw.Draw(im); a,b=((26,34,66),(70,90,130)) if night else ((120,172,206),(232,236,226))
     for y in range(SS[1]): d.line([0,y,SS[0],y],fill=mix(a,b,min(1,y/SS[1]/.62)))
@@ -35,7 +35,11 @@ def scene(sun=None,night=False):
     cave=FL+[(319,50),(325,60),(318,72),(324,84),(317,96)]+CE[::-1]; d.polygon(P(cave),fill=(50,86,130) if not night else (30,48,86)); cm=Image.new('L',SS); ImageDraw.Draw(cm).polygon(P(cave),fill=255); k=random.Random(3)
     for _ in range(300): x=k.uniform(54,316); z=k.uniform(at(FL,x),at(CE,x)); w=k.uniform(3,9); d.polygon(P([(x-w,z),(x-w*.2,z+w*.3),(x+w,z+.1),(x,z-w*.3)]),fill=mix((50,86,130),k.choice(((70,112,156),(42,74,116))),.5)) if inside(x,z,cave) and not night else None
     im2=Image.new('RGB',SS); im2.paste(im); im=Image.composite(im,im2,cm); d=ImageDraw.Draw(im)
-    d.polygon(P([(HX-9,at(TOP,HX-9)+.5),(HX+9,at(TOP,HX+9)+.5),(HX+12,at(CE,HX+12)-1),(HX-12,at(CE,HX-12)-1)]),fill=(160,204,226) if not night else (40,58,100)); d.line(P([(HX-9,at(TOP,HX-9)),(HX-12,at(CE,HX-12))]),fill=(240,248,252),width=8); d.line(P([(HX+9,at(TOP,HX+9)),(HX+12,at(CE,HX+12))]),fill=(240,248,252),width=8)
+    # the hole the fire melts: open over it, and closing as the ice carries it on, until only a seam is left
+    for i in range(23):
+        x=HX+24+i*4.4; c=mix((150,200,226),(206,228,240),i/22) if not night else mix((44,64,108),(70,92,134),i/22)
+        if x<316: z0,z1=at(TOP,x)-.8,at(CE,x); y0=at(TOP,x+4.4)-.8; y1=at(CE,min(x+4.4,317)); d.polygon(P([(x,z0-i/23*(z0-z1)*.55),(x+4.4,y0-(i+1)/23*(y0-y1)*.55),(x+4.4,y1),(x,z1)]),fill=c)
+    hole=[(HX-9,at(TOP,HX-9)+.5),(HX+22,at(TOP,HX+22)+.5),(HX+27,at(CE,HX+27)-1),(HX-13,at(CE,HX-13)-1)]; d.polygon(P(hole),fill=(176,214,232) if not night else (40,58,100)); d.line(P([hole[0],hole[3]]),fill=(240,248,252),width=8); d.line(P([hole[1],hole[2]]),fill=(240,248,252),width=8)
     gl=Image.new('RGB',SS); gd=ImageDraw.Draw(gl); glow=lambda x,z,r,c: gd.ellipse([*T(x-r,z+r),*T(x+r,z-r)],fill=c)
     # the houses on the far wall, as tall as giants need, older and older toward the lake
     for row in range(3):
@@ -50,6 +54,8 @@ def scene(sun=None,night=False):
                     if lit: glow(x,z+4,8,(104,70,22)); d.rectangle([*T(x-1.3,z+5.4),*T(x-.3,z)],fill=(150,90,50))
                     if age>.72: [d.line(P([(x+g.uniform(-4,4),z+10-j*3.4+g.uniform(-1,1)) for j in range(5)]),fill=(20,46,88),width=int(3+age*3),joint='curve') for _ in range(int((age-.68)*11))]
             x+=10.4
+    d.polygon(P([(FX+10,at(FL,FX+10)+2)]+[(x,at(FL,x)+1.3) for x in range(FX+18,FX+84,6)]+[(FX+88,at(FL,FX+88)-.5),(FX+10,at(FL,FX+10)-2)]),fill=(96,92,98),outline=(52,48,56))
+    for x in(FX+22,FX+38,FX+54,FX+70): d.polygon(P([(x-.8,at(FL,x)+1.7),(x+.8,at(FL,x)+1.7),(x+.8,at(FL,x)-.6),(x-.8,at(FL,x)-.6)]),fill=(224,80,58))
     fz=at(FL,FX); d.polygon(P([(FX-15,fz-7),(FX-10,fz+2.5),(FX-4,fz+5),(FX+5,fz+4.6),(FX+11,fz+2),(FX+16,fz-7)]),fill=(96,92,98),outline=(52,48,56)); d.polygon(P([(FX-15,fz-6),(FX-20,at(BED,FX-20)-2),(FX+22,at(BED,FX+22)-2),(FX+16,fz-6)]),fill=(96,92,98))
     for w,h,c in((4.6,13,(206,74,36)),(3.3,10,(246,142,48)),(1.9,6,(255,224,124))): d.polygon(P([(FX-w,fz+4.6),(FX-w*.9,fz+4.6+h*.4),(FX-w*.3,fz+4.6+h*.66),(FX,fz+4.6+h),(FX+w*.45,fz+4.6+h*.6),(FX+w*.95,fz+4.6+h*.35),(FX+w,fz+4.6)]),fill=c)
     glow(FX,fz+10,34,(70,34,10)); glow(FX,fz+9,17,(120,62,18))
@@ -66,7 +72,7 @@ def scene(sun=None,night=False):
     man(397.5,45,4.4,(112,92,78),stick=False); d.line(P([(395.4,49.5),(390.4,46.8)]),fill=(84,58,42),width=6)
     if sun is not None:                                                    # the sun's way in, at its hour
         ray=Image.new('L',SS); rd=ImageDraw.Draw(ray); x0,x1=HX-9,HX+9; far=sun; zf=at(FL,far)+(24 if abs(far-HX)>40 else 0); rd.polygon(P([(x0,at(TOP,HX)),(x1,at(TOP,HX)),(far+17,zf+(9 if far>HX else -3)),(far-17,zf-(3 if far>HX else -9))]),fill=108); rd.ellipse([*T(far-20,zf+13),*T(far+20,zf-9)],fill=150)
-        c=Image.new('L',SS); ImageDraw.Draw(c).polygon(P(cave),fill=255); ImageDraw.Draw(c).polygon(P([(HX-9,136),(HX+9,136),(HX+12,112),(HX-12,112)]),fill=255); im.paste((255,242,190),(0,0),ImageChops.multiply(ray.filter(ImageFilter.GaussianBlur(14)),c))
+        c=Image.new('L',SS); ImageDraw.Draw(c).polygon(P(cave),fill=255); ImageDraw.Draw(c).polygon(P([(HX-9,138),(HX+22,138),(HX+27,108),(HX-13,112)]),fill=255); im.paste((255,242,190),(0,0),ImageChops.multiply(ray.filter(ImageFilter.GaussianBlur(14)),c))
     if night: glow(FX,fz+18,60,(40,20,8))
     return ImageChops.screen(im,gl.filter(ImageFilter.GaussianBlur(26)))
 def inside(x,y,q):
@@ -78,9 +84,9 @@ xs=[[66+r*26+10.4*i for i in range(30)] for r in range(3)]; near=lambda r,x:(r,r
 raw=scene(142); X0,Y0=44,104; B=92; w=(SS[0]-60)//3; x0,x1=92,312; lo=int(w*((134-32)/(x1-x0))); sh=Image.new('RGB',(X0*2+SS[0],Y0+SS[1]+30+B+lo+36),(252,246,228)); sh.paste(raw,(X0,Y0)); d=ImageDraw.Draw(sh); d.rectangle([X0,Y0,X0+SS[0],Y0+SS[1]],outline=(66,48,38),width=6); d.text((X0,18),'El glaciar, cortado a lo largo',font=F(58),fill=INK); Q=lambda x,z:(X0+x*S,Y0+(H-z)*S)
 def tag(x,z,u,v,t,a='lm'):
     p,q=Q(x,z),Q(u,v); b=d.textbbox(q,t,font=F(34),anchor=a); d.line([p,(min(max(p[0],b[0]),b[2]),q[1])],fill=(252,240,200),width=6); d.ellipse([p[0]-9,p[1]-9,p[0]+9,p[1]+9],fill=(252,240,200),outline=INK,width=3); d.rectangle([b[0]-12,b[1]-9,b[2]+12,b[3]+11],fill=(252,246,228),outline=(92,70,48),width=3); d.text(q,t,font=F(34),fill=INK,anchor=a)
-tag(78,at(FL,78)+4,16,40,'1. Aquí se tallaban las casas nuevas'); tag(FX,at(FL,FX)-3,150,20,'2. El fuego está en la roca: no se mueve'); tag(300,70,276,138,'3. Aquí se rompen las más viejas'); tag(HX,at(TOP,HX)-2,176,168,'Por aquí entra el sol'); tag(395,49,330,72,'Rompen el hielo cada día'); tag(418,9,300,10,'Aguaescarcha, muy abajo'); tag(FX+32,at(FL,FX+32)+2,FX+40,34,'Tú')
+tag(78,at(FL,78)+4,16,40,'1. Aquí se tallaban las casas nuevas'); tag(FX,at(FL,FX)-3,150,20,'2. El fuego no se mueve'); tag(300,70,300,142,'3. Aquí se rompen las más viejas'); tag(HX+6,at(TOP,HX+6)-3,120,168,'El agujero lo derrite el fuego'); tag(HX+66,at(CE,HX+66)+5,270,160,'El hielo se lo lleva y lo va cerrando'); tag(FX+54,at(FL,FX+54),FX+66,22,'Dónde estaba la puerta de una familia'); tag(395,49,330,72,'Rompen el hielo cada día'); tag(418,9,300,10,'Aguaescarcha, muy abajo'); tag(FX+32,at(FL,FX+32)+2,FX+30,36,'Tú','rm')
 def arrow(x,z,l): a,b=Q(x,z),Q(x+l,at(TOP,x+l)-(at(TOP,x)-z)); d.line([a,b],fill=(28,70,120),width=18); t=math.atan2(b[1]-a[1],b[0]-a[0]); d.polygon([(b[0]+36*math.cos(t),b[1]+36*math.sin(t)),(b[0]-22*math.sin(t),b[1]+22*math.cos(t)),(b[0]+22*math.sin(t),b[1]-22*math.cos(t))],fill=(28,70,120))
-arrow(20,126,24); arrow(104,124,24); arrow(232,121,24); b=Q(22,140); d.text(b,'El hielo baja',font=F(34),fill=(20,50,96))
-for i,(a,b,q) in enumerate((('Por la mañana','El sol da en la parte alta',scene(128)),('A mediodía','Antes caía justo en el fuego. Ya se ha pasado',scene(HX)),('Por la noche','Quedan seis ventanas',scene(None,True)))):
+arrow(20,126,24); arrow(86,128,24); arrow(150,125,24); b=Q(22,140); d.text(b,'El hielo baja',font=F(34),fill=(20,50,96))
+for i,(a,b,q) in enumerate((('Por la mañana','El sol da en la parte alta',scene(128)),('A mediodía','Cae justo sobre el fuego',scene(HX)),('Por la noche','Quedan seis ventanas',scene(None,True)))):
     X=X0+i*(w+30); Y=Y0+SS[1]+30; c=q.crop((int(x0*S),int((H-134)*S),int(x1*S),int((H-32)*S))).resize((w,lo),Image.LANCZOS); sh.paste(c,(X,Y+B)); d.rectangle([X,Y+B,X+w,Y+B+lo],outline=(66,48,38),width=5); d.text((X,Y),a,font=F(38),fill=INK); d.text((X,Y+48),b,font=F(30),fill=(96,80,66))
 sh.save(sys.argv[1],quality=90); print(sh.size)

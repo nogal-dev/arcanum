@@ -1,6 +1,6 @@
 """The city of ice, from above: python tools/planos/zonas/hielo.py <out.jpg>   (CLEAN=1: no numbers, labels or frame)
 The glacier goes down from west to east, a little each year, and the city goes with it: houses are cut at the upper end and break off at the front.
-The fire stands on rock, and does not move. One square is 1.5 m."""
+The fire stands on rock, and does not move; it melts the hole over it, which the ice carries on and closes little by little. One square is 1.5 m."""
 import sys,os,math,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 MW,MH,S=250,170,9; SZ=(MW*S,MH*S); CLEAN=os.environ.get('CLEAN')
@@ -23,7 +23,8 @@ ss=lambda v:(lambda t:t*t*(3-2*t))(max(0,min(1,v))); EXT=lambda x:(11+10*ss((x-8
 CAVE=sm([(29,67,.6),(38,65,4),(50,64,6),(68,66,8),(88,74,11),(108,84,16),(126,88,20),(146,86,17),(166,83,14),(186,82,15),(204,83,17)],16)           # the floor: x, y, half its width
 LAKE=sm([(196,50),(204,38),(220,30),(234,40),(240,62),(238,88),(242,110),(230,130),(214,138),(200,128),(192,116)],8)
 RS=[(213,136),(209,146),(212,156),(206,174)]; RN=[(222,32),(224,22),(216,12),(218,-4)]                                                       # to Rimewater, and to the capital
-STREAM=sm([(44,64),(62,62),(84,66),(104,72),(122,72),(140,74),(162,76),(184,76),(207,77)]); FIRE=(125,90); HOLE=(128,86)
+STREAM=sm([(44,64),(62,62),(84,66),(104,72),(122,72),(140,74),(162,76),(184,76),(207,77)]); FIRE=(125,90); HOLE=(126,88)
+def tear(k=1): return [(FIRE[0]+10*k*math.cos(a),FIRE[1]-1+10*k*math.sin(a)) for a in(math.pi*(.42+1.16*i/14) for i in range(15))]+[(139,87-7.4*k),(152,85-4.4*k),(163,83.6),(152,85+4*k),(139,87+7*k)]
 WAY=[([(199,174),(198,162),(190,150),(181,142),(178,134)],2.2),([(178,134),(177,120),(174,108),(173,103)],2.4),([(190,150),(160,152),(120,153),(84,150),(56,140)],1.6),([(170,80),(176,66),(184,50),(196,36),(214,28)],1.8),([(170,136),(150,133),(120,133),(90,119),(62,106),(36,98),(28,82),(35,68)],1.4)]
 GRAVES=(62,145); LAIR=(203,142)
 ang=lambda p,i:math.atan2(p[min(i+1,len(p)-1)][1]-p[max(i-1,0)][1],p[min(i+1,len(p)-1)][0]-p[max(i-1,0)][0])
@@ -76,7 +77,7 @@ def draw(st='open'):
         if st=='top' or not inside(x,y,full): stake(x,y)
     gl=Image.new('RGB',SZ); gd=ImageDraw.Draw(gl); glow=lambda x,y,r,c: gd.ellipse(P([(x-r,y-r),(x+r,y+r)]),fill=c)
     if st=='top':
-        q=blob(*HOLE,10.5,g,24,.07); d.polygon(P([(a,b) for a,b in q]),fill=(150,190,214),outline=(250,252,252),width=8); d.polygon(P([(HOLE[0]+(a-HOLE[0])*.82,HOLE[1]+(b-HOLE[1])*.82+.8) for a,b in q]),fill=(44,78,120)); d.ellipse(P([(HOLE[0]-4,HOLE[1]-2),(HOLE[0]+2,HOLE[1]+4)]),fill=(244,170,80)); glow(*HOLE,11,(120,70,20))
+        scar=sm([(160,83.8),(174,82),(188,82),(203,83)]); d.line(P(scar),fill=(172,206,226),width=int(3*S),joint='curve'); d.line(P(scar),fill=(108,154,190),width=int(.7*S),joint='curve'); q=sm(tear()+tear()[:1],6); d.polygon(P([(a,b) for a,b in q]),fill=(150,190,214),outline=(250,252,252),width=8); d.polygon(P([(HOLE[0]+(a-HOLE[0])*.82,HOLE[1]+(b-HOLE[1])*.82+.8) for a,b in q]),fill=(44,78,120)); d.ellipse(P([(FIRE[0]-3.4,FIRE[1]-3),(FIRE[0]+3.4,FIRE[1]+3.4)]),fill=(244,170,80)); glow(*FIRE,10,(130,76,22))
     else:
         # the cave, with the ice over it taken off: dark blue walls, ledges, and the floor
         whole=m.copy(); floor=[(x-s*w*math.sin(ang(CAVE,i)),y+s*w*math.cos(ang(CAVE,i))) for s in(-1,1) for i,(x,y,w) in(list(enumerate(CAVE)) if s<0 else list(enumerate(CAVE))[::-1])]
@@ -101,6 +102,9 @@ def draw(st='open'):
         d.line(P(STREAM),fill=(64,112,154),width=int(3.8*S),joint='curve'); d.line(P(STREAM),fill=(104,176,204),width=int(2.6*S),joint='curve'); d.line(P(STREAM),fill=(204,234,242),width=5,joint='curve')
         for x,y in((92,68.6),(134,73.4),(170,76)): d.polygon(P([(x-1.5,y-3.2),(x+1.5,y-3.2),(x+1.5,y+3.2),(x-1.5,y+3.2)]),fill=(222,236,244),outline=(70,108,146),width=4)
         for k in(1,): way([(x,y) for x,y in WAY[1][0]],3,(206,228,238),(54,94,138)); way([(173,74),(176,66),(181,54)],2.6,(206,228,238),(54,94,138))
+        # a tongue of the same rock along the floor, with the lines of one family: where the door of their house was, each time a child was born
+        q=sm([(131,86,3.4),(146,91,3.2),(162,90,2.8),(177,89,1)],12); tg=[(x,y-w) for x,y,w in q]+[(x,y+w) for x,y,w in q[::-1]]; d.polygon(P(tg),fill=(118,112,112),outline=(62,58,68),width=5)
+        for x in(142,151,160,169): y,w=next((b,c) for a,b,c in q if a>=x); d.line(P([(x,y-w+.5),(x,y+w-.5)]),fill=(214,74,54),width=10)
         # the rock the ice goes round, and the fire on it
         x,y=FIRE; e=L(); ImageDraw.Draw(e).ellipse(P([(x-10,y-7),(x+12,y+10)]),fill=130); m.paste((40,70,110),(0,0),e.filter(ImageFilter.GaussianBlur(16))); d=ImageDraw.Draw(m)
         for r,c in((9.4,(66,62,70)),(8.2,(104,98,100)),(6.4,(126,118,114))): d.polygon(P(blob(x,y,r,random.Random(7),14,.1,.86)),fill=c)
@@ -111,7 +115,11 @@ def draw(st='open'):
             u,v=x+12.6*math.cos(a),y+11*math.sin(a); d.polygon(P([(u-w/2,v-1.3),(u+w/2,v-1.3),(u+w/2,v+1.3),(u-w/2,v+1.3)]),fill=(132,98,70),outline=(60,42,34),width=4); [d.ellipse(P([(u-w/2+1+j*2.3-.7,v+s_*2.3-.7),(u-w/2+1+j*2.3+.7,v+s_*2.3+.7)]),fill=(178,74,56) if (j==1 and s_<0) else (100,76,60),outline=(50,36,30),width=2) for j in range(4) for s_ in(-1,1)]
         # the sun through the hole, lying on the wall as it lies at mid-morning
         sun=L(); sd=ImageDraw.Draw(sun); sd.polygon(P([(HOLE[0]-9,HOLE[1]-5),(HOLE[0]+6,HOLE[1]-9),(112,122),(94,112)]),fill=46); sd.polygon(P(blob(103,113,10.5,g,18,.08,.78)),fill=120); m.paste((255,244,196),(0,0),sun.filter(ImageFilter.GaussianBlur(16))); d=ImageDraw.Draw(m)
-        for i in range(0,36,2): a,b=i*math.pi/18,(i+1)*math.pi/18; d.line(P([(HOLE[0]+10.5*math.cos(a),HOLE[1]+10.5*math.sin(a)),(HOLE[0]+10.5*math.cos(b),HOLE[1]+10.5*math.sin(b))]),fill=(255,250,222),width=6)
+        q=sm(tear(1.06)+tear(1.06)[:1],6)
+        q=[(a[0]+(b[0]-a[0])*k/20,a[1]+(b[1]-a[1])*k/20) for a,b in zip(q,q[1:]) for k in range(20)]; run=0
+        for a,b in zip(q,q[1:]):
+            run+=math.dist(a,b)
+            if run%3.6<2.1: d.line(P([a,b]),fill=(255,250,222),width=6)
         for j,(x,y) in enumerate(((52,60.4),(57,59),(66,73.6),(59,71.6))): d.line(P([(x-1.6,y+1.2),(x+1.6,y-1.4)]),fill=(110,76,50),width=7); d.line(P([(x+.5,y-2.2),(x+2.6,y-.4)]),fill=(70,76,90),width=8)      # the picks, hung up and not touched
     if st!='top': m=Image.composite(m,whole,gm); d=ImageDraw.Draw(m)
     if st!='top':
@@ -132,10 +140,10 @@ def draw(st='open'):
     way([(190,150),(180,152.6),(172,153)],1.8)
     m=ImageChops.screen(m,gl.filter(ImageFilter.GaussianBlur(20))); return m
 if CLEAN: draw().save(sys.argv[1]); sys.exit()
-LIST=(('La puerta','Un túnel en el costado, lejos de lo que se cae'),('La roca y el fuego','No se mueve. La ciudad lleva siglos pasando a su lado'),('El agujero del sol','La luz da la vuelta por las paredes: es su día'),('Las casas con luz','Seis. Los viejos que quedan'),('Las casas vacías','Todas barridas, aunque nadie vaya a volver'),('La talla parada','Casas marcadas y sin hacer. Los picos, colgados'),('Las casas que van a caer','Agrietadas. Cada año se pierde alguna'),('El lago','Con trozos de casa flotando'),('El canal del sur','A Aguaescarcha. Rompen el hielo cada día'),('El canal del norte','A la capital, que no sabe nada'),('El hueco liso','Algo enorme dormía aquí. Nadie sabe qué'),('Las estacas','Las clavaron en línea recta'),('Las grietas','Por encima de la ciudad. Aquí están las criaturas'),('Las tumbas','En la roca, para que el hielo no se las lleve'),('El campo de los viajeros','Hace años que no viene nadie'),('El arroyo','Cruza la ciudad y sale por la punta'))
+LIST=(('La puerta','Un túnel en el costado, lejos de lo que se cae'),('La roca y el fuego','No se mueve. La ciudad lleva siglos pasando a su lado'),('El agujero del sol','Lo derrite el fuego. El hielo se lo lleva y lo va cerrando'),('Las casas con luz','Seis. Los viejos que quedan'),('Las casas vacías','Todas barridas, aunque nadie vaya a volver'),('La talla parada','Casas marcadas y sin hacer. Los picos, colgados'),('Las casas que van a caer','Agrietadas. Cada pocos años cae alguna'),('El lago','Con trozos de casa flotando'),('El canal del sur','A Aguaescarcha. Rompen el hielo cada día'),('El canal del norte','A la capital, que no sabe nada'),('El hueco liso','Algo enorme dormía aquí. Nadie sabe qué'),('Las estacas','Las clavaron en línea recta'),('Las grietas','Por encima de la ciudad. Aquí están las criaturas'),('Las tumbas','En la roca, para que el hielo no se las lleve'),('El campo de los viajeros','Hace años que no viene nadie'),('El arroyo','Cruza la ciudad y sale por la punta'),('Las rayas de la familia','Dónde estaba su puerta al nacer cada hijo'))
 if __name__=='__main__':
     m=draw(); X0,Y0=44,96; W=1094; H=W*MH//MW; im=Image.new('RGB',(X0+SZ[0]+830,Y0+SZ[1]+30+92+H+34),(252,246,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'La ciudad de Hielo, con el techo quitado',font=F(54),fill=INK)
-    AT=((184,133),(125,101),(139,79),(112,104),(96,92),(56,76),(190,98),(232,72),(218,146),(230,24),(194,142),(84,112),(40,110),(62,137),(153,155),(112,68))
+    AT=((184,133),(125,101),(146,80),(112,104),(96,92),(56,76),(190,98),(232,72),(218,146),(230,24),(194,142),(84,112),(40,110),(62,137),(153,155),(112,68),(156,97))
     def Nn(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-27,Y-27,X+27,Y+27],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(31),fill='white',anchor='mm')
     for x,y in((18,50),(14,96),(48,40),(50,104),(74,34),(108,126),(146,136),(128,40),(24,70),(104,152),(232,118)): d.ellipse([X0+x*S-13,Y0+y*S-13,X0+x*S+13,Y0+y*S+13],fill=(170,40,40),outline='white',width=4)
     for i,(x,y) in enumerate(AT): Nn(x,y,str(i+1))

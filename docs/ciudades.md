@@ -558,16 +558,18 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
   - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
 
-### El plano de la ciudad del hielo (propuesta de Claude, 1 de enero)
+### El plano de la ciudad del hielo (aprobado por el dueño, 1 de enero, salvo el retoque del agujero)
 
 ![El plano](zonas/hielo-plano.jpg)
 ![El corte](zonas/hielo-corte.jpg)
 
-Programas: `tools/planos/zonas/hielo.py` y `hielo_corte.py`. 250 × 170 casillas, menor que Planta. **Aprobado por el dueño (1 de enero): el glaciar se mueve y la cueva es alargada, no una cúpula redonda** (se parecía a la ciudad de la tierra). El resto del plano es propuesta:
+Programas: `tools/planos/zonas/hielo.py` y `hielo_corte.py`. 250 × 170 casillas, menor que Planta. **Aprobado por el dueño (1 de enero): el glaciar se mueve y la cueva es alargada, no una cúpula redonda** (se parecía a la ciudad de la tierra). Lo demás lo propuso Claude:
 
 - **El hielo baja de oeste a este,** muy despacio, y la ciudad con él. Arriba se tallaban las casas nuevas; en la punta, las más viejas se agrietan, se parten y caen al lago. Desde que se fueron los jóvenes no se talla ninguna: hay casas marcadas en la pared y los picos colgados.
 - **El fuego está sobre una roca** que asoma del suelo, y no se mueve. Todas las familias han pasado por delante.
-- **El agujero del sol estaba justo encima del fuego,** y se volvía a abrir cada pocos años. Ya se ha ido un poco hacia la punta, porque nadie lo abre.
+- **El agujero del sol lo hace el fuego** (dueño, 1 de enero): como nunca se apaga, derrite siempre el techo que tiene encima. El hielo sigue su camino y se lleva el hueco, que se estrecha y se cierra con la nieve, mientras el fuego abre más. Por eso no es un círculo: es ancho sobre la roca y acaba en punta hacia el lago, con una costura que llega hasta el final. De Claude: **el día de la ciudad depende del fuego.** Si se apaga, el agujero se va, se cierra, y dentro ya no vuelve a haber día. Pesa en el final de cerrar la ciudad.
+- **Las rayas de una familia** (Claude, aprobado): una lengua de la misma roca sigue por el suelo, y en ella hay una raya por cada hijo que nació, donde estaba entonces la puerta de su casa. Cada una, más cerca de la punta.
+- **Lo que dice un viejo** (Claude, aprobado): «Yo nací donde los picos, en esta misma casa. La de mi abuela ya está en el lago.» El hielo anda algo más de un metro al año: unos setenta años desde los picos hasta el fuego.
 - **Las estacas:** las clavaron en línea recta de un lado a otro, y la fila se ha ido doblando. Es la pista, sin que nadie lo explique, de que el hielo anda.
 - **Las tumbas están en la roca,** para que el hielo no se las lleve.
 - **Seis casas con luz,** junto al fuego. Las demás, vacías y barridas.
