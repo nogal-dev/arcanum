@@ -42,6 +42,13 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas.
 10. **Al menos una vista de frente** donde tenga sentido, de una pantalla, dos o media vuelta (`docs/vista-de-frente.md`), y un campo para los viajeros junto al camino: una franja larga para unos cinco carros, no un círculo.
 
+**En cada mazmorra, una o dos cosas que se resuelvan conjurando,** sobre todo si es pequeña (dueño, 2 de enero de 2027):
+
+- Es algo real que estorba, y lo quita lo que lo quitaría de verdad. Nunca «la puerta del fuego».
+- Con los cuatro elementos básicos siempre se puede pasar; los demás dan otra manera, y cada uno deja algo distinto.
+- **Un elemento que lo resuelve no necesita otro detrás.** Juntar dos se guarda para donde el primero no baste y merezca la pena, como en los problemas; en todas partes cansa.
+- No en cada puerta: conjurar no puede ser un trámite. Y lo abierto se queda abierto.
+
 Una zona de paso no lleva misión principal: un sitio propio, un par de secundarias y un secreto.
 
 ## Tamaños

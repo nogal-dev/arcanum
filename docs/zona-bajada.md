@@ -33,7 +33,7 @@ El viento del Risco soplaba siempre cuesta abajo, y la gente bajaba en **carros 
 
 El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacaron del carril, y quedó montada sobre una roca. **Cada racha la inclina entera:** lo que era suelo pasa a ser pared, lo suelto se va al otro lado, y se llega a puertas a las que quieta no se llega. Sin rachas habrá que inclinarla de otra manera: con peso, o con tu propio viento. Así sirve también si soltaste o vendiste al ave.
 
-### Por dentro (idea aprobada por el dueño, 2 de enero de 2027; el plano, por aprobar)
+### Por dentro (idea aprobada por el dueño, 2 de enero de 2027; el plano, también)
 
 ![La Galana por dentro](zonas/galana.jpg)
 
@@ -46,7 +46,15 @@ Programa: `python tools/planos/zonas/galana.py docs/zonas/galana.jpg`. Tres piso
 5. **La bodega grande.** La polilla. Las rachas mueven los fardos sueltos; el montón grande solo se mueve si el carro descansa al otro lado.
 6. **El freno.** Ese montón tapa su puerta: por eso Gudmar no pudo salir, y por eso nadie ha entrado. Con las piedras al otro lado queda libre, y se abre también un atajo del lastre a la entrada.
 
-**Con tu magia, sin que haga falta:** la tierra pesa como el lastre, el hielo hace resbalar más lejos, y acero o raíces sujetan un fardo. Quien no lo tenga mueve las piedras a mano y espera las rachas. Sin rachas, las piedras y los fardos empujados bastan.
+**Tres cosas que se resuelven conjurando** (idea del dueño; el cómo, de Claude, aprobado). Cada una la resuelve un elemento solo:
+
+| Qué estorba | Quién lo resuelve |
+|---|---|
+| **La trampilla de la cubierta,** tapada por los gusanos con lana y seda | Fuego: la quema, y cae lana ardiendo de la que hay que apartarse. Acero: la corta limpia. Hielo: la deja tiesa y se rompe de un golpe |
+| **El suelo roto,** entre el lastre y la bodega grande. Debajo se ve la roca | Hielo, acero o plantas hacen un paso. Tierra también, pero pesa tanto que inclina el carro hacia donde la pongas |
+| **El lastre** | Tierra pone peso nuevo donde digas. Agua empapa los fardos de un lado, y la lana mojada pesa. Plantas: las raíces arrastran las piedras. O a mano, más despacio |
+
+El viento no mueve piedras: empuja los fardos y, desde la cubierta, el mástil. Lo que se abre se queda abierto aunque salgas. Si te caes por el suelo roto sales a la roca, con algo de daño, y vuelves a entrar por el casco. Sin rachas, el lastre basta para inclinarla.
 
 **Cómo se nota desde arriba:** las lámparas cuelgan hacia un lado, el lado bajo queda más oscuro y todo cruje un segundo antes de moverse. Cuesta abajo corres más, y cuesta arriba menos.
 
