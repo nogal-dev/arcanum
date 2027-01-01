@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.209: las parejas de conjuros, con dibujo propio
+
+**Qué trae:** nueve de las doce parejas se ven como lo que son. En el pozo, las raíces se meten por las grietas del rayo y sacan el hielo a trozos. En el carro, la charca se hiela y lo levanta. En el derrumbe, las rocas heladas o al rojo se rajan y quedan en grava, y las lianas sujetan la ladera mojada.
+
+**Lo que decidí yo:** el primer hielo sobre las rocas del derrumbe ya no levanta media rampa, solo las deja blancas; la rampa sale si con eso basta o repites. Quien pedía auxilio se calla en cuanto lo salvas. Si arreglas el pozo que rajó tu rayo, el libro dice que rajaste el brocal, no que lo reventaste. Y cada pareja tiene sus dos frases: lo que te dicen al momento y lo que recuerdan después.
+
+**Por decidir:** nada.
+
 ## v0.208: la granja de Pell en llamas, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo. El fuego está vivo: crece con la barra y de noche alumbra. El agua sube por las paredes y se cierra sobre el tejado, la arena lo cubre, la tierra sale de una zanja, el hielo congela la casa entera, cuatro planchas de acero tapan los agujeros, el vapor empapa la paja, y si absorbes el fuego corre hasta tus manos.

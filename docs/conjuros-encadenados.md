@@ -1,6 +1,6 @@
 # Encadenar dos conjuros en un problema
 
-Aprobado por el dueño el 1 de enero de 2027. **Montado en la v0.206** (`data/pair_data.gd`, `world/troubles.gd`, `ui/choice_view.gd`). Faltan los dibujos propios de casi todas las parejas.
+Aprobado por el dueño el 1 de enero de 2027. **Montado en la v0.206** (`data/pair_data.gd`, `world/troubles.gd`, `ui/choice_view.gd`). Nueve parejas tienen ya su dibujo (v0.209); faltan las dos de la niebla y la de la granja.
 
 ## Cómo va
 - **Si lo empeoras y tiene arreglo,** la persona te habla y eliges: arreglarlo o marcharte. El mundo se para mientras contestas, y el problema también mientras lo arreglas.
@@ -21,10 +21,10 @@ Aprobado por el dueño el 1 de enero de 2027. **Montado en la v0.206** (`data/pa
 | Niebla | arena + agua | fuego + viento, y al revés |
 | Granja | ninguna | vapor + hielo |
 
-Una pareja nueva: su fila en `PairData.PAIRS` y, si arregla, lo que te dicen en `ASK`.
+Una pareja nueva: su fila en `PairData.PAIRS` y, si arregla, lo que te dicen en `ASK`. Si tiene dibujo propio, su nombre en `look` y dónde cae en `LandData.PAIRS`.
 
-## Dibujos que faltan (pedidos al Cartógrafo el 1 de enero de 2027: `Artifacts/DND/para-cartografo-parejas-conjuros.md`)
-Mientras tanto se ve el final del segundo elemento. Cada uno empieza donde deja el suelo el primero.
+## Dibujos montados (v0.209)
+Cada uno empieza donde deja el suelo el primero. Campo, hielo + fuego usa el del fuego sobre la escarcha.
 
 | Pareja | Qué se ve |
 |---|---|
@@ -37,6 +37,12 @@ Mientras tanto se ve el final del segundo elemento. Cada uno empieza donde deja 
 | Derrumbe, agua + planta | El barro con las rocas dentro. Las raíces cosen la ladera y apartan el barro a los lados |
 | Derrumbe, hielo + fuego | Las rocas blancas de escarcha. Una llama las recorre, se rajan enteras y quedan en grava a los lados |
 | Derrumbe, fuego + hielo | Lo mismo con las rocas al rojo y la escarcha encima. Puede acabar en la misma grava |
+
+## Dibujos que faltan (pedidos al Cartógrafo el 1 de enero de 2027: `Artifacts/DND/para-cartografo-parejas-conjuros.md`)
+Mientras tanto se ve el final del segundo elemento.
+
+| Pareja | Qué se ve |
+|---|---|
 | Niebla, arena + agua | La niebla parda de polvo. Llueve, el polvo cae hecho barro y deja el camino manchado y la vista limpia |
 | Niebla, fuego + viento | Las llamas a los lados. La niebla sube con el calor y la brisa se la lleva hacia el precipicio |
 | Granja, vapor + hielo | Con los demás dibujos de la granja: la nube sobre el tejado se enfría y cae como lluvia |

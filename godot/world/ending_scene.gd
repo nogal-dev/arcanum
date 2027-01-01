@@ -9,6 +9,7 @@ extends TroubleScene
 ##   plain                       those that do neither, but are seen
 ##   mild                        {ending: the one shown in its place until it is lost}
 ##   waits, sinks                where each can be left halfway; from where to where the bad ones go with the bar
+##   begun                       {element: the second it waits at} when another conjuring may go on from it (PairData.begun)
 ##   levels, turn, fade, stir; film: how high the film lies (3)
 ##   top                         how high the second film lies, where an ending has one (<ending>-top.frames), which goes with the first
 
@@ -95,7 +96,7 @@ func _wanted() -> Array:
 			_was[i] = sum[i]
 			if _since[i] >= q.turn[i] and top[i] != "": _side = ["help", "harm"][i]
 		if _side != "" and top[int(_side == "harm")] == "": _side = ""
-		if _side == "help": return [_which(t, top[0], "clear"), clampf(1 - t.v / maxf(1, t.peak), 0, 1), false]
+		if _side == "help": return [_which(t, top[0], "clear"), clampf(1 - t.v / maxf(1, t.peak), 0, 1), false] + ([q.begun[top[0]]] if q.get("begun", {}).has(top[0]) and PairData.begun(t, top[0]) else [])
 		if _side == "harm":
 			var e := _which(t, top[1], "worse")
 			# (made with the book, and about to be put right or not: all of it, not as far as the bar says)
@@ -106,6 +107,7 @@ func _wanted() -> Array:
 	_side = ""
 	_was = [0.0, 0.0]
 	_since = [0.0, 0.0]
+	if st != null and st.state == "done" and st.get("pair", "") != "": return [st.pair, 1.0, true]
 	if st != null and st.state == "done": return [q.clear_out[st.el] if st.get("out", false) and q.clear_out.has(st.el) else q.clear.get(st.get("el", ""), q.clear.values()[0]), 1.0, true]
 	if st != null and st.state == "lost" and Troubles.ruined(def): return [_lost(st), 1.0, true]
 	return ["antes", 0.0, true]
@@ -134,6 +136,7 @@ func _process(dt: float) -> void:
 
 func _goal(w: Array) -> float:
 	if w[2]: return INF
+	if w.size() > 3: return w[3]
 	if q.sinks.has(w[0]): return lerpf(q.sinks[w[0]][0], q.sinks[w[0]][1], w[1])
 	if w[0] in q.plain.values() and w[1] >= 1: return INF
 	var at: Array = q.waits.get(w[0], [])

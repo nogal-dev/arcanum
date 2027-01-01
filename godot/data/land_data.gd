@@ -82,12 +82,30 @@ const AT := {
 const THEN := {"dryfield": {"frosted": {"fire": [Vector2(-3.1, .9)]}}}
 
 
+## And where the second of two that go together falls (PairData), by the ending they have.
+const PAIRS := {
+	"hielo-vapor": [Vector2(-2.6, 1.7)],
+	"tierra-planta": [Vector2(-2.75, 2.1)],
+	"agua-hielo": [Vector2(-.73, 1.06)],
+	"hielo-planta": [Vector2(4.16, 1.19), Vector2(3.12, 2.9)],
+	"rayo-planta": [Vector2(-1.9, -.85), Vector2(-.1, -1.78), Vector2(1.75, -1), Vector2(1, 1.75), Vector2(-1.95, .75)],
+	"acero-vapor": [Vector2(-.27, .32)],
+	"agua-planta": [Vector2(-2.62, .44), Vector2(.27, 1.64)],
+	"hielo-fuego": [Vector2(.71, 1.17)],
+	"fuego-hielo": [Vector2(.46, .24)],
+}
+
+
 ## The places for an element at this trouble, in the world.
 static func of(t: Dictionary, el: String) -> Array[Vector2]:
 	var d: Dictionary = t.def
 	var mid := Vector2(d.x, d.y)
 	var at: Dictionary = AT.get(d.id, {})
 	var out: Array[Vector2] = []
+	var two: String = PairData.of(d.kind, t.first, el).get("look", "")
+	if two != "":
+		for p: Vector2 in PAIRS[two]: out.append(mid + p * TroubleArt.TILE)
+		return out
 	if not at.has(el): return [mid] as Array[Vector2]
 	for p: Vector2 in THEN.get(d.id, {}).get(t.state, {}).get(el, at[el]): out.append(mid + p * TroubleArt.TILE)
 	return out

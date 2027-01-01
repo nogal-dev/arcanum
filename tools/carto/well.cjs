@@ -11,7 +11,8 @@ const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/well.cjs <the Cartographer's encargos folder> [ending ...]"); process.exit(1); }
 const OUT = path.join(__dirname, '../../godot/assets/well'), FPS = 30, BLOCK = 32, PX = 96, LEVELS = 9, LIVE = [30, 12, 7], BOX = [7.2, 6.4], MID = [3.6, 3.3], MOUTH = 1.6, FLAME = [-.25, .24, 1.7];
 // ending: [its drawing, seconds of it, is there water to see once it is over]
-const KEYS = { fuego: ['w_fire', 4.9, 1], vapor: ['w_steam', 4.5, 1], acero: ['w_steel', 4.3, 0], 'absorber-hielo': ['w_takeice', 4.5, 1], tierra: ['w_earth', 4.5, 1], planta: ['w_plant', 4.5, 1], arena: ['w_sand', 3.9], hielo: ['w_frost', 4.3], agua: ['w_water', 4.7], viento: ['w_wind', 3.9], rayo: ['w_bolt', 3.7], chamusco: ['w_scorch', 3], reventado: ['w_burst', 3], 'absorber-agua': ['w_takewater', 4.7] };
+const KEYS = { fuego: ['w_fire', 4.9, 1], vapor: ['w_steam', 4.5, 1], acero: ['w_steel', 4.3, 0], 'absorber-hielo': ['w_takeice', 4.5, 1], tierra: ['w_earth', 4.5, 1], planta: ['w_plant', 4.5, 1], arena: ['w_sand', 3.9], hielo: ['w_frost', 4.3], agua: ['w_water', 4.7], viento: ['w_wind', 3.9], rayo: ['w_bolt', 3.7], chamusco: ['w_scorch', 3], reventado: ['w_burst', 3], 'absorber-agua': ['w_takewater', 4.7],
+  'rayo-planta': ['w_xplant', 4.9, 1], 'acero-vapor': ['w_xsteam', 4.9, 1] };
 const OURS = `
 /* lightning on the crank, before it bursts the rim */
 wellScene('w_scorch',{el:'lightning',L:4.8,to:null,S:s=>({...X.S_bolt(s),brk:0,rim:i=>({snow:1-.25*seg(s,.05,.3),soot:BRK.includes(i)?.4:0})}),
@@ -43,7 +44,7 @@ wellScene('w_deep',{el:'frost',L:5,to:null,S:()=>{ const u=window.DEEP; return {
   try {
     const p = await br.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.evaluate(async L => { for (const [n, u] of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); window[n] = i; } }, [['GRASS', 'snow.png'], ['CART', 'cart.png'], ['MULE', 'mule.png'], ...fs.readdirSync(B).filter(f => f.startsWith('p-')).map(f => ['P_' + f.slice(2, -4), f])].map(([n, f]) => [n, fs.readFileSync(path.join(B, f)).toString('base64')]));
-    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + OURS + `
+    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + '\n' + read(S, 'wellpair.js') + OURS + `
       const P_=${PX},Z_=P_/C,CW=Math.round(${BOX[0]}*P_),CH=Math.round(${BOX[1]}*P_);
       window.blob=(c,q)=>new Promise(r=>c.toBlob(async b=>{ const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); r(btoa(s)); },'image/webp',q));
       const pic=(k,t,l)=>{ window.LAY=l; const c=mk(CW,CH),g=c.getContext('2d',{willReadFrequently:true}); ZM=Z_; g.scale(Z_,Z_); X[k].draw(g,t); window.LAY=null; return c; };

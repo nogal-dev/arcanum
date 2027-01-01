@@ -67,10 +67,12 @@ func _wanted() -> Array:
 		for el in t.did: if t.did[el] > t.did.get(best, 0.0): best = el
 		for el in SlideData.WORSE:
 			if t.did.get(el, 0.0) <= -SlideData.WORSE_AT: t["worse"] = SlideData.WORSE[el] if t.get("worse", "") == "" else t.worse
+		if best != "" and t.did[best] >= 4 and SlideData.BEGUN.has(best) and PairData.begun(t, best): return SlideData.BEGUN[best].slice(0, 1) + [0.0, false, t.get("worse", ""), SlideData.BEGUN[best][1]]
 		if best != "" and t.did[best] >= 4: return [ending(best, drawn_out(t, best)), clampf(1 - t.v / maxf(1, t.peak), 0, 1), false, t.get("worse", "")]
 		return [t.get("worse", "") if t.get("worse", "") != "" else "antes", 1.0, t.get("worse", "") != "", ""]
 	if st != null and st.state == "done":
 		var e := ending(st.get("el", "earth"), st.get("out", false))
+		if st.get("pair", "") != "": return [st.pair, 1.0, true, "" if st.pair in SlideData.HAS_MUD else st.get("worse", "")]
 		return [SlideData.AFTER.get(e, e) if Troubles.aftermath_left(def.id) <= 0 else e, 1.0, true, st.get("worse", "")]
 	if st != null and st.state == "lost" and Troubles.ruined(def):
 		return [st.worse if st.get("worse", "") != "" else SlideData.WORSE.get(st.get("by", ""), "cae"), 1.0, true, ""]
@@ -123,6 +125,7 @@ func on_its_way() -> bool:
 
 func _goal(w: Array) -> float:
 	if w[2]: return INF
+	if w.size() > 4: return w[4]
 	var at: Array = SlideData.WAITS.get(w[0], [])
 	var i := int(w[1] * (at.size() + 1)) - 1
 	return at[mini(i, at.size() - 1)] if i >= 0 and not at.is_empty() else 0.0
@@ -156,7 +159,7 @@ func _begin(e: String) -> void:
 	_t = 0.0
 	_to = 0.0
 	_whole = false
-	if not same and _extra != "": _drop(_extra)
+	if not same and _extra != "" and not e in SlideData.HAS_MUD: _drop(_extra)
 
 
 func _run(dt: float, w: Array) -> void:

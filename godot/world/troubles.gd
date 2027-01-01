@@ -87,7 +87,7 @@ static func update(dt: float) -> void:
 			if who.is_empty() or P.position.distance_to(Vector2(who.x, who.y)) > 260: continue
 			var recent: bool = Save.d.played - st.at < TroubleData.AFTERMATH
 			if st.get("razed", false): Run.bubble = {"who": d.who, "text": pick(d.memory.razed), "t": 4.0}
-			elif recent: Run.bubble = {"who": d.who, "text": T(d.memory.soon.get(st.el, d.memory.later.saved)) if st.state == "done" else T(d.memory.soon.lost), "t": 5.0}
+			elif recent: Run.bubble = {"who": d.who, "text": _told(d, st) if st.state == "done" else T(d.memory.soon.lost), "t": 5.0}
 			else: continue
 			said[d.id] = true
 		for d in TroubleData.TROUBLES:
@@ -325,7 +325,7 @@ static func _paired(t: Dictionary, two: Dictionary, el: String) -> void:
 	t.v = 0.0
 	t.recent = 0.0
 	t.last_el = el
-	t.pair = {"el": el, "fit": two.fit, "did": two.did}
+	t.pair = {"el": el, "fit": two.fit, "did": two.did, "look": two.get("look", ""), "before": two.get("before", "")}
 	if not k.get("states", {}).get(t.state, {}).get("react", {}).has(el): t.state = ""
 	else: t.via[el] = t.state
 	Run.txt(t.def.x, t.def.area[1] - 96, T(two.line), MagicData.ELEMENTS[el].c, true)
@@ -483,6 +483,8 @@ static func _ending(t: Dictionary) -> Dictionary:
 
 
 static func _solve(t: Dictionary) -> void:
+	# (nobody goes on calling for help: the call flies back to them)
+	for c in Run.calls: if c.at.distance_to(Vector2(t.def.x, t.def.y)) < t.def.r + 500: c.t = maxf(c.t, Run.CALL_IN + c.hold)
 	var k := kind_of(t.def)
 	var end := _ending(t)
 	var best: String = end.el
@@ -507,7 +509,7 @@ static func _solve(t: Dictionary) -> void:
 	if form != "": Rules.gain(form, form_b, false)
 	Rules.gain_char_xp(xp + xp_b)
 	if first: Save.d.solved.append(key)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "look": t.via.get(best, t.state), "out": SlideScene.drawn_out(t, best), "worse": t.get("worse", "")}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "look": t.via.get(best, t.state), "out": SlideScene.drawn_out(t, best), "worse": t.get("worse", ""), "pair": t.pair.get("look", "")}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -537,7 +539,7 @@ static func _solve(t: Dictionary) -> void:
 		var how := T("A perfect fit.") if fit == "perfect" else T("A good fit.") if fit == "good" else T("It worked, though slowly.")
 		var did_b: Array = end.did
 		var after := cap(T("You {did}.").format({"did": T(did_b[0])})) + " " + how
-		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(_did(t, worst)[0])}))
+		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(t.pair.before if t.pair.get("before", "") != "" else _did(t, worst)[0])}))
 		var rows2 := rows.duplicate()
 		rows2.append(total)
 		_record(t, "saved", after, cap(T("You {helped} by {doing}.").format({"helped": T(t.def.helped), "doing": T(did_b[1])})), rows2)
@@ -643,6 +645,13 @@ static func leave() -> void:
 	said.clear()
 
 
+## What they say of how you saved it, by the element or by the two that did it together.
+static func _told(d: Dictionary, st: Dictionary, soon := true) -> String:
+	var two := PairData.left(st.get("pair", ""))
+	if not two.is_empty(): return T(two.soon if soon else two.later)
+	return T(d.memory.soon.get(st.el, d.memory.later.saved)) if soon else T(d.memory.later.by.get(st.el, ""))
+
+
 ## Talking to someone a trouble touched: they remember what you did (or refuse to talk to you). Empty when nothing to say.
 static func talk(npc: String) -> Dictionary:
 	for d in TroubleData.TROUBLES:
@@ -651,9 +660,9 @@ static func talk(npc: String) -> Dictionary:
 		if st.get("razed", false): return {"text": pick(d.memory.razed), "refuse": true}
 		var recent: bool = Save.d.played - st.at < TroubleData.AFTERMATH
 		if st.state == "lost": return {"text": T(d.memory.soon.lost if recent else d.memory.later.lost), "refuse": false}
-		if recent: return {"text": T(d.memory.soon.get(st.el, d.memory.later.saved)), "refuse": false}
+		if recent: return {"text": _told(d, st), "refuse": false}
 		# long after: half the time they bring it up, with a memory of the element you used
-		if Run.rand() < .5: return {"text": (T(d.memory.later.saved) + " " + (T(d.memory.later.by[st.el]) if d.memory.later.by.has(st.el) else "")).strip_edges(), "refuse": false}
+		if Run.rand() < .5: return {"text": (T(d.memory.later.saved) + " " + _told(d, st, false)).strip_edges(), "refuse": false}
 	return {}
 
 

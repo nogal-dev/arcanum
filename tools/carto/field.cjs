@@ -4,6 +4,7 @@
 //   <ending>-<layer>.webp   how it stays: ground, plants, over; <ending>.json says where (96 pixels a square)
 //   <ending>-live-N.webp    the water of the furrows and of the headland, where there is any left running: 30 drawings each, twelve a second; the json says where
 //   stuck-ground-N, stuck-plants-N   drier and drier (nobody helps)
+// Two names joined: one conjuring after another (data/pair_data.gd).
 // Ours: "helado" (frost), "deshielo", a frosted field thawed by fire, and "segado", what steel does to it thrown as a spell, which is not what the book does.
 const fs = require('node:fs'), path = require('node:path');
 const { launch } = require('../pw.cjs');
@@ -11,14 +12,11 @@ const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/field.cjs <the Cartographer's encargos folder> [ending ...]"); process.exit(1); }
 const OUT = path.join(__dirname, '../../godot/assets/field'), FPS = 30, BLOCK = 32, PX = 96, LEVELS = 9, LIVE = [30, 12, 7], BOX = [10.4, 7], MID = [5.6, 3.3];
 // ending: [its drawing, seconds of it, what runs in it for ever: the headland's spring or the gutter]
-const KEYS = { agua: ['f_water', 5.1, 'spring'], acero: ['f_steel', 6.3, 'gutter'], viento: ['f_wind', 5.5], vapor: ['f_steam', 4.9], planta: ['f_plant', 4.9], tierra: ['f_earth', 4.3], rayo: ['f_bolt', 4.7], fuego: ['f_fire', 4.9], arena: ['f_sand', 4.7], absorber: ['f_take', 4.3], deshielo: ['f_thaw', 4.6], helado: ['f_hoar', 3.2], segado: ['f_slash', 3] };
+const KEYS = { agua: ['f_water', 5.1, 'spring'], acero: ['f_steel', 6.3, 'gutter'], viento: ['f_wind', 5.5], vapor: ['f_steam', 4.9], planta: ['f_plant', 4.9], tierra: ['f_earth', 4.3], rayo: ['f_bolt', 4.7], fuego: ['f_fire', 4.9], arena: ['f_sand', 4.7], absorber: ['f_take', 4.3], deshielo: ['f_thaw', 4.6], helado: ['f_hoar', 3.2], segado: ['f_slash', 3],
+  'hielo-vapor': ['f_xsteam', 5.5, 'none'], 'tierra-planta': ['f_xplant', 5.3] };
 const OURS = `
-/* ---------- what frost leaves thrown over it: white ground, and needles on the leaves ---------- */
-SOIL.rime=['#a9babf','#cbd9dd','#f4fafc','#82959d','#5f727b'];
-const HOAR=['#86a3b3','#cfe2ec','#ffffff','#3d5a6b'], hoarT=(x,y)=>.1+.47*Math.hypot(x,y*.9)+.1*no1(x*1.7+y*2.1);
-const NDL5=(()=>{ const L=PLTf.map(p=>[p.x,p.y,p.sd,.17]); for(let i=0;i<110;i++) L.push([(rnd(i*3.1+4)-.5)*2*(FW-.15),(rnd(i*7.3+2)-.5)*2*(FH_-.12),100+i,.06+.07*rnd(i*5)]); return L; })();
-function needles(g,f){ for(const [x,y,sd,r] of NDL5){ const u=f(x,y); if(u<=.02) continue; const n=sd<100?7:6; for(let i=0;i<n;i++){ const a=i*TAU/n+sd,l=r*u*(.6+.6*rnd(sd*3+i)),P=[0,.5,1].map(q=>[(x+Math.cos(a)*(.02+l*q))*C,(y+Math.sin(a)*(.02+l*q))*C]); rib(g,P,p=>(sd<100?2.3:1.7)*(1-p)*u+.5,'#7fa3b6'); rib(g,P,p=>(sd<100?1.5:1)*(1-p)*u+.25,'#ffffff'); } } }
-const iced=(l,u)=>lfCol(l).map((c,i)=>mixc(c,HOAR[i],.8*u));
+/* ---------- what frost leaves thrown over it: white ground, and needles on the leaves (fieldpair.js has them) ---------- */
+const hoarT=(x,y)=>.1+.47*Math.hypot(x,y*.9)+.1*no1(x*1.7+y*2.1);
 fieldScene('f_hoar',{el:'frost',L:4.3,to:null,S:s=>({life:p=>p.l0}), plant(p,s){ return {col:iced(p.l0,eio(seg(s,hoarT(p.x,p.y),hoarT(p.x,p.y)+.6)))}; },
   ground(g,s){ maskBed(g,'rime',(x,y)=>after(hoarT,.7)(x,y,s),3,.88); }, low(g,s){ needles(g,(x,y)=>eo(seg(s,hoarT(x,y)+.25,hoarT(x,y)+.8))); } });
 /* ---------- and fire over that frost: a low flame that goes across, and the field drinks what it melts ---------- */
@@ -61,7 +59,7 @@ fieldScene('f_deep',{el:'fire',L:5,to:null,S:()=>({pale:(x,y)=>window.DEEP*(.75+
   try {
     const p = await br.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.evaluate(async L => { for (const [n, u] of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); window[n] = i; } }, [['GRASS', 'dry.png'], ...fs.readdirSync(B).filter(f => f.startsWith('p-')).map(f => ['P_' + f.slice(2, -4), f])].map(([n, f]) => [n, fs.readFileSync(path.join(B, f)).toString('base64')]));
-    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + OURS + `
+    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + '\n' + read(S, 'fieldpair.js') + OURS + `
       const P_=${PX},Z_=P_/C,CW=Math.round(${BOX[0]}*P_),CH=Math.round(${BOX[1]}*P_);
       window.blob=(c,q)=>new Promise(r=>c.toBlob(async b=>{ const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); r(btoa(s)); },'image/webp',q));
       const pic=(k,t,l)=>{ window.LAY=l; const c=mk(CW,CH),g=c.getContext('2d',{willReadFrequently:true}); ZM=Z_; g.scale(Z_,Z_); X[k].draw(g,t); window.LAY=null; return c; };
@@ -70,7 +68,7 @@ fieldScene('f_deep',{el:'fire',L:5,to:null,S:()=>({pale:(x,y)=>window.DEEP*(.75+
       const cut=async a=>{ const d=a.getContext('2d').getImageData(0,0,a.width,a.height).data; let x0=1e9,y0=1e9,x1=-1,y1=-1; for(let y=0;y<a.height;y++) for(let x=0;x<a.width;x++) if(d[(y*a.width+x)*4+3]>2){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); } if(x1<0) return null; x0=Math.max(0,x0-2); y0=Math.max(0,y0-2); x1=Math.min(a.width-1,x1+2); y1=Math.min(a.height-1,y1+2); const c=mk(x1-x0+1,y1-y0+1); c.getContext('2d').drawImage(a,-x0,-y0); return [[+((x0+c.width/2)/P_).toFixed(3),+((y0+c.height/2)/P_).toFixed(3)],await blob(c,.92)]; };
       window.LAYER=(k,t,l)=>cut(pic(k,t,l));
       /* the water that runs for ever: n drawings that go round (the last ones turn into those before the first), each furrow by itself, and the headland cut by its own outline */
-      window.LOOPS=async(k,t,n,fps,m,head)=>{ const p=v=>Math.round(v*P_),X0=p(${MID[0]}),Y0=p(${MID[1]}),R=FUR.map(f=>[p(-2.78),p(f-.13),p(5.5),p(.36),3]); R.push([p(-3.45),p(-1.72),p(.68),p(3.44),10]);
+      window.LOOPS=async(k,t,n,fps,m,head)=>{ const p=v=>Math.round(v*P_),X0=p(${MID[0]}),Y0=p(${MID[1]}),R=FUR.map(f=>[p(-2.78),p(f-.13),p(5.5),p(.36),3]); if(head!=='none') R.push([p(-3.45),p(-1.72),p(.68),p(3.44),10]);
         const at=i=>pic(k,t+i/fps,'suelo'),A=[]; for(let i=-m;i<n;i++) A.push(at(i)); const out=[];
         for(const [q,[x,y,w,h,cols]] of R.entries()){ const c=mk(w*cols,h*Math.ceil(n/cols)),g=c.getContext('2d'); for(let i=0;i<n;i++){ const o=mk(w,h),z=o.getContext('2d'); if(q===5){ z.beginPath(); const hx=(head==='spring'?HEAD:GUT)*P_-x,hw=(head==='spring'?.14:.13)*P_,hl=(head==='spring'?1.42:1.6)*P_; z.roundRect(hx-hw,-y-hl,hw*2,hl*2,hw*.4); if(head==='spring'){ z.moveTo(hx-.05*P_+.33*P_,-y); z.arc(hx-.05*P_,-y,.33*P_,0,TAU); } z.clip(); }
           const u=Math.max(0,(i-(n-m)+1)/(m+1)); z.globalCompositeOperation='lighter'; z.globalAlpha=1-u; z.drawImage(A[i+m],-X0-x,-Y0-y); if(u>0){ z.globalAlpha=u; z.drawImage(A[i+m-n],-X0-x,-Y0-y); } g.drawImage(o,i%cols*w,Math.floor(i/cols)*h); }

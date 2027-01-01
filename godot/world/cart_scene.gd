@@ -93,7 +93,7 @@ func _wanted() -> Array:
 	_was = [0.0, 0.0]
 	_since = [0.0, 0.0]
 	if st != null and st.state == "done":
-		var e := ending(st.get("el", "earth"), st.get("out", false))
+		var e := ending(st.get("el", "earth"), st.get("out", false)) if st.get("pair", "") == "" else str(st.pair)
 		return [CartData.AFTER.get(e, e) if Troubles.aftermath_left(def.id) <= 0 else e, 1.0, true]
 	if st != null and st.state == "lost" and Troubles.ruined(def):
 		return ["quemado" if st.get("look", "") == "overdone" else CartData.WORSE.get(st.get("by", ""), "hundido"), 1.0, true]

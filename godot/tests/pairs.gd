@@ -3,6 +3,7 @@ extends RefCounted
 ## data: every pair has its first and its second, and its words; fire, mud, drought, ice, rocks, fog: each pair of that trouble, played;
 ## mend: you harm, they ask, you put it right with the keys; leave: you go, by the answer, by walking off or by another road; better: it would do, and you try
 ## for more, or leave it; still: time waits for you; free: a spell, a fight or no answer get you out of it; note: the book keeps them; look: pictures.
+## film-<mend|leave|better>, or film-<kind>-<first>-<second>, films one.
 const PARTS := ["data", "fire", "mud", "drought", "ice", "rocks", "fog", "mend", "leave", "better", "still", "free", "note", "look"]
 const WHERE := {"fire": ["farmfire", "fire"], "mud": ["cartmud", "cart"], "drought": ["dryfield", "field"], "ice": ["frozenwell", "well"], "rocks": ["rockslide", "rocks"], "fog": ["", "fog"]}
 var t
@@ -99,6 +100,11 @@ func _pairs(kind: String) -> void:
 			await t.shot("look/whole-%s-%s.jpg" % [kind, id.replace("+", "-")])
 			ChoiceView.me.answer(0)
 			t.check(Conjure.is_open() and Conjure.step() == "element" and Run.conj.place == "trouble", "%s: and the ring is there" % id)
+		if p.has("look"):
+			t.check(LandData.of(Run.trouble, ab[1]).size() == LandData.PAIRS[p.look].size() and LandData.of(Run.trouble, ab[1])[0].distance_to(Vector2(d.x, d.y) + LandData.PAIRS[p.look][0] * TroubleArt.TILE) < 1, "%s: the second falls where its own ending begins" % id)
+			if not p.get("mend", false):
+				await t.step(200)
+				await t.shot("look/begun-%s-%s.jpg" % [kind, id.replace("+", "-")])
 		await _cast(ab[1])
 		var st = Troubles.state(d.id)
 		t.check(st != null and st.state == "done" and st.fit == p.fit and st.el == ab[1], "%s: settled, %s" % [id, p.fit])
@@ -106,6 +112,21 @@ func _pairs(kind: String) -> void:
 		t.check(not Save.d.deeds[0].rows.any(func(r): return str(r[1]).begins_with("-")), "%s: and costs no karma" % id)
 		await t.step(150)
 		await t.shot("look/pair-%s-%s.jpg" % [kind, id.replace("+", "-")])
+		if p.has("look"):
+			t.check(st.pair == p.look and _look(d) == p.look, "%s: with an ending of its own (%s)" % [id, _look(d)])
+			t.check(Troubles._told(d, st) == tr(p.soon) and Troubles._told(d, st, false) == tr(p.later) and tr(p.soon) != p.soon, "%s: and they tell it as it was" % id)
+			await t.step(330)
+			await t.shot("look/end-%s-%s.jpg" % [kind, id.replace("+", "-")])
+			Run.open_deed = {}
+			await t.from_save(WHERE[kind][1], d.zone, Run.P.position, {"troubles": Save.d.troubles.duplicate(true)})
+			await t.step(8)
+			t.check(_look(d) == p.look, "%s: and it is so when you come back (%s)" % [id, _look(d)])
+
+
+func _look(d: Dictionary) -> String:
+	for g in ["endings", "marked"]:
+		for s in Run.zone.get_tree().get_nodes_in_group(g): if s is TroubleScene and not s.is_queued_for_deletion() and s.def.id == d.id: return s._look
+	return "?"
 
 
 func _p_mend() -> void:
@@ -265,9 +286,15 @@ func _p_look() -> void:
 
 ## film-<mend|leave|better|nofix>: what you see, with the keys' time.
 func _film(what: String) -> void:
-	await _at("mud" if what == "better" else "drought")
+	var one := what.split("-")
+	await _at(one[0] if one.size() == 3 else "mud" if what == "better" else "drought")
 	Run.calls.clear()
 	Run.bubble = {}
+	if one.size() == 3:
+		var d: Dictionary = Run.trouble.def
+		t.teleport(Vector2(d.x - 20, d.y + 190))
+		main.hud.visible = false
+		await t.step(150)      # (the zone's name goes)
 	if what == "better": Run.trouble.v = 20.0
 	var n := [0]
 	var roll := func(secs: float) -> void:
@@ -286,9 +313,9 @@ func _film(what: String) -> void:
 		Conjure.choose("trouble")
 		await roll.call(1.6)
 	await roll.call(.3)
-	await make.call("frost" if what != "nofix" else "sand")
+	await make.call(one[1] if one.size() == 3 else "frost" if what != "nofix" else "sand")
 	for i in 80:
-		if ChoiceView.up(): break
+		if ChoiceView.up() or one.size() == 3 and not PairData.mends(one[0], one[1]): break
 		await roll.call(.1)
 	if ChoiceView.up():
 		await roll.call(2.0)
@@ -297,5 +324,7 @@ func _film(what: String) -> void:
 			await roll.call(.7)
 		ChoiceView.me.answer(ChoiceView.me.at)
 		if what in ["mend", "better"]: await make.call("fire" if what == "mend" else "plant")
+	if one.size() == 3 and not PairData.mends(one[0], one[1]): await roll.call(1.6)
+	if one.size() == 3: await make.call(one[2])
 	Run.open_deed = {}
-	await roll.call(4.5)
+	await roll.call(5.5 if one.size() == 3 else 4.5)

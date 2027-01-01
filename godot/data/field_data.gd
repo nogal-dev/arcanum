@@ -12,6 +12,7 @@ const SCENE := {
 	"waits": {"agua": [1.4, 2.1, 2.8], "acero": [1.3, 2.9, 3.7], "vapor": [1.5, 2.3, 3.0], "planta": [1.2, 1.9, 2.6],
 		"tierra": [.9, 1.5, 2.1], "rayo": [1.3, 2.0, 2.7], "deshielo": [1.0, 1.7, 2.4]},
 	"sinks": {"fuego": [.9, 2.4], "arena": [.9, 2.4], "helado": [1.0, 2.2], "viento": [1.2, 3.4], "segado": [.6, 2.0], "absorber": [1.0, 2.4]},
+	"begun": {"earth": INF},
 	"levels": 9, "turn": [4.0, 3.0], "fade": .5, "stir": 9.0, "live": 12.0,
 }
 ## The life of the plants, which runs to your hands.

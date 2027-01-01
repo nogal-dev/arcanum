@@ -13,7 +13,7 @@ const CLEAR := {"earth": "tierra", "steel": "acero", "plant": "planta", "sand": 
 ## And what sinks it. By itself it goes down in LEVELS steps, and lost that way it is "hundido"; struck too hard by lightning, "quemado".
 const WORSE := {"water": "agua", "steam": "vapor", "lightning": "rayo"}
 const LEVELS := 9
-const AFTER := {"hielo": "blando"}            # the ice melts: soft mud again, with the ruts
+const AFTER := {"hielo": "blando", "agua-hielo": "blando", "hielo-planta": "blando"}            # the ice melts: soft mud again, with the ruts
 ## How much it must have been helped (or harmed) since the last time that changed, for it to show.
 const TURN := {"help": 4.0, "harm": 8.0}
 ## Seconds of each ending where it can wait, before the cart moves and with nothing in the air. Who is not here waits at the beginning.

@@ -12,6 +12,7 @@ const SCENE := {
 	"plain": {"sand": "arena"}, "mild": {"rayo": "chamusco"},      # (the rim only bursts once it is lost)
 	"waits": {"vapor": [.9, 1.4, 1.9], "fuego": [.7, 1.2, 1.8], "acero": [1.0, 1.3, 1.6], "tierra": [.5, 1.5], "planta": [.6, 1.0, 1.42], "absorber-hielo": [.7, 1.2, 1.7], "arena": [.6, 1.2, 1.8]},
 	"sinks": {"hielo": [1.0, 2.2], "agua": [1.3, 3.3], "viento": [.9, 2.4], "chamusco": [3.0, 3.0], "absorber-agua": [.9, 1.9]},
+	"begun": {"steel": 1.9},
 	"levels": 9, "turn": [4.0, 6.0], "fade": .5, "stir": 9.0, "live": 12.0,
 }
 ## What runs to your hands when you draw it out: until when, from where, and its colours (edge, body, light).

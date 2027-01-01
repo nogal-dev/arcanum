@@ -11,7 +11,8 @@ const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/cart.cjs <the Cartographer's encargos folder> [ending ...]"); process.exit(1); }
 const OUT = path.join(__dirname, '../../godot/assets/cart'), FPS = 30, BLOCK = 32, PX = 96, LEVELS = 9;
 // ending: [its drawing, seconds of it, when the cart is the game's (it gets out)]
-const KEYS = { antes: ['m_steel', 0], tierra: ['m_earth', 3.9, 3.5], hielo: ['m_ice', 3.7, 3.5], arena: ['m_sand', 3.7, 3.45], planta: ['m_plant', 4.5, 3.05], acero: ['m_steel', 5.5, 3.75], fuego: ['m_fire', 4.1, 3.8], viento: ['m_wind', 3.9, 3.6], absorber: ['m_take', 4.4, 4.2], agua: ['m_water', 3.1], rayo: ['m_bolt', 2.6], vapor: ['m_steam', 4.7], quemado: ['m_char', 2.6] };
+const KEYS = { antes: ['m_steel', 0], tierra: ['m_earth', 3.9, 3.5], hielo: ['m_ice', 3.7, 3.5], arena: ['m_sand', 3.7, 3.45], planta: ['m_plant', 4.5, 3.05], acero: ['m_steel', 5.5, 3.75], fuego: ['m_fire', 4.1, 3.8], viento: ['m_wind', 3.9, 3.6], absorber: ['m_take', 4.4, 4.2], agua: ['m_water', 3.1], rayo: ['m_bolt', 2.6], vapor: ['m_steam', 4.7], quemado: ['m_char', 2.6],
+  'agua-hielo': ['m_xice', 5.5, 4.3], 'hielo-planta': ['m_xplant', 5.1, 3.1] };
 const OURS = `
 /* burnt: it strikes the cart itself, and what is left is black */
 const BURNT_=(()=>{ const c=mk(CART.width,CART.height),g=c.getContext('2d'); g.drawImage(CART,0,0); g.globalCompositeOperation='source-atop'; g.fillStyle='rgba(24,19,17,.8)'; g.fillRect(0,0,c.width,c.height);
@@ -32,10 +33,10 @@ cartScene('m_deep',{el:'steel',L:5,to:null,V:()=>({sink:window.DEEP,rot:-.035-.1
   let k = read(S, 'cart.js');
   const on = 'const on=n=>!window.LAY||window.LAY===n, mine=!(window.HAND&&s>=window.HAND); ';
   k = only(k, 'quarry(g); castR(g,t,el);', on);
-  k = only(k, 'o.ground&&s>0&&o.ground(', 'if(on("ground")){ o.ground&&s>0&&o.ground(');
+  k = only(k, 'o.ground&&act&&o.ground(', 'if(on("ground")){ o.ground&&act&&o.ground(');
   k = only(k, 'o.under(g,s,t,v,pal); cartShade(g,v); if(v.spit>0) spit(', 'o.under(g,s,t,v,pal); if(mine) cartShade(g,v); } if(on("ground")&&mine&&v.spit>0) spit(');
   k = only(k, 'if(!m.gone) muleG(', 'window.SEE={v,m}; if(on("mule")&&mine&&!m.gone) muleG(');
-  k = only(k, 'cartG(g,v,pal,b.k); s>0&&o.over&&', 'if(on("cart")&&mine) cartG(g,v,pal,b.k); on("over")&&s>0&&o.over&&');
+  k = only(k, 'cartG(g,v,pal,b.k); act&&o.over&&', 'if(on("cart")&&mine) cartG(g,v,pal,b.k); on("over")&&act&&o.over&&');
   k = only(k, "const go=o.step?o.step(s):null; mageR(g,t,YC[0],YC[1]+(go?go[0]:0),{go:go&&go[1]}); streamC(g,t,el,o.to||[-.5,1],o.back);", '');
   // it sets off and goes on, without stopping where the drawing stops
   k = only(k, 'const leave=(s,a,b,d=FAR,sink=SUNK)=>{', 'const EE=u=>u<.4?u*u:(u-.2)/.8; const leave=(s,a,b,d=FAR,sink=SUNK)=>{');
@@ -54,11 +55,13 @@ cartScene('m_deep',{el:'steel',L:5,to:null,V:()=>({sink:window.DEEP,rot:-.035-.1
   k = only(k, 'function takeW(g,s,near){', 'function takeW(g,s,near){ return;'); k = only(k, 'if(R>.015){', 'if(0){'); k = only(k, 'if(e>0&&e<1) for(let i=0;i<18', 'if(0) for(let i=0;i<18');
   // (the planks begin there: the roots that pull come up just before)
   k = only(k, '{K:[5.0,-1.0],', '{K:[4.2,-1.05],'); k = only(k, '{K:[4.95,.75],', '{K:[4.15,.95],');
+  let two = read(S, 'cartpair.js');
+  two = only(two, '{K:[5.0,-1.3],', '{K:[4.2,-1.05],'); two = only(two, '{K:[4.95,1.2],', '{K:[4.15,.95],');
   const br = await launch();
   try {
     const p = await br.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.evaluate(async L => { for (const [n, u] of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); window[n] = i; } }, [['GRASS', 'marsh.png'], ['CART', 'cart.png'], ['MULE', 'mule.png'], ...fs.readdirSync(B).filter(f => f.startsWith('p-')).map(f => ['P_' + f.slice(2, -4), f])].map(([n, f]) => [n, fs.readFileSync(path.join(B, f)).toString('base64')]));
-    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + OURS + `
+    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + '\n' + two + OURS + `
       window.blob=(c,q)=>new Promise(r=>c.toBlob(async b=>{ const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); r(btoa(s)); },'image/webp',q));
       window.FRAMES=async(k,a,b,n,B)=>{ ZM=1; window.LAY=null; const cols=Math.ceil(W/B),rows=Math.ceil(H/B); const out=[]; for(let f=a;f<b;f++){ const c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true}); X[k].draw(g,START+f/n+.0001); const d=new Uint32Array(g.getImageData(0,0,W,H).data.buffer),old=window.LAST_,L=[]; for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ let on=!old; for(let j=y*B;!on&&j<Math.min(H,y*B+B);j++) for(let i=x*B;i<Math.min(W,x*B+B);i++) if(d[j*W+i]!==old[j*W+i]){ on=1; break; } if(on) L.push(y*cols+x); } window.LAST_=d; if(!L.length){ out.push([[],'']); continue; }
           const m=mk(W,H),q=m.getContext('2d'); q.beginPath(); for(const i of L) q.rect((i%cols)*B-4,Math.floor(i/cols)*B-4,B+8,B+8); q.clip(); q.drawImage(c,0,0); out.push([L,await blob(m,.86)]); } return out; };
