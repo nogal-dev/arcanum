@@ -1,5 +1,6 @@
 """The city of plant, from above: python tools/planos/zonas/planta.py <out.jpg>   (CLEAN=1: no numbers, labels or frame, with its crown on)
-One square is 1.5 m. The great tree is 75 m through the trunk and 400 across the crown, and ordinary trees grow under it."""
+One square is 1.5 m. The great tree is 75 m through the trunk and 400 across the crown, and ordinary trees grow under it.
+It is city only round the trunk, on the near part of the limbs and along the limb to the port; the rest is wild forest, and where the lanterns end the wild begins."""
 import sys,os,math,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 MW,MH,S=330,260,7; SZ=(MW*S,MH*S); CLEAN=os.environ.get('CLEAN')
@@ -24,8 +25,8 @@ MAIN=[([(184,136),(176,158),(190,182),(180,206),(188,231)],11,4),([(160,112),(13
 ROOTS=[([(166,104),(146,88),(126,90),(108,80),(92,84)],15),([(186,98),(192,76),(184,56),(196,40)],14),([(166,134),(150,152),(148,172),(132,190)],15),([(198,134),(212,152),(210,170),(226,186)],13),([(202,112),(230,112),(250,104),(276,106)],12)]
 RIVER=[(199,140),(204,158),(200,178),(212,198),(206,216),(212,242)]; PATHS=[([(-4,150),(24,152),(48,147),(70,141),(96,146),(126,148),(150,138)],2.4),([(70,141),(62,118),(74,96),(96,62),(118,50)],1.7),([(126,148),(118,172),(108,182)],1.7),([(108,182),(136,206),(162,218),(184,230)],1.7),([(212,198),(232,200),(252,188)],1.7),([(252,188),(276,172),(300,142),(334,128)],2),([(300,142),(290,112),(262,88),(252,90)],1.7),([(118,50),(150,40),(158,62)],1.7),([(184,230),(206,222),(232,200)],1.7)]
 # where the sun gets through, and so where anything can be grown to eat
-SUN=[(106,182,15),(158,58,11),(244,186,13),(256,90,12),(142,204,9),(88,108,8),(216,58,8),(290,170,9)]
-FALLEN=[(88,44),(104,38),(124,42),(146,34)]; NURSERY=(278,188)
+TOWN=[(158,62,11),(218,62,9),(122,172,10),(238,174,11)]; WILD=[(100,200,11),(284,196,13),(90,104,7),(286,94,8)]; SUN=TOWN+WILD; LOST=(284,196)   # the city's own, and the wild's; LOST: what was once an orchard
+FALLEN=[(88,44),(104,38),(124,42),(146,34)]; NURSERY=(132,68)
 def dist(x,y,pts): return min(math.dist((x,y),p) for p in pts)
 LIMB=[(sm(p),a,b) for p,a,b in MAIN]; RT=[(sm(p),w) for p,w in ROOTS]; RV=sm(RIVER); PT=[(sm(p),w) for p,w in PATHS]
 def grow():                                                                # the limbs fork as they please, never evenly
@@ -47,6 +48,8 @@ def grow():                                                                # the
             side=-side; i+=g.randint(5,8)
     return tw,nodes
 TWIG,NODES=grow()
+def town(x,y):                                                             # is this still the city?
+    a=math.atan2(y-TREE[1],x-TREE[0]); return math.dist((x,y),TREE)<66+8*math.sin(2*a+1)+5*math.sin(3*a) or y>150 and dist(x,y,LIMB[0][0])<30
 def draw(st='mid'):
     # mid: as you see it from the avenues, with the crown taken off; low: from the ground, with the limbs gone too; top: with its crown on
     g=random.Random(3); m=Image.new('RGB',SZ,(112,140,74)); d=ImageDraw.Draw(m)
@@ -67,15 +70,20 @@ def draw(st='mid'):
     homes=[]
     for k,(cx,cy,r) in enumerate(SUN):
         q=blob(cx,cy,r,g,22,.14); d.polygon(P(q),fill=(158,182,88)); t=g.uniform(-.6,.6)
-        for _ in range(int(r*1.5)):
-            x,y=cx+g.uniform(-.62,.62)*r,cy+g.uniform(-.62,.62)*r; w,h=g.uniform(3.4,5.4),g.uniform(2.2,3.2); col=g.choice(((206,148,60),(150,60,70),(98,140,54),(214,190,90),(120,156,70)))
+        lost=(cx,cy)==LOST
+        for _ in range(0 if k>=len(TOWN) and not lost else int(r*1.5)):
+            x,y=cx+g.uniform(-.62,.62)*r,cy+g.uniform(-.62,.62)*r; w,h=g.uniform(3.4,5.4),g.uniform(2.2,3.2); col=(122,150,80) if lost else g.choice(((206,148,60),(150,60,70),(98,140,54),(214,190,90),(120,156,70)))
             if all(math.dist((x,y),z[:2])>5 for z in homes[-40:]) and math.dist((x,y),(cx,cy))<r*.72:
-                homes.append((x,y,0)); rot=lambda u,v:(x+u*math.cos(t)-v*math.sin(t),y+u*math.sin(t)+v*math.cos(t)); d.polygon(P([rot(-w/2,-h/2),rot(w/2,-h/2),rot(w/2,h/2),rot(-w/2,h/2)]),fill=(112,80,52))
+                homes.append((x,y,0)); rot=lambda u,v:(x+u*math.cos(t)-v*math.sin(t),y+u*math.sin(t)+v*math.cos(t)); d.polygon(P([rot(-w/2,-h/2),rot(w/2,-h/2),rot(w/2,h/2),rot(-w/2,h/2)]),fill=(132,140,84) if lost else (112,80,52))
                 for j in range(3): v=-h/2+(j+.5)*h/3; d.line(P([rot(-w/2+.3,v),rot(w/2-.3,v)]),fill=col,width=5)
-        n=int(r*.72)
+        if lost: [d.polygon(P(blob(cx+u,cy+v,2,g,9,.3)),fill=(126,136,96),outline=(80,84,62),width=3) for u,v in((-9,-5),(8,6),(3,-10))]      # mounds that fell in
+        n=int(r*.72) if k<len(TOWN) else 0
         for j in range(n):
             a=j/n*6.28+g.uniform(-.25,.25); x,y=cx+r*g.uniform(.86,1.04)*math.cos(a),cy+r*g.uniform(.86,1.04)*math.sin(a)
             if dist(x,y,RV)>4.5 and all(dist(x,y,p)>2.8 for p,_ in PT): homes.append((x,y,1))
+    for _ in range(900):                                                   # and more of them among the roots
+        x,y=g.uniform(110,250),g.uniform(50,180)
+        if sum(1 for z in homes if z[2])<62 and town(x,y) and math.dist((x,y),TREE)>36 and dist(x,y,RV)>5 and all(dist(x,y,p)>3.4 for p,_ in PT) and all(dist(x,y,p)>w*.5+3 for p,w in RT) and all(math.dist((x,y),z[:2])>6 for z in homes): homes.append((x,y,1))
     def mound(x,y,s=1):
         r=2.3*s; d.ellipse(P([(x-r+.5,y-r*.8+.9),(x+r+.5,y+r*.8+.9)]),fill=(62,84,48)); d.ellipse(P([(x-r,y-r*.8),(x+r,y+r*.8)]),fill=(116,158,68),outline=(56,84,40),width=3); d.ellipse(P([(x-r*.6,y-r*.6),(x+r*.3,y)]),fill=(146,184,88)); c=random.Random(int(x*31+y)).choice(((196,66,54),(62,116,150),(220,158,54))); d.ellipse(P([(x-.75,y+r*.32),(x+.75,y+r*.32+1.5)]),fill=c,outline=(60,40,28),width=2); d.rectangle(P([(x+r*.35,y-r*.7),(x+r*.35+.7,y-r*.2)]),fill=(150,92,66),outline=(70,44,34))
     for x,y,k in homes: k and mound(x,y)
@@ -102,7 +110,7 @@ def draw(st='mid'):
     # forest: ordinary trees, fifteen to twenty-five metres tall
     def tree(x,y,r,c,f=1):
         q=blob(x,y,r,g,12,.13); d.polygon(P([(a+.7,b+1.2) for a,b in q]),fill=(34,52,40)); d.polygon(P(q),fill=c,outline=mix(c,(10,24,18),.45)); d.polygon(P(blob(x-r*.24,y-r*.28,r*.55,g,9,.15)),fill=mix(c,(214,228,140),.22))
-    keep=[(x,y,r*1.12) for x,y,r in SUN]+[(118,42,19),(nx,ny,12),(*TREE,34),(188,232,12)]; T=[]
+    keep=[(x,y,r*1.12) for x,y,r in SUN]+[(118,42,19),(nx,ny,12),(*TREE,34),(188,232,12)]+[(x,y,3.4) for x,y,k_ in homes if k_]; T=[]
     for _ in range(9500):
         x,y=g.uniform(46,MW+2),g.uniform(-2,236); r=g.uniform(2,3.2)*(1.35 if x>316 else 1)
         if x<62 and not inside(x,y,CROWN) and g.random()<(62-x)/16: continue
@@ -137,7 +145,7 @@ def draw(st='mid'):
     for x,y,r in SUN+[(nx,ny,10)]: sd.ellipse(P([(x-r*1.05,y-r*1.05),(x+r*1.05,y+r*1.05)]),fill=255)
     sun=sun.filter(ImageFilter.GaussianBlur(16)); dark=ImageChops.subtract(cm,sun); k=.5 if st=='low' else .58; m=Image.composite(Image.blend(m,Image.new('RGB',SZ,shade),k),m,dark); m=Image.composite(ImageChops.add(m,Image.new('RGB',SZ,(26,20,0))),m,ImageChops.multiply(sun,cm)); d=ImageDraw.Draw(m)
     if st=='low':                                                          # lanterns, where there is no sun
-        gl=Image.new('RGB',SZ); gd=ImageDraw.Draw(gl); pts=[(x,y+1.6) for x,y,k_ in homes if k_]+[p[i] for p,w in RT for i in range(9,len(p)-8,8)]+[fl[i] for i in range(3,len(fl)-2,6)]
+        gl=Image.new('RGB',SZ); gd=ImageDraw.Draw(gl); pts=[(x,y+1.6) for x,y,k_ in homes if k_]+[p[i] for p,w in RT for i in range(9,len(p)-8,8)]+[p[i] for p,_ in PT for i in range(0,len(p),9) if town(*p[i])]
         for x,y in pts: gd.ellipse(P([(x-3,y-3),(x+3,y+3)]),fill=(150,104,40))
         m=ImageChops.screen(m,gl.filter(ImageFilter.GaussianBlur(12))); d=ImageDraw.Draw(m)
     def trunk():
@@ -172,20 +180,35 @@ def draw(st='mid'):
             elif kind==1: [d.line(P([R_(l*.06,0),R_(l*.5,s*w*.3),R_(l*.97,0)]),fill=mix(c,(70,40,40),.4),width=3,joint='curve') for s in(-1,1)]
             else: [d.ellipse(P([(a-.5,b-.5),(a+.5,b+.5)]),fill=(255,226,140)) for a,b in(R_(l*.3,0),R_(l*.52,0),R_(l*.72,0))]
             a,b=R_(l*.16,0); d.ellipse(P([(a-.62,b-.62),(a+.62,b+.62)]),fill=(255,220,128),outline=(70,46,28),width=2); gd.ellipse(P([(a-2.2,b-2.2),(a+2.2,b+2.2)]),fill=(110,80,26))
+        # past the lanterns nobody lives: moss, saplings of its own, nests, and a house or two left empty
+        def wild(x,y,r): d.polygon(P(blob(x,y,r,g,9,.28)),fill=mix((74,116,58),(112,142,66),g.random()),outline=(44,70,40),width=2)
+        for p,a,b in LIMB+TWIG:
+            for i in range(0,len(p),2):
+                if not town(*p[i]) and g.random()<.62: w=(a+(b-a)*i/len(p))/2; wild(p[i][0]+g.uniform(-.7,.7)*w,p[i][1]+g.uniform(-.7,.7)*w,g.uniform(.7,1.7))
+        far=[n_ for n_ in NODES if not town(*n_[:2])]; empty=sorted(far)[:1]+sorted(far)[-1:]
+        for n_ in far:
+            x,y,r=n_
+            if n_ in empty: [pod(x+.9*math.cos(a),y+.9*math.sin(a),a,4.8,3,1,(150,146,126)) for a in(.6,2.9)]
+            elif g.random()<.6: d.ellipse(P([(x-2.7,y-2.4),(x+2.7,y+2.6)]),fill=(112,82,54),outline=(54,38,28),width=5); d.ellipse(P([(x-1.6,y-1.4),(x+1.6,y+1.5)]),fill=(70,50,36)); [d.ellipse(P([(x+u-.6,y+v-.75),(x+u+.6,y+v+.75)]),fill=(226,232,214),outline=(96,104,96),width=2) for u,v in((-.6,0),(.6,-.1),(0,.7))]
+            else: [wild(x+g.uniform(-3,3),y+g.uniform(-3,3),g.uniform(1,2)) for _ in range(5)]
+        for p,_ in PT:
+            for i in range(0,len(p),9):
+                x,y=p[i]
+                if town(x,y): gd.ellipse(P([(x-2,y-2),(x+2,y+2)]),fill=(80,54,16))
         COL=((196,208,120),(226,206,150),(214,150,120),(160,190,110),(232,222,186),(178,140,166)); near=[]
-        for x,y,r in NODES:
+        for x,y,r in [n_ for n_ in NODES if town(*n_[:2])]:
             n=3 if r<6.4 else 4 if r<7.4 else 5; a0=g.uniform(0,6.28)
             for j in range(n): a=a0+j*6.28/n+g.uniform(-.2,.2); pod(x+.9*math.cos(a),y+.9*math.sin(a),a,g.uniform(4.2,5.6),g.uniform(2.7,3.5),g.randrange(3),g.choice(COL)); near.append((x,y))
         for p,a,b in LIMB:
             i=int(len(p)*.2)
             while i<len(p)-5:
                 for s in(-1,1):
-                    if g.random()<.8:
+                    if town(*p[i]) and g.random()<.9:
                         t=ang(p,i)+s*1.57+g.uniform(-.3,.3); w=(a+(b-a)*i/len(p))/2; x,y=p[i][0]+w*math.cos(t),p[i][1]+w*math.sin(t); z=(x+5*math.cos(t),y+5*math.sin(t))
                         if all(min(math.dist(z,q) for q in t2[0])>3.4 for t2 in TWIG) and min(math.dist(z,n_[:2]) for n_ in NODES)>7 and math.dist(z,TREE)>33: pod(x,y,t,g.uniform(4.6,6.4),g.uniform(3,3.9),g.randrange(3),g.choice(COL))
                 i+=g.randint(3,4)
         for p,a,b in LIMB+TWIG:                                            # lantern fruit along the edges
-            for i in range(3,len(p)-1,3 if a>4 else 5): t=ang(p,i); w=(a+(b-a)*i/len(p))/2*(1 if i%2 else -1); x,y=p[i][0]-w*math.sin(t),p[i][1]+w*math.cos(t); d.ellipse(P([(x-.5,y-.5),(x+.5,y+.5)]),fill=(255,214,110),outline=(110,66,30),width=2); gd.ellipse(P([(x-2,y-2),(x+2,y+2)]),fill=(96,66,20))
+            for i in [j for j in range(3,len(p)-1,3 if a>4 else 5) if town(*p[j])]: t=ang(p,i); w=(a+(b-a)*i/len(p))/2*(1 if i%2 else -1); x,y=p[i][0]-w*math.sin(t),p[i][1]+w*math.cos(t); d.ellipse(P([(x-.5,y-.5),(x+.5,y+.5)]),fill=(255,214,110),outline=(110,66,30),width=2); gd.ellipse(P([(x-2,y-2),(x+2,y+2)]),fill=(96,66,20))
         m=ImageChops.screen(m,gl.filter(ImageFilter.GaussianBlur(9))); d=ImageDraw.Draw(m)
     else:
         trunk(); d=ImageDraw.Draw(m); gh=m.copy(); hd=ImageDraw.Draw(gh)
@@ -205,14 +228,14 @@ def draw(st='mid'):
             d.ellipse(P([(x-2.4*s,y-2.4*s),(x+2.4*s,y+2.4*s)]),fill=(70,140,136),outline=(36,74,74),width=3); d.ellipse(P([(x-.8*s,y-.8*s),(x+.8*s,y+.8*s)]),fill=(244,206,100))
     return m
 if CLEAN: draw('top').save(sys.argv[1]); sys.exit()
-LIST=(('Eloreiddyn','Tres troncos trenzados. 75 metros de ancho'),('La puerta de lo alto','La única subida a donde viven los nobles'),('La plaza del tronco','Aquí se cruzan todos, los de abajo y los de arriba'),('Las avenidas','Ramas del árbol, apoyadas en otros árboles'),('Casas que crecieron','Nadie las construyó. Tardan años'),('El vivero','Casas aún pequeñas, con dueño esperando'),('Los claros','Los únicos huertos. Arriba deciden qué se poda'),('Los montículos','Gnomos y medianos'),('Casas en las raíces','Cada raíz es una colina'),('La rama caída','Hueca por dentro: tabernas y tiendas'),('El manantial','Nace entre las raíces y no se seca'),('El puerto','La rama baja hasta el agua'),('La posada','Los de fuera no duermen arriba'),('La casa del cartógrafo','En la linde. De la copa no le dejan hacer mapa'),('Los leñadores','Su serrería, y el barco que se lleva la leña'),('Los tocones','Grises los viejos, claros los de ahora'),('El campo de los viajeros','Junto al camino'),('Hacia el bosque viejo','Nadie corta ni vive allí'))
+LIST=(('Eloreiddyn','Tres troncos trenzados, con casas dentro'),('La puerta de lo alto','La única subida a donde viven los nobles'),('La plaza del tronco','Aquí se cruzan todos, los de abajo y los de arriba'),('Las avenidas','Con casas solo cerca del tronco'),('Casas que crecieron','Nadie las construyó. Tardan años'),('El vivero','Casas aún pequeñas, con dueño esperando'),('Los huertos','Donde cae el sol. Arriba deciden qué se poda'),('Los montículos','Gnomos y medianos'),('Casas en las raíces','Cada raíz es una colina'),('La rama caída','Hueca: se cruza por dentro, y algo vive ahí'),('El manantial','Nace entre las raíces y no se seca'),('El puerto','Su rama es segura de punta a punta'),('La posada','Los de fuera no duermen arriba'),('La casa del cartógrafo','En la linde. De la copa no le dejan hacer mapa'),('Los leñadores','Su serrería, y el barco que se lleva la leña'),('Los tocones','Grises los viejos, claros los de ahora'),('El campo de los viajeros','Junto al camino'),('Hacia el bosque viejo','A la mazmorra, en la zona de al lado'),('Las puntas de las ramas','Sin farolillos ni casas: nidos, musgo y caza'),('El huerto abandonado','Antes la ciudad llegaba hasta aquí'))
 if __name__=='__main__':
     m=draw('mid'); M=m.copy(); d=ImageDraw.Draw(m); cr=CROWN
     for i in range(0,len(cr)-1,2): d.line(P([cr[i],cr[i+1]]),fill=(244,240,206),width=6)
     X0,Y0=44,96; H2=680*MH//MW; im=Image.new('RGB',(X0+SZ[0]+790,Y0+SZ[1]+30+92+742*MH//MW+34),(252,246,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'La ciudad de Planta, a la altura de las avenidas',font=F(54),fill=INK)
     def Nn(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-27,Y-27,X+27,Y+27],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(31),fill='white',anchor='mm')
-    AT=((170,104),(206,119),(176,151),(122,122),(232,62),(278,201),(106,182),(92,192),(198,60),(118,52),(206,146),(190,252),(166,236),(54,86),(24,212),(30,60),(23,126),(318,124))
-    for x,y in((76,30),(70,214),(310,40),(300,218),(262,24),(62,68)): d.ellipse([X0+x*S-13,Y0+y*S-13,X0+x*S+13,Y0+y*S+13],fill=(170,40,40),outline='white',width=4)
+    AT=((170,104),(206,119),(176,151),(122,122),(212,84),(132,68),(122,172),(150,76),(198,60),(118,52),(206,146),(190,252),(166,236),(54,86),(24,212),(30,60),(23,126),(318,124),(284,138),(284,196))
+    for x,y in((76,30),(70,214),(310,40),(304,222),(262,24),(62,68),(100,82),(84,166),(108,204),(92,128),(252,58),(292,96),(262,112),(268,172),(296,147),(252,206),(128,216)): d.ellipse([X0+x*S-13,Y0+y*S-13,X0+x*S+13,Y0+y*S+13],fill=(170,40,40),outline='white',width=4)
     for i,(x,y) in enumerate(AT): Nn(x,y,str(i+1))
     def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(32),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(32),fill=INK,anchor=a)
     B(3,158,'A la capital','lm'); B(327,114,'Al bosque viejo','rm'); B(272,252,'Al golfo, en barco'); B(232,17,'Hasta aquí llega la copa')
@@ -222,6 +245,6 @@ if __name__=='__main__':
     d.ellipse([X-13,Y+12,X+13,Y+38],fill=(170,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas',font=F(34),fill=INK)
     def put_(x,y,q,a,b=''): im.paste(q,(x,y+92)); d.rectangle([x,y+92,x+q.width,y+92+q.height],outline=(66,48,38),width=5); d.text((x,y),a,font=F(34),fill=INK); d.text((x,y+44),b,font=F(28),fill=(96,80,66))
     Y=Y0+SZ[1]+30; W=742; H=W*MH//MW
-    put_(X0,Y,draw('top').resize((W,H),Image.LANCZOS),'Con la copa puesta','Así se ve desde el cielo. Las flores son de los nobles'); put_(X0+784,Y,draw('low').resize((W,H),Image.LANCZOS),'Abajo, en la sombra','Solo hay sol en los claros')
-    put_(X0+1568,Y,M.crop(tuple(int(v*S) for v in(204,40,284,40+80*MH/MW))).resize((W,H),Image.LANCZOS),'Una avenida, de cerca','Capullos, hojas dobladas y vainas')
+    put_(X0,Y,draw('top').resize((W,H),Image.LANCZOS),'Con la copa puesta','Así se ve desde el cielo. Las flores son de los nobles'); put_(X0+784,Y,draw('low').resize((W,H),Image.LANCZOS),'Abajo, en la sombra','La luz dice dónde vive gente')
+    put_(X0+1568,Y,M.crop(tuple(int(v*S) for v in(214,108,284,108+70*MH/MW))).resize((W,H),Image.LANCZOS),'Donde se acaban los farolillos','A la izquierda, la ciudad. A la derecha, la caza')
     im.save(sys.argv[1],quality=90); print(im.size)

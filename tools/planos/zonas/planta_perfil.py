@@ -29,7 +29,7 @@ def line(p,w0,w1,c,ed=None,hi=None):                                       # a l
     if hi: d.line(P([(x,z+(w0+(w1-w0)*i/(n-1))*.24) for i,(x,z) in enumerate(p)]),fill=hi,width=max(3,int((w0+w1)*.22*S*.35)),joint='curve')
 # far off: the old forest in the east, the stumps in the west
 d.polygon(P([(0,0)]+[(x,9+5*math.sin(x*.05)+g.uniform(-2,3)+(x>430)*6) for x in range(0,565,4)]+[(560,0)]),fill=(150,178,150))
-LIT=[]
+LIT=[]; WIN=[]
 def clump(x,z,r,c,n=6):
     q=blob(x,z,r); d.polygon(P([(a+1,b-2.2) for a,b in q]),fill=mix(c,(10,34,30),.55)); d.polygon(P(q),fill=c,outline=mix(c,(10,34,30),.35))
     for _ in range(n): a=g.uniform(.3,2.6); u=r*g.uniform(.15,.62); d.polygon(P(blob(x+u*math.cos(a),z+u*.8*math.sin(a),r*g.uniform(.16,.28),9)),fill=mix(c,(206,220,120),g.uniform(.12,.32)))
@@ -84,8 +84,17 @@ for p in AV:
     line(p,15,4,(140,104,70),hi=(198,160,110))
     for i in range(7,len(p)-5,2):
         x,z=p[i]; w=(15+(4-15)*i/len(p))/2
-        if g.random()<.9: pod(x,z+w*.7,1.57+g.uniform(-.6,.6),g.uniform(7,9.6),g.uniform(4.4,5.6),g.choice(COL))
+        if abs(x-CX)>100:                                                  # past the lanterns: moss and nests
+            d.polygon(P(blob(x,z+w*.7,g.uniform(1.6,3.2),9,.25)),fill=mix((74,116,58),(112,142,66),g.random()),outline=(44,70,40))
+            if i%10==1: d.pieslice([*T(x-3.4,z+w+4),*T(x+3.4,z+w-1.6)],0,180,fill=(112,82,54),outline=(54,38,28)); [d.ellipse([*T(x+u-.8,z+w+2.6),*T(x+u+.8,z+w+.8)],fill=(226,232,214)) for u in(-1.2,1)]
+            continue
+        if g.random()<.95: pod(x,z+w*.7,1.57+g.uniform(-.6,.6),g.uniform(7,9.6),g.uniform(4.4,5.6),g.choice(COL))
         if i%4==1: d.line(P([(x,z-w),(x,z-w-3)]),fill=(60,44,34),width=2); d.ellipse([*T(x-.9,z-w-2.4),*T(x+.9,z-w-4.4)],fill=(255,214,110),outline=(110,66,30)); LIT.append((x,z-w-3.4,5))
+# people live in the trunk itself, from the roots to above the square
+for _ in range(400):
+    z=g.uniform(8,128); i=int(z/3.3); k=max(range(3),key=lambda k:ST[k][i][2]); x0,_z,_d,w0=ST[k][i]; x=x0+g.uniform(-.36,.36)*w0
+    if all(math.dist((x,z),q)>8.5 for q in WIN) and not(abs(x-CX)<14 and 50<z<88) and not(52<z<72): WIN.append((x,z))
+for x,z in WIN: d.ellipse([*T(x-1.5,z+2),*T(x+1.5,z-2)],fill=(255,220,128),outline=(52,36,28),width=4); d.line(P([(x-2.4,z-2.3),(x+2.4,z-2.3)]),fill=(206,166,112),width=6); LIT.append((x,z,6))
 # the square on the trunk, and the one door to the top
 d.polygon(P([(CX-40,62),(CX+40,62),(CX+34,56),(CX-34,56)]),fill=(168,128,84),outline=(52,36,28)); d.line(P([(CX-40,62.4),(CX+40,62.4)]),fill=(214,176,124),width=6)
 for i,x in enumerate((-32,-24,-16,16,24,32)): d.polygon(P([(CX+x-3,62),(CX+x-3.4,66),(CX+x,69),(CX+x+3.4,66),(CX+x+3,62)]),fill=((206,84,64),(232,190,84),(92,150,140))[i%3],outline=(60,40,30))
@@ -93,9 +102,9 @@ d.pieslice([*T(CX-8,80),*T(CX+8,64)],180,360,fill=(40,28,26)); d.rectangle([*T(C
 # the ground, little houses, and trees that look like grass beside it
 d.rectangle([*T(0,1),*T(560,-12)],fill=(104,132,72)); d.rectangle([*T(0,1),*T(66,-12)],fill=(170,152,108))
 for x in range(4,64,5): c=mix((146,140,130),(224,170,104),x/66); d.rectangle([*T(x,2.6),*T(x+1.8,0)],fill=c,outline=(90,70,50))
-for i,x in enumerate((108,121,133,196,206,226,310,322,345,384,396,420,432)):
+for i,x in enumerate((178,190,203,216,229,242,306,319,332,345,358,369)):
     d.pieslice([*T(x-4.4,4.4),*T(x+4.4,-4.4)],180,360,fill=(122,164,72),outline=(54,82,40)); c=((196,66,54),(62,116,150),(220,158,54))[i%3]; d.ellipse([*T(x-1.1,2.8),*T(x+1.1,.6)],fill=c,outline=(50,34,26)); d.ellipse([*T(x+1.9,2.8),*T(x+2.9,1.8)],fill=(255,222,130)); LIT.append((x,2,7))
-for x in list(range(68,104,5))+[142,152,160,170,180,352,362,372]+list(range(440,556,5)): small(x+g.uniform(-1.5,1.5),g.uniform(14,21),mix((70,118,62),(104,142,72),g.random()),g.uniform(3.6,5.2))
+for x in list(range(68,104,5))+list(range(106,172,7))+list(range(376,440,7))+list(range(440,556,5)): small(x+g.uniform(-1.5,1.5),g.uniform(14,21),mix((70,118,62),(104,142,72),g.random()),g.uniform(3.6,5.2))
 # light comes down only where the crown lets it
 ray=Image.new('L',SS); rd=ImageDraw.Draw(ray)
 for x0,x1 in((CX-132,118),(CX+66,322),(CX+118,392)): rd.polygon(P([(x0-4,150),(x0+6,150),(x1+16,0),(x1-16,0)]),fill=74)
@@ -115,10 +124,10 @@ X0,Y0=150,104; B=92; LO=880; sh=Image.new('RGB',(X0+SS[0]+44,Y0+SS[1]+30+B+LO+40
 for z in(0,100,200,300,350): y=Q(0,z)[1]; d.line([X0-20,y,X0,y],fill=INK,width=5); d.text((X0-28,y),f'{z} m',font=F(32),fill=INK,anchor='rm')
 def tag(x,z,u,v,t,a='lm'):
     p,q=Q(x,z),Q(u,v); b=d.textbbox(q,t,font=F(34),anchor=a); d.line([p,(b[0] if a=='lm' else b[2],q[1])],fill=(252,240,200),width=6); d.ellipse([p[0]-9,p[1]-9,p[0]+9,p[1]+9],fill=(252,240,200),outline=INK,width=3); d.rectangle([b[0]-12,b[1]-9,b[2]+12,b[3]+11],fill=(252,246,228),outline=(92,70,48),width=3); d.text(q,t,font=F(34),fill=INK,anchor=a)
-tag(CX+9,342,362,364,'El consejo de los nobles'); tag(CX-150,250,14,300,'Casas de los nobles'); tag(CX+8.5,74,352,112,'La única puerta a lo alto'); tag(CX-106,39,14,104,'Las avenidas'); tag(CX+34,66,418,86,'La plaza: aquí se cruzan todos'); tag(133,3,14,62,'Gnomos y medianos'); tag(486,16,436,58,'Árboles de 20 metros'); tag(168.8,-39,196,-50,'Tú')
+tag(CX+9,342,362,364,'El consejo de los nobles'); tag(CX-150,250,14,300,'Casas de los nobles'); tag(CX+8.5,74,352,116,'La única puerta a lo alto'); tag(CX-74,52,14,104,'Las avenidas'); tag(CX+34,66,390,90,'La plaza: aquí se cruzan todos'); tag(178,3,14,62,'Gnomos y medianos'); tag(CX+146,40,424,64,'Sin farolillos: lo salvaje'); tag(498,16,424,40,'Árboles de 20 metros'); tag(168.8,-39,196,-50,'Tú')
 def crop(x0,x1,z1,w): q=raw.crop((int(x0*S),int((GY-z1)*S),int(x1*S),int((GY-z1)*S+(x1-x0)*S*LO/w))); return q.resize((w,LO),Image.LANCZOS)
 def put(x,q,a,b): Y=Y0+SS[1]+30; sh.paste(q,(x,Y+B)); d.rectangle([x,Y+B,x+q.width,Y+B+LO],outline=(66,48,38),width=5); d.text((x,Y),a,font=F(38),fill=INK); d.text((x,Y+48),b,font=F(30),fill=(96,80,66))
-w=1268; put(X0,crop(96,258,92,w),'Las avenidas y lo de abajo','Arriba viven elfos; abajo, los que dan de comer a todos')
+w=1268; put(X0,crop(96,258,92,w),'Donde se acaban los farolillos','Junto al tronco, la ciudad. Hacia la punta, nidos y caza')
 far=sky((w,LO),LO*.62); fd=ImageDraw.Draw(far); hz=int(LO*.66); fd.rectangle([0,hz-4,w,LO],fill=(150,176,166))
 k=.62; mask=Image.new('L',raw.size); md=ImageDraw.Draw(mask)
 for x,z,r in back+front: md.polygon(P(blob(x,z,r)),fill=255)

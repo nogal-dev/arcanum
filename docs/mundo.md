@@ -8,6 +8,8 @@
 - **Subdividir el mundo:** la linde de cada zona, dónde están y cuánto ocupan las de los elementos derivados, y cómo se une todo.
 - **Decidir si hay zonas neutrales,** de prados y llanuras, donde no mande ningún elemento.
 
+- **El tamaño del continente** (1 de enero): contenido y lleno, nunca gigante y vacío. Las distancias de la historia (ramas de kilómetros, días de viaje) se imaginan; no se hacen a escala. Puede que un día crezca un poco, entre una cuarta parte y algo menos de la mitad más; nunca el doble.
+
 ## Las zonas (de Claude, aprobadas; mapa en `mundo-zonas.png`)
 
 **Sí a las neutrales: 7 de 22.** Las de los elementos llaman la atención porque no todo es así. Y son donde vive la gente corriente, así que ahí se notan las cosas: si vuelve la lluvia, si baja menos agua, si falta luz.

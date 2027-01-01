@@ -422,13 +422,17 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 
 Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casillas: la mayor después de la capital, porque casi todo es bosque. Solo sale en el mapa del mundo (`mundo.py`), con la copa puesta. **Las medidas del árbol están aprobadas** (dueño, 1 de enero): 75 metros de tronco, 350 de alto y unos 400 de copa, sobre un bosque corriente de 15 a 25. Lo demás es propuesta:
 
-- **Ciudad y bosque en el mismo mapa** (idea del dueño, 1 de enero; **el plano de arriba aún no la recoge**): que el árbol sea enorme no hace enorme la ciudad. Vive gente en lo alto (los nobles), en lo de dentro de las ramas más cercanas al tronco, en el propio tronco y en las raíces de alrededor. Más allá es bosque puro, con sus criaturas: la zona de explorar y combatir está debajo y alrededor de la ciudad. También hay caza o enemigos en algunas ramas bajas. La mazmorra no va aquí, sino en el bosque viejo.
+- **Ciudad y bosque en el mismo mapa** (idea del dueño, 1 de enero; recogida en el plano el 1 de enero): que el árbol sea enorme no hace enorme la ciudad. Vive gente en lo alto (los nobles), en lo de dentro de las ramas más cercanas al tronco, en el propio tronco y en las raíces de alrededor. Más allá es bosque puro, con sus criaturas: la zona de explorar y combatir está debajo y alrededor de la ciudad. También hay caza o enemigos en algunas ramas bajas. La mazmorra no va aquí, sino en el bosque viejo.
+- **El límite lo marcan los farolillos** (Claude): encendidos, ciudad; donde se acaban, empieza lo salvaje.
+- **La rama del puerto es segura entera** (Claude), porque por ahí entra la gente; las otras tres se vuelven salvajes hacia la punta: musgo, nidos, caza. Quien viene de los leñadores cruza un trozo de bosque.
+- **Bajo la copa andan de día las criaturas de la noche** (Claude), porque casi no entra el sol.
+- **Restos de ciudad fuera** (Claude): un huerto abandonado al sureste y dos casas vacías en las puntas. Antes llegaba más lejos; falta decidir por qué se encogió.
 - **Cuatro avenidas, todas distintas:** hacia el puerto, hacia los leñadores, hacia el bosque viejo y una corta al noreste. Son ramas bajas que se apoyan en los hijos del árbol, como las encinas muy viejas, y tres de ellas acaban tocando el suelo: por ahí se sube. Entre una y otra hay bosque, sin ciudad.
 - **La plaza del tronco,** a 60 metros de altura, donde se juntan las cuatro. Aquí se cruzan todos, y aquí está la única puerta a lo alto.
 - **Las casas no se construyen, crecen:** capullos, hojas dobladas y vainas. Las pequeñas están en **el vivero,** cada una con su dueño esperando años.
 - **Los nobles viven en flores blancas** en las ramas altas, de 220 a 340 metros. Lo alto es un mapa aparte.
-- **Abajo casi no llega el sol.** Los únicos huertos están en los claros, y los de arriba deciden qué ramas se podan: deciden quién come.
-- **Las raíces son colinas con casas dentro,** y la rama caída, una rama muerta hace siglos, hueca, con tabernas y tiendas.
+- **Abajo casi no llega el sol.** Los únicos huertos están en cuatro claros junto a las raíces, y los de arriba deciden qué ramas se podan: deciden quién come.
+- **Las raíces son colinas con casas dentro,** con las tabernas y tiendas de los de abajo. **La rama caída,** muerta hace siglos y hueca, queda ya en lo salvaje: se cruza por dentro, y algo vive ahí.
 - **El manantial** nace entre las raíces y baja al golfo.
 - **Dos puertos:** el de la ciudad, al final de una avenida, con la posada, porque los de fuera no duermen arriba; y el embarcadero de los leñadores, por donde sale la leña hacia la ciudad del fuego.
 - **Cómo se ve jugando:** el suelo y las avenidas son el mismo mapa en dos pisos. Estando abajo se quitan las ramas de encima, como los tejados.
