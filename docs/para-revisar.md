@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.208: la granja de Pell en llamas, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo. El fuego está vivo: crece con la barra y de noche alumbra. El agua sube por las paredes y se cierra sobre el tejado, la arena lo cubre, la tierra sale de una zanja, el hielo congela la casa entera, cuatro planchas de acero tapan los agujeros, el vapor empapa la paja, y si absorbes el fuego corre hasta tus manos.
+
+**Lo que decidí yo:** la arena pasa a perfecta, y acero y vapor a buenos. El viento ahora lo empeora (antes lo apagaba), como fuego, rayo y planta. El tejado se queda como lo dejaste hasta que Pell lo arregla, unos diez minutos. Frases nuevas de Pell para el acero y para el fuego absorbido.
+
+**Por decidir:** nada.
+
 ## v0.207: la caravana de Odo en la niebla, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo. La niebla se mueve, y se abre donde cada elemento la aparta. Acero (postes con cadena), tierra (bordillo) y planta (seto) se quedan para siempre en el borde de la grieta. Viento abre un pasillo, fuego pone llamas a los lados, rayo cuelga una bola de luz. La empeoran hielo (el carro patina), agua, vapor y arena.

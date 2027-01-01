@@ -4,8 +4,6 @@ extends EndingScene
 ## ending says, second by second, or as the trouble's bar does. The caravan is the game's own: it waits in the grass, and goes back onto the road as soon as they can see it. What each
 ## element does over the fog is a film of its own, that goes with the one under it.
 
-var _top: SlideFilm
-var _top_pic: Sprite2D
 var _fog: ColorRect
 var _mat: ShaderMaterial
 var _had := PackedFloat32Array()      # how thick it is, square by square, as it is seen
@@ -66,11 +64,6 @@ func setup(d: Dictionary) -> void:
 	_mat.set_shader_parameter("now", _tex[1])
 	for i in 2: _next(1.0)
 	_stand(0.0)
-
-
-func _exit_tree() -> void:
-	super()
-	if _top != null: _top.close()
 
 
 ## How thick the fog is in an ending: {grid, bytes}, one square after another, ten times a second.
@@ -163,31 +156,9 @@ func cover(p: Vector2) -> float:
 # ---------------------------------------------------------------- over the fog
 
 func _begin(e: String) -> void:
-	_drop_top()
 	for n in _cart: _off[n] = [_cart[n][0].position, _cart[n][0].rotation]
 	super(e)
 	for n in _off: if n != "shafts": _off[n] = [_off[n][0] - _place(n)[0], angle_difference(_place(n)[1], _off[n][1])]
-	if _film == null or not info(e).get("top", false): return
-	_top = SlideFilm.new()
-	_top.open(e + "-top", "fog")
-	_top_pic = _sprite(_top.tex, 7)
-	_top_pic.position = _pic.position
-
-
-func _run(dt: float, w: Array) -> void:
-	super(dt, w)
-	if _film == null: _drop_top()
-	elif _top != null: _top.show(_film.at / _film.fps + .001)
-
-
-## What is over the fog melts away.
-func _drop_top() -> void:
-	if _top == null: return
-	_top.close()
-	_top = null
-	create_tween().tween_property(_top_pic, "modulate:a", 0.0, FogData.SCENE.fade)
-	get_tree().create_timer(FogData.SCENE.fade + .05).timeout.connect(_top_pic.queue_free)
-	_top_pic = null
 
 
 func _goes(from: float, until: float) -> void:

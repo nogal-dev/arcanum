@@ -53,6 +53,18 @@ const AT := {
 		"steam": [Vector2(-2.5, 1.1)],
 		"sand": [Vector2(.6, .9)],
 	},
+	"farmfire": {
+		"sand": [Vector2(-2.3, 0), Vector2(0, 0), Vector2(2.3, 0)],
+		"water": [Vector2(-4, 0), Vector2(0, -3.5), Vector2(4, 0), Vector2(0, 3.5)],
+		"earth": [Vector2(4.35, .05), Vector2(4.35, -1.05)],
+		"frost": [Vector2(-3.7, 0), Vector2(0, -3.2), Vector2(3.7, 0), Vector2(0, 3.2)],
+		"steel": [Vector2(-.05, 1.4), Vector2(2.3, -.5), Vector2(-2.68, .55), Vector2(-2, -1.9)],
+		"steam": [Vector2(-4, 0), Vector2(0, -3.5), Vector2(4, 0), Vector2(0, 3.5)],
+		"wind": [Vector2(4.65, -.45)],
+		"fire": [Vector2(1.1, -.9)],
+		"plant": [Vector2(.9, 2.45)],
+		"lightning": [],
+	},
 	"rockslide": {
 		"earth": [Vector2(0.18, 1.39)],
 		"frost": [Vector2(0.22, 1.69)],

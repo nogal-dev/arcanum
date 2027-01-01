@@ -6,7 +6,7 @@ extends RefCounted
 ## and earth's stun lengthened by status duration.
 ## Run one part alone: node tools/godot/test.mjs conjure <part>
 
-const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind", "tables", "scenes", "farm", "feel"]
+const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind", "tables", "scenes", "feel"]
 var t
 var main
 
@@ -104,7 +104,7 @@ func _create() -> void:
 	_to("water")
 	var v: float = Run.trouble.v
 	await _conjure()
-	t.check(Run.trouble.v < v - 30, "creating water over the burning house: a rain cloud (%.0f → %.0f)" % [v, Run.trouble.v])
+	t.check(Run.trouble.v < v - 30, "creating water over the burning house: less fire (%.0f → %.0f)" % [v, Run.trouble.v])
 	t.check(Save.d.notes.has("fire:create:water"), "what it does is written in the field notes")
 	await t.shot("v060-create-water.png")
 	_to("fire")
@@ -114,9 +114,9 @@ func _create() -> void:
 	_to("water")
 	while not Run.trouble.is_empty() and Run.trouble.after < 0: await _conjure()
 	var st = Save.d.troubles.get("farmfire")
-	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "saved by conjuring: the rain cloud is a perfect fit")
+	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "saved by conjuring: the wave is a perfect fit")
 	var deed: Dictionary = Troubles.deed_of("farmfire")
-	t.check(tr("conjured a rain cloud over the roof").substr(1) in str(deed.get("after", "")) and tr("conjured more fire into the house") in str(deed.get("after", "")), "the deed tells the conjuring, not the spell: %s" % deed.get("after", ""))
+	t.check(tr("sent a wave over the whole house").substr(1) in str(deed.get("after", "")) and tr("conjured more fire into the house") in str(deed.get("after", "")), "the deed tells the conjuring, not the spell: %s" % deed.get("after", ""))
 
 
 func _absorb() -> void:
@@ -308,26 +308,12 @@ func _scenes() -> void:
 			await t.step(60)
 			Run.bubble = {}
 			await t.shot("v061-%s-%s.png" % [save, el])
-			t.check(Troubles.look_el(Run.trouble, el) == "c:" + el, "%s: %s shows as its conjuring" % [save, el])
 	# absorbing the fog draws it away and blesses steam
 	await _at("fog")
 	Troubles.conjure("steam", "absorb")
 	t.check(Conjure.offering() and Save.d.bless_offer.el == "steam", "absorbing the fog offers a blessing on steam")
 	Save.d.bless_offer = {}
 	Conjure.close()
-
-
-## v0.61: Pell's farmhouse shows what its conjurings make (the Cartographer's v905 art): the trench, the flattened
-## grass, the steel beams, and the dry brambles plant runs to the neighbour's house.
-func _farm() -> void:
-	for el in ["earth", "wind", "steel", "plant"]:
-		await _at("fire")
-		Run.trouble.blessed = true
-		Troubles.conjure(el, "create")
-		await t.step(40)
-		Run.bubble = {}
-		await t.shot("v061-farm-%s.png" % el)
-		t.check(Troubles.look_el(Run.trouble, el) == "c:" + el, "the farmhouse shows %s's conjuring" % el)
 
 
 ## v0.62: how conjuring feels. The circle draws itself and the motes gather; the book shrinks and fades; when the
@@ -347,7 +333,7 @@ func _feel() -> void:
 	var v: float = Run.trouble.v
 	await t.step(int(TroubleData.CONJURE.cast * 60) - 32 + 6)
 	t.check(not Run.cfx.stream.is_empty(), "the circle closes and a stream runs to the scene")
-	t.check(Run.trouble.v > v - 1, "the rain has not fallen yet (%.0f → %.0f)" % [v, Run.trouble.v])
+	t.check(Run.trouble.v > v - 1, "the water has not come yet (%.0f → %.0f)" % [v, Run.trouble.v])
 	await t.shot("v062-stream.png")
 	var stops := 0
 	for i in 40:

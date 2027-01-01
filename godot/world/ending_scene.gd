@@ -10,12 +10,15 @@ extends TroubleScene
 ##   mild                        {ending: the one shown in its place until it is lost}
 ##   waits, sinks                where each can be left halfway; from where to where the bad ones go with the bar
 ##   levels, turn, fade, stir; film: how high the film lies (3)
+##   top                         how high the second film lies, where an ending has one (<ending>-top.frames), which goes with the first
 
 var q: Dictionary
 var _look := ""                  # the ending that is shown or laid ("antes": as it was found; "peor": as bad as it gets by itself)
 var _level := -1
 var _film: SlideFilm
 var _pic: Sprite2D
+var _top: SlideFilm              # what is over the rest
+var _top_pic: Sprite2D
 var _t := 0.0                    # where the film is, and how far it may go
 var _to := 0.0
 var _stir := 0.0
@@ -41,6 +44,7 @@ func setup(d: Dictionary) -> void:
 
 func _exit_tree() -> void:
 	if _film != null: _film.close()
+	if _top != null: _top.close()
 
 
 static func of(id: String) -> EndingScene:
@@ -51,7 +55,11 @@ static func of(id: String) -> EndingScene:
 ## Is it still on its way to how it ends?
 static func moving(id: String) -> bool:
 	var s := of(id)
-	return s != null and (s._film != null or s._look != s._wanted()[0])
+	return s != null and (s._film != null or s._look != s._wanted()[0] or s._busy())
+
+
+## Something else of its own that isn't over yet.
+func _busy() -> bool: return false
 
 
 static func _out(t: Dictionary, el: String) -> bool: return absf(t.get("cdid", {}).get("absorb:" + el, 0.0)) * 2 > absf(t.did.get(el, 0.0))
@@ -142,6 +150,7 @@ func info(e: String) -> Dictionary:
 
 
 func _begin(e: String) -> void:
+	_drop_top()
 	if _look != "antes" or _level > 0 or _film != null: _leave_old()
 	if _film != null: _film.close()
 	_film = null
@@ -159,6 +168,24 @@ func _begin(e: String) -> void:
 	_pic.position = (q.size / 2 - q.mid) * q.px
 	_t = 0.0
 	_to = 0.0
+	if not q.has("top") or not FileAccess.file_exists("res://assets/%s/%s-top.frames" % [q.folder, e]): return
+	_top = SlideFilm.new()
+	_top.open(e + "-top", q.folder)
+	_top_pic = _sprite(_top.tex, _high(e))
+	_top_pic.position = _pic.position
+
+
+func _high(_e: String) -> int: return q.top
+
+
+## What is over it all melts away.
+func _drop_top() -> void:
+	if _top == null: return
+	_top.close()
+	_top = null
+	create_tween().tween_property(_top_pic, "modulate:a", 0.0, q.fade)
+	get_tree().create_timer(q.fade + .05).timeout.connect(_top_pic.queue_free)
+	_top_pic = null
 
 
 func _run(dt: float, w: Array) -> void:
@@ -176,10 +203,12 @@ func _run(dt: float, w: Array) -> void:
 		_stir += dt * q.stir / _film.fps
 		_film.show(_t - pingpong(_stir, _film.back()))
 	else:
+		_drop_top()
 		_film.close()
 		_film = null
 		_pic.visible = false
 		_lay(_look)
+	if _top != null: _top.show(_film.at / _film.fps + .001)
 
 
 ## The film has gone from here to there (for what the game adds to it).

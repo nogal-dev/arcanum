@@ -153,6 +153,7 @@ static func lights(box: Rect2) -> Array:
 	var h := Settle.room_at(zone.def.id, Run.P.position)
 	if not h.is_empty(): out.append([h[0], maxf(DaytimeData.ROOM[0], h[1]), DaytimeData.ROOM[1] * k, null, DaytimeData.ROOM[2], -1.0])
 	if zone.def.id == "crag": out += FogScene.lights(k)
+	if zone.def.id == "hub": out += FarmScene.lights(k)
 	if Seek.on(): out += Seek.lights(k)
 	if k > .3: out += NightFoes.lights(box)
 	if Escort.on(): out.append([Escort.seat(), EscortData.LAMP[1], .9 * k, null, EscortData.LAMP[0], -1.0])

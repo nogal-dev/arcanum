@@ -154,7 +154,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "cvia": {}, "first": "", "pair": {}, "chain": {}, "tried": false, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "state": "", "overdone": "", "via": {}, "cdid": {}, "cvia": {}, "first": "", "pair": {}, "chain": {}, "tried": false, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0}
 	# the cry comes from where the person is, not from the notifications (owner, 21 December)
 	var who := who_of(d)
 	Run.call_out(who_name(d), T(d.cry), Vector2(who.x, who.y) if who else Vector2(d.x, d.y))
@@ -177,7 +177,6 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	t.v = clampf(t.v + dv, 0, 100)
 	t.did[el] = t.did.get(el, 0.0) - dv
 	# what each element leaves on it grows with every hit, helping or not (steel's blades change nothing but stay)
-	if not t.marks.has(el) and el == "wind": t.wind = TroubleArt.dir8(Vector2(t.def.x, t.def.y) - Run.P.position)
 	t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + maxf(absf(k.react[el]), 4.0) * dmg / 25 / MARK_FULL)
 	# an element that has done enough, helping or harming, leaves the scene in its state (frost freezes the mud,
 	# frosts the field; plant gets caught in the well's ice)
@@ -210,8 +209,6 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	var a: Array = t.def.area
 	var at := Vector2(t.def.x + (Run.rand() - .5) * a[2] * .6, t.def.y + (Run.rand() - .5) * a[3] * .6)
 	Run.ring(at.x, at.y, 26, MagicData.ELEMENTS[el].c if dv < 0 else "#ff7a3d", .3)
-	# what the hit did, shown by TroubleFX
-	if t.fx.size() < 8: t.fx.append({"el": el, "help": dv < 0, "at": at})
 	if not t.touched.has(el):
 		# The first time each element touches it, say what it does: that is how the player learns the world.
 		t.touched.append(el)
@@ -297,7 +294,6 @@ static func conjure(el: String, verb: String) -> bool:
 		t.knowing[el] = t.knowing.get(el, 0.0) + dv * (2.0 if cj.get("malign", false) else 1.0)
 	var a: Array = t.def.area
 	Run.txt(t.def.x, a[1] - 96, T(cj.line), MagicData.ELEMENTS[el].c if dv < 0 else "#ff9a7a", true)
-	if t.fx.size() < 8: t.fx.append({"el": el, "help": dv < 0, "at": Vector2(t.def.x, t.def.y)})
 	var note := "%s:%s" % [k.id, key]
 	if not then and not Save.d.notes.has(note):
 		var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
@@ -333,7 +329,6 @@ static func _paired(t: Dictionary, two: Dictionary, el: String) -> void:
 	if not k.get("states", {}).get(t.state, {}).get("react", {}).has(el): t.state = ""
 	else: t.via[el] = t.state
 	Run.txt(t.def.x, t.def.area[1] - 96, T(two.line), MagicData.ELEMENTS[el].c, true)
-	if t.fx.size() < 8: t.fx.append({"el": el, "help": true, "at": Vector2(t.def.x, t.def.y)})
 	var note := "%s:pair:%s+%s" % [k.id, t.first, el]
 	if not Save.d.notes.has(note):
 		var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
@@ -426,13 +421,6 @@ static func _conjured(t: Dictionary, el: String) -> Dictionary:
 	return (k.states[t.cvia[top]] if t.cvia.has(top) else k).conjure[top.get_slice(":", 0)][el]
 
 
-## The element's look on the scene: "c:fire" when creating with it did most of what it did there, else the element.
-static func look_el(t: Dictionary, el: String) -> String:
-	if el == "": return el
-	var c: float = absf(t.get("cdid", {}).get("create:" + el, 0.0))
-	return "c:" + el if c > 0 and c * 2 > absf(t.did.get(el, 0.0)) else el
-
-
 ## What an element did here, in words: the conjuring's, if a conjuring did most of it.
 static func _did(t: Dictionary, el: String) -> Array:
 	var cj := _conjured(t, el)
@@ -519,9 +507,7 @@ static func _solve(t: Dictionary) -> void:
 	if form != "": Rules.gain(form, form_b, false)
 	Rules.gain_char_xp(xp + xp_b)
 	if first: Save.d.solved.append(key)
-	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
-	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.via.get(best, t.state), "show": look_el(t, best), "out": SlideScene.drawn_out(t, best), "worse": t.get("worse", "")}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "look": t.via.get(best, t.state), "out": SlideScene.drawn_out(t, best), "worse": t.get("worse", "")}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -579,7 +565,7 @@ static func _lose(t: Dictionary) -> void:
 		Guild.on_trouble_razed()
 	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
-	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "show": look_el(t, worst), "mark": t.marks.get(worst, 0.0), "wind": t.wind,
+	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst,
 		"look": "overdone" if t.overdone != "" else t.state, "out": EndingScene._out(t, worst), "worse": t.get("worse", "")}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])

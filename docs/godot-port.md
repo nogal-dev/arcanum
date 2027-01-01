@@ -571,6 +571,8 @@ v0.196: the crossings' final art. `Crossing` keeps the rules and two clocks per 
 
 v0.196.1: the crust of ice over lava. Its pieces are the drawing's own floes (`CrossingArt.floe_at`): `c.trod` says how long ago each was stepped on and `c.from` by which bank each one came on. Neither is saved: a crust is whole again when you come back.
 
+v0.208: the farmhouse. `farm.cjs` writes each ending's film without its fire, and the fire as numbers twenty times a second (how alive each of the four is, how hot, how grown, what has been added, lean, smoke, the water's edge); `FarmScene` paints it with three shaders over the house, whose holes come from `roof.frames`. The second film over the first (`-top`) is now `EndingScene`'s own, for any scene; `EndingScene._busy` holds the book back while something else is still moving. `TroubleFX`, the old marks (`assets/troubles/marks`, 600 files) and `conjures.cjs` are gone.
+
 v0.207: the fog. `fog.cjs` writes for each ending two films, under the fog and over it (`-top`), and how thick the fog is, ten times a second (`.thick.frames`); the caravan's way is in each `.json`. `FogScene` paints the fog with one shader over the whole place (a texture of 56 by 43 squares, .2 ms each tenth of a second) and moves the caravan with its own pieces. `TroubleScene` is now only what the five scenes share, and the old pictures of the fog are gone from `assets/troubles`.
 
 v0.206.2: `LandData` says where each thing made at a trouble falls, `Crossing.falls` at a crossing. v0.206.1: `Troubles.whole` lets a mendable harm be seen whole before the question.

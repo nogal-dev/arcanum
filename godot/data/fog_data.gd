@@ -5,7 +5,7 @@ extends RefCounted
 
 const PX := 84.0
 const SCENE := {
-	"folder": "fog", "px": PX, "size": Vector2(14.6, 11.8), "mid": Vector2(7.0, 3.6), "layers": {"ground": 1, "over": 7}, "film": 1,
+	"folder": "fog", "px": PX, "size": Vector2(14.6, 11.8), "mid": Vector2(7.0, 3.6), "layers": {"ground": 1, "over": 7}, "film": 1, "top": 7,
 	"clear": {"steel": "acero", "earth": "tierra", "plant": "planta", "wind": "viento", "fire": "fuego", "lightning": "rayo", "water": "claro"}, "clear_out": {"steam": "absorber"},
 	"worse": {"frost": "hielo", "water": "agua", "steam": "vapor", "sand": "arena", "earth": "grietas", "steel": "cuchillas"}, "worse_out": {},
 	"plain": {}, "mild": {},

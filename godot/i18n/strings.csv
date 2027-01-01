@@ -1742,27 +1742,9 @@ Keep away from my caravan!,Keep away from my caravan!,¡Lejos de mi caravana!
 I'll tell every trader on the road what you did!,I'll tell every trader on the road what you did!,¡Le contaré a cada mercader del camino lo que hiciste!
 Not enough mana to conjure.,Not enough mana to conjure.,No tienes maná suficiente para conjurar.
 "{name}: {desc}, for {m} minutes.","{name}: {desc}, for {m} minutes.","{name}: {desc}, durante {m} minutos."
-A rain cloud gathers over the roof.,A rain cloud gathers over the roof.,Una nube de lluvia se forma sobre el tejado.
-conjured a rain cloud over the roof,conjured a rain cloud over the roof,conjuraste una nube de lluvia sobre el tejado
-conjuring a rain cloud over the roof,conjuring a rain cloud over the roof,conjurar una nube de lluvia sobre el tejado
-"A trench opens round the house, and earth smothers the edge.","A trench opens round the house, and earth smothers the edge.",Una zanja se abre alrededor de la casa y la tierra ahoga el borde.
-dug a firebreak round the house,dug a firebreak round the house,abriste un cortafuegos alrededor de la casa
-digging a firebreak round the house,digging a firebreak round the house,abrir un cortafuegos alrededor de la casa
-"The air is pulled away, and the fire starves.","The air is pulled away, and the fire starves.",El aire se retira y el fuego se queda sin aliento.
-pulled the air away from the fire,pulled the air away from the fire,le quitaste el aire al fuego
-pulling the air away from the fire,pulling the air away from the fire,quitarle el aire al fuego
-"Frost creeps over the walls, and the fire stops spreading.","Frost creeps over the walls, and the fire stops spreading.",La escarcha cubre las paredes y el fuego deja de extenderse.
-spread frost over the walls,spread frost over the walls,cubriste las paredes de escarcha
-spreading frost over the walls,spreading frost over the walls,cubrir las paredes de escarcha
 Sand pours over the flames and smothers them.,Sand pours over the flames and smothers them.,La arena cae sobre las llamas y las ahoga.
 smothered the flames in sand,smothered the flames in sand,ahogaste las llamas con arena
 smothering the flames in sand,smothering the flames in sand,ahogar las llamas con arena
-Steel beams brace the roof so it doesn't fall.,Steel beams brace the roof so it doesn't fall.,Vigas de acero apuntalan el tejado para que no caiga.
-braced the roof with steel beams,braced the roof with steel beams,apuntalaste el tejado con vigas de acero
-bracing the roof with steel beams,bracing the roof with steel beams,apuntalar el tejado con vigas de acero
-A damp cloud slows the fire.,A damp cloud slows the fire.,Una nube húmeda frena el fuego.
-wrapped the house in a damp cloud,wrapped the house in a damp cloud,envolviste la casa en una nube húmeda
-wrapping the house in a damp cloud,wrapping the house in a damp cloud,envolver la casa en una nube húmeda
 More fire! The house burns harder!,More fire! The house burns harder!,¡Más fuego! ¡La casa arde con más fuerza!
 conjured more fire into the house,conjured more fire into the house,conjuraste más fuego en la casa
 conjuring more fire into the house,conjuring more fire into the house,conjurar más fuego en la casa
@@ -8956,3 +8938,25 @@ hanging a ball of lightning over the road,hanging a ball of lightning over the r
 "I count the posts every time I go by. Fourteen. So far, always fourteen.","I count the posts every time I go by. Fourteen. So far, always fourteen.","Cuento los postes cada vez que paso. Catorce. De momento, siempre catorce."
 "I sit on that kerb to eat. My feet over the edge, now that I can see it.","I sit on that kerb to eat. My feet over the edge, now that I can see it.","Me siento en ese bordillo a comer. Con los pies por fuera, ahora que veo el borde."
 On clear mornings I wonder where you put it all.,On clear mornings I wonder where you put it all.,Las mañanas claras me pregunto dónde la metiste toda.
+"Four plates of steel where my roof had holes! It'll ring like a bell when it rains. Thank you, mage.","Four plates of steel where my roof had holes! It'll ring like a bell when it rains. Thank you, mage.","¡Cuatro planchas de acero donde mi tejado tenía agujeros! Cuando llueva sonará como una campana. Gracias, mago."
+You drew it out into your hand as if it were smoke... There are four holes in my roof and not one spark. Thank you.,You drew it out into your hand as if it were smoke... There are four holes in my roof and not one spark. Thank you.,Lo sacaste hasta tu mano como si fuera humo... Tengo cuatro agujeros en el tejado y ni una chispa. Gracias.
+I kept one of your steel plates. We bake bread on it.,I kept one of your steel plates. We bake bread on it.,Me quedé con una de tus planchas de acero. Hacemos el pan en ella.
+My neighbours don't believe me when I tell them you held all that fire in your hand.,My neighbours don't believe me when I tell them you held all that fire in your hand.,Mis vecinos no me creen cuando les cuento que tuviste todo ese fuego en la mano.
+Water climbs the four walls and closes over the roof.,Water climbs the four walls and closes over the roof.,El agua sube por las cuatro paredes y se cierra sobre el tejado.
+sent a wave over the whole house,sent a wave over the whole house,echaste una ola por encima de toda la casa
+sending a wave over the whole house,sending a wave over the whole house,echar una ola por encima de toda la casa
+"A trench opens round the house, and its earth buries the roof.","A trench opens round the house, and its earth buries the roof.",Se abre una zanja alrededor de la casa y su tierra cubre el tejado.
+buried the burning roof in earth,buried the burning roof in earth,enterraste el tejado en llamas
+burying the burning roof in earth,burying the burning roof in earth,enterrar el tejado en llamas
+The wind spreads the flames over the whole roof!,The wind spreads the flames over the whole roof!,¡El viento lleva las llamas por todo el tejado!
+called a gale that spread the flames,called a gale that spread the flames,llamaste a un vendaval que extendió las llamas
+calling a gale that spread the flames,calling a gale that spread the flames,llamar a un vendaval que extendió las llamas
+"The whole house freezes over, and the fire goes out.","The whole house freezes over, and the fire goes out.",La casa entera se hiela y el fuego se apaga.
+froze the whole house over,froze the whole house over,helaste la casa entera
+freezing the whole house over,freezing the whole house over,helar la casa entera
+"Four steel plates fall over the holes, and the fire runs out of air.","Four steel plates fall over the holes, and the fire runs out of air.",Cuatro planchas de acero caen sobre los agujeros y el fuego se queda sin aire.
+shut the fire in under steel plates,shut the fire in under steel plates,encerraste el fuego bajo planchas de acero
+shutting the fire in under steel plates,shutting the fire in under steel plates,encerrar el fuego bajo planchas de acero
+A thick cloud smothers the fire and soaks the thatch.,A thick cloud smothers the fire and soaks the thatch.,Una nube espesa ahoga el fuego y empapa la paja.
+smothered the fire in a thick cloud,smothered the fire in a thick cloud,ahogaste el fuego en una nube espesa
+smothering the fire in a thick cloud,smothering the fire in a thick cloud,ahogar el fuego en una nube espesa
