@@ -124,6 +124,8 @@ static func _go(w: Dictionary, dt: float) -> void:
 			"steam": _steam(w, d, dt)
 			"light": _light(w, d)
 			"dark": _dark(w, d, dt)
+	# (on a rock that stops it; the furrow goes under, and sand is only drawn on the ground)
+	if w.stand == null and w.rows.is_empty() and w.free < w.full and w.end >= w.free - 1 and not w.el in ["earth", "sand"] and w.storey <= 0: MagicMarks.hit(w.el, w.o + w.way * w.free, w.way, .8)
 	if w.el in ["fire", "water", "steam"]: _cuts(w)
 	w.tick = maxf(w.tick - dt, -dt)
 	if w.tick <= 0 and not w.rows.is_empty():

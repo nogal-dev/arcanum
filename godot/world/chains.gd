@@ -350,8 +350,9 @@ static func _water(w: Dictionary, dt: float) -> void:
 		way = Vector2.from_angle(s.a)
 	var step := v * dt
 	if s.go > 20 and Run.zone.blocks_magic(s.p + way * 20, 6, w.storey) or s.wall:
-		s.wall = true
 		s.face = s.p + way * (Novas.lit(s.p, way, 60, w.storey))
+		if not s.wall: MagicMarks.hit(w.el, s.face, way)
+		s.wall = true
 		return _spent(w)
 	s.p += way * step
 	s.go += step

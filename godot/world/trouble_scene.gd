@@ -48,6 +48,7 @@ func setup(d: Dictionary) -> void:
 		s.z_as_relative = false
 		add_child(s)
 		_pieces[p] = s
+	_take_marks()
 	if Troubles.kind_of(d).get("fog", false):
 		_fog = Fog.new()
 		_fog.size = Vector2(TroubleArt.scene(d.id).w, TroubleArt.scene(d.id).h) * TroubleArt.PX
@@ -56,6 +57,33 @@ func setup(d: Dictionary) -> void:
 
 
 var _fog: Fog
+
+
+## What magic leaves on its loose pieces, and how it shakes them (MagicMarks): their places are this scene's, so it adds the shake to them.
+var _marks: HitMarks
+var _home := {}      # piece name → [where, how big, its HitMarks part]
+
+
+func _take_marks() -> void:
+	var m: Dictionary = MarkData.SCENES.get(def.id, {})
+	if m.is_empty(): return
+	add_to_group("marked")
+	_marks = HitMarks.new(TroubleArt.PX, m.stone)
+	_marks.heavy = m.heavy
+	_marks.held = true
+
+
+## A spell reached it: on to the first piece that way, or toward its middle if that way there is none.
+func struck(el: String, at: Vector2, way: Vector2) -> void:
+	if _marks == null or _leave >= 0: return
+	for d: Vector2 in [way.normalized(), at.direction_to(global_position)]:
+		for i in 40:
+			if d == Vector2.ZERO or _marks.at(at + d * 6 * i) == null: continue
+			_marks.hit(el, at + d * 6 * maxi(0, i - 1), d)
+			return
+
+
+func _marked(p: String) -> bool: return _marks != null and MarkData.SCENES[def.id].pieces.any(func(k): return p.begins_with(k))
 
 
 ## The mask for the ground: the squares around the scene at its level, drawn in world units.
@@ -81,6 +109,7 @@ class GroundClip extends Node2D:
 
 
 func _process(dt: float) -> void:
+	if _marks != null and _marks.busy(): _marks.tick(dt)
 	_update(dt, false)
 	if _fog != null: _fog.want = _fog_want()
 
@@ -219,10 +248,24 @@ func _update(dt: float, now: bool) -> void:
 			s.position = to_local(land) if land != Vector2.ZERO else to
 			s.scale = Vector2.ONE * .15
 		s.visible = true
-		s.texture = TroubleArt.tex(tex)
-		s.position = to if now else s.position.lerp(to, minf(1, dt * 5))
-		s.scale = Vector2.ONE if now else s.scale.lerp(Vector2.ONE, minf(1, dt * 4))
-		s.rotation_degrees = info.rot
+		var pic := TroubleArt.tex(tex)
+		var other: bool = s.texture != pic
+		s.texture = pic
+		var h: Array = _home.get(p, [s.position, s.scale, null])
+		h[0] = to if now else (h[0] as Vector2).lerp(to, minf(1, dt * 5))
+		h[1] = Vector2.ONE if now else (h[1] as Vector2).lerp(Vector2.ONE, minf(1, dt * 4))
+		if _marked(p):
+			if h[2] == null:
+				s.position = to
+				s.scale = Vector2.ONE
+				_marks.add(s, load(MarkData.FACES % p) if ResourceLoader.exists(MarkData.FACES % p) else null)
+				h[2] = _marks.parts[-1]
+			elif other: _marks.redo(h[2])
+			_home[p] = h
+		var out: Array = h[2].out if h[2] != null else [Vector2.ZERO, 0.0, 1.0]
+		s.position = h[0] + out[0]
+		s.scale = h[1] * out[2]
+		s.rotation_degrees = info.rot + rad_to_deg(out[1])
 		s.modulate.a = 1.0 if _leave < 0 else clampf(1 - (_leave - 3.0) / 1.5, 0, 1)
 
 

@@ -139,6 +139,9 @@ static func _on(w: Dictionary, dt: float) -> void:
 	if w.has("path"): Seeker.step(w, dt)
 	else: w.d = minf(w.L, w.d + w.v * dt)
 	var last: bool = w.d >= w.L and w.get("hold", 0.0) <= 0
+	if w.d >= w.L and w.get("wall", false) and not w.has("marked"):
+		w.marked = true
+		MagicMarks.hit(w.el, end(w), dir(w, w.L), 1.25)
 	var on: Array
 	if w.el == "fire":
 		var head := snake(w, w.d)

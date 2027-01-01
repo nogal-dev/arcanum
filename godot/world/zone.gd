@@ -39,6 +39,7 @@ func setup(zone_id: String) -> void:
 	marks.name = "Marks"
 	marks.zone = self
 	add_child(marks)
+	MagicMarks.lay(self)
 	if def.has("map"):
 		map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
 		QuarryWorks.on_map(map)

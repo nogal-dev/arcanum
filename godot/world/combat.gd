@@ -327,6 +327,7 @@ static func armour_open(e: Enemy) -> bool:
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
 	if e.hp <= 0 or not Storeys.reaches(Storeys.yours_now(), e): return
 	if WaterFoes.shut(e): return WaterFoes.knock(e)
+	if e.trouble != "": MagicMarks.trouble(e, el, opts)
 	if e.trouble != "" and el in MagicData.LATE: return      # (what light and darkness do to things is not decided yet)
 	# not a creature: a trouble in the world, which reacts to the element instead
 	if e.trouble.begins_with("seal"):

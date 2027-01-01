@@ -13,6 +13,7 @@ static func spring(r: Dictionary, k := 1.0) -> Dictionary:
 		"life": d.life if mine else TrapData.THEIRS.get(r.el, d.life), "tier": int(r.mods.get("tier", 0)) if r.mods != null else 0, "seed": TrapFX.seed_of(r)}
 	if not mine and r.el == "water": w.t = d.blow      # (theirs strikes at once: what is seen of it is the column)
 	Run.SPRUNG.append(w)
+	if w.storey <= 0: MagicMarks.ring(w.el, Vector2(w.x, w.y), 0, w.R)
 	if not mine: return w
 	var floor_: int = Storeys.acting
 	Storeys.acting = w.storey

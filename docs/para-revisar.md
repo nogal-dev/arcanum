@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.200: las marcas de la magia, y las rocas nuevas
+
+**Qué trae:** donde da un hechizo queda su marca (hollín, hielo, grietas, piedra mojada...) en las rocas grandes de las zonas, en las del derrumbe de Dunstan y en el carro de Corbin. Las rocas grandes son las nuevas del Cartógrafo: 220 en seis zonas, y las cinco del derrumbe en todos sus estados.
+
+**Lo que decidí yo:** las rocas de los mapas se marcan pero no tiemblan, porque debajo sigue pintada la vieja. Cada una toma la luz del suelo donde está. Los hechizos de las criaturas también marcan. Las marcas se van al salir de la zona.
+
+**Falta:** las piedras pequeñas de los mapas siguen siendo las antiguas; árboles, casas y paredes de roca no se marcan; el dibujo nuevo del derrumbe entero llega con los finales de cada elemento.
+
 ## v0.199: la hoguera y las luces, con su dibujo final
 
 **Qué trae:** la hoguera, el muro, la fuente, la brisa, el fuego fatuo, el farol de chispas, el tallo, la antorcha, las setas y la roca, con los dibujos del Cartógrafo, y tu mago y los cinco contratados sentados de verdad.

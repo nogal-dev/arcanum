@@ -499,6 +499,7 @@ static func fly(w: Dictionary, d: Dictionary, dt: float) -> void:
 			Run.fx_ctx = {}
 		if hit != null or q.gone > reach(w) * 1.7 or Run.zone.blocks_magic(q.p, 10, w.storey):
 			q.stop = w.t
+			if hit == null: MagicMarks.hit("frost", q.p, q.way)
 			w.marks.append({"k": "burst", "p": q.p + q.way * 8, "t": Run.time, "life": .5, "seed": randi() % 1000, "r": q.r, "full": true})
 	if w.s.has("out"): w.s.out = w.s.out.filter(func(q): return q.stop < 0 or w.t - q.stop < .8)
 

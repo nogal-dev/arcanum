@@ -198,8 +198,9 @@ static func wave(w: Dictionary, dt: float) -> void:
 		way = Vector2.from_angle(s.a)
 		if not s.pts.is_empty() and (u.length() < 24 or u.length() < 60 and way.dot(u) < 0): s.pts.pop_front()
 	elif s.go > 20 and Run.zone.blocks_magic(s.p + way * 20, 6, w.storey) or s.wall:
-		s.wall = true
 		s.face = s.p + way * (Novas.lit(s.p, way, 60, w.storey))
+		if not s.wall: MagicMarks.hit(w.el, s.face, way)
+		s.wall = true
 		if not w.on.is_empty(): Chains._finish(w, w.on[-1].e)
 		return Chains._spent(w)
 	s.p += way * step

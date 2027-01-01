@@ -94,6 +94,11 @@ static func update(dt: float) -> void:
 			w.x = Run.P.x
 			w.y = Run.P.y
 		_spread(w)
+		if w.storey <= 0:
+			var got: float = w.r if w.el != "light" else w.R * NovaData.KINDS.light.far if w.t >= NovaData.KINDS.light.from else 0.0
+			if got > w.get("rocks", 0.0):
+				MagicMarks.ring(w.el, _c(w), w.get("rocks", 0.0), got)
+				w.rocks = got
 		if w.seeks: NovaSeeker.update(w)
 		_go(w, was)
 	Storeys.acting = -1

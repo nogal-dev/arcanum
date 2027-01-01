@@ -835,7 +835,8 @@ static func update_spells(dt: float) -> void:
 		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r, int(p.get("storey", -1))):
 			p.life = 0.0
 			if p.team == "enemy": p.hit.append(P)
-			_seen(p, Vector2(p.x, p.y), 14, .2)
+			var on := Vector2(p.x, p.y) if p.get("look", "") != "" or int(p.get("storey", -1)) > 0 else MagicMarks.hit(p.el, Vector2(p.x, p.y), Vector2(p.vx, p.vy), .75 if p.child else 1.0)
+			_seen(p, on, 14, .2)
 			# magic thrown at a trouble's walls still reaches it (a burning house is a building)
 			var tr = Run.trouble.get("ent")
 			if p.team == "player" and tr != null and not p.hit.has(tr) and Vector2(p.x - tr.x, p.y - tr.y).length() < tr.r + 60:

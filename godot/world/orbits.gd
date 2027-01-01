@@ -469,6 +469,7 @@ static func _flying(w: Dictionary, d: Dictionary, dt: float) -> void:
 			next = on.position + b.way * (on.r + 7) + b.way.orthogonal() * (OrbFX.rnd(b.seed) - .5) * on.r * 1.8
 			if goal != null: next = on.position + b.way.rotated([1.0, -1.0, .1, 1.9, -1.9][b.nth % 5]) * (on.r + 11)      # (round him, none on top of another)
 		var wall: bool = Run.zone.blocks_magic(next, 4, w.storey)
+		if wall: MagicMarks.hit("steel", next, b.way, .7)
 		b.p = next if not wall else b.p
 		if on != null or wall or step < d.flies * dt * .99:
 			b.stuck = w.t
