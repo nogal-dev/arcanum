@@ -25,13 +25,39 @@ El viento del Risco soplaba siempre cuesta abajo, y la gente bajaba en **carros 
 7. **Las huellas que se van.** Un par de rodadas sale del carril y acaba en una grieta. Dentro hay un carro entero, con su vela. Es el secreto: qué lleva y quién iba, por pensar.
 8. **El bosque de mástiles,** los que tiraron las primeras rachas. Hay criaturas.
 9. **El puerto sin mar.** Muelles de tabla, carros amarrados y una lámpara al final.
-10. **La casa de las velas.** Una mujer mayor sigue cosiéndolas; su nieto nunca ha visto navegar ninguna.
+10. **La casa de las velas.** Ranveig sigue cosiéndolas; su nieto Iver nunca ha visto navegar ninguna.
 11. **El campo de los viajeros,** junto al camino de Los molinos.
 12. **Las marmotas de alud** (`zona-puerto.md`), en lo alto: cuesta abajo cogen más nieve.
 
 ## La Galana
 
 El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacaron del carril, y quedó montada sobre una roca. **Cada racha la inclina entera:** lo que era suelo pasa a ser pared, lo suelto se va al otro lado, y se llega a puertas a las que quieta no se llega. Sin rachas habrá que inclinarla de otra manera: con peso, o con tu propio viento. Así sirve también si soltaste o vendiste al ave.
+
+## La misión principal: «Una puntada floja» (aprobada por el dueño, 1 de enero de 2027)
+
+**En una frase:** una mujer cree que su costura mató a su marido, y dentro del carro descubres que esa costura salvó a los demás.
+
+**La historia.** Ranveig cosió la vela de La Galana. Con la primera racha se abrió su costura y el carro acabó en la roca. Salieron todos menos su marido, **Halvor,** que llevaba el freno. Lleva cuarenta años cosiendo una vela, descosiéndola y diciendo que aún no está. Su nieto **Iver,** de diecinueve, tiene un carro escondido arriba y va a bajar con ella. Los que salieron saben que se abrió la costura, y por no hacerle daño nunca se lo han mencionado. Por eso nadie le ha dicho lo otro.
+
+**Lo que se hace:**
+
+1. Ranveig te pide que pares a Iver. Él te pide que le ayudes.
+2. **El bosque de mástiles:** las velas están enteras y los mástiles, partidos. De esos carros no salió nadie. Se puede ver antes de que nadie te pida nada.
+3. **La Galana,** inclinándola con las rachas, con peso o con tu viento. Al fondo, junto al freno, Halvor dejó escrito en la madera: «Se ha abierto la costura. Frenamos». Nadie lo ha leído: solo se llega a esa puerta con el carro inclinado.
+4. Decides qué cuentas, y bajas la cuesta con Iver llevando tú la vela.
+
+**El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta tiene que distinguirse por tamaño, color y forma. Por describir para el Cartógrafo.
+
+| Qué haces | Qué pasa |
+|---|---|
+| **Cuentas la verdad** (bueno para todos) | Ranveig deja una puntada floja en cada vela, para que se abra antes de que vuelque el carro. Vuelven a bajar, incluso con rachas |
+| **«Fue la cuerda, no tú»** | Descansa, pero cose las velas firmes. Días después vuelca un carro con gente |
+| **Ayudas a Iver sin contar nada** | El primer viaje es precioso. En otro muere, y ella no vuelve a coser |
+| **Le quitas la vela** | Vive, pero se marcha a Los molinos y no te perdona |
+
+**Con el ave libre** el viento es seguido, y el peligro llega con las tormentas: los finales son los mismos, pero el carro vuelca un día de lluvia. **Con el ave vendida** no hay viento: hacéis un último viaje con el tuyo, y las velas acaban de toldos para los viajeros.
+
+**Parecidos vigilados:** Aldous también carga con una culpa antigua; aquí su fallo fue lo que salvó a los demás.
 
 ## Según lo que hiciste en el Risco
 
@@ -49,4 +75,4 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 
 ## Por decidir
 
-La misión principal y sus finales (uno, bueno para todos); los nombres de la mujer y el nieto; el secreto; las criaturas de abajo; el jefe de La Galana. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+El secreto; las criaturas de abajo; el aspecto de la polilla; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
