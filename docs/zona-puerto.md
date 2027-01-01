@@ -91,9 +91,39 @@ No es entregarla y ya. Puedes dársela cerrada, contárselo tú antes, o leerla 
 
 El premio, lo que dicen las cartas, y que los de la zona lo comenten.
 
+## El secreto: el cuarto cuenco (aprobado, 1 de enero de 2027)
+
+- **La pista.** Ottilie tiene tres perros y pone cuatro cuencos. Hace nueve años el cuarto salió una noche de niebla y no volvió. Al anochecer los otros ladran hacia el monte, y si te quedas quieto, algo contesta. Ella cree que es el eco, y no puede dejar la llama para ir a mirar.
+- **Dónde está.** Desde lo alto del monte que se sube se distingue un bulto en una repisa que da al otro lado. Se baja de un salto y se vuelve por unas lajas que rodean el monte. Hay que quitar la nieve: con las manos, o con lo que la aparte o la derrita.
+- **El perro,** tan tranquilo: en este mundo los perros no mueren (`gatos-perros.md`). Lleva nueve años tumbado junto a un muerto, para que no esté solo.
+- **Quién era.** El relevo. Ottilie pidió ayuda entonces, no llegó nadie, y cree que la catedral la olvidó. Sí que mandaron a alguien: con la niebla tomó el camino del monte por el del refugio.
+- **Qué te llevas:** su **medalla de la Vela,** un tesoro (`tesoros.md`). En la catedral lo tienen por desertor.
+- **Después.** El perro vuelve solo a su cuenco, y Ottilie lo entiende antes de que digas nada. Hay una octava tumba, con nombre. Si enseñas la medalla en la catedral, le limpias el nombre y mandan a otro.
+
+## Las criaturas (aprobadas, 1 de enero de 2027; bocetos pedidos en `zonas/pedido-puerto-criaturas.md`)
+
+### Marmota de alud
+
+- **Naturaleza:** hielo. **Enseña:** hielo, sin forma. **Dónde:** el puerto, la nieve del Risco y las tierras del hielo. Tres o cuatro juntas; acaban de despertarse del invierno, con hambre. Es la pelea del rastro de Tilo.
+- **Aspecto:** una marmota gorda y parda, de patas cortas, dientes naranjas y cola corta, con nieve apelmazada en el lomo y la cabeza. Mide una casilla de largo y 0,7 de ancho.
+- **Ataque:** se pone de pie y silba (0,9 s). Se hace una bola y rueda en línea recta hasta diez casillas. La bola sale de una casilla de ancho y crece hasta 2,2 según rueda; el daño crece con ella, de 7 a 15.
+- **Cómo se le gana:** no gira. Si falla, se estampa contra lo primero que pille, la nieve se rompe y queda sentada y mareada dos segundos. El fuego y el vapor le quitan la nieve por el camino: llega pequeña. Cuesta arriba casi no rueda, y cuesta abajo llega más lejos.
+- **Posturas:** andando, de pie silbando, bola (sin nieve, con la nieve aparte en tres tamaños), mareada sentada, y dormida hecha un ovillo.
+- **Vida:** 40, como el rimelín.
+
+### Quebrantahuesos
+
+- **Naturaleza:** viento. **Enseña:** viento, sin forma. **Dónde:** el puerto, lo alto del Risco y la sierra. Solo, o una pareja.
+- **Aspecto:** el buitre de verdad: pecho y cabeza naranja óxido, alas y espalda pizarra oscura con el borde más claro, cola larga en rombo, antifaz negro con barbas y un cerco rojo en el ojo. De ala a ala, 3 casillas; de largo, 1,3. Posado, 1 de ancho.
+- **Ataque:** vuela en círculos con un hueso en las garras. Se pone encima de ti: su sombra se te echa encima y se hace pequeña y oscura durante 1,1 s, y cae el hueso. Hace 14 en un círculo de una casilla, y las astillas 5 a una casilla más.
+- **Cómo se le gana:** arriba le da lo que va por el aire (`voladores.md`). Dándole al hueso se le cae ahí mismo, antes de tiempo. Roto el hueso, baja a comer el tuétano unos tres segundos y le da todo. Si cae en nieve no se rompe: baja solo a cogerlo, un segundo, y vuelve a subir enfadado.
+- **Posturas:** planeando con hueso y sin él, aleteando, soltándolo, posado comiendo, y derribado con las alas abiertas.
+- **Piezas sueltas:** tres huesos distintos, enteros y rotos, y astillas.
+- **Vida:** 60.
+
 ## Por decidir
 
-El secreto, las criaturas y quizá una segunda secundaria. **Descartada:** «La noche entera», velar la llama mientras Ottilie duerme; repetía la del carbonero («Una hora de sueño», `zona-cuestas.md`).
+Quizá una segunda secundaria. **Descartada:** «La noche entera», velar la llama mientras Ottilie duerme; repetía la del carbonero («Una hora de sueño», `zona-cuestas.md`).
 
 ## Cómo se dibuja
 

@@ -43,6 +43,7 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 5. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
 6. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
 7. **Qué la distingue** de las que ya hay, por silueta y por ataque.
+8. **Si vuela,** cuándo está arriba y cuándo baja (`docs/voladores.md`). Lleva una postura de derribada.
 
 **Qué se escribe:**
 
