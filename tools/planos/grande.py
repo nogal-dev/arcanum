@@ -50,6 +50,7 @@ NEW=[
  ('La salida del fuego', 'De la ciudad del fuego a La travesía', (1327, 1192, 194, 137)),
  ('Las dunas', 'De La travesía a la ciudad de la arena', (1674, 1176, 163, 135)),
  ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169))]   # the new land, shared out: name, where, and its box
+DONE={'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
 COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
 ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
  [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)]]   # the last three branch off
@@ -95,15 +96,17 @@ def draw(out,u=1.6):
     m=Image.fromarray(base[Y.astype(int).clip(0,1799)][:,X.astype(int).clip(0,1799)]); m=Image.blend(m,Image.new('RGB',m.size,(250,244,226)),.18); src=Image.open('tools/planos/base/continente-junto.jpg').convert('RGB'); d=ImageDraw.Draw(m)
     woods(m,u)
     d.polygon([(x*u,y*u) for x,y in [(627, 1402), (656, 1404), (758, 1405), (812, 1456), (870, 1443), (870, 1896), (611, 1896), (611, 1402)]],fill=m.getpixel((int(W*.62),int(H*.96))))           # the sea comes up to the marsh, as in the zones' own maps
-    for i,(_,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
+    for i,(n,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
+        if n in DONE: continue
         o=m.crop([int(v*u) for v in(x,y,x+ww,y+hh)]); m.paste(Image.blend(o,Image.new('RGB',o.size,(120,232,150)),.55),(int(x*u),int(y*u))); d.rectangle([x*u,y*u,(x+ww)*u,(y+hh)*u],outline=(20,110,60),width=5); d.text(((x+ww/2)*u,(y+hh*(.7 if i==9 else .3))*u),chr(65+i),font=F(46),fill=(14,80,44),anchor='mm')
+    for n,(f_,q) in DONE.items(): t=Image.open(f_).convert('RGB').resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214),width=3); d.text(((q[0]+q[2])/2*u,(q[3]-9)*u),n,font=F(int(14*u)),fill=(255,222,120),stroke_width=int(3*u),stroke_fill=(40,28,20),anchor='ms')
     for n in list(Z):
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)
     for i,v in enumerate(PO.V if u==1.6 else []): x,y=FREE.get(i+1) or move(v[2]); x*=u; y*=u; d.ellipse([x-17,y-17,x+17,y+17],fill=(255,255,255),outline=(30,24,22),width=4); d.text((x,y-1),str(i+1),font=F(19),fill=(30,24,22),anchor='mm')
     if u!=1.6: return m
     O=Image.new('RGB',(W+1120,H+120),(252,244,228)); O.paste(m,(30,90)); d=ImageDraw.Draw(O); d.text((30,14),'El continente',font=F(54),fill=(44,34,30)); x=W+80; y=90
     d.text((x,y),'Tierra nueva',font=F(42),fill=(44,34,30)); y+=70
-    for i,(a,b,q) in enumerate(NEW): d.rounded_rectangle([x,y,x+56,y+56],8,fill=(160,228,180),outline=(20,110,60),width=4); d.text((x+28,y+27),chr(65+i),font=F(34),fill=(14,80,44),anchor='mm'); d.text((x+76,y-9),a,font=F(35),fill=(44,34,30)); d.text((x+76,y+33),b,font=F(27),fill=(96,80,66)); y+=98
+    for i,(a,b,q) in enumerate(NEW): d.rounded_rectangle([x,y,x+56,y+56],8,fill=(244,222,150) if a in DONE else (160,228,180),outline=(20,110,60),width=4); d.text((x+28,y+27),chr(65+i),font=F(34),fill=(14,80,44),anchor='mm'); d.text((x+76,y-9),a,font=F(35),fill=(44,34,30)); d.text((x+76,y+33),b,font=F(27),fill=(96,80,66)); y+=98
     d.rectangle([x,y+8,x+52,y+46],outline=(255,180,40),width=6); d.text((x+76,y-2),'Zonas de paso que crecen un poco',font=F(33),fill=(44,34,30)); y+=100
     d.text((x,y),'Corriendo con todas las mejoras',font=F(42),fill=(44,34,30)); y+=66; d.text((x+660,y),'Hoy',font=F(28),fill=(96,80,66)); d.text((x+830,y),'Así',font=F(28),fill=(96,80,66)); y+=44
     now=lambda n:((Z[n][0]+Z[n][2])/2,(Z[n][1]+Z[n][3])/2); mid=lambda n:((put(n)[0]+put(n)[2])/2,(put(n)[1]+put(n)[3])/2); f=lambda s:f'{round(s)} s' if s<60 else f'{int(s/60)} min {int(round(s%60/5)*5)} s'

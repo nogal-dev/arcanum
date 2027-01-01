@@ -42,7 +42,8 @@
 | Hollowmere | Donde empieza todo |
 | Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Son dos zonas: Los molinos (`zona-molinos.md`) y El campo de batalla (`zona-batalla.md`) |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
-| El camino de la piedra | La carretera vieja, con tu pueblo de la luz (`zona-camino.md`) |
+| El camino de la piedra | Con tu pueblo de la luz (`zona-camino.md`) |
+| La carretera vieja | El trozo cerrado entre la cantera y el camino de la piedra: la cabeza del rey y una mina de la ciudad de acero (`zona-carretera.md`) |
 | El Colegio y su orilla | La mitad oeste de la costa del norte: la torre de los magos, al otro lado del río (dueño, 30 de diciembre; `zona-colegio.md`) |
 | La costa del norte | La mitad este: acantilados y mar, hasta el bosque. Más combates y misiones sueltas |
 | La costa de los pozos | La única tierra con agua al otro lado del desierto, con los desterrados |
@@ -87,7 +88,7 @@
 
 **Tiene que haber más pueblos** (dueño, 1 de enero de 2027), aunque sean pequeños: una plaza, cuatro casas y una taberna, sin sucursal. Nunca pegados a la salida de una ciudad. Los veinte están numerados en `mundo-con-dibujos.jpg`; dos son propuesta de Claude, el de las caravanas y el del golfo.
 
-**El continente ha crecido** (tamaño aprobado por el dueño, 1 de enero de 2027): el doble de terreno, con las zonas hechas a su tamaño y diez trozos de tierra nueva, de la A a la J, sin pensar todavía. Se hace ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo.
+**El continente ha crecido** (tamaño aprobado por el dueño, 1 de enero de 2027): el doble de terreno, con las zonas hechas a su tamaño y diez trozos de tierra nueva, de la A a la J, sin pensar todavía menos la D, La carretera vieja (`zona-carretera.md`). Se hace ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo.
 
 - **Lo dibuja `tools/planos/grande.py`** en `mundo-con-dibujos.jpg`. Las zonas tal como se tocaban antes de crecer siguen en `tools/planos/base/continente-junto.jpg`, de `mundo.py`, y de ahí las toma.
 - **Las distancias se miden corriendo** y con todas las mejoras de velocidad: 8,45 casillas por segundo; 5,5 al empezar. De punta a punta, unos cinco minutos. Tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo.

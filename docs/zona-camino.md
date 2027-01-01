@@ -21,7 +21,7 @@
 
 Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia el norte se va poniendo verde.
 
-1. **El derrumbe.** Tapa el camino de pared a pared, al sur del todo, pegado al borde con la cantera (`zonas/camino-derrumbe.jpg`). Es el que cortó el camino hace veinte años. **La causa** (dueño): la ciudad de acero y vapor abrió su segundo túnel por esta misma montaña (`ciudades.md`, «El segundo túnel y el derrumbe»). Por el oeste queda un hueco por el que cabe una persona, pero no un carro: el sendero de los contrabandistas. Las seis piedras que ya hay en el mapa de la cantera son las que rodaron hacia ese lado.
+1. **El derrumbe.** Tapa el camino de pared a pared, al sur del todo. Desde que creció el continente, al otro lado ya no está la cantera sino **La carretera vieja** (`zona-carretera.md`), con otro derrumbe igual en su punta sur (`zonas/camino-derrumbe.jpg`). Es el que cortó el camino hace veinte años. **La causa** (dueño): la ciudad de acero y vapor abrió su segundo túnel por esta misma montaña (`ciudades.md`, «El segundo túnel y el derrumbe»). Por el oeste queda un hueco por el que cabe una persona, pero no un carro: el sendero de los contrabandistas. Las seis piedras que ya hay en el mapa de la cantera son las que rodaron hacia ese lado.
 2. **Los hoyos,** quince, uno cada veinte casillas y a un lado y a otro, siguiendo la cuenta de los tres de la cantera.
 3. **La posada vieja,** vacía. La familia se fue a la de los llanos (`mundo.md`). Dentro, el libro de huéspedes, visto de frente. Aquí quedas con los tuyos la noche de la liberación.
 4. **El cementerio de los carreteros.**
