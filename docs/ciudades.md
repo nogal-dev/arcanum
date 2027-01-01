@@ -558,6 +558,26 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
   - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
 
+### El plano de la ciudad del hielo (propuesta de Claude, 1 de enero)
+
+![El plano](zonas/hielo-plano.jpg)
+![El corte](zonas/hielo-corte.jpg)
+
+Programas: `tools/planos/zonas/hielo.py` y `hielo_corte.py`. 250 × 170 casillas, menor que Planta. **Aprobado por el dueño (1 de enero): el glaciar se mueve y la cueva es alargada, no una cúpula redonda** (se parecía a la ciudad de la tierra). El resto del plano es propuesta:
+
+- **El hielo baja de oeste a este,** muy despacio, y la ciudad con él. Arriba se tallaban las casas nuevas; en la punta, las más viejas se agrietan, se parten y caen al lago. Desde que se fueron los jóvenes no se talla ninguna: hay casas marcadas en la pared y los picos colgados.
+- **El fuego está sobre una roca** que asoma del suelo, y no se mueve. Todas las familias han pasado por delante.
+- **El agujero del sol estaba justo encima del fuego,** y se volvía a abrir cada pocos años. Ya se ha ido un poco hacia la punta, porque nadie lo abre.
+- **Las estacas:** las clavaron en línea recta de un lado a otro, y la fila se ha ido doblando. Es la pista, sin que nadie lo explique, de que el hielo anda.
+- **Las tumbas están en la roca,** para que el hielo no se las lleve.
+- **Seis casas con luz,** junto al fuego. Las demás, vacías y barridas.
+- **El lago y sus dos canales:** al sur, a Rimewater; al norte, al río de la capital. Los viejos rompen el hielo en los dos, y ahora también los atascan los trozos de ciudad que caen. Dentro de algunos flota media habitación.
+- **El hueco liso,** junto al canal del sur: donde dormía la salamandra (`zona-rimewater.md`). Nadie sabe qué es.
+- **Se entra por un túnel en el costado,** lejos de la punta. Otro, al norte, sale hacia el canal de la capital.
+- **Por encima del glaciar también se anda,** entre grietas y criaturas, hasta entrar por arriba, por la talla parada. **Vista de frente** posible: la ciudad entera mirada desde el agujero.
+- **Dentro no hay criaturas.** Es un sitio callado.
+- **Según cómo acabe:** si vuelven los jóvenes, se oye tallar arriba; si se cierra, el fuego se apaga y la punta sigue comiéndose casas; si cobran por el agua, hay casas nuevas y un peaje en cada canal.
+
 ### La ciudad del hielo, por dentro (al dueño le parece más o menos bien, 26 de diciembre; boceto en `ciudad-hielo.png`)
 
 **Aquí no hay nadie malo ni ningún secreto feo.** Arena, viento y rayo tienen a unos pocos que mandan y callan; esta es solo una ciudad que se acaba.

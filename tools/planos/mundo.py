@@ -91,6 +91,9 @@ new=Image.new('L',(im.width,1200)); ImageDraw.Draw(new).polygon(q+[(960,1070),(9
 old=(a_[...,2]<a_[...,0]+20)&(np.arange(1200)[:,None]>np.interp(np.arange(im.width),[545,600,700,800,870,1340],[262,280,312,343,362,440])); im.paste(ye,(0,0),IC.multiply(new,Image.fromarray((old*255).astype('uint8')))); ImageDraw.Draw(im).line(q,fill=(94,74,52),width=17,joint='curve')
 c=plan('rayo',190,170); im.paste(c,(590,400)); d=ImageDraw.Draw(im); d.rectangle([590,400,590+c.width,400+c.height],outline=PLAN,width=4)
 c=plan('planta',330,260); im.paste(c,(2720,500)); d=ImageDraw.Draw(im); d.rectangle([2720,500,2720+c.width,500+c.height],outline=PLAN,width=4)
+# the city of ice, and the two rivers that come down from its lake
+for q in([(581,1600),(604,1500),(575,1370),(480,1275)],[(554,1990),(530,2070),(430,2160),(382,2275)]): d.line([(q[0][0]*(1-t)**3+3*q[1][0]*t*(1-t)**2+3*q[2][0]*t*t*(1-t)+q[3][0]*t**3,q[0][1]*(1-t)**3+3*q[1][1]*t*(1-t)**2+3*q[2][1]*t*t*(1-t)+q[3][1]*t**3) for t in(i/30 for i in range(31))],fill=(70,124,162),width=26,joint='curve')
+c=plan('hielo',250,170); im.paste(c,(60,1590)); d=ImageDraw.Draw(im); d.rectangle([60,1590,60+c.width,1590+c.height],outline=PLAN,width=4)
 # the gallery from the Forge's drain, on the Cinder Road, to the city of fire, inside the volcano
 q=[at(541,90),at(556,92),at(575,86),at(598,96),at(620,104)]; q=[(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12) for a,b in zip(q,q[1:]) for i in range(12)]
 for i in range(0,len(q)-3,6): d.line(q[i:i+4],fill=(40,26,22),width=20,joint='curve'); d.line(q[i:i+4],fill=(255,206,110),width=10,joint='curve')
@@ -101,15 +104,15 @@ def city(n,b,cx,cy,w,ww=495):
     m=Image.new('L',(W,H)); ImageDraw.Draw(m).ellipse([0,0,W-1,H-1],fill=255); x,y=int(cx*K-W/2),int(cy*K-H/2); im.paste(q,(x,y),m)
     dd=ImageDraw.Draw(im)
     for t in range(0,360,12): dd.arc([x-4,y-4,x+W+4,y+H+4],t,t+7,fill='white',width=9)
-for a in (('agua',(0,46,341,387),1195,555,210),('hielo',(20,55,470,365),130,700,205)): city(a[0],a[1],a[2]*G,a[3]*G,a[4])
+for a in (('agua',(0,46,341,387),1195,555,210),): city(a[0],a[1],a[2]*G,a[3]*G,a[4])
 d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1130,97,'La ciudad de la arena'),(-180,-812,'La ciudad del rayo')): U(*a,26,(255,222,120))
-T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36); T(3116/K,1100/K,'La ciudad de Planta',26,(255,222,120))
+T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36); T(360/K,1966/K,'La ciudad de Hielo',26,(255,222,120)); T(3116/K,1100/K,'La ciudad de Planta',26,(255,222,120))
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
-for a in ((1195,634,'Agua'),(130,755,'Hielo')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
+for a in ((1195,634,'Agua'),): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
 for a in ((96,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
