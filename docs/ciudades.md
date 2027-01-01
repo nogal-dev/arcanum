@@ -415,7 +415,7 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
 - **Ninguna de estas criaturas es la del núcleo:** esa es única y va con la historia de la ciudad.
 
-### El plano de la ciudad del agua (1 de enero)
+### El plano de la ciudad del agua (aprobado por el dueño, 1 de enero)
 
 ![El plano](zonas/agua-plano.jpg)
 ![Mientras bajas en la campana](zonas/agua-corte.jpg)
@@ -433,7 +433,7 @@ Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 274 × 234 casillas, 
 - **Los finales, en la forma:** con el libro se enseña a aprendices y los lados van volviendo entre visitas, hasta doce. Con el núcleo, los magos duermen por fin una noche entera.
 - **En el borde de un abismo:** media ciudad en llano y media en terrazas que bajan por la pared. La criatura del núcleo vive en ese fondo.
 
-**Puesto por Claude al dibujarla, sin hablar:**
+**De Claude, aprobado con el plano:**
 
 - **Las calles siguen el borde del abismo,** no rodean el centro. Dos calles de agua sobre arcos se cruzan en la torre.
 - **Dónde estuvo cada pared** se ve en el suelo, en una raya de sal. Y las casas de fuera tienen más coral cuanto más lejos están, porque llevan más años en el agua.
