@@ -544,6 +544,24 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 
 **El final bueno es recuperarlas todas, también las perdidas, y que la isla quede unida** (dueño): una reconciliación total. Ya no hacen falta puentes. **De Claude, hablado con él:** las traen de vuelta los que nacieron sin alas, los únicos con magia para mover una isla; las grietas quedan a la vista, llenas de tierra nueva; el arroyo vuelve a correr; y del suelo desaparecen las tres sombras quietas. Si siguen igual, en cada visita se ha soltado otro trozo. Si la toman a la fuerza, se queda rota, pero con puentes de verdad.
 
+#### Las cinco tierras salvajes (1 de enero; la idea es del dueño; dibujadas, a falta de que las vea)
+
+![La isla entera](zonas/viento-entera.jpg)
+
+![Los cinco grupos, como están ahora](zonas/viento-grupos.jpg)
+
+**Del dueño:** si la isla voladora es solo la ciudad, se pierde mucho. En cada una de las cinco paradas hay un grupo de islas sueltas, grandes, cada uno con su propio ambiente, donde se pelea en el aire, quizá con un jefe. En el final bueno la ciudad queda en el centro y ellas alrededor, todavía con enemigos voladores. Dijo que sí a dibujarlo con los cinco grupos alrededor.
+
+**De Claude:**
+
+- **Rayo:** roca cargada y charcas de espejo; los rayos saltan de una isla a otra. **Planta:** el bosque al que llegaron las ramas más altas del gran árbol, que hacen de puente. **Los desterrados:** acantilados, nidos y las alas rotas de los que intentaron volver a subir. **La feria:** dunas que caen por el borde, y torres enterradas. **El Risco de la Horca:** niebla, árboles muertos y charcas negras.
+- **Por qué siguen en el aire:** se soltaron justo encima de un cruce de líneas fuertes, y de él beben.
+- **En las cinco hay torres viejas,** de cuando todo era la misma ciudad.
+- **El arroyo** acaba en lo de la Horca: también allí se ve cortado en los bordes.
+- **El jefe del aire (propuesta):** desde el suelo se ven cinco sombras quietas, y una sexta que se mueve y no es de ninguna isla.
+- **El Risco de la Horca:** los alados ven desde arriba lo que hace el Círculo y les da igual; alguno lo cuenta como si nada.
+- **Por hablar:** dónde caen las tres piezas perdidas de la ciudad (pueden estar entre los cinco grupos), y que arriba se pueda descansar hasta la parada siguiente, para no esperar a la isla.
+
 **Aprobado por el dueño antes de dibujarla:**
 
 - **Vuela por magia, y nadie explica más.** No la sostienen los alados ni los que nacen sin alas (descartado: se parecía a la del agua). La isla grande lleva dentro algo que las hace volar a todas, también a las de alrededor. Sin nombre todavía: ni «núcleo», que ya es el del agua, ni «corazón».
