@@ -96,6 +96,8 @@ Iver lleva el timón y tú la vela. El carro va por su carril: no se gira ni se 
 - **En el final bueno,** la última racha puede con cualquiera. Parece que volcáis, la costura se abre sola y el carro sigue bajando.
 - Después se puede repetir cuando quieras, y es una forma rápida de llegar a Los molinos. Se vuelve a subir por el camino de los bueyes.
 
+**Los premios** (aprobados el mismo día) están en `premios.md`. El artefacto, la puntada floja, solo sale contando la verdad.
+
 ## El secreto: «Los que se fueron» (aprobado por el dueño, 2 de enero de 2027)
 
 **Lo que se cuenta.** El día de las primeras rachas desapareció también **Sunna,** la hermana de Ranveig, con un carretero. Nunca se encontró su carro y los dan por muertos.
@@ -133,4 +135,4 @@ Por decidir: en qué zona vive Sunna y cómo se llama él.
 
 ## Por decidir
 
-Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.

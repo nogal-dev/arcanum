@@ -9,6 +9,7 @@
 | Dónde se ve | Cuáles | Cómo |
 |---|---|---|
 | **Puesto, desde arriba y de frente** | Capa de hielo | Escarcha en los hombros y el gorro |
+| | Puntada floja | Un remiendo de lona en la capa; al usarse se descose y suelta unos hilos |
 | | Cuerda de Halla | Cruzada del hombro a la cadera |
 | | Pluma del vendaval | Prendida en el gorro; se mueve con el viento |
 | | Canario de latón | En el hombro; abre el pico al cantar |

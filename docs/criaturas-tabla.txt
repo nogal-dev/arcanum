@@ -24,8 +24,6 @@ Escorpión de rescoldo | fire lance | ceniza, noche
 Polilla de fuego | fire solo | ceniza, noche
 Garza nocturna | water lance | marisma, noche
 Coro de sapos | water wave | marisma, noche
-Comadreja de viento | wind solo | Risco, noche
-Chotacabras | wind nova | Risco, noche
 Gusanos de hielo | frost solo | Aguaescarcha, noche
 Araña de escarcha | frost trap | Aguaescarcha, noche
 Erizo de roca | earth lance | montañas de Tierra

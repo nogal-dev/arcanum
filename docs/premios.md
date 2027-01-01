@@ -87,6 +87,15 @@ Las tres primeras ya están en el juego y pagan. Lo demás:
 | D. La llama helada | Secreto | Si la mandas a la catedral, allí te reciben bien |
 | E. Los ahorros de Halvard | Secreto | 80 y la carta (ya estaban) |
 
+## La bajada del Risco (aprobado por el dueño, 2 de enero de 2027)
+
+| Misión | Experiencia | Además |
+|---|---|---|
+| «Una puntada floja» | Grande | La verdad: **la puntada floja** (artefacto), 40 entre los del puerto y bajar en carro cuando quieras. «Fue la cuerda»: 60 de Ranveig. Ayudas a Iver sin contar nada: solo el primer viaje. Le quitas la vela: 40 de Ranveig |
+| «Los que se fueron» | Secreto | El pañuelo (tesoro). Si Sunna vuelve, mucho después, una cena y 30: lo que valía el carro |
+
+**La puntada floja:** Ranveig te descose un trozo de la capa y lo vuelve a coser a su manera. Cuando algo te sujeta, te aturde o te congela, se abre y te suelta al momento; una vez cada veinte segundos, sin pulsar nada. **Mirado:** la plomada evita empujones y esto lo que te deja quieto; la cuerda de Halla salva de morir, y esto no quita daño; la piedra tibia sirve siempre, pero solo contra el hielo. **Se ve puesta:** `artefactos-puestos.md`.
+
 ## Lo que hay que vigilar
 
 - **El mal paga mejor en dinero:** Lambert, 240; vender al Corazón, 300. Lo difícil y bueno da cosas que no se compran.
