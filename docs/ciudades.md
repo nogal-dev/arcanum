@@ -347,7 +347,7 @@ Propuesta de Claude, por aprobar:
 
 ![El plano](zonas/arena-plano.jpg)
 
-Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70). **Aprobada** (dueño, 31 de diciembre). Entre ella y la del fuego va una zona entera de desierto, de unas 180 casillas: si no, dos ciudades parecerían pegadas (dueño). La forma: larga y torcida, a las dos orillas de un río seco, en vez de grupos redondos de casas alrededor de cada pozo.
+Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70). **Aprobada** (dueño, 31 de diciembre). Entre ella y la del fuego va una zona entera de desierto, de 180 casillas (`zona-travesia.md`): si no, dos ciudades parecerían pegadas (dueño). La forma: larga y torcida, a las dos orillas de un río seco, en vez de grupos redondos de casas alrededor de cada pozo.
 
 - **El río** venía crecido dos veces al año, con las lluvias, y se secó hace cuarenta años, cuando ataron al ave. Los pozos están cavados en su lecho, donde el agua queda más cerca. Nadie construye dentro: los viejos dicen que el río se acuerda. El puente es enorme para un río que nadie joven ha visto.
 - **Los nobles, río arriba,** amurallados y con el pozo grande dentro: un foso cuadrado con escaleras hasta el agua. Lo que queda bajo tierra les llega antes a ellos; cuanto más abajo, más secos los pozos.

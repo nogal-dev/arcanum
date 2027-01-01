@@ -18,5 +18,6 @@
  {"n": "La ciudad del fuego", "caja": [620, -36, 210, 190], "rotulo": [750, 132], "plano": true},
  {"n": "La ciudad de la arena", "caja": [1010, -70, 240, 180], "rotulo": [1130, 97], "plano": true},
  {"n": "La feria", "caja": [730, -211, 200, 175], "rotulo": [860, -52], "plano": true},
- {"n": "Los desterrados", "caja": [1084, -309, 200, 182], "rotulo": [1184, -150], "plano": true}
+ {"n": "Los desterrados", "caja": [1084, -309, 200, 182], "rotulo": [1184, -150], "plano": true},
+ {"n": "La travesía", "caja": [830, -36, 180, 150], "rotulo": [920, 100], "plano": true}
 ]}
