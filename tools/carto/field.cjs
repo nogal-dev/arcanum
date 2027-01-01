@@ -15,7 +15,7 @@ const KEYS = { agua: ['f_water', 5.1, 'spring'], acero: ['f_steel', 6.3, 'gutter
 const OURS = `
 /* ---------- what frost leaves thrown over it: white ground, and needles on the leaves ---------- */
 SOIL.rime=['#a9babf','#cbd9dd','#f4fafc','#82959d','#5f727b'];
-const HOAR=['#86a3b3','#cfe2ec','#ffffff','#3d5a6b'], hoarT=(x,y)=>.1+.3*Math.hypot(x+2.3,(y-1.8)*.9);
+const HOAR=['#86a3b3','#cfe2ec','#ffffff','#3d5a6b'], hoarT=(x,y)=>.1+.47*Math.hypot(x,y*.9)+.1*no1(x*1.7+y*2.1);
 const NDL5=(()=>{ const L=PLTf.map(p=>[p.x,p.y,p.sd,.17]); for(let i=0;i<110;i++) L.push([(rnd(i*3.1+4)-.5)*2*(FW-.15),(rnd(i*7.3+2)-.5)*2*(FH_-.12),100+i,.06+.07*rnd(i*5)]); return L; })();
 function needles(g,f){ for(const [x,y,sd,r] of NDL5){ const u=f(x,y); if(u<=.02) continue; const n=sd<100?7:6; for(let i=0;i<n;i++){ const a=i*TAU/n+sd,l=r*u*(.6+.6*rnd(sd*3+i)),P=[0,.5,1].map(q=>[(x+Math.cos(a)*(.02+l*q))*C,(y+Math.sin(a)*(.02+l*q))*C]); rib(g,P,p=>(sd<100?2.3:1.7)*(1-p)*u+.5,'#7fa3b6'); rib(g,P,p=>(sd<100?1.5:1)*(1-p)*u+.25,'#ffffff'); } } }
 const iced=(l,u)=>lfCol(l).map((c,i)=>mixc(c,HOAR[i],.8*u));

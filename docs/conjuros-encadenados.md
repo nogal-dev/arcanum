@@ -23,7 +23,7 @@ Aprobado por el dueño el 1 de enero de 2027. **Montado en la v0.206** (`data/pa
 
 Una pareja nueva: su fila en `PairData.PAIRS` y, si arregla, lo que te dicen en `ASK`.
 
-## Dibujos que faltan (lista para enseñar; sin enviar)
+## Dibujos que faltan (pedidos al Cartógrafo el 1 de enero de 2027: `Artifacts/DND/para-cartografo-parejas-conjuros.md`)
 Mientras tanto se ve el final del segundo elemento. Cada uno empieza donde deja el suelo el primero.
 
 | Pareja | Qué se ve |

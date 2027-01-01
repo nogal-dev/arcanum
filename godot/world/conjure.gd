@@ -402,7 +402,9 @@ static func update(dt: float) -> void:
 		else:
 			P.mana -= TroubleData.CONJURE.mana
 			# the circle flashes and a stream runs to it (or from it, absorbing); it takes hold where it arrives
-			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run, els)
+			var falls: Array[Vector2] = []
+			if o[0].id == "trouble": falls = LandData.of(Run.trouble, el)
+			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run, els, falls, o[0].id == "trouble" and o[0].verb == "create" and falls.is_empty())
 
 
 ## Offer two blessings for an element, from a source (a trouble): two different ones, drawn from the pool.

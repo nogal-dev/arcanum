@@ -36,11 +36,16 @@ static func reset() -> void:
 # ---------- what Conjure asks for ----------
 
 ## The circle closed and something answers: flash, and send the stream. `land` runs when it arrives.
-static func release(el: String, verb: String, at: Vector2, scene: Vector2, land: Callable, els := []) -> void:
+## `falls`: where it falls if not in the middle of the scene, one thread each; with "none" nothing is thrown (LandData).
+static func release(el: String, verb: String, at: Vector2, scene: Vector2, land: Callable, els := [], falls := [], none := false) -> void:
+	if verb == "create" and not falls.is_empty(): scene = falls[0]
 	var from := at if verb == "create" else scene
 	var to := scene if verb == "create" else at
 	var mid := (from + to) / 2 + Vector2(0, -minf(140, from.distance_to(to) * .35))
-	Run.cfx.stream = {"el": el, "verb": verb, "from": from, "to": to, "ctl": mid, "t": 0.0, "life": STREAM[verb], "land": land, "shed": 0.0, "els": els if els.size() else [el]}
+	Run.cfx.stream = {"el": el, "verb": verb, "from": from, "to": to, "ctl": mid, "t": 0.0, "life": STREAM[verb], "land": land, "shed": 0.0, "els": els if els.size() else [el],
+		"none": none, "more": []}
+	if verb == "create":
+		for p: Vector2 in falls.slice(1): Run.cfx.stream.more.append({"from": from, "to": p, "ctl": (from + p) / 2 + Vector2(0, -minf(140, from.distance_to(p) * .35))})
 	Run.cfx.done = {"el": el, "at": at, "t": 0.0, "els": els if els.size() else [el]}
 	Run.cfx.land = scene
 
@@ -90,7 +95,7 @@ func _process(dt: float) -> void:
 		S.t += dt
 		var u := minf(1.0, S.t / S.life)
 		var head := _bez(S, _ease(u))
-		S.shed += dt * (90 if S.verb == "absorb" else 50)
+		if not S.none: S.shed += dt * (90 if S.verb == "absorb" else 50)
 		while S.shed >= 1:
 			S.shed -= 1
 			var p := head + Vector2.from_angle(randf() * TAU) * randf() * 10
@@ -98,7 +103,9 @@ func _process(dt: float) -> void:
 		if u >= 1:
 			X.stream = {}
 			var land: Callable = S.land
-			_landing(S)
+			if not S.none:
+				_landing(S, S.more.is_empty())
+				for q in S.more: _landing(S.merged(q, true), false)
 			land.call()
 	# the closed circle fades after it flashes
 	if not X.done.is_empty():
@@ -149,11 +156,12 @@ static func whisper(el: String, a: Vector2, b: Vector2) -> void:
 
 
 ## Where the stream arrives: a burst of the element, a ring, a little shake and a short pause.
-static func _landing(S: Dictionary) -> void:
+## (one of several is smaller)
+static func _landing(S: Dictionary, whole := true) -> void:
 	var at: Vector2 = S.to
-	for i in S.els.size(): Run.ring(at.x, at.y, (120 if S.verb == "create" else 80) - 14 * i, C(S.els[i]), .6)
+	for i in S.els.size(): Run.ring(at.x, at.y, (80 if S.verb != "create" else 120 if whole else 70) - 14 * i, C(S.els[i]), .6)
 	Run.ring(at.x, at.y, 60, Color(1, 1, 1, .7), .35)
-	for i in 30:
+	for i in 30 if whole else 12:
 		var v := Vector2.from_angle(randf() * TAU) * randf_range(60, 220)
 		if S.verb == "absorb": v *= .5
 		Run.cfx.motes.append({"el": S.els[i % S.els.size()], "p": at, "v": v, "t": 0.0, "life": randf_range(.35, .7), "s": randf(), "to": null})
@@ -208,27 +216,32 @@ func _draw() -> void:
 		return
 	# AIR: the stream and the motes
 	var S: Dictionary = X.stream
-	if not S.is_empty():
-		var col := C(S.el)
-		var u := _ease(minf(1.0, S.t / S.life))
-		var tail := maxf(0.0, u - (.45 if S.verb == "absorb" else .3))
-		var pts := PackedVector2Array()
-		for i in 17: pts.append(_bez(S, lerpf(tail, u, i / 16.0)))
-		draw_polyline(pts, Color(col, .25), 16, true)
-		# (several elements run plaited, each its own strand)
-		var n: int = S.els.size()
-		for k in n:
-			var way := PackedVector2Array()
-			for i in 17:
-				var q := i / 16.0
-				var side := (pts[mini(i + 1, 16)] - pts[maxi(i - 1, 0)]).normalized().orthogonal()
-				way.append(pts[i] + side * (0.0 if n == 1 else 9 * sin(PI * q) * sin(q * 7 - Run.time * 14 + k * TAU / n)))
-			draw_polyline(way, Color(C(S.els[k]), .8 if n == 1 else .95), 6 if n == 1 else 4, true)
-		draw_polyline(pts, Color(1, 1, 1, .85), 2, true)
-		var head := _bez(S, u)
-		draw_circle(head, 14, Color(col, .3))
-		draw_circle(head, 7, Color(col.lerp(Color.WHITE, .5), .95))
+	if not S.is_empty() and not S.none:
+		_thread(S)
+		for q in S.more: _thread(S.merged(q, true))
 	for m in X.motes: _mote(m)
+
+
+func _thread(S: Dictionary) -> void:
+	var col := C(S.el)
+	var u := _ease(minf(1.0, S.t / S.life))
+	var tail := maxf(0.0, u - (.45 if S.verb == "absorb" else .3))
+	var pts := PackedVector2Array()
+	for i in 17: pts.append(_bez(S, lerpf(tail, u, i / 16.0)))
+	draw_polyline(pts, Color(col, .25), 16, true)
+	# (several elements run plaited, each its own strand)
+	var n: int = S.els.size()
+	for k in n:
+		var way := PackedVector2Array()
+		for i in 17:
+			var q := i / 16.0
+			var side := (pts[mini(i + 1, 16)] - pts[maxi(i - 1, 0)]).normalized().orthogonal()
+			way.append(pts[i] + side * (0.0 if n == 1 else 9 * sin(PI * q) * sin(q * 7 - Run.time * 14 + k * TAU / n)))
+		draw_polyline(way, Color(C(S.els[k]), .8 if n == 1 else .95), 6 if n == 1 else 4, true)
+	draw_polyline(pts, Color(1, 1, 1, .85), 2, true)
+	var head := _bez(S, u)
+	draw_circle(head, 14, Color(col, .3))
+	draw_circle(head, 7, Color(col.lerp(Color.WHITE, .5), .95))
 
 
 ## The magic circle, drawn as far as f (0..1), with alpha a, flashing white by `flash`. cols and els: its elements, a slice each.
