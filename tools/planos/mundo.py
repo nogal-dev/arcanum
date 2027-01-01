@@ -32,7 +32,7 @@ def paste(q,cx,cy,w,h,edge=5,line=(60,42,28)):
 cx,cy=858*G,452*G; R=136*SQ; X,Y=cx*K,cy*K; d=ImageDraw.Draw(im)
 sys.path.insert(0,'tools/planos/zonas'); import capital; ROUND,RM=capital.city(SQ)
 PLAN=(250,236,200)
-hx,hy=573*G,1126*G; jt=Image.open(sc+'/anillo.webp').convert('RGB')
+hx,hy=573*G,1126*G; jt=Image.open(sc+'/anillo.webp').convert('RGB'); import json; OX,OY=json.load(open('tools/planos/zonas.json',encoding='utf-8'))['origen']
 sea=im.getpixel((int(1000*G*K),int(1560*G*K))); print('sea',sea)
 at=lambda x,y:((hx+(x-90)*1.5)*K,(hy+(y-64)*1.5)*K)
 from PIL import ImageChops as IC
@@ -49,7 +49,7 @@ sh=Image.new('L',im.size); ds=ImageDraw.Draw(sh)
 for b in Z.values(): ds.rectangle([*at(b[0]-3,b[1]-3),*at(b[0]+b[2]+3,b[1]+b[3]+3)],fill=255)
 im.paste((60,42,28),(0,0),sh)
 for k,b in Z.items():
-    q=jt.crop(((b[0]+400)*5,(b[1]+300)*5,(b[0]+b[2]+400)*5,(b[1]+b[3]+300)*5)); a,c=at(b[0],b[1]),at(b[0]+b[2],b[1]+b[3]); im.paste(q.resize((round(c[0])-round(a[0]),round(c[1])-round(a[1])),Image.LANCZOS),(round(a[0]),round(a[1])))
+    q=jt.crop(tuple(int(v*5) for v in(b[0]-OX,b[1]-OY,b[0]+b[2]-OX,b[1]+b[3]-OY))); a,c=at(b[0],b[1]),at(b[0]+b[2],b[1]+b[3]); im.paste(q.resize((round(c[0])-round(a[0]),round(c[1])-round(a[1])),Image.LANCZOS),(round(a[0]),round(a[1])))
 gm=Image.new('L',im.size); ImageDraw.Draw(gm).polygon([(int(a*K),int(b*K)) for a,b in ((1262,935),(1300,936),(1360,915),(1450,905),(1520,1000),(1500,1120),(1400,1178),(1262,1172))],fill=255); gm=gm.filter(ImageFilter.GaussianBlur(12)).point(lambda v:255 if v>127 else 0); 
 A=np.asarray(im).astype(int); lnd=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); gm=IC.multiply(gm,grow(lnd,15))
 e2=grow(gm,17); nb=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); im.paste((112,86,60),(0,0),IC.multiply(e2,nb)); im.paste((134,178,192),(0,0),gm); im.paste(sea,(0,0),grow(gm,41,np.minimum).filter(ImageFilter.GaussianBlur(8)))
@@ -92,6 +92,9 @@ c=plan('feria',200,175); a=at(730,-211); im.paste(c,(round(a[0]),round(a[1]))); 
 q=[(3001-u*124/30,2527+30*(u/30)**2) for u in range(31)]; d.line(q,fill=(232,214,206),width=3); [d.line(q[i:i+5],fill=(196,40,40),width=9) for i in range(1,28,9)]
 # the exiles' cliff, by the sea
 c=plan('desterrados',200,182); a=at(1084,-309); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
+# the western plains, in two halves, with the rock that closes the corner between them and the quarry
+d=ImageDraw.Draw(im); d.rectangle([*at(4,-588),*at(36,-553)],fill=(216,207,152)); d.rectangle([*at(0,-337),*at(65,-280)],fill=(104,99,82))
+for n_,x_,y_,w_,h_ in(('molinos',-200,-337,200,190),('batalla',-185,-551,250,214)): c=plan(n_,w_,h_); a=at(x_,y_); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 c=plan('travesia',180,150); a=at(830,-36); im.paste(c,(round(a[0]),round(a[1]))); d=ImageDraw.Draw(im); d.rectangle([round(a[0]),round(a[1]),round(a[0])+c.width,round(a[1])+c.height],outline=PLAN,width=4)
 # the salt flat, a little wider toward the west than the base has it, so that a whole zone fits between its city and the College
 q=[(545,262),(518,340),(503,420),(507,500),(520,570),(548,630),(552,700),(530,770),(540,830),(598,890),(650,930),(700,962),(750,1015),(794,1070)]; ye=im.getpixel((1200,800)); yy_=np.linspace(262,1070,120); q=[(float(np.interp(y,[b for a,b in q],[a for a,b in q]))+5*np.sin(y*.05)+3*np.sin(y*.13),y) for y in yy_]
@@ -119,11 +122,11 @@ d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
-for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1130,97,'La ciudad de la arena'),(860,-52,'La feria'),(1184,-150,'Los desterrados'),(920,98,'La travesía'),(-180,-812,'La ciudad del rayo')): U(*a,26,(255,222,120))
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1130,97,'La ciudad de la arena'),(860,-52,'La feria'),(1184,-150,'Los desterrados'),(920,98,'La travesía'),(-95,-162,'Los molinos'),(-65,-352,'El campo de batalla'),(-180,-812,'La ciudad del rayo')): U(*a,26,(255,222,120))
 T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36); T(3060/K,1664/K,'La ciudad de Agua',26,(255,222,120)); T(360/K,1966/K,'La ciudad de Hielo',26,(255,222,120)); T(3116/K,1100/K,'La ciudad de Planta',26,(255,222,120))
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 
-for a in ((96,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
+for a in ((96,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
 r=16*K

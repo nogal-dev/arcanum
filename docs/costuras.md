@@ -54,6 +54,8 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | La feria | 730, -211 | 200 × 175; propuesta (1 de enero, `zona-feria.md`). Su camino del sur sigue en la ciudad del fuego |
 | Los desterrados | 1084, -309 | 200 × 182; aprobada (1 de enero, `zona-desterrados.md`). Su camino del sur (casilla 121) va al del norte de la ciudad de la arena, y el rastro del oeste (casilla 147), a la feria |
 | La travesía | 830, -36 | 180 × 150; aprobada (1 de enero, `zona-travesia.md`). Su camino entra por el oeste (casilla 96) desde la ciudad del fuego y sale por el este (70) al de la ciudad de la arena. El del norte (141) se junta con el que sale por el este de la feria. Queda sin plano la franja de desierto entre la feria, los desterrados y la ciudad de la arena |
+| Los molinos | -200, -337 | 200 × 190; idea aprobada, plano por aprobar (1 de enero, `zona-molinos.md`). Su camino entra por el sur (casilla 47) desde el Risco y sale por el norte (97) |
+| El campo de batalla | -185, -551 | 250 × 214; idea aprobada, plano por aprobar (1 de enero, `zona-batalla.md`). Su camino entra por el sur (82) y sale por el norte (239) al de El Alto; su arroyo sale por el este (168) al del camino de la piedra. Queda sin plano el hueco entre el Risco, Las peñas y Las cuestas |
 | La Punta Verde | 210, 520 | 140 × 230; la esquina de abajo a la izquierda la tapa el Risco |
 
 **Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.
@@ -158,7 +160,7 @@ Dibujo de los dos primeros: `zonas/costuras-1.png`.
 | Hollowmere – cantera | Hierba verde contra hierba seca y peñas | En el plano nuevo de Hollowmere: el norte se va secando y asoman peñas |
 | Hollowmere – ceniza | La ceniza va entre montañas, con bosque | En Hollowmere: bosque al este y las dos laderas asomando en las esquinas |
 | Hollowmere – Risco | Prado dorado entre dos paredes de roca, contra hierba verde | En Hollowmere: el oeste se dora, con alerces, y la roca empieza a los lados del camino |
-| Risco – llanos del oeste | Nada: los llanos no están hechos. Hoy el Risco da directamente a la Loma del Alba | Los llanos empiezan con el camino empedrado entre dos paredes y manchas de nieve |
+| Risco – llanos del oeste | Nada: los llanos tienen plano (`zona-molinos.md`), sin construir. Hoy el Risco da directamente a la Loma del Alba | Los llanos empiezan con el camino empedrado entre dos paredes y manchas de nieve |
 | Cantera – camino de la piedra | Nada: sin hacer | Empieza con la hierba seca y las peñas de la cantera |
 | Marisma – bosque de la horca | El mapa viejo es tierra parda, sin juncos ni costa | Al rehacerlo: juncos al norte, y mar al este. En el continente, el mar entra más por ahí |
 | El Alto – capital | La capital tiene hierba verde fuera de la muralla | Trigo en esa franja |

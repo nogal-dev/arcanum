@@ -40,7 +40,7 @@
 | Zona | Por qué está |
 |---|---|
 | Hollowmere | Donde empieza todo |
-| Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Es el hueco más grande que hay hoy |
+| Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Son dos zonas: Los molinos (`zona-molinos.md`) y El campo de batalla (`zona-batalla.md`) |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
 | El camino de la piedra | La carretera vieja, con tu pueblo de la luz (`zona-camino.md`) |
 | El Colegio y su orilla | La mitad oeste de la costa del norte: la torre de los magos, al otro lado del río (dueño, 30 de diciembre; `zona-colegio.md`) |
@@ -119,7 +119,7 @@
 | 16 | | La casa con guardián | Una luz entre los árboles y una criatura en la puerta que no ataca: la maestra de invocar que tiene una de guardia (`maestros.md`) |
 | 17 | | El camino de los faroles | Postes de piedra, todos apagados, que van a la Estrella Hueca. Era el camino de los peregrinos (`religion.md`) |
 
-- **Pendiente:** por qué pelearon las dos torres en el campo de batalla (2).
+- **El campo de batalla (2):** las dos torres no pelearon entre sí, sino juntas contra algo (`zona-batalla.md`).
 - **Hollowmere no lleva ninguno aquí:** los suyos se piensan al rehacerlo.
 - **El camino de la piedra lleva dos** porque ya tiene las huellas de la Andariega y tu pueblo.
 - **Los dos castillos no se repiten:** Gallows Crag está en una montaña y vive gente debajo; este está en el mar y parece vacío.

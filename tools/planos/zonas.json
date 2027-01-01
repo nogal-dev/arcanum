@@ -1,4 +1,4 @@
-{"px": 5, "origen": [-400.0, -309.0], "zonas": [
+{"px": 5, "origen": [-400.0, -551.0], "zonas": [
  {"n": "Hollowmere", "caja": [0, 0, 180, 128], "rotulo": [90, 8]},
  {"n": "Cantera", "caja": [0, -280, 180, 170], "rotulo": [90, -268]},
  {"n": "Risco del Vendaval", "caja": [-270, -147, 140, 224], "rotulo": [-200, -136]},
@@ -19,5 +19,7 @@
  {"n": "La ciudad de la arena", "caja": [1010, -70, 240, 180], "rotulo": [1130, 97], "plano": true},
  {"n": "La feria", "caja": [730, -211, 200, 175], "rotulo": [860, -52], "plano": true},
  {"n": "Los desterrados", "caja": [1084, -309, 200, 182], "rotulo": [1184, -150], "plano": true},
- {"n": "La travesía", "caja": [830, -36, 180, 150], "rotulo": [920, 100], "plano": true}
+ {"n": "La travesía", "caja": [830, -36, 180, 150], "rotulo": [920, 100], "plano": true},
+ {"n": "Los molinos", "caja": [-200, -337, 200, 190], "rotulo": [-90, -160], "plano": true},
+ {"n": "El campo de batalla", "caja": [-185, -551, 250, 214], "rotulo": [-60, -350], "plano": true}
 ]}
