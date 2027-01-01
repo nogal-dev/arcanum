@@ -486,7 +486,8 @@ Programa: `tools/planos/zonas/rayo.py`. 190 × 170 casillas. Está en el noroest
 - **Se puede atajar por la sal** de una punta del zigzag a otra, pero en cuanto te alejas de las torres, lo más alto eres tú.
 - **En la calle:** la posada, la casa de juego, la de empeños (llena de cosas que nadie ha recogido), la ventanilla donde contratan cazadores, la tienda de varas y frascos, que te los fía, los aventureros y la curandera.
 - **Las varas:** por cada cazador que no vuelve, sus compañeros clavan la suya en la sal, junto a una torre. Son muchas más de las que nadie reconoce.
-- **La torre caída:** la primera que hubo, sola en la sal, antes de que existiera la calle. Desde ella se ve la ciudad de frente, con su reflejo (`ciudad-espejo.png`), y es donde se nota que las luces de abajo no cuadran.
+- **Los reflejos (aprobado por el dueño, 1 de enero).** La cámara mira en vertical, así que el reflejo de una casa o una torre cae justo debajo de ella y no se ve nunca. Desde arriba la sal solo refleja el cielo: nubes, estrellas y el fogonazo de los rayos. Por eso, **toda luz que se ve en la sal está ahí abajo de verdad.** De noche asoman unas pocas junto a las casas, donde lo de abajo sobresale; la gente dice que es el reflejo. Las caras, igual: la tuya la taparías tú, y esas se quedan quietas cuando te mueves.
+- **La torre caída, el mirador:** la primera que hubo, sola en la sal, antes de que existiera la calle. Desde ella se ve la ciudad de frente (`ciudad-espejo.png`), y ahí sí, entera y reflejada, porque miras de lado. Comparando arriba y abajo hay ventanas encendidas que arriba están apagadas.
 - **La caseta del cartógrafo** (`cartografos.md`), junto a la torre grande, con el único cable a tierra.
 - **Debajo de la sal,** la misma ciudad: donde arriba hay casas, abajo hay filas de gente dormida.
 - **Salidas:** este, el Colegio; sur, el paso del río; oeste, por la sal siguiendo unas banderas, la sierra, donde está la mazmorra.

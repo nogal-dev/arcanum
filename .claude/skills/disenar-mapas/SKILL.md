@@ -79,6 +79,8 @@ Los programas están en `tools/planos/`, y se lanzan desde la raíz:
 
 **Cómo se ve un plano:** ocho píxeles por casilla; título arriba; círculos rojos numerados y a la derecha su nombre con una línea; en cada borde, un cartelito con adónde va; puntos rojos pequeños para las criaturas. Los números no tapan lo que señalan. Entre sitios que cambian, dos planos al lado: antes y después, o uno por final.
 
+**La cámara mira en vertical.** En el agua, el hielo o la sal solo se refleja el cielo: el reflejo de una casa o de una torre queda justo debajo de ella y no se ve. Los reflejos, para las vistas de frente.
+
 Si hay opciones, todas en una lámina, cada una con su nombre y su dibujo.
 
 ## Enseñarlo

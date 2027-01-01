@@ -62,14 +62,6 @@ def draw(st='night'):
     for x,y in TW: r=6.4 if (x,y)!=BIG else 13; od.ellipse([(x-r)*4,(y-r)*4,(x+r)*4,(y+r)*4],fill=255)
     # the copper cables, along the street on their poles, to the great tower
     sh=(20,18,40) if night else (6,14,18) if low else (112,110,150)
-    TEAL=(130,255,224)                                                     # under each tower its reflection: some of the lights down there aren't lit above
-    for n,(x,y) in enumerate(TW):
-        big=(x,y)==BIG; r=9 if big else 4.2; ln=34 if big else 17
-        if not low:
-            a=L(); e=ImageDraw.Draw(a); e.polygon(P([(x-r*.8,y),(x+r*.8,y),(x+r*.42,y+ln),(x-r*.42,y+ln)]),fill=150 if night else 90); e.ellipse(P([(x-r*.5,y+ln-r*.5),(x+r*.5,y+ln+r*.5)]),fill=210); m.paste((116,100,214) if night else (112,110,168),(0,0),a.filter(ImageFilter.GaussianBlur(3)))
-            for i in range(int((ln-r-3)/1.7)):
-                Y=y+r+2+i*1.7; te=night and (n*3+i)%5 in((0,1) if big else (0,)); d.rectangle(P([(x-.42,Y-.42),(x+.42,Y+.42)]),fill=TEAL if te else (232,196,132) if night else (196,190,206))
-                if te: gl.ellipse(P([(x-2.2,Y-2.2),(x+2.2,Y+2.2)]),fill=(10,96,84))
     # the street: planks on posts
     for a,b,l,t in seg:
         cx,cy=(a[0]+b[0])/2,(a[1]+b[1])/2; d.polygon(P([(x+.7,y+1.4) for x,y in rect(cx,cy,l,3.4,t)]),fill=sh); d.polygon(P(rect(cx,cy,l,3.4,t)),fill=(142,102,64) if not low else (52,84,84),outline=(58,40,32) if not low else (18,40,42),width=4)
@@ -102,6 +94,12 @@ def draw(st='night'):
                     if f+w<l and x<164 and not taken(rect(x,y,w+.2,h,t)) and (row==0 or r.random()<.32): mark(rect(x,y,w,h,t)); out.append((x,y,w,h,t,r.choice(WOOD),sd,None,r.random()<.75)); f+=w+.3
                     else: f+=.6
     cx,cy=49,99; od.rectangle([44*4,95*4,57*4,104*4],fill=255)
+    if night:                                                              # seen from straight above nothing on the salt is reflected but the sky: these lights are really down there
+        r=random.Random(12); free=[]
+        for x,y,w,h,t,c,sd,k,lit in out:
+            for o in(h/2+1.7,h/2+2.6): X,Y=x-sd*o*math.sin(t),y+sd*o*math.cos(t); free.append((X,Y,t)) if not taken(rect(X,Y,1.6,1.6,t)) and all(math.dist((X,Y),f[:2])>4.5 for f in free) else None
+        free+=[(BIG[0]+13.4*math.cos(a),BIG[1]+13.4*math.sin(a),a+1.57) for a in(1.2,1.75,2.3,2.9,3.6)]; LOW=[f for f in free if math.dist(f[:2],BIG)<15 or r.random()<.5]; draw.LOW=LOW
+        for X,Y,t in LOW: d.polygon(P(rect(X,Y,1.9,1.5,t)),fill=(44,104,120)); d.polygon(P(rect(X,Y,1.1,.8,t)),fill=(120,226,208)); gl.ellipse(P([(X-2.6,Y-2.6),(X+2.6,Y+2.6)]),fill=(6,74,66))
     for n,(x,y,w,h,t,c,sd,k,lit) in enumerate(sorted(out,key=lambda o:o[1])): pod(x,y,w,h,t,n) if low else house(x,y,w,h,t,mix(c,(196,190,206),.12) if not night else c,sd,k,lit)
     if not low:                                                            # the map-maker's low hut, the only one with a wire down to the ground
         d.line(P([(39,95),(48,99)]),fill=(142,102,64),width=int(1.4*S)); house(cx,cy,5,3.6,0,(112,104,98),1); d.line(P([(cx+2.4,cy),(cx+5,cy+1.4),(cx+5.6,cy+4)]),fill=(236,150,76),width=4); d.ellipse(P([(cx+5,cy+3.6),(cx+6.2,cy+4.8)]),fill=(236,150,76),outline=(70,40,26))
@@ -153,12 +151,12 @@ im=Image.new('RGB',(X0+SZ[0]+860,Y0+SZ[1]+640),(252,244,228)); im.paste(m,(X0,Y0
 d.text((X0,16),'La ciudad del rayo, una noche de tormenta',font=F(50),fill=INK)
 def Nn(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(30),fill='white',anchor='mm')
 n_=lambda k,a,b:(PL[k][0]+a,PL[k][1]+b)
-AT=((19,83),(110,44),(149.6,40.5),n_('inn',7,0),n_('game',7,0),n_('pawn',7,0),n_('hire',-8,0),n_('rods',-7,0),n_('guild',7,2),n_('heal',7,0),(49,105.5),(144,109),(75,143),(65,125),(36.5,118),(136,158),(186,122))
+AT=((19,83),(110,44),(149.6,40.5),n_('inn',7,0),n_('game',7,0),n_('pawn',7,0),n_('hire',-8,0),n_('rods',-7,0),n_('guild',7,2),n_('heal',7,0),(49,105.5),(144,109),(75,143),(65,125),(27,107),(136,158),(186,122))
 for i,(x,y) in enumerate(AT): Nn(x,y,str(i+1))
 def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=INK,anchor=a)
 B(187,68,'Al Colegio','rm'); B(178,165,'Al paso del río','rm'); B(3,115.5,'A la sierra','lm')
 X=X0+SZ[0]+70; Y=Y0+14
-LIST=(('La torre grande','De los dueños. Aquí se guarda el rayo'),('Las torres','Cerca de una no te cae ninguno'),('La calle','Tablas sobre postes. Creció de torre en torre'),('La posada','La más grande de varias'),('La casa de juego','Donde se va lo que se gana'),('La casa de empeños','Llena de cosas que nadie ha recogido'),('La ventanilla','Contratan cazadores, y no preguntan'),('Varas y frascos','Te los fían'),('Los aventureros','La sucursal'),('La curandera','Quemaduras con forma de rama'),('La caseta del cartógrafo','La única con un cable a tierra'),('Las varas','Una por cada cazador que no volvió'),('Los cazadores','Lejos de las torres, lo más alto son ellos'),('Los de debajo','Caras en la sal que parecen la tuya'),('Las luces que no cuadran','Encendidas abajo y apagadas arriba'),('La torre caída','La primera. Desde ella se ve la ciudad de frente'),('El campo de los viajeros','En tierra firme'))
+LIST=(('La torre grande','De los dueños. Aquí se guarda el rayo'),('Las torres','Cerca de una no te cae ninguno'),('La calle','Tablas sobre postes. Creció de torre en torre'),('La posada','La más grande de varias'),('La casa de juego','Donde se va lo que se gana'),('La casa de empeños','Llena de cosas que nadie ha recogido'),('La ventanilla','Contratan cazadores, y no preguntan'),('Varas y frascos','Te los fían'),('Los aventureros','La sucursal'),('La curandera','Quemaduras con forma de rama'),('La caseta del cartógrafo','La única con un cable a tierra'),('Las varas','Una por cada cazador que no volvió'),('Los cazadores','Lejos de las torres, lo más alto son ellos'),('Los de debajo','Te mueves y ellos no'),('Las luces de abajo','Dicen que es el reflejo'),('La torre caída','El mirador: la ciudad y su reflejo, de frente'),('El campo de los viajeros','En tierra firme'))
 for i,(a,b) in enumerate(LIST):
     d.ellipse([X-25,Y,X+25,Y+50],fill=(166,28,34),outline='white',width=3); d.text((X,Y+23),str(i+1),font=F(27),fill='white',anchor='mm'); d.text((X+46,Y-9),a,font=F(33),fill=INK); d.text((X+46,Y+34),b,font=F(26),fill=(96,80,66)); Y+=118
 d.ellipse([X-11,Y+12,X+11,Y+34],fill=(170,40,40),outline='white',width=3); d.text((X+46,Y),'Criaturas',font=F(30),fill=INK)
