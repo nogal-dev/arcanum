@@ -2,7 +2,7 @@
 
 **El sitio:** una carretera ancha de losas claras que lleva veinte años cerrada, con hierba entre las piedras. A un lado, escondida, una mina de una ciudad de acero y vapor: cobre, hierro remachado, faroles, tuberías. Plano, `docs/zonas/carretera.jpg`; la mina, `docs/zonas/carretera-mina.jpg` (todo en `C:/Users/Nogal/Documents/ClaudeCode/Arcanum/`). Los míos son esquemas: el aspecto lo ponéis vosotros.
 
-**Primero, bocetos para elegir:** dos o tres ideas de cada una, desde arriba y de frente.
+**Primero, bocetos para elegir:** dos o tres ideas de cada una, desde arriba. Los retratos de frente, cuando haya un diseño elegido.
 
 **Para todas:** vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. Medidas en casillas. Lo que se mueve o brilla, en su propia imagen, con el punto por el que gira. El polvo, la luz, el vapor, las chispas y las piedras que saltan los hace el juego. Con la zona de golpe de cada postura.
 
@@ -22,8 +22,8 @@
 |---|---|---|
 | Tumbada | Hasta que la pisas o te paras a menos de una casilla | Solo losas. Los ojos, cerrados |
 | Aviso | 0,6 s | Las losas tiemblan y abre los ojos |
-| El golpe | 0,25 s | Levanta de golpe la mitad de delante, como una trampilla, y lanza a quien tiene encima |
-| Vendida | 1,6 s | Se queda de pie, apoyada en la cola, con la tripa al aire |
+| El golpe | 0,25 s | Dobla de golpe la mitad de delante hacia atrás, como una trampilla que gira por el medio del cuerpo, y lanza a quien tiene encima por encima de su cola |
+| Vendida | 1,6 s | La mitad de delante queda echada hacia atrás, pasada la vertical y apoyada en la cola: la tripa mira al cielo, con la boca en medio. La zona de golpe es lo que se ve, la tripa y lo que asoma debajo; donde estaba la mitad de delante queda el suelo vacío |
 | Cae | 0,3 s | Vuelve a tumbarse, y el borde da contra el suelo |
 | Se desliza | Anda | Pegada al suelo, con los bordes ondulando, hasta otro sitio de la calle |
 | Se coloca | 0,8 s | Se remueve hasta encajar |
