@@ -1,6 +1,6 @@
 # La bajada del Risco
 
-Del Risco y del puerto de montaña hasta Los molinos: una cuesta larguísima que empieza en la nieve y acaba en el trigo. 268 × 402 casillas, aunque el puerto y la cantera tapan dos esquinas; de arriba abajo, unas 340. Corriendo con todas las mejoras son unos 40 segundos, lo que se quería entre pueblos. **La idea, aprobada por el dueño (1 de enero de 2027), y que se suba por un camino aparte, pregunta suya. El plano, por aprobar.** Nada construido.
+Del Risco y del puerto de montaña hasta Los molinos: una cuesta larguísima que empieza en la nieve y acaba en el trigo. 268 × 402 casillas, aunque el puerto y la cantera tapan dos esquinas; de arriba abajo, unas 340. Corriendo con todas las mejoras son unos 40 segundos, lo que se quería entre pueblos. **La idea, aprobada por el dueño (1 de enero de 2027), y que se suba por un camino aparte, pregunta suya. El plano, también.** Nada construido.
 
 ![El plano](zonas/bajada.jpg)
 
