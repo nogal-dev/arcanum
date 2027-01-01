@@ -90,6 +90,8 @@
 
 **El continente ha crecido** (tamaño aprobado por el dueño, 1 de enero de 2027): el doble de terreno, con las zonas hechas a su tamaño y diez trozos de tierra nueva, de la A a la J, sin pensar todavía menos la D, La carretera vieja (`zona-carretera.md`). Se hace ahora, que solo son dibujos, y no cuando todo esté casado. No querer un mapa enorme y vacío significa que se llena, no que tenga que ser pequeño; el trabajo no es motivo para recortarlo.
 
+**La cordillera del oeste no se cruza** (dueño, 1 de enero de 2027): es lo que corta el paso al resto del continente. Como mucho, alguna cueva escondida a lo largo, o un sitio donde se pueda subir arriba del todo, con un mirador de todo el continente. Es la única montaña grande que puede estar vacía.
+
 - **Lo dibuja `tools/planos/grande.py`** en `mundo-con-dibujos.jpg`. Las zonas tal como se tocaban antes de crecer siguen en `tools/planos/base/continente-junto.jpg`, de `mundo.py`, y de ahí las toma.
 - **Las distancias se miden corriendo** y con todas las mejoras de velocidad: 8,45 casillas por segundo; 5,5 al empezar. De punta a punta, unos cinco minutos. Tiene que quedar sitio para moverse aún más deprisa algún día, con el viento por ejemplo.
 - **Las costas se retocan al hacer cada zona** (dueño): que no queden tan redondas, sobre todo el cabo grande del sureste, que parece una pelota.
