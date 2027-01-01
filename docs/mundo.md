@@ -85,6 +85,8 @@
 | 6 | La costa sur del desierto | Lo primero que ves al salir vivo de la costa del vapor | Sí |
 | 7 | Donde el río oscuro llega al mar | El puerto que necesita tu pueblo oscuro para comerciar | Sí |
 
+**Todos en un mapa, con lo que se tarda entre ellos** (1 de enero; `tools/planos/poblacion.py`): `zonas/poblacion.jpg`. Del dueño: tiene que haber más pueblos, aunque sean pequeños (una plaza, cuatro casas y una taberna, sin sucursal), y nunca pegados a la salida de una ciudad; si no cabe, se agranda la zona. Propuesta de Claude, sin decidir: ensanchar 150 casillas la costa del norte entre la capital y los elfos, y dos pueblos nuevos, el de las caravanas (entre la feria, la arena y los desterrados) y el del golfo.
+
 **Alrededor de la capital, por todos los lados** (dueño, 27 de diciembre): en una ciudad tan grande tiene que vivir gente en todas las afueras, no solo en una dirección. Además del pueblo del trigo, al oeste (`zona-alto.md`), harán falta aldeas pequeñas al norte, al otro lado del río, y al este, junto a los muelles. Los sitios justos, al hacer cada zona. Por todas pasa el hilo de las piedras.
 
 **Ya decididos:** Hollowmere, el pueblo de los palafitos, La Calma, los leñadores, los desterrados, Vegahonda (enterrada) y tus dos pueblos.
