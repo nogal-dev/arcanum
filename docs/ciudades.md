@@ -415,6 +415,24 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 - **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
 - **Ninguna de estas criaturas es la del núcleo:** esa es única y va con la historia de la ciudad.
 
+### El plano de la ciudad de la planta (propuesta de Claude, 1 de enero)
+
+![El plano](zonas/planta-plano.jpg)
+![El árbol desde el barco](zonas/planta-perfil.jpg)
+
+Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casillas: la mayor después de la capital, porque casi todo es bosque. Solo sale en el mapa del mundo (`mundo.py`), con la copa puesta. **Las medidas del árbol están aprobadas** (dueño, 1 de enero): 75 metros de tronco, 350 de alto y unos 400 de copa, sobre un bosque corriente de 15 a 25. Lo demás es propuesta:
+
+- **Cuatro avenidas, todas distintas:** hacia el puerto, hacia los leñadores, hacia el bosque viejo y una corta al noreste. Son ramas bajas que se apoyan en los hijos del árbol, como las encinas muy viejas, y tres de ellas acaban tocando el suelo: por ahí se sube. Entre una y otra hay bosque, sin ciudad.
+- **La plaza del tronco,** a 60 metros de altura, donde se juntan las cuatro. Aquí se cruzan todos, y aquí está la única puerta a lo alto.
+- **Las casas no se construyen, crecen:** capullos, hojas dobladas y vainas. Las pequeñas están en **el vivero,** cada una con su dueño esperando años.
+- **Los nobles viven en flores blancas** en las ramas altas, de 220 a 340 metros. Lo alto es un mapa aparte.
+- **Abajo casi no llega el sol.** Los únicos huertos están en los claros, y los de arriba deciden qué ramas se podan: deciden quién come.
+- **Las raíces son colinas con casas dentro,** y la rama caída, una rama muerta hace siglos, hueca, con tabernas y tiendas.
+- **El manantial** nace entre las raíces y baja al golfo.
+- **Dos puertos:** el de la ciudad, al final de una avenida, con la posada, porque los de fuera no duermen arriba; y el embarcadero de los leñadores, por donde sale la leña hacia la ciudad del fuego.
+- **Cómo se ve jugando:** el suelo y las avenidas son el mismo mapa en dos pisos. Estando abajo se quitan las ramas de encima, como los tejados.
+- **Las vistas de frente:** el árbol entero desde el barco, al cruzar el golfo; y el continente entero desde lo más alto de la copa.
+
 ### La ciudad de la planta, por dentro (bocetos en `ciudad-planta-perfil.png` y `ciudad-planta.png`)
 
 **Del dueño (26 de diciembre):**
