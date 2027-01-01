@@ -2,13 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.201: las piedras pequeñas, también las nuevas
+
+**Qué trae:** las piedras sueltas, las nevadas y los guijarros de las seis zonas son ya como las grandes: unas 1.150. Las nevadas conservan su nieve.
+
+**Lo que decidí yo:** salen un poco más grandes que las viejas, porque tienen que taparlas enteras; por dónde se pasa no cambia. No cogen marcas de magia, porque ningún hechizo se para en ellas.
+
+**Arreglado:** en la marisma, las rocas grandes nuevas de la v0.200 quedaban debajo del mapa y no se veían.
+
+**Falta:** los montones de escombros y los hitos de piedra siguen siendo los antiguos.
+
 ## v0.200: las marcas de la magia, y las rocas nuevas
 
 **Qué trae:** donde da un hechizo queda su marca (hollín, hielo, grietas, piedra mojada...) en las rocas grandes de las zonas, en las del derrumbe de Dunstan y en el carro de Corbin. Las rocas grandes son las nuevas del Cartógrafo: 220 en seis zonas, y las cinco del derrumbe en todos sus estados.
 
 **Lo que decidí yo:** las rocas de los mapas se marcan pero no tiemblan, porque debajo sigue pintada la vieja. Cada una toma la luz del suelo donde está. Los hechizos de las criaturas también marcan. Las marcas se van al salir de la zona.
 
-**Falta:** las piedras pequeñas de los mapas siguen siendo las antiguas; árboles, casas y paredes de roca no se marcan; el dibujo nuevo del derrumbe entero llega con los finales de cada elemento.
+**Falta:** árboles, casas y paredes de roca no se marcan; el dibujo nuevo del derrumbe entero llega con los finales de cada elemento.
 
 ## v0.199: la hoguera y las luces, con su dibujo final
 

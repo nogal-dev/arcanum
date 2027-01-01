@@ -1,8 +1,8 @@
 extends RefCounted
 ## What magic leaves on solid things (v0.200, MagicMarks, HitMarks): node tools/godot/test.mjs marks <part>
 ## rocks: an orb of each element on a big rock; forms: the other forms; foe: a creature's; slide, cart: the troubles' pieces; clean: what is
-## left goes by itself; zones: every rock lies over itself; cost; film-<rock|slide|cart>-<element>[-<form>]: filmed.
-const PARTS := ["rocks", "forms", "foe", "slide1", "slide2", "slide3", "slide4", "cart1", "cart2", "cart3", "cart4", "clean", "zones", "cost"]
+## left goes by itself; zones: every rock lies over itself; stones1, stones2: and every small one; cost; film-<rock|slide|cart>-<element>[-<form>]: filmed.
+const PARTS := ["rocks", "forms", "foe", "slide1", "slide2", "slide3", "slide4", "cart1", "cart2", "cart3", "cart4", "clean", "zones", "stones1", "stones2", "cost"]
 const ALL := ["fire", "frost", "lightning", "water", "earth", "steel", "plant", "sand", "wind", "steam", "light", "dark"]
 var t
 var main
@@ -214,6 +214,39 @@ func _p_zones() -> void:
 		_empty()
 		await t.shot("look/mk-z-%s.png" % id)
 		t.check(MagicMarks.here().rocks.size() > 5, id)
+
+
+func _p_stones1() -> void: await _stones(0)
+func _p_stones2() -> void: await _stones(3)
+func _stones(from: int) -> void:
+	for id: String in MarkData.SHEET.keys().slice(from, from + 3):
+		await _at(id, Vector2(1680, 1680))
+		var m := MagicMarks.here()
+		var n := m.get_children().filter(func(v): return str(v.name).begins_with("Stones")).size()
+		t.check(m.sheet.small.size() > 50 and n > 3, "%s: %d small ones in %d pieces of ground" % [id, m.sheet.small.size(), n])
+		# where most of them are seen at once
+		var best := [0, Vector2.ZERO]
+		for q in m.sheet.small:
+			var c := Vector2(q[0], q[1])
+			if c.x < 600 or c.y < 400 or c.x > Run.zone.size.x - 600 or c.y > Run.zone.size.y - 400: continue
+			var k: int = m.sheet.small.filter(func(o): return absf(o[0] - c.x) < 560 and absf(o[1] - c.y) < 340).size()
+			if k > best[0]: best = [k, c]
+		var under: Node = Run.zone.get_node("Over" if Run.zone.map.has("over") else "Tiles")
+		t.check(m.get_index() > under.get_index() and m.z_index == under.z_index, "%s: over the picture they hide" % id)
+		t.player().position = best[1] + Vector2(0, 70)
+		await t.step(20)
+		_empty()
+		await t.shot("look/mk-s-%s.png" % id)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		var got := []
+		for show_ in [true, false, true, false]:
+			for v in m.get_children(): if str(v.name).begins_with("Stones"): v.visible = show_
+			for i in 10: await main.get_tree().process_frame
+			var a := Time.get_ticks_usec()
+			for i in 120: await main.get_tree().process_frame
+			got.append((Time.get_ticks_usec() - a) / 120000.0)
+		print("   %s: %d in sight, a frame %.2f ms with them, %.2f without" % [id, best[0], minf(got[0], got[2]), minf(got[1], got[3])])
+		for v in m.get_children(): v.visible = true
 
 
 func _p_cost() -> void:

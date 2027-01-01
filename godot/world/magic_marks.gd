@@ -3,6 +3,7 @@ extends Node2D
 ## Where magic stops, it leaves its mark (v0.200): a hit on one of the zone's big rocks, or on the loose pieces of a trouble (the rocks of the
 ## slide, Corbin's cart), goes to the HitMarks of that thing. The zones' big rocks are laid here too: the
 ## Cartographer's new ones, each over the old one that is painted in the tiles (tools/carto/rocks.py), so they take marks but don't move. What is
+## the small stones and the pebbles (v0.201), which nothing stops at: they take no marks. What is
 ## left goes with the zone: nothing here is saved, and nothing here decides anything.
 
 const SIDE := 48.0
@@ -26,7 +27,7 @@ static func lay(z: Zone) -> MagicMarks:
 	if is_instance_valid(now) and now.get_parent() == z: return now
 	now = MagicMarks.new()
 	now.name = "MagicMarks"
-	now.z_index = -8      # (over the map, and under all that moves on it)
+	now.z_index = -8 if z.map.has("over") else -10      # (over the map, and under the lava that may come over it; the marsh's stand out of its water)
 	z.add_child(now)
 	if _all.is_empty(): _all = JSON.parse_string(FileAccess.get_file_as_string("res://assets/rocks/rocks.json"))
 	now.sheet = _all.get(MarkData.SHEET.get(z.id, ""), {})
@@ -42,7 +43,27 @@ static func lay(z: Zone) -> MagicMarks:
 		s.scale = Vector2.ONE * SIDE / now.sheet.px
 		now.add_child(s)
 		now.rocks.append([s.position, null, s])
+	_stones(z)
 	return now
+
+
+## The small ones, in pieces of ground, so that only those in sight are painted.
+const GROUND := 16 * SIDE
+static func _stones(z: Zone) -> void:
+	var tex: Texture2D = load("res://assets/rocks/%s-small.webp" % MarkData.SHEET[z.id])
+	var by := {}
+	for q: Array in now.sheet.small:
+		var c := Vector2i(int(q[0] / GROUND), int(q[1] / GROUND))
+		if not by.has(c): by[c] = []
+		by[c].append(q)
+	for c: Vector2i in by:
+		var v := Node2D.new()
+		v.name = "Stones%d-%d" % [c.x, c.y]
+		v.draw.connect(func() -> void:
+			for q: Array in by[c]:
+				var w: float = q[4] * SIDE / now.sheet.px
+				v.draw_texture_rect_region(tex, Rect2(q[0] - w / 2, q[1] - w / 2, w, w), Rect2(q[2], q[3], q[4], q[4])))
+		now.add_child(v)
 
 
 ## Something of that element was stopped at p, going that way. Returns where it really touched, to burst there (p, if it was none of these).

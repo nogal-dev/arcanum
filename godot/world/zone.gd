@@ -39,7 +39,6 @@ func setup(zone_id: String) -> void:
 	marks.name = "Marks"
 	marks.zone = self
 	add_child(marks)
-	MagicMarks.lay(self)
 	if def.has("map"):
 		map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
 		QuarryWorks.on_map(map)
@@ -90,6 +89,7 @@ func setup(zone_id: String) -> void:
 		pic.scale = Vector2.ONE * (size.x / pic.texture.get_width())
 		pic.z_index = -10
 		add_child(pic)
+	MagicMarks.lay(self)      # (after the map's picture, or it would be under it)
 	# Stoneheart Deep's workings (v0.87), from DeepData
 	if def.has("deep"): Deep.build(self)
 	if def.has("heart"): DeepHeart.build(self)
