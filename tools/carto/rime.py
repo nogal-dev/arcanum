@@ -277,7 +277,7 @@ def data():
     shape(FLOOD, 0); shape(FALL, 0); shape(CLEFT, 1); shape(RUNS, 1); shape(LAKE, 3); shape([p for p in BED if p[0] > 134], 3)
     for h in HOMES: block_(h['x'], h['y'], h['w'] + .3, h['h'] + .3, h['turn'], 0)
     for x, y, w, h, a in BLOCKS: block_(x, y, w, h, a, 1)
-    circles.append([*X((113.8 + .5, 58.6 + .5)), U(.4), 1]); ways = []
+    circles.append([*X((113.8 + .5, 58.6 + .5)), U(.4), 1]); circles.append([WELL[0] * T.T, WELL[1] * T.T, 50, 1]); ways = []
     for q in RAMPS:
         x, y = q['c']; l = lip(q['len']); e = q['len'] - l; w = q['w'] / 2
         for s in (-1, 1): shape([(x + s * w, y - l), (x + s * w, y + e), (x + s * (w + 1), y + e)], 1)

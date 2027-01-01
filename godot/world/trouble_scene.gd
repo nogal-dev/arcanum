@@ -7,7 +7,7 @@ extends Node2D
 ## Laid along the road at the trouble's angle.
 
 const FADE := .4
-const TOP := {"winch": 5}
+
 var def: Dictionary
 var _ground: Array[Sprite2D] = []
 var _pieces := {}  # name → Sprite2D
@@ -41,7 +41,7 @@ func setup(d: Dictionary) -> void:
 		_ground.append(s)
 	for p in TroubleArt.scene(d.id).get("pieces", []):
 		var s := Sprite2D.new()
-		s.z_index = TOP.get(p, 3)  # over the creatures, under you; the well's winch over you too
+		s.z_index = 3  # over the creatures, under you
 		s.z_as_relative = false
 		add_child(s)
 		_pieces[p] = s

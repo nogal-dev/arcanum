@@ -390,9 +390,10 @@ static func going() -> bool:
 ## The water it held, running to your hands.
 class Drops extends Node2D:
 	var list: Array = []      # {from, t, side, r}
+	var cols := [Color("#173a66"), Color("#4fa3f0"), Color("#eaf8ff")]
 	var _owed := 0.0
 
-	func fall(from: float, to: float) -> void:
+	func fall(from: float, to: float, _how := {}) -> void:
 		if from > 2.0: return
 		_owed += (to - from) * 62
 		while _owed >= 1:
@@ -419,10 +420,10 @@ class Drops extends Node2D:
 		for k in 2:
 			for q in list:
 				var r: float = q.r * minf(1, q.t * 7) + (1.5 if k == 0 else 0.0)
-				var c := Color("#173a66") if k == 0 else Color("#4fa3f0")
+				var c: Color = cols[k]
 				var b := _at(q, q.t, to)
 				var back := _at(q, q.t - .09, to)
 				var n := back.direction_to(b).orthogonal() * r
 				if b.distance_to(back) > 2: draw_colored_polygon([b + n, b - n, back], c)
 				draw_circle(b, r, c)
-				if k == 1: draw_circle(b - Vector2(r, r) * .32, r * .35, Color("#eaf8ff"))
+				if k == 1: draw_circle(b - Vector2(r, r) * .32, r * .35, cols[2])

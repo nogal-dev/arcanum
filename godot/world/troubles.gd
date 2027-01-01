@@ -71,7 +71,7 @@ static func update(dt: float) -> void:
 		if Run.card.t > Run.card.life: Run.card = {}
 	if not Run.snap_after.is_empty():
 		Run.snap_after.t -= dt
-		if Run.snap_after.trouble == "rockslide" and SlideScene.moving() or Run.snap_after.trouble == "cartmud" and CartScene.moving():      # (neither the picture nor the book before it is over)
+		if Run.snap_after.trouble == "rockslide" and SlideScene.moving() or Run.snap_after.trouble == "cartmud" and CartScene.moving() or EndingScene.moving(Run.snap_after.trouble):      # (neither the picture nor the book before it is over)
 			Run.snap_after.t = maxf(Run.snap_after.t, .5)
 			if not Run.open_deed.is_empty(): Run.open_deed.t = maxf(Run.open_deed.t, 1.2)
 		if Run.snap_after.t <= 0 and not Run.snap_busy and Run.snap_req.is_empty(): _snap_aftermath()
@@ -451,7 +451,7 @@ static func _lose(t: Dictionary) -> void:
 	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
 	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "show": look_el(t, worst), "mark": t.marks.get(worst, 0.0), "wind": t.wind,
-		"look": "overdone" if t.overdone != "" else t.state, "worse": t.get("worse", "")}
+		"look": "overdone" if t.overdone != "" else t.state, "out": EndingScene._out(t, worst), "worse": t.get("worse", "")}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
 	rows.append_array(_found_rows(t))

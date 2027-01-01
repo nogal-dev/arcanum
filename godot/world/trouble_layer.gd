@@ -56,8 +56,8 @@ func _scenes() -> void:
 			c.remove_from_group("marked")
 			c.queue_free()
 	for d in TroubleData.TROUBLES:
-		if d.zone == Save.d.zone and d.has("scene") and (d.id in ["rockslide", "cartmud"] or TroubleArt.has_scene(d.id)):
-			var s: TroubleScene = SlideScene.new() if d.id == "rockslide" else CartScene.new() if d.id == "cartmud" else TroubleScene.new()
+		if d.zone == Save.d.zone and d.has("scene") and (d.id in ["rockslide", "cartmud", "frozenwell"] or TroubleArt.has_scene(d.id)):
+			var s: TroubleScene = SlideScene.new() if d.id == "rockslide" else CartScene.new() if d.id == "cartmud" else WellScene.new() if d.id == "frozenwell" else TroubleScene.new()
 			add_child(s)
 			s.setup(d)
 

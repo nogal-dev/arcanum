@@ -295,13 +295,6 @@ func _well() -> void:
 
 func _well_burst() -> void:
 	await _cart_start("well")
-	await _cart_hit("plant", func(): return Run.trouble.is_empty() or Run.trouble.state == "vined")
-	t.check(not Run.trouble.is_empty() and Run.trouble.state == "vined", "plant gets caught in the ice")
-	await t.step(20)
-	await t.shot("v058-well-vined.png")
-	var v: float = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
-	t.check(Run.trouble.state == "" and Run.trouble.v >= v, "fire on the vines only burns them out, the ice stays")
 	Troubles.hit(Run.trouble.ent, 25, "earth", "orb")
 	t.check(not Run.trouble.is_empty(), "a normal earth hit cracks the ice")
 	Troubles.hit(Run.trouble.ent, 80, "earth", "orb")

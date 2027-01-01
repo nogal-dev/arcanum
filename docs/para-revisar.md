@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.204: el pozo helado de Ilse, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo. Lo abren vapor (derrite desde abajo), fuego (una brasa que se queda flotando), acero (un agujero redondo), tierra (dos pedruscos), planta (raíces que arrancan el hielo y una piedra) y absorber el hielo. Lo empeoran hielo, agua, viento, rayo y absorber el agua. La arena solo lo cubre.
+
+**Lo que decidí yo:** que los hechizos hagan lo mismo que el dibujo: antes el rayo ayudaba y la arena raspaba un poco, y las raíces estorbaban. El brocal solo revienta si se pierde, o de un golpe demasiado fuerte de rayo o tierra (el de tierra lo hice yo a partir del de rayo). Si nadie ayuda, el hielo engorda poco a poco. El pozo ya no se puede pisar. Se queda como lo dejaste. Frases nuevas de Ilse.
+
+**Dudas:** ninguna.
+
 ## v0.203: el carro de Corbin, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo. Tierra sube dos hileras de losas; acero levanta la trasera con palancas y mete planchas; cuatro raíces tiran y empujan; hielo congela el barro; arena y fuego lo secan; viento levanta el carro; absorbiendo, el agua corre hasta tus manos. Agua hace una charca, vapor una sopa, y con rayo la mula huye.
