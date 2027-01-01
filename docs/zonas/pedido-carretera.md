@@ -1,0 +1,66 @@
+# Para el Cartógrafo: una criatura y las máquinas de una mina (de Arcanum, 1 de enero de 2027)
+
+**El sitio:** una carretera ancha de losas claras que lleva veinte años cerrada, con hierba entre las piedras. A un lado, escondida, una mina de una ciudad de acero y vapor: cobre, hierro remachado, faroles, tuberías. Plano, `docs/zonas/carretera.jpg`; la mina, `docs/zonas/carretera-mina.jpg` (todo en `C:/Users/Nogal/Documents/ClaudeCode/Arcanum/`). Los míos son esquemas: el aspecto lo ponéis vosotros.
+
+**Primero, bocetos para elegir:** dos o tres ideas de cada una, desde arriba y de frente.
+
+**Para todas:** vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. Medidas en casillas. Lo que se mueve o brilla, en su propia imagen, con el punto por el que gira. El polvo, la luz, el vapor, las chispas y las piedras que saltan los hace el juego. Con la zona de golpe de cada postura.
+
+## 1. La enlosada
+
+**Qué es:** una raya (el pez plano), pero de tierra. Tiene el lomo hecho de losas de carretera y vive tumbada entre las de verdad.
+
+- **Tamaño:** 3 de largo sin la cola y 2,6 de ancho; la cola, 1,5.
+- **El lomo:** cinco o seis losas casi cuadradas de piedra caliza clara, gastadas, que encajan como en una calle. Las de los bordes son algo más finas y se pueden levantar, como las aletas de una raya. Dos ojos pequeños y oscuros en la junta de delante.
+- **La cola:** una fila de bordillos, de mayor a menor.
+- **La tripa:** blanda, de color arcilla rosada, con la boca en medio. Solo se ve cuando se levanta.
+- **Cómo se la descubre:** tumbada se confunde con la calle, pero sus juntas están limpias, sin una brizna de hierba.
+
+**Qué hace:**
+
+| Postura | Cuánto | Cómo se ve |
+|---|---|---|
+| Tumbada | Hasta que la pisas o te paras a menos de una casilla | Solo losas. Los ojos, cerrados |
+| Aviso | 0,6 s | Las losas tiemblan y abre los ojos |
+| El golpe | 0,25 s | Levanta de golpe la mitad de delante, como una trampilla, y lanza a quien tiene encima |
+| Vendida | 1,6 s | Se queda de pie, apoyada en la cola, con la tripa al aire |
+| Cae | 0,3 s | Vuelve a tumbarse, y el borde da contra el suelo |
+| Se desliza | Anda | Pegada al suelo, con los bordes ondulando, hasta otro sitio de la calle |
+| Se coloca | 0,8 s | Se remueve hasta encajar |
+| Muerta | | Las losas sueltas y separadas, como una calle rota |
+
+**Variantes:** dos, una de losas claras y otra de adoquines pequeños y grises.
+
+**Para saber cómo se pelea:** si la ves antes, le lanzas algo desde lejos y se levanta sin nadie encima. Vida 110 y daño 16 (un bruto de piedra tiene 70 y 14). Enseña tierra y trampa.
+
+## 2. El taladro
+
+Una máquina que llena la galería entera: 10 de ancho con las orugas, y 17 de largo.
+
+- **Cuerpo:** un barril acostado de chapa de cobre remachada, rozado y con barro, sobre dos orugas de hierro. Encima, una rejilla por donde se ve la caldera.
+- **Delante, el cono:** de acero, con dos filos en espiral. Aparte, porque gira.
+- **Las orugas,** aparte o en tira, porque ruedan.
+- **El farol** de delante, aparte y encendido.
+- **Estados:** en marcha; parado, con el farol apagado; atascado, con el cono torcido.
+- **Tres,** con números y abolladuras distintas. El hueco del número, vacío: lo escribimos nosotros.
+
+## 3. La Primera
+
+La primera perforadora que bajó a esta mina, y la jefa del lugar. 13 de ancho y 22 de largo. Más vieja y más basta que las otras: hierro negro con parches de cobre, la caldera medio fuera y **tres conos pequeños alrededor de uno grande.**
+
+- **En marcha:** los cuatro conos giran, cada uno por su lado.
+- **Clavada:** el cono grande metido en la roca dura y los tres pequeños dando vueltas en el aire. El cuerpo tiembla y se le abre la tapa de atrás: dentro está la caldera al rojo, que es donde se le da.
+- **Se suelta:** marcha atrás, con la tapa todavía abierta.
+- **Rendida, entera,** con la tapa cerrada y el farol verde; y **rota,** en trozos.
+
+Suelto: los cuatro conos, la tapa, la caldera, las orugas y el farol.
+
+## 4. El farolero
+
+Un autómata pequeño que enciende las lámparas de la mina. No pelea.
+
+- **Tamaño:** 0,8, con una pértiga de 1,2.
+- **Aspecto:** cuerpo de cafetera de latón, dos patas cortas y un sombrero de chapa de ala ancha, que es lo que más se ve desde arriba. En la punta de la pértiga, una llama.
+- **Posturas:** anda; enciende, con la pértiga en alto; **se mete en un hueco,** apretado y sujetándose el sombrero; asoma la cabeza; espera.
+
+Creo que de la ciudad de acero ya tenéis ruedas dentadas, orugas, calderas y el autómata pequeño del quitapiedras (`rutDriver`), por si sirven de partida.

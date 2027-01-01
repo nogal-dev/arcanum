@@ -26,7 +26,7 @@ La «vía de mineral abandonada» que iba a salir de la cantera hacia el este (`
 3. **El muelle de carga.** Lo hicieron los canteros a la altura de la cubierta. Lleva veinte años vacío. Cuando la cantera vuelve a trabajar, se usa.
 4. **Los bocados.** Como nadie le vendía piedra, la arrancaba ella del monte: huecos cuadrados. Si le vuelven a vender, no hay más.
 5. **El túnel nuevo,** de hace veinte años, con puerta de hierro. Se abre solo para ella. Los dos túneles son tan anchos como ella.
-6. **El túnel viejo,** de hace sesenta. **Dos guardas,** una orca de los hornos y un gnomo de las calderas, cada uno en su caseta a un lado de la boca. No se hablan. Valen las tres maneras de pasar que ya estaban (`ciudades.md`); a escondidas es entrar pegado a ella antes de que cierren.
+6. **El túnel viejo,** de hace sesenta. **Dos guardas,** una orca de los hornos y un gnomo de las calderas, cada uno en su caseta a un lado de la boca. No se hablan. Valen las tres maneras de pasar que ya estaban (`ciudades.md`), y una cuarta, la chapa de la cuadrilla (`zona-carretera.md`); a escondidas es entrar pegado a ella antes de que cierren.
    - **Se mira de frente** (la vista de frente de esta zona): arriba, la fecha tallada, la misma noche de Vegahonda. En el túnel nuevo, la del derrumbe del camino de la piedra.
 7. **El agujero ciego.** El segundo túnel lo empezaron aquí, y se les vino encima. Dentro, un diente del taladro roto y **tres nombres rayados en él,** los de quienes murieron. La ciudad nunca los contó, y es otra prueba para la misión grande.
 8. **La chatarra.** Lo que suelta: ruedas altas como una casa, planchas. Viven criaturas. El sitio del erizo de roca que lleva chatarra entre las púas (`gremios-historias.md`).

@@ -68,8 +68,33 @@ Se abre el derrumbe del sur. El mineral sale en carro y se vende también en la 
 
 Si primero las arreglaste y te fuiste, todavía puedes volver y hacer el bueno hasta que se hunda.
 
+## La gente, las criaturas y lo que te llevas (aprobado por el dueño, 1 de enero de 2027)
+
+| Quién | Cómo es |
+|---|---|
+| **Teobald,** el escultor | Humano, gruñón. Habla con los nueve muertos |
+| **Greta,** la caminera | Te cuenta las cosas barriendo y te hace apartar los pies |
+| **Tekla,** la jefa de la cuadrilla | Gnoma. Cumple las órdenes aunque le duelan |
+| **Hanno,** de la cuadrilla | Orco. Estaba en el túnel la noche del derrumbe, y es quien sube a contarlo |
+
+**La pared de Teobald.** Ha visto pasar por su puerta a la gente que los contrabandistas llevan atada al pueblo del norte, y no hizo nada. Dentro de la cabeza tiene una raya por cada uno. Así te enteras de lo que hay en Ninguna Parte antes de llegar.
+
+| Criatura | Dónde |
+|---|---|
+| **La enlosada** (nueva, tierra y trampa): una raya de piedra que se tumba en la calle y parece tres losas más. La pisas, se levanta y te lanza, y entonces enseña la tripa. Encima no le crece hierba | La carretera rota, de una en una. **En el trozo de Greta no hay: las echa a escobazos.** También, en el camino de la piedra, en el camino viejo del Risco y en otras calles abandonadas |
+| **Urraca de tuercas** (`zona-rodadas.md`) | Cerca de la mina |
+| **Erizo de roca** (`criaturas-nuevas.md`) | Los prados del norte |
+| **El farolero,** un autómata que enciende las lámparas y no te hace nada | La mina. Sabe la ronda y se mete en los huecos antes de que pase el taladro: mirándolo se aprende |
+
+La enlosada y las máquinas, descritas para el Cartógrafo en `zonas/pedido-carretera.md`.
+
+| De quién | Qué te da |
+|---|---|
+| Greta | Dinero, y una cama |
+| Teobald | Lo que pague la capital. Si tienes tu pueblo, se viene a vivir y talla lo que le pidas |
+| La mina | Un nivel de maestría de tierra, acabe como acabe. Con el final bueno, **la chapa de la cuadrilla** (`tesoros.md`) |
+| La cama de la bestia | **Una semilla** (`tesoros.md`). El árbol de la islita no crece en ningún otro sitio: se cayó del bosque que la Andariega lleva en el lomo |
+
 ## Por decidir
 
-- Nombres del escultor, la caminera y quien manda en la cuadrilla.
-- Qué criaturas hay y qué te da cada misión.
-- Si el escultor ha visto pasar a la gente que venden en el pueblo del norte y se lo calla.
+- La escena de cada misión, paso a paso.
