@@ -46,7 +46,9 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 3. **La Galana,** inclinándola con las rachas, con peso o con tu viento. Al fondo, junto al freno, Halvor dejó escrito en la madera: «Se ha abierto la costura. Frenamos». Nadie lo ha leído: solo se llega a esa puerta con el carro inclinado.
 4. Decides qué cuentas, y bajas la cuesta con Iver llevando tú la vela.
 
-**El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta tiene que distinguirse por tamaño, color y forma. Por describir para el Cartógrafo.
+**El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta es pálida, con alas de vela remendada y seis casillas de ala a ala. **Aprobada por el dueño** (2 de enero); entera en `zonas/pedido-bajada-criaturas.md`, pedidos los bocetos.
+
+**Los gusanos de estuche** (aprobados el mismo día, en el mismo pedido). Sus crías: viven en un tubo hecho con la tela que se comen, y ruedan hacia ti. Si el carro se inclina, ruedan todos. Dentro del tubo casi no les haces daño; al chocar quedan atontados, y el fuego les quema el tubo. Criatura corriente: salen también en el bosque de mástiles y en almacenes de lana de otras zonas. Solo golpean: no enseñan elemento ni forma.
 
 | Qué haces | Qué pasa |
 |---|---|
@@ -75,4 +77,4 @@ El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacar
 
 ## Por decidir
 
-El secreto; las criaturas de abajo; el aspecto de la polilla; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+El secreto; las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
