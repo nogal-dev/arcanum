@@ -826,6 +826,11 @@ static func update_spells(dt: float) -> void:
 			p.y += p.vy * dt * slow
 		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
 		p.life -= dt * slow
+		if p.team == "enemy" and Rest.meets(p):
+			p.life = 0.0
+			p.hit.append(P)
+			_seen(p, Vector2(p.x, p.y), 14, .2)
+			continue
 		# Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
 		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r, int(p.get("storey", -1))):
 			p.life = 0.0
@@ -1048,6 +1053,10 @@ static func update_spells(dt: float) -> void:
 					Combat.hit_enemy(e, w.dmg, w.el, wm, {"form": "wave"})
 				if w.push and w.hit.has(e) and absf(along) < 30: Combat.shove(e, w.dx * 60, w.dy * 60, dt)
 		else:
+			if Rest.meets(w):
+				w.hit.append(P)
+				w.dist = w.max
+				continue
 			if not Mates.list.is_empty(): Mates.wave(w, width)
 			var rx: float = P.x - w.x
 			var ry: float = P.y - w.y

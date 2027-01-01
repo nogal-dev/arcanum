@@ -42,6 +42,7 @@ func _ready() -> void:
 	layer.add_child(birth)
 	book.birth = birth
 	layer.add_child(NamePad.new())
+	layer.add_child(RestView.new())
 	layer.add_child(WaitView.new())
 	debug = DebugPanel.new()
 	debug.world = world
@@ -117,6 +118,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		Run.eat_click = true
 		if act == "card": Run.card = {}
 		elif act == "journal": book.open_section("journal")
+	elif Rest.on() and RestView.me.takes(e): pass
 	# conjuring: while its ring is up, it takes the key, the click, back and Tab
 	elif Grip.putting() and e.is_action_pressed("cast_1"): Grip.press()
 	elif Grip.putting() and e.is_action_pressed("conjure_back"): Grip.cancel()
@@ -150,6 +152,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to == "fire":
 		if Gossip.told() and Daytime.bars() == "": WaitView.me.ask()
 		else: Gossip.sit()
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("rest:"): Rest.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("wait:"): WaitView.me.ask()
 	elif e.is_action_pressed("interact") and WaitView.BEDS.has(Run.talk_to): WaitView.me.ask(Run.talk_to)
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("lamps:") or Run.talk_to == "hush:seal"): dialog.open(Run.talk_to)

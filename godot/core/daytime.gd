@@ -102,6 +102,7 @@ static func _pass(secs: float) -> void:
 	Save.d.played += secs
 	Save.d.waited = float(Save.d.get("waited", 0.0)) + secs
 	Hired.waited(secs)
+	if Rest.on(): Rest.warm(secs, secs)
 
 
 static func rushing() -> bool: return not _rush.is_empty()
@@ -124,15 +125,14 @@ static func bars() -> String:
 	return ""
 
 
-## A fire to wait by: yours, a travellers' field's, an inn's.
+## A fire to rest by (Rest.near), or an inn to wait at.
 static func near(p: Vector2) -> String:
 	if Run.zone == null or rushing() or Run.P.storey != 0: return ""
-	if not Hearth.camp.is_empty() and p.distance_to(Hearth.camp.p) < DaytimeData.NEAR: return "wait:fire"
-	var f: Dictionary = Run.zone.map.get("field", {})
-	if f.has("fire") and p.distance_to(Vector2(f.fire[0], f.fire[1])) < DaytimeData.NEAR + 20: return "wait:fire"
+	var fire := Rest.near(p)
+	if fire != "" or Rest.on(): return fire
 	if Run.zone.def.id == "hub" and not Karma.stage("hub")[1] in ["guards", "alarm"] and p.distance_to(Vector2(DaytimeData.INN_AT[0], DaytimeData.INN_AT[1])) < DaytimeData.NEAR: return "wait:inn"
 	return ""
-static func prompt(what: String) -> String: return T(DaytimeData.INN if what == "wait:inn" else DaytimeData.WAIT).format({"key": Controls.prompt("interact")})
+static func prompt(what: String) -> String: return T({"rest:ash": HearthData.RELIGHT, "rest:field": HearthData.SIT}.get(what, DaytimeData.INN)).format({"key": Controls.prompt("interact")})
 
 
 # ---------------------------------------------------------------- what shines here at night, each as in Sight.lamps()

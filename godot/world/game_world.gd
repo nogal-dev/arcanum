@@ -241,7 +241,8 @@ func _physics_process(dt: float) -> void:
 	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing() or Chick.glancing() or Kite.glancing() or Storm.glancing()
 	away = away or GaleSecrets.glancing() or Sled.lifted()
 	if Artifacts.peers(player.move, dt): away = true
-	if Daytime.rushing(): away = true
+	if Daytime.rushing() or Rest.on(): away = true
+	player.move = Rest.walks(player.move, dt)
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -258,7 +259,7 @@ func _physics_process(dt: float) -> void:
 	var slots: Array = t.get("slots", range(4).map(func(i: int) -> bool: return Input.is_action_pressed("cast_%d" % (i + 1)) and not Run.eat_slots[i]))
 	if walked: Grip.let_go()
 	Grip.drive(player, dt, player.move != Vector2.ZERO and player.dash_cd <= 0 and t.get("dash", Input.is_action_just_pressed("dash")), slots.has(true) and not Run.eat_click)
-	player.step(dt, false if walked or (Grip.busy() and not Grip.delicate()) else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
+	player.step(dt, false if walked or (Grip.busy() and not Grip.delicate()) else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else Rest.dashes(t.get("dash", Input.is_action_pressed("dash"))))
 
 	# casting: one action per slot; held forms run while their button is down
 	var out := [false, false, false, false]      # (a chain already out answers to its own key: caught, or torn off)
@@ -390,7 +391,7 @@ func _physics_process(dt: float) -> void:
 	elif Run.talk_to.begins_with("door:") and Grip.near(player) and Grip.nearer(player.position, Settle.doors[int(Run.talk_to.substr(5))].middle()): Run.talk_to = "grip"
 	if Run.talk_to == "": Run.talk_to = Hired.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Daytime.near(player.position)
-	if Daytime.rushing(): Run.talk_to = ""
+	if Daytime.rushing() or Rest.on(): Run.talk_to = ""
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

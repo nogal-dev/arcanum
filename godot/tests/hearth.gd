@@ -52,27 +52,10 @@ func _camp() -> void:
 	t.check(P.st.sand <= 0, "its spring clears what is on you")
 	await t.step(60)
 	await t.shot("v082-camp.png")
-	var e: Enemy = main.world.add_creature(Enemy.make("pebble", Hearth.camp.p + Vector2(260, 0), 3, "normal"))
-	var least := 1e9
-	for i in 240:
-		await t.step(1)
-		if is_instance_valid(e): least = minf(least, e.position.distance_to(Hearth.camp.p))
-	t.check(least >= HearthData.RING, "a creature on foot stays out of the ring (%d)" % least)
-	P.hp = P.max * .3
-	t.check(Run.fight > 0, "it hunts you")
-	var rest: float = Hearth.camp.rest
-	await t.step(30)
-	t.check(Hearth.camp.rest == rest, "and then the fire doesn't warm")
-	t.check(Hearth.why_not("fire", "create") == HearthData.HUNTED, "nor can you light another")
-	e.hp = 0
+	Run.fight = 3.0
+	t.check(Hearth.why_not("fire", "create") == HearthData.HUNTED, "hunted, you can't light one")
 	Run.fight = 0.0
-	await t.step(5)
-	var was: Vector2 = Hearth.camp.p
-	P.position = OPEN + Vector2(-500, 0)
-	await _cast("fire")
-	t.check(Hearth.camp.p != was, "one at a time: a new one, and the old is gone")
-	await _cast("fire", "absorb")
-	t.check(Hearth.camp.is_empty(), "absorbing its fire puts it out")
+	Rest.rise()
 	# not in the village
 	await _go("hub", Vector2(1500, 1268))
 	t.check(Hearth.why_not("fire", "create") == HearthData.HOMES, "no campfires among people's homes")
@@ -83,16 +66,13 @@ func _gifts() -> void:
 	await _cast("fire")
 	var P := Run.P
 	Hearth.camp.rest = 3.0
-	P.position = OPEN + Vector2(-500, 0)
-	await t.step(3)
+	Rest.rise()
 	t.check(not Hearth.gift("earth"), "a short stop gives nothing")
-	P.position = OPEN
-	await t.step(3)
+	Rest.sit(OPEN)
 	Hearth.camp.rest = 9.9
 	await t.step(12)
-	P.position = OPEN + Vector2(-500, 0)
-	await t.step(3)
-	t.check(Hearth.gift("earth") and Hearth.gift("water") and Hearth.gift("wind"), "ten seconds of rest, and leaving gives its three gifts")
+	Rest.rise()
+	t.check(Hearth.gift("earth") and Hearth.gift("water") and Hearth.gift("wind"), "ten seconds of rest, and getting up gives its three gifts")
 	await t.shot("v082-gifts.png")
 	P.iframes = 0
 	var hurt := []
@@ -103,19 +83,13 @@ func _gifts() -> void:
 		Combat.deal(P, 50, Color.WHITE, false)
 		hurt.append(P.max - P.hp)
 	t.check(hurt[0] < hurt[1], "Settled: less damage (%.1f against %.1f)" % hurt)
-	P.position = OPEN
-	Hearth.camp.rest = 20.0
-	await t.step(3)
-	P.position = OPEN + Vector2(-500, 0)
-	await t.step(3)
-	t.check(not Hearth.gift("earth"), "not again until ten minutes have gone")
-	Save.d.played += HearthData.GIFT_WAIT
-	P.position = OPEN
-	await t.step(3)
-	Hearth.camp.rest = 20.0
-	P.position = OPEN + Vector2(-500, 0)
-	await t.step(3)
-	t.check(Hearth.gift("earth"), "then it gives them again")
+	for again in [false, true]:
+		if again: Save.d.played += HearthData.GIFT_WAIT
+		Rest.sit(OPEN)
+		Hearth.camp.rest = 20.0
+		await t.step(3)
+		Rest.rise()
+		t.check(Hearth.gift("earth") == again, "then it gives them again" if again else "not again until ten minutes have gone")
 
 
 func _light() -> void:
@@ -250,13 +224,12 @@ func _wheel() -> void:
 	await t.step(140)
 	t.check(not Hearth.wisp.is_empty() and Hearth.stalks.size() == 1 and Hearth.camp.is_empty(), "only the one you chose")
 	t.check(not Conjure.is_open(), "and it closes by itself")
-	Hearth.camp = {"p": Run.P.position + Vector2(-90, 0), "left": 90.0, "age": 3.0, "rest": 0.0, "els": [], "near": true}
+	Hearth._keep({"as": "torch", "p": [Run.P.position.x - 90, Run.P.position.y], "lit": true})
 	Conjure.press()
 	Conjure.choose("fire")
-	t.check(_ids()[-1] == "absorb", "by a fire of yours, absorbing is one more, the last: %s" % [_ids()])
+	t.check(_ids()[-1] == "absorb", "by a torch of yours, absorbing is one more, the last: %s" % [_ids()])
 	await t.step(20)
 	await t.shot("v085-absorb.png")
-	Hearth.camp = {}
 	Conjure.back()
 	Conjure.choose("steel")
 	t.check(_ids() == ["try"], "one with nothing to do here can still be tried")

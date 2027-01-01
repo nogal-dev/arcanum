@@ -31,6 +31,8 @@ var thrust := Vector2.ZERO
 var _own := Vector2.ZERO      # (what is left of your dash, out of kx and ky)
 var propelled := false
 var dash_cd := 0.0
+var sits := 0.0               # by your fire (Rest), 0 to 1
+const LOW := .07              # how much smaller somebody sitting is
 var _stride := 0.0
 var iframes := 0.0
 var speed_buff := 0.0
@@ -347,6 +349,10 @@ func _process(dt: float) -> void:
 	var hold = Grip.facing() if not Kite.glancing() else -PI / 2
 	if Sled.riding(): hold = Sled.facing()
 	elif GaleSecrets.glancing(): hold = PI / 2
+	elif Rest.on(): hold = Rest.facing()
+	if sits > 0 or Rest.on():
+		sits = move_toward(sits, 1.0 if Rest.on() else 0.0, dt * (3.0 if Rest.on() else 6.0))
+		_look.scale = Vector2.ONE * (1 - LOW * sits)
 	_look.rotation = (hold if hold != null else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Shields.gives()
@@ -366,12 +372,12 @@ func _process(dt: float) -> void:
 ## Do you need your grimoire in hand? While you cast, hold a spell or conjure, and while a creature has noticed you
 ## (so the book tells you before you see it), and a few seconds more. With both hands on something, never.
 func needs_book(held := false) -> bool:
-	return not Grip.busy() and (held or Run.book_lit > 0 or Run.fight > 0 or Run.conj.open or Run.conj.cast >= 0)
+	return not Grip.busy() and not Rest.on() and (held or Run.book_lit > 0 or Run.fight > 0 or Run.conj.open or Run.conj.cast >= 0)
 
 
 ## Your grimoire between your belt and your hand: it flies over shut, and opens once it is there.
 func _carry_book(dt: float, held: bool) -> void:
-	_busy = PUT_AWAY if needs_book(held) else 0.0 if Grip.busy() else maxf(0, _busy - dt)
+	_busy = PUT_AWAY if needs_book(held) else 0.0 if Grip.busy() or Rest.on() else maxf(0, _busy - dt)
 	# you run with both hands free (nothing is cast while running): in a hand that swings it would go back and forth
 	var to := 0.0 if _busy <= 0 or running else 2.0
 	var was := book_at
@@ -455,8 +461,18 @@ func _walk_step(dt: float) -> String:
 	return "3"
 
 
+## The legs of whoever sits with them crossed, before them (a stand-in).
+static func draw_lap(ci: CanvasItem, look: float, k: float, c: Color) -> void:
+	for side in [-1, 1]:
+		ci.draw_set_transform(Vector2.from_angle(look) * 9 * k + Vector2.from_angle(look + PI / 2) * 8 * side * k, look + side * .95, Vector2(1, .5))
+		ci.draw_circle(Vector2.ZERO, 12, Color(Color("#1d1712"), c.a), true, -1, true)
+		ci.draw_circle(Vector2.ZERO, 10.2, c, true, -1, true)
+	ci.draw_set_transform(Vector2.ZERO)
+
+
 func _draw() -> void:
 	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
+	if sits > 0: draw_lap(self, facing() - PI / 2, sits, robe.darkened(.3))
 	var n := _trail.size()
 	for i in n:
 		draw_circle(_trail[i] - position, r * (.5 + float(i) / n * .5), Color(robe, float(i + 1) / n * .25))

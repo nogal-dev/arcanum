@@ -571,6 +571,8 @@ v0.196: the crossings' final art. `Crossing` keeps the rules and two clocks per 
 
 v0.196.1: the crust of ice over lava. Its pieces are the drawing's own floes (`CrossingArt.floe_at`): `c.trod` says how long ago each was stepped on and `c.from` by which bank each one came on. Neither is saved: a crust is whole again when you come back.
 
+v0.197: resting. `Rest` (`world/rest.gd`) holds it all and its state is still `Hearth.camp` ({} when you aren't resting). `GameWorld` asks it what the stick and the dash may do (`walks`, `dashes`), `Main` gives every key to `RestView.takes` first, and `Combat.hit_player`, bolts and waves ask `Rest.stops` and `Rest.meets`; a warning line is cut at the wall each frame (`_cut`). `Mates.update` leaves whoever follows you to `Rest.sits`.
+
 v0.195: a shield with Seeking looks at the blow at once (`w.ang`) and is only drawn on its way (`w.turn`, `ShieldSeekFX.view` gives the painters a copy posed as it is seen). A blow answered from afar has `b.far`: who, the line to him, when it leaves and when it arrives; `ShieldSeeker.goes` does the damage on arrival and `ShieldSeekFX` paints it.
 
 v0.194: a channel with Seeking keeps its hooks in `w.arms`, one for each enemy, each with its line of points `L`; `ChannelSeeker.go` runs before the channel's own rules and falls back to them when nobody is hooked. `ChannelSeekFX` paints each arm with the ordinary painters, straight, and `OrbFX.warp` bends what they drew along the line, so a change in how a channel looks reaches both.

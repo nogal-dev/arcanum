@@ -691,6 +691,7 @@ static func blocked(el: String, form, who := "", from := {}) -> void:
 static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	var P := Run.P
 	if P.hp <= 0 or Sled.busy() or not Storeys.reaches(int(from.get("storey", P.storey)), P): return      # (on another floor of the house)
+	if Rest.stops(from): return Rest.knock(from)
 	# Dashing through creature magic counts as dodging it (at most once per 0.2 s).
 	if P.iframes > 0:
 		if Run.time - _dash_dodge_at > .2:
@@ -717,6 +718,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
 		Artifacts.chill(from)
 		Adventurers.struck()
+		Rest.struck()
 	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
@@ -727,6 +729,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 
 ## Creature magic that narrowly missed: dodging teaches more than being hit. Perfect: dashed through it (50% more).
 static func dodged(el: String, form, perfect := false, who := "") -> void:
+	if Rest.walled(): return      # (nobody dodges anything sitting behind a wall)
 	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex"))

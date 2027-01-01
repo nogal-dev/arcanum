@@ -125,7 +125,7 @@ static func burst(r: Dictionary) -> void:
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 	if not m.standing() or m.id == "salt" or m.prized or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
-	if m.id == "knell" and not Knell.stirred(): return
+	if m.id == "knell" and not Knell.stirred() or m.sits > 0 and Rest.walled(): return
 	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time
@@ -169,6 +169,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if Deaf.leads(m):
 			Deaf.mind(m, dt, zone)
 			continue
+		if Rest.sits(m, dt, zone): continue
 		m.hp = minf(m.max, m.hp + m.max * .02 * dt) if Run.time - m.hurt_at > 8 else m.hp
 		var foe := _nearest(m) if m.hire == "" else Hired.foe(m)
 		var d := m.position.distance_to(foe.position) if foe != null else INF

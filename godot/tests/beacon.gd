@@ -301,7 +301,7 @@ func _t_glass() -> void:
 	await t.step(40)
 	await t.shot("beacon-glass.png")
 	await t.step(80)
-	t.check(Run.zone.id == "marsh" and Run.P.position.distance_to(fire) < 120 and not Hearth.camp.is_empty(), "by your fire, that burns again")
+	t.check(Run.zone.id == "marsh" and Run.P.position.distance_to(fire) < 120 and not Rest.ash.is_empty() and not Rest.on(), "by the ash of your fire, standing")
 	for e in Run.E: e.hp = 0
 	await t.step(10)
 	Run.fight = 0.0

@@ -114,14 +114,25 @@ Lo que admite un segundo conjuro queda con un círculo a medio cerrar. La primer
 
 ## 8. La hoguera (conjuro libre, fuera de combate)
 
-Una a la vez, dura un par de minutos. Las ventajas al irte necesitan 10 s de descanso, duran 3 minutos y tienen 10 minutos de espera. Mientras no estén listas, la hoguera arde sin el brillo de sus añadidos.
+**Encenderla es ponerte a descansar** (dueño, 1 de enero de 2027; montado en la v0.197 con dibujo provisional):
+
+- Te sientas: ni andas ni lanzas, y te curas mientras el mundo sigue. No se enciende en un combate. Ya no eliges el sitio: se hace delante de ti.
+- Lo que puedes hacer sale solo, en una fila bajo el fuego: «Esperar» (apagado, y con el motivo, cuando no se puede) y «Levantarse». Entero con el joystick, solo con el teclado o con el ratón. **Moverse elige; nunca te levanta.** El botón de atrás también te levanta.
+- Al levantarte se apaga el fuego, baja el muro y todo desaparece. Queda un corro de ceniza que no da luz ni calor: desde él se vuelve a encender, y a él te lleva el cristal del faro, de pie.
+- **Con tierra** hay un muro de verdad todo alrededor, hacia dentro, en piezas sueltas que suben una tras otra (donde no caben, no hay). Para todo lo que va por el suelo y lo que lanza, y **te sigues curando con ellos esperando fuera**. Lo que vuela pasa por encima y, si te da, te levanta.
+- **Sin tierra**, si algo se fija en ti levantas la cabeza, suena un aviso y dejas de curarte; el primer golpe te levanta y te devuelve el control. Después de levantarte no echas a andar hasta soltar el joystick o pasar 0,35 s.
+- Quien te acompaña entra, se sienta y se cura; sin muro, se levanta a pelear si viene alguien.
+- Esperar horas cura lo que toca por esas horas.
+- En el fuego de un campo de viajeros se descansa igual, sin muro, agua ni viento.
+
+Las ventajas al levantarte necesitan 10 s de descanso, duran 3 minutos y tienen 10 minutos de espera. Mientras no estén listas, la hoguera arde sin el brillo de sus añadidos.
 
 | Tienes | Añade | Junto a ella | Al irte |
 |---|---|---|---|
 | Fuego | La hoguera | Vida y maná más rápido | — |
-| + Tierra | Anillo de muros bajos | Más rápido; las criaturas no entran andando | Asentado: un poco menos de daño |
+| + Tierra | El muro | Más rápido (+35 %); no entra nada que vaya por el suelo | Asentado: un poco menos de daño |
 | + Agua | Manantial pequeño | Quita estados y cura un poco más | Fresco: los estados duran menos |
-| + Viento | Brisa que aviva el fuego | Calor más lejos y más fuerte | Viento a favor: un poco más rápido |
+| + Viento | Brisa que aviva el fuego | Más rápido (+25 %) | Viento a favor: un poco más rápido |
 
 ## 9. Absorber de la naturaleza (solo maná)
 

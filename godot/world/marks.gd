@@ -399,7 +399,7 @@ func _draw_labels() -> void:
 		var w := f.get_string_size(label + " →", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		if ex.x < 50: Look.wtext(L, f, 14, "← " + label, Vector2(ex.x + ex.w + 8 + w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
 		else: Look.wtext(L, f, 14, label + " →", Vector2(ex.x - 8 - w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
-	if Run.talk_to.begins_with("wait:") and Run.P != null: Look.wtext(L, f, 14, Daytime.prompt(Run.talk_to), Run.P.position + Vector2(0, 46), Color("#ffd76a"))
+	if (Run.talk_to.begins_with("wait:") or Run.talk_to.begins_with("rest:")) and Run.P != null: Look.wtext(L, f, 14, Daytime.prompt(Run.talk_to), Run.P.position + Vector2(0, 46), Color("#ffd76a"))
 	# the bell: rings spreading from the Hall of the Seven
 	if _rang >= 0 and Run.time - _rang < 4:
 		var b := Vector2(KarmaData.BELL[0], KarmaData.BELL[1])

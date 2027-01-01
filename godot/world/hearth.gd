@@ -8,7 +8,7 @@ extends Node2D
 ## Torches and mushrooms stay: Save.d.lights[zone] = [{as, p, lit}]. The rest lives only while the game runs.
 
 static var live: Hearth
-## The campfire: {zone, p, left, age, rest, els}. The wisp: {left, total, p, stirred}. The stalks: {zone, p, left}.
+## The campfire you are resting by (Rest): {p, age, rest, els, ...}. The wisp: {left, total, p, stirred}. The stalks: {zone, p, left}.
 static var camp := {}
 static var wisp := {}
 static var lantern := false
@@ -27,13 +27,14 @@ static func fresh() -> void:
 	lantern = false
 	stalks = []
 	rock = {}
+	Rest.fresh()
 
 
 static func lay(zone: Zone) -> void:
-	# a campfire doesn't wait for you: leaving the place is leaving it
 	if not camp.is_empty():
 		_leave()
 		camp = {}
+	Rest.lay(zone)
 	stalks = []
 	rock = {}
 	live = Hearth.new()
@@ -92,7 +93,6 @@ static func offers(el: String, verb: String) -> Array:
 	var over := Run.P.position + Vector2(0, -40)
 	if verb == "absorb":
 		if el != "fire": return out
-		if not camp.is_empty() and Run.P.position.distance_to(camp.p) < HearthData.REACH: out.append({"do": "camp_out", "p": camp.p})
 		var lit := _torch_near(true)
 		if not lit.is_empty(): out.append({"do": "torch_out", "p": _at(lit)})
 		return out
@@ -104,7 +104,7 @@ static func offers(el: String, verb: String) -> Array:
 			if not s.is_empty(): out.append({"do": "torch", "p": s.p})
 			elif not cold.is_empty(): out.append({"do": "torch", "p": _at(cold)})
 			if is_dark(): out.append({"do": "wisp", "p": over})
-			if why_not(el, verb) == "": out.append(_place("campfire", 30))
+			if why_not(el, verb) == "": out.append(_place("campfire", HearthData.CAMP_ROOM))
 		"plant":
 			out.append(_place("stalk", 14))
 			if is_dark(): out.append(_place("shrooms", 14))
@@ -120,7 +120,7 @@ static func why_not(el: String, verb: String) -> String:
 	if el == "fire":
 		if Run.fight > 0: return HearthData.HUNTED
 		if Run.zone.def.get("safe", false) or Settle.in_house(Run.zone.id, Run.P.position): return HearthData.HOMES
-	var what: Array = {"fire": ["campfire", 30.0], "plant": ["stalk", 14.0], "earth": ["rock", HearthData.ROCK_R]}[el]
+	var what: Array = {"fire": ["campfire", HearthData.CAMP_ROOM], "plant": ["stalk", 14.0], "earth": ["rock", HearthData.ROCK_R]}[el]
 	return _place(what[0], what[1]).get("no", "")
 
 
@@ -128,7 +128,7 @@ static func why_not(el: String, verb: String) -> String:
 static func _place(what: String, r: float) -> Dictionary:
 	var P := Run.P
 	var C: Dictionary = Run.conj
-	if Conjure.is_open() and C.act == what: return {"do": what, "p": C.spot} if no_spot(what, C.spot) == "" else {"no": HearthData.NO_ROOM}
+	if Conjure.is_open() and C.act == what and what in HearthData.PLACED: return {"do": what, "p": C.spot} if no_spot(what, C.spot) == "" else {"no": HearthData.NO_ROOM}
 	var a := (P.aim - P.position).angle()
 	for i in 12:
 		var p := P.position + Vector2.from_angle(a + ceili(i / 2.0) * (1 if i % 2 else -1) * TAU / 12) * HearthData.AHEAD
@@ -140,7 +140,7 @@ static func _place(what: String, r: float) -> Dictionary:
 static func no_spot(what: String, p: Vector2) -> String:
 	if what == "campfire" and Settle.in_house(Run.zone.id, p): return HearthData.HOMES
 	# (your rock makes way for the next one)
-	return clear_at(p, HearthData.PLACED[what], rock.body if what == "rock" and not rock.is_empty() else null)
+	return clear_at(p, HearthData.PLACED.get(what, HearthData.CAMP_ROOM), rock.body if what == "rock" and not rock.is_empty() else null)
 
 
 ## Is there room at p for something this wide, in sight of you? but: a body that doesn't count.
@@ -163,10 +163,7 @@ static func conjure(a: Dictionary) -> void:
 	var p: Vector2 = a.p
 	var el := "fire"
 	match what:
-		"campfire":
-			var els := ["earth", "water", "wind"].filter(func(e): return Rules.unlocked(e))
-			camp = {"p": p, "left": HearthData.CAMP_SECS, "age": 0.0, "rest": 0.0, "els": els, "near": true}
-			Artifacts.remember(p)
+		"campfire": Rest.sit(p)
 		"wisp": wisp = {"p": p, "left": HearthData.WISP_SECS, "total": HearthData.WISP_SECS, "stirred": false}
 		"stirred":
 			el = "wind"
@@ -192,16 +189,12 @@ static func conjure(a: Dictionary) -> void:
 			var old := kept().filter(func(k): return k["as"] == "torch" and _at(k) == p)
 			if old: old[0].lit = true
 			else: _keep({"as": "torch", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p)})
-		"torch_out", "camp_out":
-			if what == "camp_out":
-				_leave()
-				camp = {}
-			else:
-				for k in kept(): if k["as"] == "torch" and _at(k) == p: k.lit = false
+		"torch_out":
+			for k in kept(): if k["as"] == "torch" and _at(k) == p: k.lit = false
 			Run.P.mana = minf(Run.P.max_mana, Run.P.mana + HearthData.DRINK)
 			what = "out"
 	Run.ring(p.x, p.y, 46, MagicData.ELEMENTS[el].c, .5)
-	Run.txt(p.x, maxf(p.y + 62, Run.P.y + 74), T(HearthData.LINES[what]), MagicData.ELEMENTS[el].c, true, 3.0)
+	if what != "campfire": Run.txt(p.x, maxf(p.y + 62, Run.P.y + 74), T(HearthData.LINES[what]), MagicData.ELEMENTS[el].c, true, 3.0)
 	_note(what)
 	Save.save()
 
@@ -238,13 +231,10 @@ static func _leave() -> void:
 
 
 ## The blind lantern: what burns or shines near you, of yours, goes out.
-static func go_out(r: float) -> void:
-	if not camp.is_empty() and camp.p.distance_to(Run.P.position) < r: camp = {}
+static func go_out(_r: float) -> void:
+	Rest.rise()
 	wisp = {}
 	lantern = false
-
-
-static func warm_reach() -> float: return HearthData.CAMP_WARM_WIND if camp.els.has("wind") else HearthData.CAMP_WARM
 
 
 static func update(dt: float) -> void:
@@ -264,28 +254,7 @@ static func update(dt: float) -> void:
 			P.mana = 0
 			lantern = false
 			Run.txt(P.x, P.y - 40, T(HearthData.LINES.lantern_dry), MagicData.ELEMENTS.lightning.c)
-	if camp.is_empty(): return
-	camp.left -= dt
-	camp.age += dt
-	var near := P.position.distance_to(camp.p) < warm_reach()
-	if near and Run.fight <= 0:
-		camp.rest += dt
-		var k: float = (HearthData.CAMP_EARTH if camp.els.has("earth") else 1.0) * (HearthData.CAMP_WIND if camp.els.has("wind") else 1.0)
-		P.hp = minf(P.max, P.hp + P.max * (HearthData.CAMP_HP * k + (HearthData.CAMP_WATER if camp.els.has("water") else 0.0)) * dt)
-		P.mana = minf(P.max_mana, P.mana + P.max_mana * HearthData.CAMP_MANA * k * dt)
-		if camp.els.has("water"):
-			for s in P.st: P.st[s] = 0.0
-	if camp.near and not near: _leave()
-	camp.near = near
-	if camp.els.has("earth") and camp.age > .6:
-		for e in Run.E:
-			if e.trouble != "" or Spire.flyer(e): continue
-			var d: Vector2 = e.position - camp.p
-			var least: float = HearthData.RING + e.r
-			if d.length() < least: e.position = camp.p + (d.normalized() if d.length() > 1 else Vector2.DOWN) * least
-	if camp.left <= 0:
-		_leave()
-		camp = {}
+	Rest.update(dt)
 
 
 ## [[a, b, reach, strength]] for the darkness (strength below 0: a cold light), the nearest first.
@@ -296,7 +265,7 @@ static func lights() -> Array:
 	if not wisp.is_empty():
 		var w: Array = HearthData.WISP_WIND if wisp.stirred else HearthData.WISP
 		out.append([wisp.p, wisp.p, w[0] * minf(1, wisp.left / 6.0), w[1] * minf(1, wisp.left / 4.0)])
-	if not camp.is_empty(): out.append([camp.p, camp.p, HearthData.CAMP[0] * (1 + .03 * sin(Run.time * 9)), HearthData.CAMP[1] * minf(1, camp.left / 5.0)])
+	if not camp.is_empty(): out.append([camp.p, camp.p, HearthData.CAMP[0] * (1 + .03 * sin(Run.time * 9)), HearthData.CAMP[1] * minf(1, camp.age / .5)])
 	out.append_array(Flames.lights())
 	for k in kept():
 		var q := _at(k)
@@ -356,6 +325,7 @@ func _draw() -> void:
 		for q in 5: draw_line(s.p, s.p + Vector2.from_angle(q * TAU / 5 + .4) * 19 * g, c.darkened(.25), 5, true)
 		draw_circle(s.p, 9 * g, c)
 		draw_circle(s.p, 5 * g, c.lightened(.25))
+	Rest.draw(self)
 	if not camp.is_empty(): _draw_camp(lit)
 
 
@@ -389,7 +359,6 @@ static func _shape(what: String) -> Array:
 		return pts
 	match what:
 		"rock": return [_rock_ring(HearthData.ROCK_R * 1.16)]
-		"campfire": return [blob.call(Vector2.ZERO, 27.0, 54, func(q: int) -> float: return 1 + .11 * absf(sin(q * TAU / 12)))]
 		"stalk": return [blob.call(Vector2.ZERO, 13.0, 30, func(q: int) -> float: return 1 + .5 * maxf(0, cos(q * TAU / 6)))]
 	return range(5).map(func(q: int) -> PackedVector2Array: return blob.call(Vector2.from_angle(q * 2.4) * (13 + 4.5 * q), 8.0, 14, func(_i: int) -> float: return 1.0))
 
@@ -402,32 +371,23 @@ static func _rock_ring(R: float) -> PackedVector2Array:
 
 func _draw_camp(lit: float) -> void:
 	var p: Vector2 = camp.p
-	var g: float = minf(1, camp.age / .8) * minf(1, camp.left / 3.0)
+	var g: float = minf(1, camp.age / .8)
 	var bright: float = 1.0 if ready() else 0.0
-	_pool(self, p, warm_reach() * g, Color("#ffa040"), lit * 1.6)
-	if camp.els.has("earth"):
-		var up: float = clampf((camp.age - .3) / .7, 0, 1) * g
-		for q in 22:
-			var a := q * TAU / 22
-			var h := Effects.hh(q * 3.7 + p.x)
-			var o := p + Vector2.from_angle(a) * (HearthData.RING - 8)
-			Shade.disc(self, o + Vector2(3, 5), (12 + 3 * h) * up)
-			draw_circle(o, (12 + 3 * h) * up, Color("#6f6256").darkened(.15 * h))
-			draw_circle(o - Vector2(2, 3), (8 + 2 * h) * up, Color("#94836f").lerp(Color("#e0b070"), .3 * bright))
+	_pool(self, p, 130 * g, Color("#ffa040"), lit * 1.6)
 	if camp.els.has("water"):
 		var up: float = clampf((camp.age - .6) / .8, 0, 1) * g
-		var c := p + Vector2(58, 30)
+		var c := p + Vector2.from_angle((camp.seat - p).angle() + PI * .8) * 58      # (out of everybody's way)
 		draw_circle(c, 23 * up, Color("#5d554c"))
 		draw_circle(c, 18 * up, Color("#2f7fa8"))
 		if bright > 0: draw_circle(c, 18 * up, Color("#9fe0ff", .16 + .08 * sin(Run.time * 2)))
 		for q in 2:
 			var u := fmod(Run.time * .6 + q * .5, 1.0)
 			draw_arc(c, 17 * u * up, 0, TAU, 24, Color("#d8f4ff", .7 * (1 - u)), 2, true)
-	for q in 9: draw_circle(p + Vector2.from_angle(q * TAU / 9) * 24 * g, 6, Color("#57504a").darkened(.1 * (q % 3)))
-	for q in 3:
+	if camp.own: for q in 9: draw_circle(p + Vector2.from_angle(q * TAU / 9) * 24 * g, 6, Color("#57504a").darkened(.1 * (q % 3)))
+	for q in 3 if camp.own else 0:
 		var d := Vector2.from_angle(q * PI / 3 + .3) * 17 * g
 		draw_line(p - d, p + d, Color("#3d2817"), 8, true)
-	_flame(self, p, (22 if camp.els.has("wind") else 18) * g * (.55 + .45 * minf(1, camp.left / 12.0)), 3)
+	_flame(self, p, (22 if camp.els.has("wind") else 18) * g, 3)
 	if camp.els.has("wind"):
 		for q in 3:
 			var a := Run.time * 1.4 + q * TAU / 3
@@ -442,7 +402,7 @@ func _draw_over() -> void:
 		for q in 6:
 			var u := fmod(Run.time * .55 + q * .167, 1.0)
 			_over.draw_circle(camp.p + Vector2(10 * sin(q * 2.1 + u * 5), -14 - 46 * u), 2.2 * (1 - u) + .6, Color("#ffc266", 1 - u))
-		if camp.near and camp.rest < HearthData.REST and not camp.els.is_empty() and ready():
+		if camp.rest < HearthData.REST and not camp.els.is_empty() and ready():
 			_over.draw_arc(camp.p, 34, -PI / 2, -PI / 2 + TAU * camp.rest / HearthData.REST, 32, Color("#ffd9a8", .6), 2.5, true)
 	if not wisp.is_empty():
 		var k: float = minf(1, wisp.left / 5.0)

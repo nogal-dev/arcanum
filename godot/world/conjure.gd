@@ -340,7 +340,7 @@ static func _doing(el: String, verb: String) -> Array:
 
 static func _hearth(kin: Callable, a: Dictionary) -> void:
 	var what: String = a["do"]
-	kin.call(what, HearthData.NAMES.get(what, ""), what in ["lantern_off", "torch_out", "camp_out"] or Save.d.notes.has("hearth:" + what), what, a.p, func(): Hearth.conjure(a))
+	kin.call(what, HearthData.NAMES.get(what, ""), what in ["lantern_off", "torch_out"] or Save.d.notes.has("hearth:" + what), what, a.p, func(): Hearth.conjure(a))
 
 
 static func _break_at(i: int) -> Vector2: return Forge.at(Forge.F(Forge.num(Run.zone)).breaks[i].at)

@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.197: la hoguera es un descanso
+
+**Qué trae:** lo que decidió el dueño (1 de enero de 2027): encenderla te sienta, te curas, eliges qué hacer y, al levantarte, desaparece todo. Con tierra, un muro de verdad. Está entero en `docs/conjurar-en-el-mundo.md`, apartado 8. Dibujo provisional.
+
+**Lo que decidí yo:** ya no eliges el sitio, sale delante de ti. El muro para también los golpes y las ondas, no solo los disparos; lo que no lanza nadie (una roca que cae) no lo para. Detrás del muro no aprendes nada de los ataques que se estrellan. Las ráfagas del Risco no te mueven sentado. Si sube la marea o arden los juncos, te levantas. Esperar varias horas te cura por todas ellas. En los campos de viajeros se descansa sin muro, agua ni viento. Desde la ceniza se vuelve a encender sin gastar maná.
+
+**Para mirar jugando:** si con el muro se vuelve demasiado cómodo curarse en mitad de una zona llena; si se entiende que te han visto cuando no hay muro.
+
 ## v0.196.1: la costra de hielo se rompe al pisarla
 
 **Qué trae:** la regla del dueño (1 de enero de 2027). Cada trozo se rompe poco después de pisarlo; si te paras encima caes a la lava, pierdes vida y vuelves a la orilla de la que saliste.

@@ -93,4 +93,4 @@ Borradores, sin aprobar:
 | Charco | La carbonera de una casa quemada; por dentro sigue ardiendo | Las ascuas cierran la escalera del sótano | El charco las apaga |
 | Lago (absorber) | Una barca hundida con su carga | Está en el fondo | Bajas mientras falta el agua |
 
-**Elegir el sitio (dueño, 22 de diciembre; v0.87.1):** todo lo que se coloca (hoguera, tallo, setas, roca, y después charco, hielo, estaca, géiser...) pide su sitio exacto en un último paso, hasta 5 casillas. Lo que va contigo (fuego fatuo, farol) no.
+**Elegir el sitio (dueño, 22 de diciembre; v0.87.1):** todo lo que se coloca (tallo, setas, roca, y después charco, hielo, estaca, géiser...) pide su sitio exacto en un último paso, hasta 5 casillas. Lo que va contigo (fuego fatuo, farol) no.

@@ -538,8 +538,7 @@ static func _looks(dt: float) -> void:
 	Sound.play("whoosh", null, -4)
 	Run.fade = 1.6
 	Run.toast(T(ArtifactData.TO_FIRE if home else ArtifactData.TO_BACK), Color("#a8dcd0"))
-	# (its embers were still there)
-	if home: Hearth.conjure({"do": "campfire", "p": at})
+	# (its ash is there: Rest.lay. You sit down if you want to)
 
 
 ## The plumb line (v0.192): what would push you or drag you doesn't. Its stone falls on the side the push comes from, holds you while it lasts and comes

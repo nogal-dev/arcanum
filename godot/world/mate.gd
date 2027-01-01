@@ -41,6 +41,8 @@ var limp := 1.0
 var holds := ""
 ## A picture of theirs that goes before any other (tied, held, in the water...), while it lasts.
 var still_as := ""
+## Sitting by your fire (Rest), 0 to 1.
+var sits := 0.0
 var say_text := ""
 var say_t := 0.0
 var bark_at := -99.0
@@ -165,7 +167,8 @@ func _draw() -> void:
 	var tone := Color(1, 1, 1, alpha)
 	if Run.time - hurt_at < .15: tone = Color(1.5, .9, .85, alpha)
 	if t != null:
-		draw_set_transform(tremble, look + PI / 2 + (Hired.sway(self) if hire != "" else 0.0), Vector2.ONE * Player.SPR)
+		if sits > 0: Player.draw_lap(self, look, sits, Color("#4a3f36", alpha))
+		draw_set_transform(tremble, look + PI / 2 + (Hired.sway(self) if hire != "" else 0.0), Vector2.ONE * Player.SPR * (1 - Player.LOW * sits))
 		draw_texture(t, Vector2(-71, -72), tone)
 		if hire != "": Hired.draw_hands(self, p)
 		if p == "throw1":

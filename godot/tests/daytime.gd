@@ -44,10 +44,12 @@ func _wait() -> void:
 	var f: Dictionary = Run.zone.map.field
 	Run.P.position = Vector2(f.fire[0], f.fire[1]) + Vector2(50, 40)
 	await t.step(3)
-	t.check(Run.talk_to == "wait:fire", "by the travellers' fire you can wait (%s)" % Run.talk_to)
+	t.check(Run.talk_to == "rest:field", "by the travellers' fire you can rest (%s)" % Run.talk_to)
+	t.tap("interact")
+	await t.step(30)
 	t.tap("interact")
 	await t.step(4)
-	t.check(WaitView.me.visible and Run.mode == "menu", "you choose the hour")
+	t.check(WaitView.me.visible and Run.mode == "menu", "sitting, you choose the hour")
 	await t.shot("day-dial.png")
 	var was: float = Save.d.played
 	WaitView.me._go(1920.0)
