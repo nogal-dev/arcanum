@@ -80,8 +80,8 @@ def draw(st='night'):
     def pod(x,y,w,h,t,k):                                                  # below: the same places, full of people asleep
         d.polygon(P(rect(x,y,w,h,t)),fill=(24,58,62),outline=(70,140,140),width=3); n=max(1,int(w/1.7))
         for i in range(n):
-            u=-w/2+(i+.5)*w/n; X,Y=x+u*math.cos(t),y+u*math.sin(t); q=rect(X,Y,1.05,h*.66,t); d.polygon(P(q),fill=(120,232,214) if (i+k)%5 else (30,74,78),outline=(20,60,62),width=2)
-            if (i+k)%5: d.polygon(P(rect(X,Y,.5,h*.42,t)),fill=(40,96,104)); gl.ellipse(P([(X-1.8,Y-1.8),(X+1.8,Y+1.8)]),fill=(8,54,50))
+            u=-w/2+(i+.5)*w/n; X,Y=x+u*math.cos(t),y+u*math.sin(t); q=rect(X,Y,1.05,h*.66,t); d.polygon(P(q),fill=(120,232,214) if not (i+k)%3 else (30,74,78),outline=(20,60,62),width=2)
+            if not (i+k)%3: d.polygon(P(rect(X,Y,.5,h*.42,t)),fill=(40,96,104)); gl.ellipse(P([(X-1.8,Y-1.8),(X+1.8,Y+1.8)]),fill=(8,54,50))
     out=[]; at=lambda i,f,o:(seg[i][0][0]+(seg[i][1][0]-seg[i][0][0])*f-o*math.sin(seg[i][3]),seg[i][0][1]+(seg[i][1][1]-seg[i][0][1])*f+o*math.cos(seg[i][3]),seg[i][3])
     PL={}
     for _,i,f,sd,k in NAMED: w,h=(9.4,6.4) if k in('inn','game','hire') else (7.2,5.4); x,y,t=at(i,f,sd*(2.3+h/2)); mark(rect(x,y,w+.8,h+.6,t)); out.append((x,y,w,h,t,g.choice(WOOD),sd,k,True)); PL[k]=(x,y)
@@ -143,7 +143,7 @@ def draw(st='night'):
             d.line(P(q),fill=(150,130,255),width=w+7,joint='curve'); d.line(P(q),fill='white',width=w,joint='curve')
             for i in(3,5): x,y=q[i]; z=[(x,y),(x+3*(1 if i==3 else -1),y+2),(x+4*(1 if i==3 else -1),y+5)]; d.line(P(z),fill=(190,176,255),width=4,joint='curve')
     m=ImageChops.screen(m,glow.filter(ImageFilter.GaussianBlur(30)))
-    draw.PL=PL; return m
+    draw.PL=PL; draw.out=out; return m
 if CLEAN: draw('day').save(sys.argv[1]); sys.exit()
 m=draw(); PL=draw.PL; d=ImageDraw.Draw(m)
 for x,y in((50,20),(170-50,128),(20,130),(60,158),(158,20),(94,146)): d.ellipse(P([(x-1.2,y-1.2),(x+1.2,y+1.2)]),fill=(170,40,40),outline='white',width=3)
@@ -162,6 +162,6 @@ for i,(a,b) in enumerate(LIST):
 d.ellipse([X-11,Y+12,X+11,Y+34],fill=(170,40,40),outline='white',width=3); d.text((X+46,Y),'Criaturas',font=F(30),fill=INK)
 def put_(x,y,q,a,b=''): im.paste(q,(x,y+92)); d.rectangle([x,y+92,x+q.width,y+92+q.height],outline=(66,48,38),width=5); d.text((x,y),a,font=F(28),fill=INK); d.text((x,y+42),b,font=F(24),fill=(96,80,66))
 Y=Y0+SZ[1]+30; W=552; H=W*MH//MW
-put_(X0,Y,draw('day').resize((W,H),Image.LANCZOS),'De día','Sal con un dedo de agua: refleja las nubes'); put_(X0+579,Y,draw('below').resize((W,H),Image.LANCZOS),'Debajo de la sal','La misma ciudad, llena de gente dormida')
+put_(X0,Y,draw('day').resize((W,H),Image.LANCZOS),'De día','Sal con un dedo de agua: refleja las nubes'); put_(X0+579,Y,draw('below').resize((W,H),Image.LANCZOS),'Debajo de la sal','Gente dormida, y camas esperando')
 put_(X0+1158,Y,m.crop(tuple(int(v*S) for v in(4,58,82,58+78*MH/MW))).resize((W,H),Image.LANCZOS),'La torre grande, de cerca','Por dentro baja tanto como sube')
 im.save(sys.argv[1],quality=90); print(im.size)

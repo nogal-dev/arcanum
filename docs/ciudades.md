@@ -489,7 +489,8 @@ Programa: `tools/planos/zonas/rayo.py`. 190 × 170 casillas. Está en el noroest
 - **Los reflejos (aprobado por el dueño, 1 de enero).** La cámara mira en vertical, así que el reflejo de una casa o una torre cae justo debajo de ella y no se ve nunca. Desde arriba la sal solo refleja el cielo: nubes, estrellas y el fogonazo de los rayos. Por eso, **toda luz que se ve en la sal está ahí abajo de verdad.** De noche asoman unas pocas junto a las casas, donde lo de abajo sobresale; la gente dice que es el reflejo. Las caras, igual: la tuya la taparías tú, y esas se quedan quietas cuando te mueves.
 - **La torre caída, el mirador:** la primera que hubo, sola en la sal, antes de que existiera la calle. Desde ella se ve la ciudad de frente (`ciudad-espejo.png`), y ahí sí, entera y reflejada, porque miras de lado. Comparando arriba y abajo hay ventanas encendidas que arriba están apagadas.
 - **La caseta del cartógrafo** (`cartografos.md`), junto a la torre grande, con el único cable a tierra.
-- **Debajo de la sal,** la misma ciudad: donde arriba hay casas, abajo hay filas de gente dormida.
+- **Debajo de la sal,** la misma ciudad: donde arriba hay casas, abajo cuelgan otras con filas de camas. Una de cada tres tiene a alguien dormido; las demás esperan.
+- **De lado** (propuesta, 1 de enero; `zonas/rayo-corte.jpg`, programa `rayo_corte.py`): la calle va a dos metros y medio sobre la sal, las casas tienen de una a tres plantas, las torres van de 36 a unos 60 metros, cada una más alta que la anterior, y la grande pasa de los 100. El suelo de sal tiene tres metros, y debajo hay un hueco enorme donde cuelga todo lo mismo. En la torre grande un montacargas recorre las dos: arriba el rayo guardado y los dueños, abajo los dormidos. Por él los bajan.
 - **Salidas:** este, el Colegio; sur, el paso del río; oeste, por la sal siguiendo unas banderas, la sierra, donde está la mazmorra.
 
 **Por pensar:** qué te da de su elemento, sus misiones y sus criaturas.
