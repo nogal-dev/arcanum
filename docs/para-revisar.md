@@ -2,6 +2,10 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.204.1: absorber ya no es perfecto en los problemas
+
+Absorber el fuego de la granja, el hielo del pozo y la niebla pasa de perfecto (40) a bien (28). Con el barro y las piedras ya era así. **Duda:** absorber sigue dando además una bendición; y absorber el calor de la lava para cruzar sigue contando como perfecto, porque eso no es un problema.
+
 ## v0.204: el pozo helado de Ilse, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo. Lo abren vapor (derrite desde abajo), fuego (una brasa que se queda flotando), acero (un agujero redondo), tierra (dos pedruscos), planta (raíces que arrancan el hielo y una piedra) y absorber el hielo. Lo empeoran hielo, agua, viento, rayo y absorber el agua. La arena solo lo cubre.

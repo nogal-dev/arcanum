@@ -48,6 +48,7 @@ Core principles (from the owner):
 - **Elements are tools, not only weapons.** Deep combat and deep world-building: situations in the world are solved with magic (Troubles), the world shows how you solved them, and people remember.
 - **The front view is a tool for any puzzle** (owner, 26 December): before complicating something so that it can be understood from above, ask whether it would be clearer seen from the front, up close or from a lookout. Only where it makes sense, but it must not be used a couple of times and forgotten: at least one per zone. Six lookouts and ten close views are approved (`docs/vista-de-frente.md`); the first lookout is built (the Galecrag's, v0.150).
 - **Not everything works with every element** (owner, 23 December): each element does what it would really do, and nothing where it has no business (plant on hot glass). That some missions need one element and others another is what having elements is for; if everything works with everything, choosing means nothing. All ten serve only where each leaves a different result worth choosing (a bell's voice, a lantern's light). Never invent a mirrored version so that the rest fit; if a rule needs a paragraph to explain, it is wrong.
+- **Absorbing is never the perfect answer to a trouble, only a good one** (owner, 1 January 2027; v0.204.1): if it were, it would always be best and nobody would try the elements. The perfect one is for whoever finds the right element.
 - **A dark fantasy world with magic** (owner, 24 December): not a path of flowers. Hard, dark things happen, people die, some by your hand, and a guild of assassins is nothing strange in it. Don't soften a story, hedge it or ask about it for being dark. No needless crudeness either: no killing children, nor anything vile that adds nothing to the game.
 - **The world goes on asking after the end** (owner, 30 December; `docs/final.md`): beating the last enemy fixes one thing, not everything. Once you are the strongest mage alive is when most can be asked of you, so keep real quests for then, main ones too, and never let the last celebration be the last thing there is to do.
 - Steel's main inspiration is **Full Metal Alchemist** (transmutation, alchemy circles).
@@ -87,7 +88,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.204)
+## The game today (Godot, v0.204.1)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -416,4 +417,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.204: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.204.1: one row per version in `docs/design.md`, newest on top.
