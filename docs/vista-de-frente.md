@@ -86,6 +86,25 @@ El árbol de la ciudad de la planta (`ciudades.md`) se ve desde todo el continen
 | **Las cartas de los gremios** | Tu casa, en tu pueblo | Idea del dueño (29 de diciembre): cómo llega cada una, el águila de viento, la hoja que se quema al revés y la clavada en la cabecera (`pueblos-primer-nivel.md`) |
 | **La mesa del centenario** | Los cartógrafos | Juntas los trozos, pones el de tu pueblo y ves los huecos de quienes no has encontrado |
 
+### Cuánto se ve: tres anchuras (idea del dueño, 1 de enero de 2027; el reparto, de Claude, aprobado)
+
+Estar en medio del sitio y girar la cabeza, como una foto de 180 grados, en vez de dibujarlo todo desde lejos y amontonado. Cada vista lleva la anchura que necesite:
+
+| Anchura | Para qué |
+|---|---|
+| **Una pantalla** | Lo que cabe de frente: un espejo, un tablón, una carta |
+| **Dos pantallas** | Algo largo: un muro, un valle a lo lejos. Así son ya el mirador del Risco y el muro de hielo de Rimewater |
+| **Media vuelta,** tres o cuatro | Cuando estás dentro del sitio: una cuesta, una ciudad, un puerto |
+
+Para la media vuelta:
+
+- **Cada lado cuenta algo suyo.** Si en uno no hay nada, bastan dos pantallas.
+- **Algo te dice que hay más:** medio carro en el borde, una campana a un lado, humo que viene de allí. Sin flechas.
+- **Lo cercano se mueve más que lo lejano** al girar, como en el mirador del Risco.
+- **Pueden pasar cosas donde no miras.** Lo oyes, giras, y llegas a verlo o no.
+- **Si importa para una misión, se nota** que está a un lado: nadie debe irse sin verlo por no saberlo.
+- **Es tres o cuatro veces más dibujo:** para los sitios que lo merezcan. Candidatos: la torre del banderero (la primera, `zona-bajada.md`), la capital desde lo alto del Cénit, las ciudades de los elementos y los miradores de la cordillera del oeste.
+
 ### Las reglas
 
 - **Lo que ves de cerca se puede dibujar en el cuaderno** (dueño, 30 de diciembre): `cuaderno-dibujos.md`.

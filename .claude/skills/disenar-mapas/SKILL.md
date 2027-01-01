@@ -40,7 +40,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
 8. **Secretos con verbos distintos:** conjurar, saltar, mover, seguir un rastro. El premio no se alcanza sin resolverlos.
 9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas.
-10. **Al menos una vista de frente** donde tenga sentido (`docs/vista-de-frente.md`), y un campo para los viajeros junto al camino: una franja larga para unos cinco carros, no un círculo.
+10. **Al menos una vista de frente** donde tenga sentido, de una pantalla, dos o media vuelta (`docs/vista-de-frente.md`), y un campo para los viajeros junto al camino: una franja larga para unos cinco carros, no un círculo.
 
 Una zona de paso no lleva misión principal: un sitio propio, un par de secundarias y un secreto.
 
