@@ -38,7 +38,9 @@ Ayudas al escultor a terminar la estatua y llevarla a la capital **con la cara q
 
 Una veta que la ciudad encontró al abrir el túnel. Dejó una cuadrilla, que le entrega el mineral por dentro cada vez que pasa. No se ve la ciudad, pero todo recuerda a ella: calderas, tuberías, farolas de vapor. **Los taladros han dejado de obedecer** y recorren las galerías sin parar, llenándolas enteras. Nadie se atreve a bajar.
 
-**Quién sabe qué.** La cuadrilla tiene orden de no hablar, porque la ciudad calla que el derrumbe fue culpa suya. La caminera los conoce: ve el humo desde su puerta. Les deja huevos en una piedra y ellos le arreglan las escobas, sin decirse una palabra en años. El escultor no sale de su cabeza y cree que los golpes son los muertos del convoy.
+**Quién sabe qué.** La cuadrilla tiene orden de no hablar, porque la ciudad calla que el derrumbe fue culpa suya. La caminera los conoce: ve el humo desde su puerta. Les deja huevos en una piedra y ellos le arreglan las escobas, sin decirse una palabra en años. El escultor cree que los golpes son los muertos del convoy.
+
+**De qué come el escultor** (lo preguntó el dueño; respuesta de Claude). Sale, pero nunca pasa de las tumbas. El agua la coge de la huella que tiene al lado de casa. La comida se la trae la caminera, de su huerto y sus cabras, y se la deja en el banco de la nariz. Él le paga en piedra: las losas y los bordillos del trozo barrido los talla él, y por eso está perfecto. Ella sabe de dónde vienen los golpes y qué cree él, y nunca se lo ha dicho, porque se lo prometió a la cuadrilla. En el final bueno, también ella tiene algo que contarle.
 
 **Cómo se juega.** Una sola idea: la ronda de los taladros.
 
