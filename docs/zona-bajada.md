@@ -86,6 +86,16 @@ El viento no mueve piedras: empuja los fardos y, desde la cubierta, el mástil. 
 
 **Parecidos vigilados:** Aldous también carga con una culpa antigua; aquí su fallo fue lo que salvó a los demás.
 
+### Cómo se lleva la vela (aprobado por el dueño, 2 de enero de 2027)
+
+Iver lleva el timón y tú la vela. El carro va por su carril: no se gira ni se esquiva. Menos de un minuto, con las rachas cada vez más seguidas.
+
+- **Una sola cosa: tensar o soltar.** Tensa, corre más; suelta, frena.
+- **Las rachas se ven venir:** la hierba se tumba cuesta abajo y las banderas de los cruces se levantan. Con la vela tensa, el carro se levanta de un lado; si la sueltas a tiempo, pega un tirón hacia delante.
+- **Tu viento también sopla en la vela,** para los tramos en calma y para cuando el ave está vendida.
+- **En el final bueno,** la última racha puede con cualquiera. Parece que volcáis, la costura se abre sola y el carro sigue bajando.
+- Después se puede repetir cuando quieras, y es una forma rápida de llegar a Los molinos. Se vuelve a subir por el camino de los bueyes.
+
 ## El secreto: «Los que se fueron» (aprobado por el dueño, 2 de enero de 2027)
 
 **Lo que se cuenta.** El día de las primeras rachas desapareció también **Sunna,** la hermana de Ranveig, con un carretero. Nunca se encontró su carro y los dan por muertos.
@@ -123,4 +133,4 @@ Por decidir: en qué zona vive Sunna y cómo se llama él.
 
 ## Por decidir
 
-Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
