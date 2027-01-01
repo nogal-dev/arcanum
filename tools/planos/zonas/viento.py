@@ -32,10 +32,10 @@ def piece(*n):                                                             # its
 O1,O2,O3,O4,O6,O7=(150,60),(86,54),(56,66),(36,94),(76,158),(130,158); I1,I2,I3,I4,I5,I6=(128,88),(124,124),(84,92),(80,122),(58,96),(54,126)
 A=((130,57),(106,54),(112,66),(124,68)); B=((118,159),(94,160),(98,146),(113,146)); C=((78,93),(66,95),(68,82),(77,81)); EW,DW=(32,122),(50,149)
 CUT=dict(big=piece(O1,'o',(178,57),'o',(212,67),'o',(236,86),'o',(251,106),'o',(235,128),'o',(206,147),'o',(170,160),'o',O7,I2,I1),farm=piece(O2,'o',A[1],A[2],A[3],A[0],'o',O1,I1,I3),young=piece(I4,I2,O7,'o',B[0],B[3],B[2],B[1],'o',O6),
-    guest=piece(O3,'o',O2,I3,C[0],C[3],C[2],C[1],I5),a=piece(A[1],'o',A[0],A[3],A[2]),b=piece(B[2],B[3],B[0],'o',B[1]),c=piece(*C),d=piece(I6,I4,O6,'o',DW,'o'),e=piece(O4,I5,I6,'o',EW,'o'),
+    guest=piece(O3,'o',O2,I3,C[0],C[3],C[2],C[1],I5),a=piece(A[1],'o',A[0],A[3],A[2]),b=piece(B[2],B[3],B[0],'o',B[1]),c=piece(*C),d=piece(I6,I4,O6,'o',DW),e=piece(O4,I5,I6,EW,'o'),f=piece(EW,I6,DW,'o',(37,140),'o'),
     l1=piece(I3,I1,I2,I4),l2=piece(I5,C[1],C[0],I3,I4,I6),l3=piece(O4,'o',O3,I5))
-OFF=dict(big=(0,0),farm=(-26,-30),young=(-20,32),guest=(-44,-46),a=(-20,-47),b=(-8,49),c=(-36,-16),d=(-36,44),e=(-27,26))
-THICK=dict(big=9,farm=6,young=6,guest=5,a=3,b=3,c=3,d=4,e=3,l1=6,l2=4,l3=3); HIGH=dict(big=0,farm=18,young=-12,guest=30,a=8,b=-6,c=14,d=-20,e=-26)
+OFF=dict(big=(0,0),farm=(-26,-30),young=(-20,32),guest=(-44,-46),a=(-20,-47),b=(-8,49),c=(-36,-16),d=(-31,48),e=(-27,12),f=(-30,20))
+THICK=dict(big=9,farm=6,young=6,guest=5,a=3,b=3,c=3,d=4,e=3,f=3,l1=6,l2=4,l3=3); HIGH=dict(big=0,farm=18,young=-12,guest=30,a=8,b=-6,c=14,d=-20,e=-26,f=-24)
 LOST=('l1','l2','l3'); at=lambda nm:[(x+OFF[nm][0],y+OFF[nm][1]) for x,y in CUT[nm]]
 IS={k:(at(k),THICK[k],HIGH[k]) for k in OFF}                               # edge, how thick it looks, how much higher than the great one
 BROOK=sm([(158,80),(150,76),(139,76),(124,80),(112,77),(103,91),(101,104),(93,114),(87,124),(83,138),(84,159)])   # a stream from when it was one; dry now, and cut at every edge
@@ -75,8 +75,9 @@ def draw(whole=False):
     gl=Image.new('RGB',SZ); gd=ImageDraw.Draw(gl); d=ImageDraw.Draw(m)
     if not whole:
         # the ropes that once tied the last one, and the winds that go from one piece to the next
-        a,b=near(at('d'),at('e')); d.line(P(sm([a,((a[0]+b[0])/2-2,(a[1]+b[1])/2+2),b])),fill=(96,70,50),width=10)
-        for (x,y),(u,v) in(((13,124),(6,113)),((24,124),(23,111)),((14,48),(5,58))): d.line(P(sm([(x,y),((x+u)/2+1.5,(y+v)/2),(u,v)])),fill=(96,70,50),width=9); d.line(P([(u,v),(u-1,v+1.2)]),fill=(96,70,50),width=4); d.line(P([(u,v),(u+1,v+1.3)]),fill=(96,70,50),width=4)
+        
+        for o in('e','d'): a,b=near(at(o),at('f')); d.line(P(sm([a,((a[0]+b[0])/2-2,(a[1]+b[1])/2+1),b])),fill=(96,70,50),width=10)
+        for (x,y),(u,v) in(((13,110),(6,99)),((24,110),(23,97)),((14,48),(5,58))): d.line(P(sm([(x,y),((x+u)/2+1.5,(y+v)/2),(u,v)])),fill=(96,70,50),width=9); d.line(P([(u,v),(u-1,v+1.2)]),fill=(96,70,50),width=4); d.line(P([(u,v),(u+1,v+1.3)]),fill=(96,70,50),width=4)
         for n1,n2,k in(('guest','farm',-3),('guest','c',3),('farm','a',3),('c','e',5),('d','young',3),('young','b',-3)):
             a,b=near(at(n1),at(n2)); a,b=(a,b); wind(d,a,b,k)
         wind(d,(109,15),(160,58),12); wind(d,(109,203),(150,161),-10); wind(d,(44,76),(60,156),-10)
@@ -91,7 +92,7 @@ def draw(whole=False):
             o=(0,0) if whole else OFF[nm]; l=Image.new('L',SZ); ImageDraw.Draw(l).polygon(P(q),fill=255); w=Image.new('RGB',SZ); wd=ImageDraw.Draw(w); lm=Image.new('L',SZ); ld=ImageDraw.Draw(lm); b=P([(x+o[0],y+o[1]) for x,y in BROOK])
             wd.line(b,fill=(150,134,96),width=28,joint='curve'); wd.line(b,fill=(96,172,208) if whole else (204,190,146),width=18,joint='curve'); ld.line(b,fill=255,width=28,joint='curve'); m.paste(w,(0,0),ImageChops.multiply(l,lm))
             if not whole: [d.ellipse([x-5,y-4,x+5,y+4],fill=(168,160,140)) for x,y in b[6::11] if inside(x/S,y/S,q)]
-    for nm in(names if whole else('e','d','c','guest','a','b','farm','young','big')):
+    for nm in(names if whole else('e','f','d','c','guest','a','b','farm','young','big')):
         land(nm); whole or top(nm)
     if whole:
         for nm in names: top(nm)
@@ -157,13 +158,13 @@ if __name__=='__main__':
     AFTER=(('Las grietas','Llenas de tierra nueva: se nota dónde estuvo rota'),('La pieza del medio','La más grande de las tres perdidas'),('La segunda','Años sola: vuelve hecha un bosque'),('La tercera','La que dejó las amarras rotas'),('El arroyo','Vuelve a correr, y cae por el borde'),('Casas con puerta','Para los que volvieron'),('El salto','Ya no da al vacío. Ahora es un jardín de flores'),('La trampilla','Abierta: abajo ya no se esconde nadie'),('Caminos','Se va andando a todas partes, sin puentes'))
     m=draw(WH); X0,Y0=44,96; im=Image.new('RGB',(X0+SZ[0]+850,Y0+SZ[1]+40),(252,246,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'Viento, el final bueno: la isla entera otra vez' if WH else 'La ciudad de Viento, desde arriba',font=F(54),fill=INK)
     q=foot('farm'); fx,fy=OFF['farm']
-    AT=((168,87),(168,114),(181,117),(160.5,54),(226,90),((q[0][0]+q[1][0])/2+6,(q[0][1]+q[1][1])/2-2),(44,118),(58,172),(147.5,113.5),(114,118),(68,31),(93,160),(18,40),(20,176),(14,108))
+    AT=((168,87),(168,114),(181,117),(160.5,54),(226,90),((q[0][0]+q[1][0])/2+6,(q[0][1]+q[1][1])/2-2),(44,118),(58,172),(147.5,113.5),(114,118),(68,31),(93,160),(18,40),(27,189),(14,93))
     if WH: AT=((139,66),(106,109),(70,125),(48,76),(84,164),(105.5,96),(127,106),(147.5,113.5),(141,90)); LIST=AFTER
     def Nn(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-27,Y-27,X+27,Y+27],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(31),fill='white',anchor='mm')
     def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(32),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(32),fill=INK,anchor=a)
     if not WH:
-        for x,y in((32,184),(36,190),(14,138),(38,72),(99,14),(98,203)): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-13,Y-13,X+13,Y+13],fill=(170,40,40),outline='white',width=4)
-        for t,x,y in(('+30 m',26,7),('+18 m',78,18),('-12 m',104,193),('-20 m',38,207)): B(x,y,t)
+        for x,y in((39,189),(42,197),(14,123),(13,156),(38,72),(99,14),(98,203)): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-13,Y-13,X+13,Y+13],fill=(170,40,40),outline='white',width=4)
+        for t,x,y in(('+30 m',26,7),('+18 m',78,18),('-12 m',104,193),('-20 m',59,207)): B(x,y,t)
         x,y=X0+252*S,Y0+104*S; d.line([x+20,y,x+110,y],fill=(28,70,120),width=18); d.polygon([(x+160,y),(x+110,y-32),(x+110,y+32)],fill=(28,70,120)); B(271,95,'Hacia allí vuela','rm')
     for i,(x,y) in enumerate(AT): Nn(x,y,str(i+1))
     X=X0+SZ[0]+62; Y=Y0+8

@@ -84,14 +84,14 @@ was=im.copy(); low2=rock(560,1100,YO,220,6,torn=(.4,.4)); town(50,112,140,200,YO
 im.paste(was.crop((696,YO-12,884,1400)),(696,YO-12)); HL=lambda x:next(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]) for a,b in zip(low2,low2[1:]) if a[0]<=x<=b[0])
 for x in(696,884): d.line([(x,YO-8),(x,HL(x)+3)],fill=(74,60,58),width=8)
 d.line(sm([(696,YO+150),(790,YO+186),(884,YO+150)]),fill=(250,244,222),width=6); [d.line([(696+i*23.5,YO+150+36*math.sin(math.pi*i/8)),(696+i*23.5+10,YO+140+36*math.sin(math.pi*i/8))],fill=(250,244,222),width=3) for i in range(9)]
-rock(260,470,TA,90,8,torn=(0,.5)); rock(60,230,TA-60,70,9,torn=(.4,.4)); d.line(sm([(215,TA-34),(240,TA+30),(272,TA+14)]),fill=(96,70,50),width=7); [d.line(sm([(a,TA-26),(a-14,TA+60),(a-4,TA+140)]),fill=(96,70,50),width=6) for a in(100,150)]
+rock(260,470,TA,90,8,torn=(0,.5)); rock(60,230,TA-60,70,9,torn=(.4,.4)); rock(50,215,TA+110,70,12,torn=(.1,.4)); d.line(sm([(130,TA+20),(118,TA+62),(126,TA+102)]),fill=(96,70,50),width=7); d.line(sm([(205,TA+136),(240,TA+150),(276,TA+70)]),fill=(96,70,50),width=7); d.line(sm([(215,TA-34),(240,TA+30),(272,TA+14)]),fill=(96,70,50),width=7); [d.line(sm([(a,TA+160),(a-14,TA+230),(a-4,TA+300)]),fill=(96,70,50),width=6) for a in(100,150)]
 def fly(x,y,s=1,c=(150,92,72)):
     for k in(-1,1): d.polygon([(x,y),(x+k*26*s,y-22*s),(x+k*54*s,y-12*s),(x+k*30*s,y-4*s)],fill=(252,252,248),outline=(96,104,126),width=2)
     d.ellipse([x-7*s,y-8*s,x+7*s,y+12*s],fill=c,outline=(60,44,44),width=2)
 for x,y,s in((800,300,1),(1330,330,.9),(1960,300,1),(2640,520,1),(2120,250,.7),(1010,420,.8),(800,YO+70,.55),(420,760,.8)): fly(x,y,s)
 puff(14,4,1500,1620,120)
 LIST=(('La cara de arriba','Torres, sol y los que vuelan'),('La cara de abajo','Las familias que mandan esconden aquí a los suyos'),('La trampilla','La única salida para quien no vuela'),('Lo que las hace volar','A todas las islas a la vez'),('El hilo de luz','Solo sale cuando se paran a recargar'),('La cesta','Subes por aquí: lo primero que ves son las ventanas'),('El salto','A los de las demás familias los echan por aquí'),('Los puentes con peldaños','Para que los escondidos salgan de noche'),('La casa de los de fuera','Lejos, para que no veas demasiado'),('La red de los pequeños','El que no aprende, desaparece de aquí'),('Las amarras rotas','De las islas que se perdieron'))
-AT=((2130,470),(2190,1160),(1420,770),(1750,960),(1720,1620),(1570,1400),(1180,735),(1175,1010),(260,360),(790,YO+230),(190,TA+110))
+AT=((2130,470),(2190,1160),(1420,770),(1750,960),(1720,1620),(1570,1400),(1180,735),(1175,1010),(260,360),(790,YO+230),(210,TA+270))
 X0P,Y0P=44,96; out=Image.new('RGB',(W+X0P+900,H+Y0P+40),(252,246,228)); out.paste(im,(X0P,Y0P)); d=ImageDraw.Draw(out); d.rectangle([X0P,Y0P,X0P+W,Y0P+H],outline=(66,48,38),width=6); d.text((X0P,16),'La ciudad de Viento, de lado y con la isla grande abierta',font=F(54),fill=INK)
 def N(x,y,t): d.ellipse([x-28,y-28,x+28,y+28],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(32),fill='white',anchor='mm')
 for i,(x,y) in enumerate(AT): N(x+X0P,y+Y0P,str(i+1))
