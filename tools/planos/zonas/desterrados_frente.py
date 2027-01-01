@@ -67,6 +67,8 @@ def bridge(a,b):
 ladder(606,540,790); ladder(1010,812,1040); ladder(1560,584,840); ladder(880,1064,FOOT(880)+14); bridge((1120,520),(1340,560)); bridge((1110,790),(1350,840))
 # the dry well: the way down from above
 d.rectangle([404,LIP(404)+6,446,520],fill=(72,58,54),outline=(110,92,78),width=4); ladder(425,LIP(425)+4,520); d.rectangle([386,LIP(404)-34,464,LIP(404)+6],fill=(190,178,152),outline=(90,76,64),width=5); who(425,404,(118,148,98))
+# the watcher's bell: its cord comes down from the lip
+d.line([(212,LIP(212)+20),(262,372),(330,388)],fill=(112,84,60),width=4); d.line([(330,388),(330,519)],fill=(110,78,54),width=9); d.line([(330,390),(368,390)],fill=(110,78,54),width=8); d.pieslice([350,394,384,436],180,360,fill=(222,178,84),outline=(96,70,40),width=4); d.polygon([(350,415),(384,415),(390,428),(344,428)],fill=(222,178,84),outline=(96,70,40)); d.ellipse([362,426,373,437],fill=(120,88,50))
 # the beach and what the island throws away
 q=Image.new('L',(W,H)); e=ImageDraw.Draw(q); e.polygon([(x,FOOT(x)-6) for x in range(0,W+1,20)]+[(x,1408+14*math.sin(x/150)) for x in range(W,-1,-20)],fill=255); m.paste((230,214,170),(0,0),q); d=ImageDraw.Draw(m)
 for _ in range(120):
@@ -84,8 +86,8 @@ for x in range(1470,1740,38): d.line([(x,662),(x+30,664)],fill=(110,84,64),width
 d.line([(1400,648),(1560,664),(1740,650)],fill=(110,84,64),width=3); [d.polygon([(x,660),(x+24,660),(x+22,690),(x+2,692)],fill=c,outline=(90,66,54)) for x,c in zip(range(1660,1730,30),COL)]
 im=Image.new('RGB',(W+900,H+130),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+W,Y0+H],outline=(66,48,38),width=6); d.text((X0,14),'Lo que ves desde el mirador: el pueblo, de frente',font=F(54),fill=INK)
 def N(x,y,t): X,Y=X0+x,Y0+y; d.ellipse([X-29,Y-29,X+29,Y+29],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(34),fill='white',anchor='mm')
-for q in((352,230,'1'),(1700,250,'2'),(1222,252,'3'),(1060,392,'4'),(752,660,'5'),(1120,930,'6'),(2060,612,'7'),(1750,420,'8'),(1530,742,'9'),(1222,1290,'10')): N(*q)
+for q in((352,230,'1'),(1700,250,'2'),(1222,252,'3'),(1060,392,'4'),(752,660,'5'),(1120,930,'6'),(2060,612,'7'),(1750,420,'8'),(1530,742,'9'),(1222,1290,'10'),(270,436,'11')): N(*q)
 X=X0+W+66; Y=Y0+20
-for i,(a,b) in enumerate((('El pozo seco','Por aquí se entra'),('El borde','Sobresale, y los tapa desde arriba'),('Los huertos','En la grieta. La luz entra por arriba'),('Las jarras que suben solas','Creen que están mal hechos. Es magia,\ny tienen muchísima'),('El fuego','Aquí se juntan. Lo apagan cuando pasa\nla sombra'),('Donde hacen las alas','De madera y tela'),('El salto','El viento del mar los levanta. Se recoge\ncuando viene la isla'),('Los que no volvieron','Sus alas de repuesto, con su nombre'),('Los hijos que vuelan','Con la sombra encima, no los dejan salir'),('El paquete','Cae uno en cada vuelta. Alguien de arriba\nse acuerda'))):
+for i,(a,b) in enumerate((('El pozo seco','Por aquí se entra'),('El borde','Sobresale, y los tapa desde arriba'),('Los huertos','En la grieta. La luz entra por arriba'),('Las jarras que suben solas','Creen que están mal hechos. Es magia,\ny tienen muchísima'),('El fuego','Aquí se juntan. Lo apagan cuando pasa\nla sombra'),('Donde hacen las alas','De madera y tela'),('El salto','El viento del mar los levanta. Se recoge\ncuando viene la isla'),('Los que no volvieron','Sus alas de repuesto, con su nombre'),('Los hijos que vuelan','Con la sombra encima, no los dejan salir'),('El paquete','Cae uno en cada vuelta. Alguien de arriba\nse acuerda'),('La campanilla','Una cuerda llega hasta la caseta del\nvigilante: un tirón, y todos a casa'))):
     d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+46,Y-8),a,font=F(38),fill=INK); d.multiline_text((X+46,Y+42),b,font=F(30),fill=(96,80,66),spacing=6); Y+=122+38*b.count('\n')
 im.save(sys.argv[1],quality=90); print(im.size)

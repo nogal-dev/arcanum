@@ -1,6 +1,6 @@
 # Los desterrados
 
-El pueblo de los alados que nacieron sin alas y a los que echaron de la isla. Zona de paso junto al mar, al norte de la ciudad de la arena. 200 × 182 casillas. **La idea está aprobada por el dueño (1 de enero); el plano y lo marcado como propuesta, por ver.** Nada construido.
+El pueblo de los alados que nacieron sin alas y a los que echaron de la isla. Zona de paso junto al mar, al norte de la ciudad de la arena. 200 × 182 casillas. **Aprobada, con el plano (dueño, 1 de enero).** Nada construido.
 
 Del dueño: que tengan un pueblo pequeño y algo escondido, que vivan aparte y que los dos pueblos se guarden rencor. Lo demás es de Claude. Quiénes son y los tres finales de la isla están en `ciudades.md`, «La ciudad del viento».
 
@@ -16,7 +16,8 @@ Programas: `tools/planos/zonas/desterrados.py` y `desterrados_frente.py`.
 - **El pozo seco** es la entrada: una escala hasta la primera repisa. El pozo con agua está al otro lado del camino, y de ese beben también los viajeros.
 - **Cuando bajas, el borde se quita,** como el tejado de una casa. Tres repisas, cada una más baja y más afuera que la de arriba.
 - **La grieta:** tres casillas de ancho y toda la altura de la pared. Ahí crecen los huertos, en escalones, con la luz que entra de arriba.
-- **El mirador,** en la punta de enfrente: la vista de frente del pueblo entero. (Propuesta: ahí tienen siempre a alguien mirando quién viene. Si llegas por ahí, es quien te para.)
+- **El mirador,** en la punta de enfrente: la vista de frente del pueblo entero. Ahí hay siempre un vigilante: si llegas por ese lado, es quien te para.
+- **La caseta del vigilante** (la pidió el dueño): en la punta, baja, medio enterrada y con hierba en el tejado. Desde la isla parece un montículo. Una rendija mira al mar y a la cala, y la puerta, al camino. Una cuerda sale de ella, da la vuelta a la cala por el borde, entre la hierba, y mueve una campanilla junto a la escala: un tirón, y todos a casa. Dentro se puede entrar.
 - **Las flores** que nacen en lo alto son de la isla: donde la cesta tocaba el suelo cayeron semillas. Crecen bajo el cruce 3 de las líneas ley, donde la isla se para a recargar.
 
 ## Cómo viven
