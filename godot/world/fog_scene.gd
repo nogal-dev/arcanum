@@ -167,19 +167,19 @@ func _goes(from: float, until: float) -> void:
 
 ## The flames and the ball of light go on by themselves while it is all still fresh.
 func _burn() -> void:
-	var fresh := Troubles.aftermath_left(def.id) if visible and _film == null and _look in ["fuego", "rayo"] else 0.0
+	var fresh := Troubles.aftermath_left(def.id) if visible and _film == null and _look in ["fuego", "fuego-viento", "rayo"] else 0.0
 	if fresh <= 0:
 		for s in _live: s.queue_free()
 		_live.clear()
 		if _look == "rayo" and _film == null: for s in _bits: s.visible = false
 		return
 	if _live.is_empty():
-		for p: Vector2 in FogData.FLAMES if _look == "fuego" else [FogData.BALL]:
-			var s := _sprite(load("res://assets/fog/%s.webp" % ("flame" if _look == "fuego" else "ball")), 3 if _look == "fuego" else 7)
-			s.hframes = 4 if _look == "fuego" else 6
+		for p: Vector2 in FogData.FLAMES if _look != "rayo" else [FogData.BALL]:
+			var s := _sprite(load("res://assets/fog/%s.webp" % ("flame" if _look != "rayo" else "ball")), 3 if _look != "rayo" else 7)
+			s.hframes = 4 if _look != "rayo" else 6
 			s.vframes = 4
 			s.position = p * FogData.PX
-			s.flip_h = _look == "fuego" and _live.size() % 2 == 1
+			s.flip_h = _look != "rayo" and _live.size() % 2 == 1
 			_live.append(s)
 	for i in _live.size():
 		_live[i].frame = (int(Run.time * q.live) + i * 5) % (_live[i].hframes * _live[i].vframes)

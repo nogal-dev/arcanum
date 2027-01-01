@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.210: las tres parejas que faltaban
+
+**Qué trae:** en la niebla, el agua convierte la polvareda en lluvia de barro, y la brisa se lleva la niebla calentada por el fuego hasta que cae por el precipicio. En la granja, el hielo enfría la nube de vapor y llueve sobre el tejado.
+
+**Lo que decidí yo:** la brisa entra por la izquierda, donde cae tu hilo, como en el viento suelto. El barro llega hasta nuestro precipicio, que está más lejos que en el dibujo. Viento y luego fuego sigue con el final del fuego.
+
 ## v0.209: las parejas de conjuros, con dibujo propio
 
 **Qué trae:** nueve de las doce parejas se ven como lo que son. En el pozo, las raíces se meten por las grietas del rayo y sacan el hielo a trozos. En el carro, la charca se hiela y lo levanta. En el derrumbe, las rocas heladas o al rojo se rajan y quedan en grava, y las lianas sujetan la ladera mojada.

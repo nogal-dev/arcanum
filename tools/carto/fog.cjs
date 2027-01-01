@@ -5,19 +5,18 @@
 //   <ending>.thick.frames    how thick the fog is, ten times a second: a line that says [wide, high, how many, squares a step, x, y of the first], and then a byte each (255 = 2)
 //   bits: cart (4), mule (8), shafts, flame (12) and ball (24), the pieces that never keep still
 // The fog itself is not in them: world/fog.gdshader paints it live. What guards the edge goes along the real lip of the crack (LIP), which is further off than in the drawing.
-// Ours: "claro", the fog gone once the dust has been washed out of it; "grietas" and "cuchillas", what earth and steel do thrown as spells, which is not what the book does.
+// An ending with two names is a pair of conjurings. Ours: "grietas" and "cuchillas", what earth and steel do thrown as spells, which is not what the book does.
 const fs = require('node:fs'), path = require('node:path');
 const { launch } = require('../pw.cjs');
 const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/fog.cjs <the Cartographer's encargos folder> [ending ... | bits]"); process.exit(1); }
-const OUT = path.join(__dirname, '../../godot/assets/fog'), FPS = 30, BLOCK = 32, PX = 84, BOX = [14.6, 11.8], MID = [7, 3.6], GRID = [56, 43, .5, -13.75, -9.75];
+const OUT = process.env.OUT || path.join(__dirname, '../../godot/assets/fog'), FPS = 30, BLOCK = 32, PX = 84, BOX = [14.6, 11.8], MID = [7, 3.6], GRID = [56, 43, .5, -13.75, -9.75];
 // ending: [its drawing, seconds of it, does its far edge melt away, is there anything over the fog, does what is over the fog stay]
 const KEYS = { acero: ['b_steel', 5.9, 0, 1, 1], tierra: ['b_earth', 5.9, 0, 1, 1], planta: ['b_plant', 5.9, 0, 1, 1], viento: ['b_wind', 5.6, 0, 1], fuego: ['b_fire', 5.8, 0, 1], rayo: ['b_bolt', 5.6, 0, 1],
-  hielo: ['b_frost', 5.7, 1, 1, 1], agua: ['b_water', 4.5, 0, 1], vapor: ['b_steam', 4.5, 0, 1], arena: ['b_sand', 4.5, 1, 1], absorber: ['b_take', 6.5], claro: ['b_clear', 5.6], grietas: ['b_crack', 3], cuchillas: ['b_blade', 3] };
+  hielo: ['b_frost', 5.7, 1, 1, 1], agua: ['b_water', 4.5, 0, 1], vapor: ['b_steam', 4.5, 0, 1], arena: ['b_sand', 4.5, 1, 1], absorber: ['b_take', 6.5], grietas: ['b_crack', 3], cuchillas: ['b_blade', 3],
+  'arena-agua': ['b_xwater', 6.2, 1, 1], 'fuego-viento': ['b_xwind', 6.2, 0, 1] };
 const LIP = `const LIP_=[[-12,8.2],[-5.8,7.1],[-2.4,7.4],[2.7,6.7],[7,7.5],[13.2,8.7]], eY0=x=>{ let i=0; while(i<LIP_.length-2&&LIP_[i+1][0]<x) i++; const [a,b]=[LIP_[i],LIP_[i+1]]; return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))-.42; }, eY=x=>{ let y=0; for(let i=-3;i<=3;i++) y+=eY0(x+i*.16); return y/7+.03*Math.sin(x*1.1+1); }, eA=x=>Math.atan((eY(x+.1)-eY(x-.1))/.2), awayE=(x,T=1.35)=>Math.max(.05,.06+T*(x+5.2)/11);`;
 const OURS = `
-/* ---------- the dust washed out, and the fog with it (until the Cartographer's pair comes) ---------- */
-fogScene('b_clear',{el:'water',L:7,to:null,A:s=>walkS(s,1.7),D:(s,t)=>{ const k=eio(seg(s,.1,3)); return (x,y)=>1.45*(1-eio(cl(k*1.5-.5*fbm(x*.5+3,y*.5))))*(1-.98*seg(s,2.2,3.4)); }});
 /* ---------- earth thrown at it: the ground cracks, and nobody dares take a step ---------- */
 const CRK5=[[-2.3,-.3],[-.4,.5],[1.5,-.2],[3,.6],[.6,2.9],[-3.4,2.6]];
 fogScene('b_crack',{el:'earth',L:4.2,to:null,A:s=>afraid(s,.5),D:(s,t)=>(x,y)=>D0+.8*eio(seg(s,.3,2.6)),
@@ -59,12 +58,33 @@ fogScene('b_blade',{el:'steel',L:4.2,to:null,A:s=>afraid(s,.5),D:(s,t)=>(x,y)=>D
   k = only(k, 'if(s<.46){ const a=[YG[0]+.5,YG[1]]', 'if(0){ const a=[YG[0]+.5,YG[1]]');
   // (your hands are wherever you are: the threads of fog that run to them are the game's)
   k = only(k, '||Math.hypot(x-YG[0],y-YG[1])<.7) continue;', ') continue;');
+  // two conjurings: as far as our edge, and nothing later than the drawing lasts; the breeze comes in where the thread arrives, and nobody stands in the rain but you
+  let two = read(S, 'fogpair.js');
+  two = only(two, 'xrT=(x,y)=>.12+.31*Math.hypot(x-XR0[0],(y-XR0[1])*1.1)+.5*(fbm(x*.9+5,y*.9+2)-.5)', 'xrT=(x,y)=>Math.min(3.9,.12+.31*Math.hypot(x-XR0[0],(y-XR0[1])*1.1)+.5*(fbm(x*.9+5,y*.9+2)-.5))');
+  two = only(two, 'Array.from({length:380},(_,i)=>{ const x=-4.6+10.2*rnd(i*3.13+1),y=-1.6+5.3*rnd(i*7.7+2)', 'Array.from({length:760},(_,i)=>{ const x=-5.6+12.2*rnd(i*3.13+1),y=-2.4+9.2*rnd(i*7.7+2)');
+  two = only(two, 'Array.from({length:78},(_,i)=>{ const x=-4.7+10.3*((i%13)+.5+.9*(rnd(i*3)-.5))/13,y=-1.5+4.9*((i/13|0)+.5+.9*(rnd(i*7)-.5))/6', 'Array.from({length:240},(_,i)=>{ const x=-5.6+12*rnd(i*3.7+2),y=-2.3+9*((i*.618+.2)%1)');
+  two = only(two, 'r:.3+.34*rnd(i*5),T:xrT(x,y)+.45}; }).filter(q=>', 'r:.3+.42*rnd(i*5),T:xrT(x,y)+.45}; }).filter(q=>XIN(q)&&');
+  two = only(two, '}).filter(q=>q.y<eY(q.x)+.1);', '}).filter(q=>XIN(q)&&q.y<eY(q.x)+.1);');
+  // (no square patch of mud: round, and uneven)
+  two = 'const XIN=q=>((q.x-.4)/6.1)**2+((q.y-2.4)/5.2)**2+.9*(fbm(q.x*.7+4,q.y*.7+1)-.5)<.95;\n' + two;
+  two = only(two, '[1.1,3.0,.34,.15]]', '[1.1,3.0,.34,.15],[-1.9,4.6,.5,.2],[3.2,4.4,.42,.18],[.4,5.5,.36,.14]]');
+  two = only(two, 'Array.from({length:9},(_,i)=>{ const x=-4+1.02*i+.3*(rnd(i*3)-.5),y0=1.5+.7*rnd(i*7)', 'Array.from({length:11},(_,i)=>{ const x=-4.9+1.05*i+.3*(rnd(i*3)-.5),y0=4.1+.9*rnd(i*7)');
+  two = only(two, 'g.rect(-6*C,-4*C,14*C,11*C); const N=72;', 'g.rect(-9*C,-5*C,19*C,15*C); const N=72;');
+  two = only(two, 'for(;d<8;d+=.1)', 'for(;d<14;d+=.1)');
+  two = only(two, 'rainG(g,t,{n:760,box:[-4.6,-1.6,5.8,5.3]', 'rainG(g,t,{n:1500,box:[-6.2,-2.9,6.9,7.4]');
+  two = only(two, 'Math.hypot(x-YG[0],y-YG[1])<.55?0:seg(s,xrT', 'seg(s,xrT');
+  two = only(two, 'const XWH=[YG[0]+.5,YG[1]], xwT=(x,y)=>.2+.27*Math.hypot(x-XWH[0],(y-XWH[1])*(y<XWH[1]?1.15:.9))+.34*(fbm(x*.9+11,y*.9+4)-.5)+.28*Math.max(0,y-2.6);', 'const XWH=[-5.5,1.5], xwT=(x,y)=>Math.min(3.9,.1+.25*Math.hypot(x-XWH[0],(y-XWH[1])*(y<XWH[1]?1.15:.9))+.34*(fbm(x*.9+11,y*.9+4)-.5)+.12*Math.max(0,y-2.6));');
+  two = only(two, 'Array.from({length:46},', 'Array.from({length:76},');
+  two = only(two, ':-3+8*((i*.618)%1),y=h?', ':-4.6+10.6*((i*.618)%1),y=h?');
+  two = only(two, ':-1.3+4.5*rnd(i*7.3)', ':-2.1+8.2*rnd(i*7.3)');
+  two = only(two, 'Array.from({length:110},(_,i)=>{ const x=-4+8.6*rnd(i*3.7),y=-1.5+4.6*rnd(i*8.3)', 'Array.from({length:210},(_,i)=>{ const x=-5+11*rnd(i*3.7),y=-2.2+8.6*rnd(i*8.3)');
   // the posts, the kerb and the hedge are seen through the fog while there is any: no less than that
   const br = await launch();
   try {
     const p = await br.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.evaluate(async L => { for (const [n, u] of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); window[n] = i; } }, [['GRASS', 'crag.png'], ['CART', 'cart.png'], ['MULE', 'mule.png'], ...fs.readdirSync(B).filter(f => f.startsWith('p-')).map(f => ['P_' + f.slice(2, -4), f])].map(([n, f]) => [n, fs.readFileSync(path.join(B, f)).toString('base64')]));
-    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + OURS + `
+    await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js + '\n' + k + '\n' + read(S, 'rain.js') + '\n' + two + OURS + `
+      /* the layers of each drawing are let go as soon as it is done, or the page runs out of memory */ const make=document.createElement.bind(document); for(const q of Object.values(X)){ const d=q.draw; q.draw=(g,t)=>{ const L=[]; document.createElement=n=>{ const e=make(n); if(n==='canvas') L.push(e); return e; }; d(g,t); document.createElement=make; for(const c of L) if(c.width===g.canvas.width&&c.height===g.canvas.height) c.width=c.height=0; }; }
       const P_=${PX},Z_=P_/C,CW=Math.round(${BOX[0]}*P_),CH=Math.round(${BOX[1]}*P_),CV_=caravan;
       window.blob=(c,q)=>new Promise(r=>c.toBlob(async b=>{ const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); r(btoa(s)); },'image/webp',q));
       /* the sheet has an end: what fills it all melts away before it */
@@ -75,7 +95,7 @@ fogScene('b_blade',{el:'steel',L:4.2,to:null,A:s=>afraid(s,.5),D:(s,t)=>(x,y)=>D
       const cut=async a=>{ const d=a.getContext('2d').getImageData(0,0,a.width,a.height).data; let x0=1e9,y0=1e9,x1=-1,y1=-1; for(let y=0;y<a.height;y++) for(let x=0;x<a.width;x++) if(d[(y*a.width+x)*4+3]>2){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); } if(x1<0) return null; x0=Math.max(0,x0-2); y0=Math.max(0,y0-2); x1=Math.min(a.width-1,x1+2); y1=Math.min(a.height-1,y1+2); const c=mk(x1-x0+1,y1-y0+1); c.getContext('2d').drawImage(a,-x0,-y0); return [[+((x0+c.width/2)/P_).toFixed(3),+((y0+c.height/2)/P_).toFixed(3)],await blob(c,.92)]; };
       window.LAYER=(k,t,l)=>cut(pic(k,t,l));
       const r3=v=>+(+v).toFixed(3), GLOW_=glowC; glowC=(...a)=>window.DULL||GLOW_(...a);
-      window.MOVE=(k,secs)=>{ const J={cart:[],mule:[],odo:[]},g=mk(8,8).getContext('2d'); for(let i=0;i<=secs*20;i++){ window.SEE={}; CV_(g,START+i/20,i/20,i?X[k].o.A(i/20,START+i/20):{},1); for(const n in J) J[n].push(SEE[n].map(r3)); } window.SEE=null; return J; };
+      window.MOVE=(k,secs)=>{ const J={cart:[],mule:[],odo:[]},g=mk(8,8).getContext('2d'); for(let i=0;i<=secs*20;i++){ window.SEE={}; CV_(g,START+i/20,i/20,i||X[k].o.pre?X[k].o.A(i/20,START+i/20):{},1); for(const n in J) J[n].push(SEE[n].map(r3)); } window.SEE=null; return J; };
       window.THICK=(k,secs,[w,h,d,x0,y0])=>{ const n=Math.round(secs*10)+1,u=new Uint8Array(w*h*n); for(let f=0;f<n;f++){ const D=X[k].o.D(f/10,START+f/10); for(let j=0;j<h;j++) for(let i=0;i<w;i++) u[(f*h+j)*w+i]=Math.round(cl(D(x0+i*d,y0+j*d)/2)*255); } let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); return [n,btoa(s)]; };
       /* the pieces that never keep still: n drawings in a strip of cols; round = the last ones turn into those before the first */
       window.STRIP=(n,w,h,cols,f,round=0)=>{ ZM=Z_; const c=mk(cols*w*P_,Math.ceil(n/cols)*h*P_),g=c.getContext('2d'),one=i=>{ const o=mk(w*P_,h*P_),q=o.getContext('2d'); q.scale(Z_,Z_); q.translate(w/2*C,h/2*C); f(q,i); return o; }; for(let i=0;i<n;i++){ const o=mk(w*P_,h*P_),q=o.getContext('2d'),u=Math.max(0,(i-(n-round)+1)/(round+1)); q.globalCompositeOperation='lighter'; q.globalAlpha=1-u; q.drawImage(one(i),0,0); if(u>0){ q.globalAlpha=u; q.drawImage(one(i-n),0,0); } g.drawImage(o,i%cols*w*P_,Math.floor(i/cols)*h*P_); } return blob(c,.92); };
@@ -93,7 +113,7 @@ fogScene('b_blade',{el:'steel',L:4.2,to:null,A:s=>afraid(s,.5),D:(s,t)=>(x,y)=>D
       await p.evaluate(a => { window.MELT = a[1]; window.KEY_ = a[0]; window.SOFT_ = null; }, [k, soft]);
       const J = await p.evaluate(a => MOVE(...a), [k, secs]), end = secs - 1 / FPS; J.secs = secs; let mb = 0;
       // (fire's flames and the ball of light go on by themselves: bits)
-      const a = await p.evaluate(a => { window.DULL = a[3]; const o = LAYER(a[0], START + a[1], a[2]); window.DULL = 0; return o; }, [k, end, n === 'fuego' ? ['suelo'] : ['suelo', 'encima'], n === 'fuego']); if (a) { J.ground = a[0]; put(n + '-ground', a[1]); }
+      const a = await p.evaluate(a => { window.DULL = a[3]; const o = LAYER(a[0], START + a[1], a[2]); window.DULL = 0; return o; }, [k, end, n.startsWith('fuego') ? ['suelo'] : ['suelo', 'encima'], n.startsWith('fuego')]); if (a) { J.ground = a[0]; put(n + '-ground', a[1]); }
       if (stays) { const o = await p.evaluate(a => LAYER(a[0], START + a[1], a[2]), [k, end, ['arriba']]); if (o) { J.over = o[0]; put(n + '-over', o[1]); } }
       for (const [file, l] of [['', ['suelo', 'encima']], ...top ? [['-top', ['arriba']]] : []]) {
         await p.evaluate(() => { window.LAST_ = null; });

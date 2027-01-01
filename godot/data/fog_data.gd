@@ -6,13 +6,14 @@ extends RefCounted
 const PX := 84.0
 const SCENE := {
 	"folder": "fog", "px": PX, "size": Vector2(14.6, 11.8), "mid": Vector2(7.0, 3.6), "layers": {"ground": 1, "over": 7}, "film": 1, "top": 7,
-	"clear": {"steel": "acero", "earth": "tierra", "plant": "planta", "wind": "viento", "fire": "fuego", "lightning": "rayo", "water": "claro"}, "clear_out": {"steam": "absorber"},
+	"clear": {"steel": "acero", "earth": "tierra", "plant": "planta", "wind": "viento", "fire": "fuego", "lightning": "rayo", "water": "arena-agua"}, "clear_out": {"steam": "absorber"},
 	"worse": {"frost": "hielo", "water": "agua", "steam": "vapor", "sand": "arena", "earth": "grietas", "steel": "cuchillas"}, "worse_out": {},
 	"plain": {}, "mild": {},
 	# (the caravan doesn't set off until it is clear: they all stop before that)
 	"waits": {"acero": [.7, 1.2, 1.8], "tierra": [.7, 1.2, 1.8], "planta": [.9, 1.4, 1.9], "viento": [.7, 1.1, 1.6], "fuego": [.7, 1.2, 1.8], "rayo": [.6, 1.0, 1.5],
-		"claro": [.7, 1.1, 1.6], "absorber": [1.0, 1.7, 2.4]},
+		"absorber": [1.0, 1.7, 2.4]},
 	"sinks": {"hielo": [.9, 2.4], "agua": [.9, 3.0], "vapor": [.9, 2.8], "arena": [.9, 2.6], "grietas": [.6, 2.4], "cuchillas": [.9, 2.4]},
+	"begun": {"fire": 1.85},      # (the flames are lit, and the fog half eaten)
 	"levels": 1, "turn": [4.0, 3.0], "fade": .5, "stir": 9.0, "live": 14.0,
 }
 const FOUND := .62                         # how thick it is as you find it, and how much more at its worst
@@ -25,6 +26,7 @@ const TINT := {
 	"agua": {"dark": Color("#92a0aa"), "pale": Color("#f7fafc"), "over": [1.5, 3.2], "see": .12},
 	"vapor": {"dark": Color("#c4babc"), "pale": Color("#fffbf9"), "over": [.4, 2.2], "smooth": .6, "roll": .8, "see": .1},
 	"arena": {"dark": Color("#ac8450"), "pale": Color("#e8ce9c"), "over": [.15, 1.9], "smooth": 1.0, "dust": 1.0, "see": .13},
+	"arena-agua": {"dark": Color("#ac8450"), "pale": Color("#e8ce9c"), "over": [-1.0, -.5], "smooth": 1.0, "dust": 1.0, "see": .13},      # (what is left of it is still dust)
 	"rayo": {"dark": Color("#9eacb6"), "pale": Color("#fff9de"), "over": [.3, 1.2]},
 	"absorber": {"dark": Color("#9eacb6"), "pale": Color("#f7fafc"), "over": [.1, 1.2], "pull": 1.0},
 }

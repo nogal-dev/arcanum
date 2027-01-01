@@ -11,6 +11,7 @@ const SCENE := {
 	"plain": {}, "mild": {},
 	"waits": {"arena": [.9, 1.3, 1.8], "agua": [.8, 1.1, 1.4], "tierra": [1.4, 1.9, 2.4], "hielo": [1.2, 1.9, 2.6], "acero": [.73, 1.18, 1.63], "vapor": [1.6, 2.4, 3.1], "absorber": [1.4, 2.0, 2.6]},
 	"sinks": {"viento": [1.0, 5.3], "fuego": [.9, 5.1], "rayo": [.5, 4.9], "planta": [1.3, 5.9]},
+	"begun": {"steam": 2.7},      # (the cloud over the roof, and the fires half alive)
 	"levels": 1, "turn": [4.0, 3.0], "fade": .6, "stir": 9.0, "live": 12.0,
 }
 const HALF := Vector2(3.46, 2.96)          # the roof

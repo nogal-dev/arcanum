@@ -93,6 +93,9 @@ const PAIRS := {
 	"agua-planta": [Vector2(-2.62, .44), Vector2(.27, 1.64)],
 	"hielo-fuego": [Vector2(.71, 1.17)],
 	"fuego-hielo": [Vector2(.46, .24)],
+	"arena-agua": [Vector2(-.9, .95)],
+	"fuego-viento": [Vector2(-5.5, 1.5)],
+	"vapor-hielo": [Vector2(1.35, -.45)],
 }
 
 

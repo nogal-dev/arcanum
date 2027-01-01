@@ -127,7 +127,7 @@ func _burning() -> bool: return not Run.trouble.is_empty() and Run.trouble.def =
 func _lost(st: Dictionary) -> String: return "planta" if st.get("by", "") == "plant" else "peor"
 
 
-func _high(e: String) -> int: return 5 if e == "vapor" else q.top
+func _high(e: String) -> int: return 5 if e.begins_with("vapor") else q.top
 
 
 func _process(dt: float) -> void:

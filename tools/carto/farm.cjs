@@ -9,10 +9,11 @@ const fs = require('node:fs'), path = require('node:path');
 const { launch } = require('../pw.cjs');
 const [src, ...want] = process.argv.slice(2);
 if (!src) { console.error("Usage: node tools/carto/farm.cjs <the Cartographer's encargos folder> [ending ... | roof]"); process.exit(1); }
-const OUT = path.join(__dirname, '../../godot/assets/farm'), FPS = 30, BLOCK = 32, PX = 70, BOX = [13.9, 12.55], MID = [6.1, 5.45];
+const OUT = process.env.OUT || path.join(__dirname, '../../godot/assets/farm'), FPS = 30, BLOCK = 32, PX = 70, BOX = [13.9, 12.55], MID = [6.1, 5.45];
 // ending: [its drawing, seconds of it, when what is over it is laid (none: it goes), does it go on burning]
 const KEYS = { arena: ['h_sand', 5.5, 5.5], agua: ['h_water', 5.9, 8], tierra: ['h_earth', 5.7, 5.7], hielo: ['h_frost', 5.9, 5.9], acero: ['h_steel', 6.3, 6.3], vapor: ['h_steam', 5.9], absorber: ['h_take', 5.5],
-  viento: ['h_wind', 5.3], fuego: ['h_fire', 5.1, 0, 1], rayo: ['h_bolt', 4.9], planta: ['h_plant', 5.9, 5.9, 1] };
+  viento: ['h_wind', 5.3], fuego: ['h_fire', 5.1, 0, 1], rayo: ['h_bolt', 4.9], planta: ['h_plant', 5.9, 5.9, 1],
+  'vapor-hielo': ['h_xfrost', 6.1] };      // (two names: a pair of conjurings)
 
 (async () => {
   const S = path.join(src, 'arcanum-conjuros/src'), H = path.join(src, 'arcanum-hechizos/src'), read = (d, f) => fs.readFileSync(path.join(d, f), 'utf8');
@@ -21,11 +22,12 @@ const KEYS = { arena: ['h_sand', 5.5, 5.5], agua: ['h_water', 5.9, 8], tierra: [
   js = only(js, 'C=112, W=7*C, H=4.3*C|0', `C=64, W=${BOX[0]}*C|0, H=${BOX[1]}*C|0`);
   js = only(js, 'const RO=[4.72,3.35], RA=-.13', `const RO=[${MID}], RA=0`);
   // no flash over the whole sheet, which has an end
-  const k = read(S, 'farm.js') + '\n' + only(read(S, 'farmworse.js'), "if(u<.1) al(g,.5*(1-u/.1),()=>{ g.fillStyle='#fffbe0'; g.fillRect(-9*C,-9*C,20*C,20*C); });", '');
+  const k = read(S, 'farm.js') + '\n' + only(read(S, 'farmworse.js'), "if(u<.1) al(g,.5*(1-u/.1),()=>{ g.fillStyle='#fffbe0'; g.fillRect(-9*C,-9*C,20*C,20*C); });", '') + '\n' + read(S, 'rain.js') + '\n' + only(read(S, 'farmpair.js'), 'Math.hypot(x-YH[0],y-YH[1])<.7?0:on(x,y)', 'on(x,y)');
   const br = await launch();
   try {
     const p = await br.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addScriptTag({ content: 'window.NOWJ={};window.BARE=1;' + js.replace(/const steam=/, 'let steam=').replace(/const glowC=/, 'let glowC=') + '\n' + k + `
+      /* the layers of each drawing are let go as soon as it is done, or the page runs out of memory */ const make=document.createElement.bind(document); for(const q of Object.values(X)){ const d=q.draw; q.draw=(g,t)=>{ const L=[]; document.createElement=n=>{ const e=make(n); if(n==='canvas') L.push(e); return e; }; d(g,t); document.createElement=make; for(const c of L) if(c.width===g.canvas.width&&c.height===g.canvas.height) c.width=c.height=0; }; }
       const P_=${PX},Z_=P_/C,CW=Math.round(${BOX[0]}*P_),CH=Math.round(${BOX[1]}*P_);
       window.blob=(c,q)=>new Promise(r=>c.toBlob(async b=>{ const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode(...u.subarray(i,i+32768)); r(btoa(s)); },'image/webp',q));
       const shot=(k,t,l)=>{ const c=mk(CW,CH),g=c.getContext('2d',{willReadFrequently:true}); ZM=Z_; g.scale(Z_,Z_); for(const a of l){ window.LAY=a; g.save(); X[k].draw(g,t); g.restore(); } window.LAY=null; return c; };
