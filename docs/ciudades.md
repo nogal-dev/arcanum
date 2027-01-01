@@ -532,6 +532,26 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
+### El plano de la ciudad del viento (1 de enero; dibujado, por ver el dueño)
+
+![Desde arriba](zonas/viento-plano.jpg)
+
+![De lado, con la isla grande abierta](zonas/viento-corte.jpg)
+
+**Aprobado por el dueño antes de dibujarla:**
+
+- **Vuela por magia, y nadie explica más.** No la sostienen los alados ni los que nacen sin alas (descartado: se parecía a la del agua). La isla grande lleva dentro algo que las hace volar a todas, también a las de alrededor. Sin nombre todavía: ni «núcleo», que ya es el del agua, ni «corazón».
+- **Sigue las líneas ley gordas** del continente, que se cierran en una especie de anillo, y se para donde se cruzan varias, a recargar (`mundo.md`). El mercado vino después, porque siempre se paraba ahí.
+- **Una bandada:** la grande delante y las demás detrás, cada una a su altura. Sustituye al boceto, que era un plato con tres alrededor.
+- **Dos caras:** arriba, torres y sol; por debajo, colgadas de la roca, las galerías donde esconden a los que nacen sin alas. Subes en la cesta por el hueco, así que es lo primero que ves.
+- **Las islas perdidas** que siguen en el aire son las que se soltaron encima de un cruce.
+- **El pueblo de los desterrados** está debajo de una parada: ahí los bajaban.
+- **No hay misión de robar ni de arreglar lo que la hace volar:** taparía la historia de los que nacen sin alas.
+
+**Solo una posibilidad, sin decidir** (dueño): un final en el que la isla grande acaba cayendo a tierra, sin quedar destruida, y se queda en algún sitio. Las de alrededor seguirían volando, para no quedarnos sin islas en el cielo. Ya se verá si se hace.
+
+**De Claude al dibujarla, por aprobar:** los puentes tapados tienen peldaños, que quien vuela no necesita; una senda en la hierba que va de una trampilla al salto desde donde los tiraban, con flores frescas; la casa de los de fuera, la única con puerta en el suelo, en la isla más lejana; una isla de huertos con redes que sacan agua de las nubes; otra donde los pequeños aprenden a volar sobre una red; y criaturas solo en los islotes.
+
 ### El plano de la ciudad del rayo (31 de diciembre)
 
 ![El plano](zonas/rayo-plano.jpg)

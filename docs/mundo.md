@@ -162,6 +162,10 @@ Los caminos por los que corre el maná, de punta a punta del continente. **Donde
 
 **La segunda** (dueño, 1 de enero): el árbol gigante de la ciudad de la planta está en otro cruce. De Claude, por aprobar: se cruzan tres, y cada uno de sus tres troncos nació sobre una; las raíces las siguen muy lejos y alguna podría asomar en otra zona.
 
+**Las gordas** (dueño, 1 de enero): unas cuantas más gruesas se cierran en una especie de anillo, y por ahí va la isla del viento, que se alimenta de ellas. Se para donde se cruzan varias.
+
+**El primer dibujo** (1 de enero, por ver el dueño; `tools/planos/ley.py`): `zonas/lineas-ley.jpg`. De Claude, los recorridos: el anillo pasa por Rayo, Planta, los desterrados, la feria junto al desierto y el Risco de la Horca, que son las cinco paradas, y vuelve por las montañas del oeste. Dos líneas finas se cruzan en la ciudad de la tierra, y una de ellas sigue hasta el gran árbol. Las de trazos son solo posibles. Tres islas perdidas, lejos de los pueblos: su sombra no se mueve nunca.
+
 **Hay libertad** (dueño, 1 de enero): es algo nuevo y no hay nada escrito que lo ate. Se va apuntando aquí cada sitio que salga, y los recorridos se trazan cuando haya bastantes.
 
 **Por pensar:** por dónde pasan (deberían unir las mazmorras que ya hay), cómo se notan andando, qué les pasa a tus hechizos encima (`entorno.md`), y si a alguien le falta el maná que otro se queda.
