@@ -489,8 +489,13 @@ Programa: `tools/planos/zonas/rayo.py`. 190 × 170 casillas. Está en el noroest
 - **Los reflejos (aprobado por el dueño, 1 de enero).** La cámara mira en vertical, así que el reflejo de una casa o una torre cae justo debajo de ella y no se ve nunca. Desde arriba la sal solo refleja el cielo: nubes, estrellas y el fogonazo de los rayos. Por eso, **toda luz que se ve en la sal está ahí abajo de verdad.** De noche asoman unas pocas junto a las casas, donde lo de abajo sobresale; la gente dice que es el reflejo. Las caras, igual: la tuya la taparías tú, y esas se quedan quietas cuando te mueves.
 - **La torre caída, el mirador:** la primera que hubo, sola en la sal, antes de que existiera la calle. Desde ella se ve la ciudad de frente (`ciudad-espejo.png`), y ahí sí, entera y reflejada, porque miras de lado. Comparando arriba y abajo hay ventanas encendidas que arriba están apagadas.
 - **La caseta del cartógrafo** (`cartografos.md`), junto a la torre grande, con el único cable a tierra.
-- **Debajo de la sal,** la misma ciudad: donde arriba hay casas, abajo cuelgan otras con filas de camas. Una de cada tres tiene a alguien dormido; las demás esperan.
-- **De lado** (propuesta, 1 de enero; `zonas/rayo-corte.jpg`, programa `rayo_corte.py`): la calle va a dos metros y medio sobre la sal, las casas tienen de una a tres plantas, las torres van de 36 a unos 60 metros, cada una más alta que la anterior, y la grande pasa de los 100. El suelo de sal tiene tres metros, y debajo hay un hueco enorme donde cuelga todo lo mismo. En la torre grande un montacargas recorre las dos: arriba el rayo guardado y los dueños, abajo los dormidos. Por él los bajan.
+- **Debajo de la sal, solo una parte es de verdad** (dueño, 26 de diciembre; el reparto, aprobado el 1 de enero): la torre grande entera y el último tramo de la calle, hasta la sexta torre. El tramo siguiente está a medio hacer, con andamios: la están ampliando. Todo lo demás, desde la entrada hasta más de media ciudad, es reflejo, y debajo hay sal maciza. Las luces y las caras en la sal solo salen por esa zona.
+- **Camas esperando** (propuesta): en las casas de abajo, una de cada tres tiene a alguien dormido; las demás están vacías.
+- **Los cables** (aprobado, 1 de enero): gordos, de cobre, colgados de torre en torre. Enterrados no podrían ir: la sal mojada conduce y se perdería todo, y por eso también la calle va sobre postes. Cuando cae un rayo, se ve la luz correr por el zigzag hasta la torre grande, y la calle pega un fogonazo.
+- **Las Vegas del continente** (idea del dueño, 1 de enero): la única ciudad con luz eléctrica, y brilla muchísimo. Letreros de tubos de vidrio con un rayo dentro, de colores, los mayores en las casas de juego y las posadas; bombillas a lo largo de la calle; ruletas y espectáculos que van con rayo. Alrededor, oscuridad total: de noche se ve desde los terrenos del Colegio. Con tanto color sobre la sal, una luz verdosa más pasa desapercibida.
+- **El apagón** (aprobado, 1 de enero): en algún momento de la misión se corta la luz. La ciudad se queda a oscuras y las luces de abajo siguen encendidas.
+- **Otra pista:** los frascos pierden el rayo en unos días, pero la ciudad no se apaga aunque pase una semana sin tormenta. Tira de los dormidos. Cuanto más brilla, más gente hay abajo.
+- **De lado** (`zonas/rayo-corte.jpg`, programa `rayo_corte.py`; medidas y montacargas, propuesta): la calle va a dos metros y medio sobre la sal, las casas tienen de una a tres plantas, las torres van de 36 a unos 60 metros, cada una más alta que la anterior, y la grande pasa de los 100. El suelo de sal sobre el hueco tiene tres metros. En la torre grande un montacargas recorre las dos ciudades: arriba el rayo guardado y los dueños, abajo los dormidos. Por él los bajan.
 - **Salidas:** este, el Colegio; sur, el paso del río; oeste, por la sal siguiendo unas banderas, la sierra, donde está la mazmorra.
 
 **Por pensar:** qué te da de su elemento, sus misiones y sus criaturas.
@@ -516,7 +521,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Al pisar, el agua se mueve y el reflejo se deshace.** Esas luces, no.
   - **Una cara debajo de ti** que tomas por la tuya, y no se mueve cuando te mueves tú.
 - **Se baja por dentro de la torre grande,** que sigue hacia abajo tanto como sube.
-- **Abajo es la misma ciudad al revés:** ya conoces el plano, porque llevas horas andando por encima.
+- **Abajo es el último tramo de la ciudad, al revés:** ya conoces esa calle, porque acabas de pasar por encima.
 - **Objetivo final: que salga a la luz lo que hay debajo** (el cómo, sin definir):
   - **Lo cuentas:** los cazadores bajan, despiertan a los que se puede despertar y se cierra todo. Desde entonces se sale con cable. Se gana menos, pero la gente se queda, y la calle empieza a parecer un pueblo.
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
