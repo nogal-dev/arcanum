@@ -63,7 +63,7 @@ def pas():
         x,y=(g.uniform(0,16),g.uniform(102,190)) if i%2 else (g.uniform(122,186),g.uniform(0,120)); r=g.uniform(1.4,4.6); p.then(lambda d,q=rough(ring(x,y,r,8),i,r*.25,3),x=x,y=y:d.polygon(P(sm(q+q[:1],5)),fill=(228,233,239)) if not(x>128 and 50<y) or x>162 else None)
     # the mountain that is climbed: two steps and its top
     for q,c in(([(28,100),(34,86),(28,76),(40,72),(54,78),(62,92),(66,108),(72,118),(60,138),(44,132),(34,118)],(158,154,134)),([(29,88),(32,78),(41,75),(50,82),(53,94),(46,101),(36,98)],(196,198,196))): l=sm(q+q[:1],10); p.soft(l,c,5,.6); p.step(l,(132,124,106),1.5)
-    for x,y,t in((45,114,.2),(50.5,101.5,-.5)): p.box(x,y,3.4,4.6,t,(192,170,126),0); [p.line([(x-1.5,y-1.9+i),(x+1.5,y-1.9+i)],(138,114,80),3) for i in range(5)]
+    for x,y,t in((68.6,126.4,-1.04),(50.5,101.5,-.5)): p.box(x,y,3.4,5,t,(192,170,126),0); [p.line([(x+u*math.cos(t)-v*math.sin(t),y+u*math.sin(t)+v*math.cos(t)) for u in(-1.5,1.5)],(138,114,80),3) for v in(-1.9,-.95,0,.95,1.9)]
     p.poly(rough(ring(36,83,1.8,8),2,.3,1),(150,144,132),EDGE,3,1.4); p.free(37,84,6); p.line([(32,79.5),(44,77.5)],(104,78,54),8)            # a cairn and a rail: the lookout
     # the refuge of the Vigil: the flame in its window, the bell, the kennel, the pond, and those who weren't found in time
     p.soft(rect(116,100,34,26),(170,160,138),6); p.free(116,100,18); p.house(119,92,13,9,0,(104,92,88)); p.house(129.5,95,7,6,0,(122,98,72)); p.box(108,97.6,4.6,3.4,0,(150,108,70),1.1); p.dot(106.4,98,.75,(40,34,34),EDGE,2)

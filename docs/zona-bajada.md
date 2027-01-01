@@ -17,7 +17,7 @@ El viento del Risco soplaba siempre cuesta abajo, y la gente bajaba en **carros 
 ## Los sitios
 
 1. **El embarcadero de arriba.** Tablas para salir, la casa de la nieve y un torno. Aquí se juntan el camino del Risco y el del puerto.
-2. **El camino de los bueyes.**
+2. **El camino de los bueyes.** Es también el camino de paso (dueño, 2 de enero): de Los molinos y los llanos altos rodea el puerto sin mar por detrás y sube hasta el Risco y el puerto de montaña sin cruzar ninguna casa ni muelle. Al puerto sin mar se entra por dos ramales.
 3. **La torre del banderero.** Es la vista de frente de la zona, de media vuelta (`vista-de-frente.md`). A un lado, la cuesta hacia arriba: la nieve, el embarcadero y el Risco detrás. Al frente, los carriles por debajo de ti y La Galana. Al otro, la bajada hasta el puerto sin mar y el trigo. Con el ave libre, oyes un carro arriba y lo sigues con la cabeza hasta abajo; y quizá puedas hacer tú de banderero: mirar si viene alguien y levantar la bandera a tiempo.
 4. **El establo,** a media subida.
 5. **Los cruces,** dos.

@@ -55,7 +55,8 @@ Una zona de paso no lleva misión principal: un sitio propio, un par de secundar
 
 **Lo que toca un borde sigue al otro lado,** en la misma casilla, con la misma altura y el mismo color.
 
-- **Caminos:** misma casilla y mismo ancho. Todo camino del borde tiene su continuación.
+- **Caminos:** misma casilla y mismo ancho. Todo camino del borde tiene su continuación. Y dentro de la zona **se cruza con un carro de un borde a otro sin pasar por una casa, un muelle ni un patio:** el camino principal rodea el pueblo, o es su calle, y de él salen los ramales.
+  Se comprueba con `python tools/planos/cruces.py tools/planos/zonas/<zona>.py`, que dice qué casa o tabla pisa cada camino.
 - **Ríos:** nacen en un sitio alto, bajan, y acaban en un mar, un lago o un pantano. Nunca se cortan. Un río no sube ni pasa por encima de un camino sin puente. La lava puede salir de la tierra, pero se dibuja por dónde sale y dónde acaba.
 - **Montañas:** si una zona tiene montaña en una esquina, la vecina también. Entre cuatro mapas no queda un hueco que no sea de nadie.
 - **Alturas:** el mismo nivel a los dos lados. Suben y bajan poco a poco, y se escribe qué nivel es.
@@ -96,6 +97,7 @@ Se mandan dos imágenes: **el plano de la zona y el mapa entero con ella puesta.
 - [ ] Los cuatro bordes mirados de cerca con `bordes`: caminos, ríos, paredes, alturas y colores siguen.
 - [ ] Se llega andando a todo lo que tiene número, y nada importante está detrás de un límite.
 - [ ] Cada paso cerrado se puede abrir llegando por cualquiera de sus lados, o se ve por qué no.
+- [ ] Un carro que solo va de paso cruza la zona de punta a punta: ninguna casa le corta el camino.
 - [ ] Cada camino lleva a algo, y cada sitio tiene algo que hacer.
 - [ ] Cada montaña grande tiene algo dentro, encima o a través.
 - [ ] Alguien habría puesto cada cosa ahí: agua cerca del pueblo, trabajo pesado en llano, camino para quien vive arriba (`sentido-comun`).
