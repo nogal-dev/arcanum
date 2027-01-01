@@ -71,10 +71,11 @@ static func update(dt: float) -> void:
 		if Run.card.t > Run.card.life: Run.card = {}
 	if not Run.snap_after.is_empty():
 		Run.snap_after.t -= dt
-		if Run.snap_after.trouble == "rockslide" and SlideScene.moving():      # (neither the picture nor the book before it is over)
+		if Run.snap_after.trouble == "rockslide" and SlideScene.moving() or Run.snap_after.trouble == "cartmud" and CartScene.moving():      # (neither the picture nor the book before it is over)
 			Run.snap_after.t = maxf(Run.snap_after.t, .5)
 			if not Run.open_deed.is_empty(): Run.open_deed.t = maxf(Run.open_deed.t, 1.2)
 		if Run.snap_after.t <= 0 and not Run.snap_busy and Run.snap_req.is_empty(): _snap_aftermath()
+	if not Run.open_deed.is_empty() and CartScene.going(): Run.open_deed.t = maxf(Run.open_deed.t, .5)      # (you see them off)
 	var P := Run.P
 	var t: Dictionary = Run.trouble
 	if t.is_empty():
@@ -340,7 +341,7 @@ static func _karma(t: Dictionary, good: float, razed: bool) -> Array:
 	if lost > 0:
 		Karma.shift(-lost)
 		Karma.word(z, "bad", KarmaData.WORD_RAZED if razed else lost * KarmaData.WORD_PER_KARMA)
-		var why := T("you burned it down on purpose") if razed else T("you knew what {el} would do").format({"el": el_name(kn[1]).to_lower()})
+		var why := T("you ruined it on purpose") if razed else T("you knew what {el} would do").format({"el": el_name(kn[1]).to_lower()})
 		rows.append([T("Karma: {why}").format({"why": why}), "-%d" % roundi(lost), "#c07060"])
 	for el in t.dark_xp:
 		rows.append([T("Darkness taught you"), T("+{n} {el} mastery").format({"n": roundi(t.dark_xp[el]), "el": el_name(el)}), "#9a6aa8"])

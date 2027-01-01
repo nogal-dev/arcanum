@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.203: el carro de Corbin, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo. Tierra sube dos hileras de losas; acero levanta la trasera con palancas y mete planchas; cuatro raíces tiran y empujan; hielo congela el barro; arena y fuego lo secan; viento levanta el carro; absorbiendo, el agua corre hasta tus manos. Agua hace una charca, vapor una sopa, y con rayo la mula huye.
+
+**Lo que decidí yo:** el carro se va por la pasarela de tablas hacia el pueblo, y el libro espera a que se aleje. Fuego y viento lo sacan del todo (en el dibujo lo dejaban a medias), porque en el juego lo salvan. Si espantas a la mula y luego ayudas, primero vuelve. Si se pierde, el carro se queda hundido hasta las barandas y Corbin suelta a la mula. Si nadie ayuda, baja poco a poco. El carro quemado por pasarse con el rayo lo hice yo. He movido la escena medio cuadro para que quede sobre el camino. El suelo se queda como lo dejaste; solo el hielo se derrite. Frases nuevas de Corbin para raíces, acero, tierra y agua absorbida, y «lo quemaste a propósito» pasa a ser «lo arruinaste a propósito» en todos los problemas.
+
+**Dudas:** si se entiende que la mula vuelve porque la llaman.
+
 ## v0.202: el derrumbe de Dunstan, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo: cuarenta y dos piedras que cierran el camino de pared a pared. Tierra levanta dos muros que se abren; acero, cuatro tornos con cadenas; rayo parte la grande; planta tira con raíces; arena desgasta el centro; fuego las revienta; hielo hace una rampa que luego se derrite; absorbiendo tierra se deshacen. Agua, viento y vapor conjurados traen más monte. Lo que dejas se queda para siempre.

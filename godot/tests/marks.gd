@@ -185,6 +185,9 @@ func _p_cart() -> void:
 	for el in _some():
 		var s: TroubleScene = await _trouble("marsh", "cartmud", Vector2(-170, 60))
 		await _cast(el, "orb", .1, .5)
+		if s._look != "antes":
+			t.check(s._look in [CartScene.ending(el), CartData.WORSE.get(el, "")], "%s: it is already on its way (%s)" % [el, s._look])      # (how, is cart.gd's)
+			continue
 		t.check(s._marks.list.any(func(m): return m.el == el), "%s, on the cart" % el)
 		await t.shot("look/mk-cart-%s.jpg" % el)
 

@@ -11,7 +11,7 @@ const { openCarto, savePng } = require('./carto.cjs');
 const app = process.argv[2];
 if (!app) { console.error('Usage: node tools/carto/conjures.cjs <cartografo.html>'); process.exit(1); }
 const OUT = 'godot/assets/troubles';
-const SCENES = { cartmud: 'cartMud', dryfield: 'dryField', frozenwell: 'frozenWell', fogroad: 'foggyRoad' };
+const SCENES = { dryfield: 'dryField', frozenwell: 'frozenWell', fogroad: 'foggyRoad' };
 
 (async () => {
   const c = await openCarto(app);
@@ -66,16 +66,6 @@ const SCENES = { cartmud: 'cartMud', dryfield: 'dryField', frozenwell: 'frozenWe
           const from = out.looks[`${stage}--${as}-100`];
           if (from) out.looks[`${stage}--c:${el}-100`] = from;
         }
-      }
-      // the cart pulled out by a vine rope tied to a stump that has just sprouted beside the road
-      if (id === 'cartmud') for (const stage of stages) {
-        const base = out.looks[`${stage}---`];
-        const cart = base.parts.cart, at = [cart.x - 2.6, cart.y - 2.4];
-        const rope = await c.call((C, p) => C.strip('vineRope', { path: p, seed: 2, px: 70 }), [[cart.x - .6, cart.y - .3], at]);
-        const stump = await c.call(C => C.object('stump', { seed: 2, px: 70 }));
-        const rf = `scenes/cartmud-${stage}-c-plant-rope.webp`, sf = `scenes/cartmud-c-plant-stump.webp`;
-        savePng(await webp(rope.png), path.join(OUT, rf)); savePng(await webp(stump.png ?? stump), path.join(OUT, sf));
-        out.looks[`${stage}--c:plant-100`] = { ...base, extras: [{ file: rf, x: rope.x, y: rope.y }, { file: sf, cx: at[0], cy: at[1] }] };
       }
       console.log('scene', id);
     }

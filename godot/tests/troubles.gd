@@ -194,7 +194,7 @@ func _marks() -> void:
 	t.check(Troubles.ruined(Troubles.def("farmfire")), "razed with wind: ruins with its streak")
 
 
-const CART := Vector2(2957, 1843)
+const CART := Vector2(2974, 1814)
 
 
 ## Cast slot i at the trouble until done() or the time runs out; creatures out here are sent away so they don't interfere.

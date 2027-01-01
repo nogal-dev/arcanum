@@ -1,21 +1,18 @@
 class_name TroubleScene
 extends Node2D
-## A trouble that is a whole little scene rather than a building (Cartographer v891+: the cart in the mud, and
-## later the dry field, the frozen well, the foggy road; the rockslide is SlideScene): its ground under everything, and its loose
-## pieces (the cart, the mule) over the ground, where the Cartographer says they go for the scene's stage, state and
-## the element that has done most to it. The ground changes by cross-fading, the pieces glide to their new places;
-## a solved cart drives away down the road, a mule that bolts runs off. Laid along the road at the trouble's angle.
+## A trouble that is a whole little scene rather than a building (Cartographer v891+: the dry field, the frozen well, the foggy
+## road; the rockslide is SlideScene and the cart CartScene): its ground under everything, and its loose
+## pieces (the winch) over the ground, where the Cartographer says they go for the scene's stage, state and
+## the element that has done most to it. The ground changes by cross-fading, the pieces glide to their new places.
+## Laid along the road at the trouble's angle.
 
 const FADE := .4
 const TOP := {"winch": 5}
-const BOLT := ["animal"]  # pieces that run off when they leave the scene (the mule); the rest just go (a blasted rock)
 var def: Dictionary
 var _ground: Array[Sprite2D] = []
 var _pieces := {}  # name → Sprite2D
 var _key := ""
 var _fade := 1.0
-var _leave := -1.0  # seconds since the cart drove off (solved), or -1
-var _bolt := {}  # piece name → seconds since it ran off
 var _extras: Array[Sprite2D] = []  # what a conjuring leaves outside the scene's own drawing (the vine rope, the channel)
 var _extras_key := ""
 
@@ -75,7 +72,7 @@ func _take_marks() -> void:
 
 ## A spell reached it: on to the first piece that way, or toward its middle if that way there is none.
 func struck(el: String, at: Vector2, way: Vector2) -> void:
-	if _marks == null or _leave >= 0: return
+	if _marks == null: return
 	for d: Vector2 in [way.normalized(), at.direction_to(global_position)]:
 		for i in 40:
 			if d == Vector2.ZERO or _marks.at(at + d * 6 * i) == null: continue
@@ -189,15 +186,15 @@ func _want() -> Array:
 		var state: String = t.state if t.state != "" else t.via.get(el, "")
 		return [worst if t.v >= 70 else stages[0], state, Troubles.look_el(t, el), amount, true]
 	if st != null and st.state == "lost" and Troubles.ruined(def):
-		# razed outright (the cart burnt to ash, the well burst): the wreck stays; otherwise what it sank or died into
+		# razed outright (the well burst): the wreck stays; otherwise what it died into
 		if st.get("look", "") == "overdone": return [worst, "overdone", st.get("by", ""), 1.0, true]
-		return [worst, "", st.get("show", st.get("by", "")), st.get("mark", 0.0), not k.get("sinks", false)]
+		return [worst, "", st.get("show", st.get("by", "")), st.get("mark", 0.0), true]
 	if st != null and st.state == "done":
-		# long after, it settles into how it is when all is well (a green field), or, for the cart, is gone
+		# long after, it settles into how it is when all is well (a green field)
 		if Troubles.aftermath_left(def.id) <= 0:
 			if not k.has("rest"): return []
 			return [stages[0], k.rest[0], k.rest[1], k.rest[2], true]
-		return [stages[0], st.get("look", ""), st.get("show", st.get("el", "")), st.get("mark", 1.0), not k.get("leaves", false)]
+		return [stages[0], st.get("look", ""), st.get("show", st.get("el", "")), st.get("mark", 1.0), true]
 	return [stages[0], "", "", 0.0, true]
 
 
@@ -219,29 +216,14 @@ func _update(dt: float, now: bool) -> void:
 	var sc := TroubleArt.scene(def.id)
 	var half := Vector2(sc.w, sc.h) * TroubleArt.PX / 2
 	var parts: Dictionary = look.get("parts", {})
-	# solved: the cart and the mule drive off east down the road, then are gone
-	var st = Troubles.state(def.id)
-	var solved: bool = st != null and st.state == "done" and Troubles.kind_of(def).get("leaves", false)
-	if solved and _leave < 0: _leave = 0.0 if not now else 99.0
-	if not solved: _leave = -1.0
-	if _leave >= 0: _leave += dt
 	for p in _pieces:
 		var s: Sprite2D = _pieces[p]
 		var info = parts.get(p)
 		var tex = look.get(p)
-		if info == null and s.visible and s.texture != null and not now and w[4] and BOLT.has(p):
-			# gone from the scene while you watched (the mule that bolted): it runs off
-			_bolt[p] = _bolt.get(p, 0.0) + dt
-			s.position += Vector2(520, 0) * dt
-			s.modulate.a = maxf(0, 1 - _bolt[p] / 1.4)
-			if s.modulate.a <= 0: s.visible = false
-			continue
-		_bolt.erase(p)
-		if info == null or tex == null or (not w[4] and _leave < 0) or (_leave > 4.5):
+		if info == null or tex == null or not w[4]:
 			s.visible = false
 			continue
 		var to := Vector2(info.x, info.y) * TroubleArt.PX - half
-		if _leave >= 0: to.x += 900 * maxf(0, _leave - .6) * minf(1, _leave)
 		# a conjured thing appearing as you watch grows into its place from where the conjuring's stream arrived
 		if not s.visible and not now and str(w[2]).begins_with("c:"):
 			var land: Vector2 = Run.cfx.get("land", Vector2.ZERO)
@@ -266,7 +248,7 @@ func _update(dt: float, now: bool) -> void:
 		s.position = h[0] + out[0]
 		s.scale = h[1] * out[2]
 		s.rotation_degrees = info.rot + rad_to_deg(out[1])
-		s.modulate.a = 1.0 if _leave < 0 else clampf(1 - (_leave - 3.0) / 1.5, 0, 1)
+		s.modulate.a = 1.0
 
 
 ## What a conjuring leaves beyond the scene's drawing (Cartographer strips and objects, placed in scene squares):

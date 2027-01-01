@@ -1,6 +1,6 @@
 class_name SlideFilm
 extends RefCounted
-## One ending of Dunstan's rockslide as it happens (v0.202): the drawings of assets/slide/<ending>.frames (tools/carto/slide.cjs), thirty a second. Each one holds
+## One ending of Dunstan's rockslide, or of Corbin's cart, as it happens (v0.202): the drawings of assets/slide/<ending>.frames (tools/carto/slide.cjs, cart.cjs), thirty a second. Each one holds
 ## only the squares that change, so they are laid one over another on the same picture. They are read a few ahead, on another thread.
 ##   film.open("tierra");  film.show(seconds)    # never backwards, but for the last few (KEEP)
 ##   film.tex                                      # what is seen
@@ -29,8 +29,8 @@ var _task := -1
 var _box: Array = []
 
 
-func open(ending: String) -> bool:
-	var f := FileAccess.open("res://assets/slide/%s.frames" % ending, FileAccess.READ)
+func open(ending: String, of := "slide") -> bool:
+	var f := FileAccess.open("res://assets/%s/%s.frames" % [of, ending], FileAccess.READ)
 	if f == null: return false
 	var h: Dictionary = JSON.parse_string(f.get_line())
 	var o := 0
