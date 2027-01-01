@@ -532,7 +532,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
-### El plano de la ciudad del viento (1 de enero; dibujado, por ver el dueño)
+### El plano de la ciudad del viento (aprobado por el dueño, 1 de enero)
 
 ![Desde arriba](zonas/viento-plano.jpg)
 
@@ -550,7 +550,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 
 **Solo una posibilidad, sin decidir** (dueño): un final en el que la isla grande acaba cayendo a tierra, sin quedar destruida, y se queda en algún sitio. Las de alrededor seguirían volando, para no quedarnos sin islas en el cielo. Ya se verá si se hace.
 
-**De Claude al dibujarla, por aprobar:** los puentes tapados tienen peldaños, que quien vuela no necesita; una senda en la hierba que va de una trampilla al salto desde donde los tiraban, con flores frescas; la casa de los de fuera, la única con puerta en el suelo, en la isla más lejana; una isla de huertos con redes que sacan agua de las nubes; otra donde los pequeños aprenden a volar sobre una red; y criaturas solo en los islotes.
+**De Claude, aprobado con el plano:** los puentes tapados tienen peldaños, que quien vuela no necesita; una senda en la hierba que va de una trampilla al salto desde donde los tiraban, con flores frescas; la casa de los de fuera, la única con puerta en el suelo, en la isla más lejana; una isla de huertos con redes que sacan agua de las nubes; otra donde los pequeños aprenden a volar sobre una red; y criaturas solo en los islotes.
 
 ### El plano de la ciudad del rayo (31 de diciembre)
 

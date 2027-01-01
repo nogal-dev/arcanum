@@ -164,9 +164,11 @@ Los caminos por los que corre el maná, de punta a punta del continente. **Donde
 
 **Unas son más fuertes y otras más débiles** (dueño, 1 de enero). La isla del viento va por las fuertes y se alimenta de ellas: donde se cruzan dos fuertes se para, y sigue por la otra. Ninguna línea da la vuelta al continente; la vuelta la hace la isla, cambiando de una a otra.
 
-**El primer dibujo** (1 de enero, por ver el dueño; `tools/planos/ley.py`): `zonas/lineas-ley.jpg`. Los recorridos son de Claude: cinco fuertes, que se cruzan en Rayo, Planta, los desterrados, la feria junto al desierto y el Risco de la Horca, las cinco paradas. Dos medianas se cruzan en la ciudad de la tierra, y una de ellas sigue hasta el gran árbol, donde se juntan tres. Las débiles son solo posibles. La fuerte que sube del Risco de la Horca a Rayo pasa junto a Hollowmere: por eso se ve la sombra desde el principio del juego. Tres islas perdidas, lejos de los pueblos: su sombra no se mueve nunca.
+**El primer dibujo** (1 de enero, al dueño le parece bien; `tools/planos/ley.py`): `zonas/lineas-ley.jpg`. Los recorridos son de Claude: cinco fuertes, que se cruzan en Rayo, Planta, los desterrados, la feria junto al desierto y el Risco de la Horca, las cinco paradas. Dos medianas se cruzan en la ciudad de la tierra, y una de ellas sigue hasta el gran árbol, donde se juntan tres. Las débiles son solo posibles. La fuerte que sube del Risco de la Horca a Rayo pasa junto a Hollowmere: por eso se ve la sombra desde el principio del juego. Tres islas perdidas, lejos de los pueblos: su sombra no se mueve nunca.
 
-**De Claude, por aprobar:** la fuerte que viene del este acaba en la ciudad de la tierra, porque las cuatro runas de los enanos se la beben. Más allá no llega, y a alguien le faltará.
+**De Claude, aprobado:** la fuerte que viene del este acaba en la ciudad de la tierra, porque las cuatro runas de los enanos se la beben. Más allá no llega, y a alguien le faltará.
+
+**Los cruces 3 y 4 necesitan su sitio** (dueño, 1 de enero): caen donde aún no hay nada dibujado. El 3 estaba en la misma punta de la costa y se ha metido hacia tierra, para que quepa una zona de unas 200 casillas con el mar al este: los acantilados con el pueblo de los desterrados y la playa de lo que cae. El 4, entre Acero, Fuego y Arena, tiene otro hueco igual, para la feria de las dos ciudades. **Propuesta de Claude:** que la feria sea un sitio aunque no haya feria, con los postes donde amarran las cuerdas de la isla, las rodadas de la ciudad de acero, los puestos vacíos y alguien que se queda a guardarlos.
 
 **Hay libertad** (dueño, 1 de enero): es algo nuevo y no hay nada escrito que lo ate. Se va apuntando aquí cada sitio que salga, y los recorridos se trazan cuando haya bastantes.
 
