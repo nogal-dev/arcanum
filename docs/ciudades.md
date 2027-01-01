@@ -429,6 +429,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Restos de ciudad fuera** (Claude): un huerto abandonado al sureste y dos casas vacías en las puntas. Antes llegaba más lejos; falta decidir por qué se encogió.
 - **Cuatro avenidas, todas distintas:** hacia el puerto, hacia los leñadores, hacia el bosque viejo y una corta al noreste. Son ramas bajas que se apoyan en los hijos del árbol, como las encinas muy viejas, y tres de ellas acaban tocando el suelo: por ahí se sube. Entre una y otra hay bosque, sin ciudad.
 - **La plaza del tronco,** a 60 metros de altura, donde se juntan las cuatro. Aquí se cruzan todos, y aquí está la única puerta a lo alto.
+- **La casa del cartógrafo,** en la punta de la rama del noreste, que es la más alta y la única que no baja al suelo (dueño, 1 de enero; su historia, en `cartografos.md`). De Claude: los maderos y la vela con que tapó el lado que no se cerró, los mapas tendidos a secar, el catalejo, y una escalera hacia la copa que se le queda corta. Para llegar a él se cruza toda la rama salvaje.
 - **Las casas no se construyen, crecen:** capullos, hojas dobladas y vainas. Las pequeñas están en **el vivero,** cada una con su dueño esperando años.
 - **Los nobles viven en flores blancas** en las ramas altas, de 220 a 340 metros. Lo alto es un mapa aparte.
 - **Abajo casi no llega el sol.** Los únicos huertos están en cuatro claros junto a las raíces, y los de arriba deciden qué ramas se podan: deciden quién come.

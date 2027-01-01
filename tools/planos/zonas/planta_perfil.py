@@ -76,6 +76,13 @@ COL=((206,214,126),(236,214,158),(222,156,124),(172,198,116),(240,230,196),(188,
 def small(x,h,c,r): d.polygon(P([(x-.7,0),(x-.4,h*.7),(x+.4,h*.7),(x+.7,0)]),fill=(86,66,50)); q=blob(x,h*.72,r,11,.16,1.1); d.polygon(P(q),fill=c,outline=mix(c,(12,30,24),.5)); d.polygon(P(blob(x-r*.2,h*.72+r*.3,r*.5,8)),fill=mix(c,(206,220,130),.24))
 for x in range(64,556,4):                                                  # the forest behind
     u=x+g.uniform(-2,2); under=90<u<470; small(u,g.uniform(15,23),mix((84,128,86),(58,100,78),g.random()) if not under else mix((50,90,76),(40,76,70),g.random()),g.uniform(3.4,5.4))
+# the highest limb, the north-eastern one, which never comes down: houses by the trunk, then moss, and at its tip the cartographer's
+HI=sm([(CX+12,82),(CX+48,91),(CX+92,106),(CX+132,102)]); line(HI,12,4,(128,94,64),hi=(184,146,100))
+for i in range(8,len(HI)-3,2):
+    x,z=HI[i]; w=(12-8*i/len(HI))/2
+    if x-CX<62: pod(x,z+w*.7,1.57+g.uniform(-.5,.5),g.uniform(6,8),g.uniform(3.8,4.8),g.choice(COL))
+    else: d.polygon(P(blob(x,z+w*.7,g.uniform(1.5,2.8),9,.25)),fill=mix((74,116,58),(112,142,66),g.random()),outline=(44,70,40))
+x,z=HI[-1]; pod(x-1,z+1,1.5,11,8,(206,214,140)); d.polygon(P([(x+1,z+1.4),(x+6,z+1.4),(x+6,z+6),(x+1,z+7)]),fill=(196,150,96),outline=(70,46,30)); LIT.append((x+1,z+5,13))
 for p in AV:
     for i in(20,31,42,51):
         x,z=p[i]
@@ -120,11 +127,11 @@ def ship(x,z,s,c):
     d.polygon(P([(x-9*s,z+2.6*s),(x+10*s,z+3.2*s),(x+7*s,z-1.4*s),(x-6.6*s,z-1.4*s)]),fill=(120,82,54),outline=(50,34,26)); d.line(P([(x,z+2*s),(x,z+17*s)]),fill=(70,48,34),width=6); d.polygon(P([(x+.5*s,z+16*s),(x+8*s,z+8*s),(x+6.5*s,z+4*s),(x+.5*s,z+4*s)]),fill=c,outline=(90,76,60)); d.polygon(P([(x-.5*s,z+15*s),(x-6*s,z+5*s),(x-.5*s,z+4*s)]),fill=mix(c,(120,110,90),.2),outline=(90,76,60))
 ship(286,-16,1,(226,214,170)); ship(324,-15,.9,(150,190,110)); ship(170,-44,1.5,(232,226,206)); d.ellipse([*T(168,-37.6),*T(169.6,-39.4)],fill=(232,190,150)); d.polygon(P([(167.6,-42),(168.8,-39.2),(170,-42)]),fill=(150,60,50))
 # the sheet
-X0,Y0=150,104; B=92; LO=880; sh=Image.new('RGB',(X0+SS[0]+44,Y0+SS[1]+30+B+LO+40),(252,246,228)); sh.paste(im,(X0,Y0)); raw=im; d=ImageDraw.Draw(sh); d.rectangle([X0,Y0,X0+SS[0],Y0+SS[1]],outline=(66,48,38),width=6); d.text((X0,18),'El árbol, desde el barco',font=F(58),fill=INK); Q=lambda x,z:(X0+x*S,Y0+(GY-z)*S)
+X0,Y0=150,104; B=92; LO=880; sh=Image.new('RGB',(X0+SS[0]+44,Y0+SS[1]+30+2*(B+LO+30)+10),(252,246,228)); sh.paste(im,(X0,Y0)); raw=im; d=ImageDraw.Draw(sh); d.rectangle([X0,Y0,X0+SS[0],Y0+SS[1]],outline=(66,48,38),width=6); d.text((X0,18),'El árbol, desde el barco',font=F(58),fill=INK); Q=lambda x,z:(X0+x*S,Y0+(GY-z)*S)
 for z in(0,100,200,300,350): y=Q(0,z)[1]; d.line([X0-20,y,X0,y],fill=INK,width=5); d.text((X0-28,y),f'{z} m',font=F(32),fill=INK,anchor='rm')
 def tag(x,z,u,v,t,a='lm'):
     p,q=Q(x,z),Q(u,v); b=d.textbbox(q,t,font=F(34),anchor=a); d.line([p,(b[0] if a=='lm' else b[2],q[1])],fill=(252,240,200),width=6); d.ellipse([p[0]-9,p[1]-9,p[0]+9,p[1]+9],fill=(252,240,200),outline=INK,width=3); d.rectangle([b[0]-12,b[1]-9,b[2]+12,b[3]+11],fill=(252,246,228),outline=(92,70,48),width=3); d.text(q,t,font=F(34),fill=INK,anchor=a)
-tag(CX+9,342,362,364,'El consejo de los nobles'); tag(CX-150,250,14,300,'Casas de los nobles'); tag(CX+8.5,74,352,116,'La única puerta a lo alto'); tag(CX-74,52,14,104,'Las avenidas'); tag(CX+34,66,390,90,'La plaza: aquí se cruzan todos'); tag(178,3,14,62,'Gnomos y medianos'); tag(CX+146,40,424,64,'Sin farolillos: lo salvaje'); tag(498,16,424,40,'Árboles de 20 metros'); tag(168.8,-39,196,-50,'Tú')
+tag(CX+9,342,362,364,'El consejo de los nobles'); tag(CX-150,250,14,300,'Casas de los nobles'); tag(CX-8.5,74,112,92,'La única puerta a lo alto'); tag(CX-74,52,14,104,'Las avenidas'); tag(CX+34,66,404,80,'La plaza: aquí se cruzan todos'); tag(178,3,14,62,'Gnomos y medianos'); tag(CX+146,40,424,60,'Sin farolillos: lo salvaje'); tag(CX+135,108,424,120,'La casa del cartógrafo'); tag(498,16,424,40,'Árboles de 20 metros'); tag(168.8,-39,196,-50,'Tú')
 def crop(x0,x1,z1,w): q=raw.crop((int(x0*S),int((GY-z1)*S),int(x1*S),int((GY-z1)*S+(x1-x0)*S*LO/w))); return q.resize((w,LO),Image.LANCZOS)
 def put(x,q,a,b): Y=Y0+SS[1]+30; sh.paste(q,(x,Y+B)); d.rectangle([x,Y+B,x+q.width,Y+B+LO],outline=(66,48,38),width=5); d.text((x,Y),a,font=F(38),fill=INK); d.text((x,Y+48),b,font=F(30),fill=(96,80,66))
 w=1268; put(X0,crop(96,258,92,w),'Donde se acaban los farolillos','Junto al tronco, la ciudad. Hacia la punta, nidos y caza')
@@ -136,4 +143,41 @@ t=mask.crop((int(40*S),0,int(500*S),int(GY*S))); ht=int(LO*.40); t=t.resize((int
 for base,amp,c in((hz+6,26,(128,160,152)),(hz+60,34,(104,140,118)),(hz+130,40,(82,118,84))): fd.polygon([(0,LO)]+[(x,base-amp*(.5+.5*math.sin(x*.006+base))-amp*.3*math.sin(x*.021+base)) for x in range(0,w+8,8)]+[(w,LO)],fill=c)
 fd.polygon([(0,LO),(0,LO-170),(150,LO-190),(300,LO-120),(430,LO-96),(520,LO)],fill=(70,64,66)); fd.polygon([(196,LO-168),(224,LO-250),(252,LO-166)],fill=(128,52,60)); fd.ellipse([206,LO-284,242,LO-246],fill=(226,186,148)); fd.polygon([(192,LO-262),(224,LO-310),(256,LO-262)],fill=(92,42,52))
 put(X0+SS[0]-w,far,'Desde el Risco, el primer día','Nadie te dice qué es')
+# the cartographer's house from close, as you come to the end of the limb
+WW,HH=SS[0],LO; A=3; c=sky((WW*A//2,HH*A//2),HH*A//2*.72); q=A/2; d2=ImageDraw.Draw(c); g=random.Random(4); V=lambda p:[(x*q,y*q) for x,y in p]
+def bb(x,y,r,n=18,k=.1,sq=1): return [(x+r*(1+g.uniform(-k,k))*math.cos(a*2*math.pi/n),y+r*sq*(1+g.uniform(-k,k))*math.sin(a*2*math.pi/n)) for a in range(n)]
+def po(p,f,o=None,w=5): d2.polygon(V(p),fill=f); o and d2.line(V(list(p)+[p[0]]),fill=o,width=int(w*q),joint='curve')
+def li(p,f,w): d2.line(V(p),fill=f,width=int(w*q),joint='curve'); [d2.ellipse([x*q-w*q/2,y*q-w*q/2,x*q+w*q/2,y*q+w*q/2],fill=f) for x,y in(p[0],p[-1])]
+d2.rectangle([0,690*q,WW*q,HH*q],fill=(122,168,186)); po([(0,720)]+[(x,706+10*math.sin(x*.004)) for x in range(0,WW+40,40)]+[(WW,730)],(150,186,176))       # the gulf far below, and the land beyond
+for y0,c0 in((770,(112,156,118)),(820,(84,132,92)),(872,(62,108,78))):
+    for x in range(-20,WW+60,46): po(bb(x+g.uniform(-14,14),y0+g.uniform(-10,10)+70,g.uniform(38,62),12,.1),mix(c0,(20,50,50),g.random()*.2),mix(c0,(16,40,40),.4),2)
+    d2.rectangle([0,min(HH-1,y0+80)*q,WW*q,HH*q],fill=mix(c0,(20,50,50),.15))
+for _ in range(70): x=g.uniform(-60,WW+60); y=g.uniform(-60,40+70*math.sin(x*.0021)**2); k=mix((34,86,62),(74,128,74),g.random()); po(bb(x,y,g.uniform(70,130),14),k,mix(k,(10,34,30),.4),4); po(bb(x-20,y+20,g.uniform(18,34),9),mix(k,(200,216,120),.2))      # the crown, overhead
+br=[(x*1.0,y) for x,y in sm([(-60,640),(420,600),(980,560),(1500,566),(1960,600),(2150,640)],20)]; n=len(br)
+for o,cc in((7,(52,36,28)),(0,(134,98,66))):
+    for i,(x,y) in enumerate(br): r=(150-112*i/n)/2+o; d2.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=cc)
+for off,cc in((-.3,(178,138,94)),(.05,(104,74,50)),(.28,(96,68,46))): d2.line(V([(x,y+(150-112*i/n)*off) for i,(x,y) in enumerate(br)]),fill=cc,width=int(7*q),joint='curve')
+top=lambda x:next(y-(150-112*i/n)/2 for i,(a,y) in enumerate(br) if a>=x)
+for x in(60,150,260,330,470,560,690,1990,2060): k=mix((74,116,58),(124,154,72),g.random()); po(bb(x,top(x)+6,g.uniform(24,46),11,.2,.6),k,(44,70,40),3)
+hx,hy=1470,top(1470)+20
+pet=lambda a,l,w:[(hx+(l*t)*math.cos(a)-s*w*math.sin(math.pi*t**.8)*math.sin(a),hy+(l*t)*math.sin(a)+s*w*math.sin(math.pi*t**.8)*math.cos(a)) for s,ts in((1,range(0,13)),(-1,range(12,-1,-1))) for t in(v/12 for v in ts)]
+for a,l,w,cc in((-2.55,300,64,(150,176,96)),(-.62,210,50,(150,176,96)),(-2.15,390,96,(178,198,112)),(-1.72,430,120,(206,214,140)),(-1.3,420,104,(194,206,126))): po(pet(a,l,w),cc,(70,84,44),6); d2.line(V([(hx,hy),(hx+l*.9*math.cos(a),hy+l*.9*math.sin(a))]),fill=mix(cc,(255,255,220),.5),width=int(5*q))
+W0=[(hx+40,hy-10),(hx+286,hy+6),(hx+276,hy-214),(hx+70,hy-262)]; po(W0,(196,150,96),(70,46,30),7)        # the side that never closed: planks
+for j in range(1,6): u=j/6; d2.line(V([(hx+40+30*u,hy-10-252*u),(hx+286-10*u,hy+6-220*u)]),fill=(128,88,54),width=int(5*q))
+po([(hx+30,hy-250),(hx+150,hy-400),(hx+330,hy-200),(hx+180,hy-236)],(238,228,200),(110,92,68),6)            # and a sail for a roof
+for p_ in(((hx+96,hy-300),(hx+148,hy-384)),((hx+200,hy-318),(hx+262,hy-226))): d2.line(V(p_),fill=(196,182,150),width=int(4*q))
+po([(hx+212,hy-352),(hx+236,hy-352),(hx+236,hy-270),(hx+212,hy-262)],(92,84,82),(44,38,38),5); [d2.ellipse([(hx+224+i*16-r)*q,(hy-384-i*36-r)*q,(hx+224+i*16+r)*q,(hy-384-i*36+r)*q],fill=(226,226,216)) for i,r in enumerate((14,20,27))]
+d2.ellipse([(hx-118)*q,(hy-196)*q,(hx+4)*q,(hy-2)*q],fill=(112,70,44),outline=(58,38,28),width=int(8*q)); d2.ellipse([(hx-30)*q,(hy-104)*q,(hx-16)*q,(hy-90)*q],fill=(240,200,100))
+for x,y,r in((hx+170,hy-130,44),(hx-70,hy-280,30)): d2.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=(255,222,132),outline=(70,46,30),width=int(8*q)); d2.line(V([(x-r,y),(x+r,y)]),fill=(70,46,30),width=int(6*q)); d2.line(V([(x,y-r),(x,y+r)]),fill=(70,46,30),width=int(6*q))
+lx=1985; ly=top(lx)+8; L1,L2=(lx-40,ly),(lx+44,322); dx=46                                                  # the ladder toward the crown, a good piece too short
+for o in(0,dx): li([(L1[0]+o,L1[1]),(L2[0]+o,L2[1])],(70,46,30),17); li([(L1[0]+o,L1[1]),(L2[0]+o,L2[1])],(188,142,90),10)
+for j in range(1,8): u=j/8; x,y=L1[0]+(L2[0]-L1[0])*u,L1[1]+(L2[1]-L1[1])*u; li([(x-4,y),(x+dx+4,y)],(70,46,30),13); li([(x-4,y),(x+dx+4,y)],(206,162,104),7)
+s0,s1=(780,330),(hx-150,hy-250); li([(780,top(780)+10),(780,322)],(96,68,46),14); cat=[(s0[0]+(s1[0]-s0[0])*t,s0[1]+(s1[1]-s0[1])*t+70*math.sin(math.pi*t)) for t in(v/20 for v in range(21))]; d2.line(V(cat),fill=(70,56,44),width=int(5*q),joint='curve')   # maps drying on a line
+for k,(i,w,h) in enumerate(((3,104,128),(8,130,104),(13,98,134),(17,76,96))):
+    x,y=cat[i]; po([(x-w/2,y),(x+w/2,y+4),(x+w/2-4,y+h),(x-w/2+3,y+h-5)],(244,232,198),(116,94,66),4); d2.line(V([(x-w*.36+u*w*.18,y+h*(.34+.16*math.sin(u*1.7+k))) for u in range(5)]),fill=(76,126,150),width=int(5*q),joint='curve'); d2.line(V([(x-w*.3+u*w*.2,y+h*(.68+.1*math.sin(u*2+k))) for u in range(4)]),fill=(160,84,56),width=int(4*q),joint='curve'); [po([(x+e-4,y-9),(x+e+4,y-9),(x+e+4,y+13),(x+e-4,y+13)],(190,70,56)) for e in(-w*.36,w*.36)]
+x,y=1830,top(1830); [li([(x,y-116),(x+e,y+6)],(84,58,40),9) for e in(-44,4,46)]; li([(x-66,y-96),(x+104,y-168)],(70,48,30),32); li([(x-64,y-97),(x+100,y-166)],(220,176,84),22)    # his spyglass
+x,y=590,top(590)+6; po([(x-46,y),(x+46,y),(x+22,y-122),(x-22,y-122)],(150,60,62),(70,30,36),5); po([(x-22,y-112),(x-54,y-52),(x-36,y-44),(x-10,y-90)],(128,50,54),(70,30,36),4); d2.ellipse([(x-26)*q,(y-172)*q,(x+26)*q,(y-118)*q],fill=(232,190,150),outline=(90,60,44),width=int(4*q)); po([(x-58,y-146),(x+58,y-146),(x+20,y-162),(x+6,y-226),(x-20,y-162)],(104,44,54),(54,24,32),5)
+gw=Image.new('RGB',c.size); gd2=ImageDraw.Draw(gw)
+for x,y,r in((hx+170,hy-130,120),(hx-70,hy-280,90)): gd2.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=(92,64,22))
+c=ImageChops.screen(c,gw.filter(ImageFilter.GaussianBlur(44))).resize((WW,HH),Image.LANCZOS); Y=Y0+SS[1]+60+B+LO; sh.paste(c,(X0,Y+B)); d.rectangle([X0,Y+B,X0+WW,Y+B+LO],outline=(66,48,38),width=5); d.text((X0,Y),'La casa del cartógrafo, al final de la rama más alta',font=F(38),fill=INK); d.text((X0,Y+48),'Estaba creciendo sola y a medias. La terminó él. La escalera se le queda corta',font=F(30),fill=(96,80,66))
 sh.save(sys.argv[1],quality=90); print(sh.size)
