@@ -155,12 +155,12 @@ static func whisper(el: String, a: Vector2, b: Vector2) -> void:
 		Run.cfx.motes.append({"el": el, "p": p, "v": Vector2.ZERO, "t": -.12 * i, "life": 1.5, "s": randf(), "to": b})
 
 
-## Where the stream arrives: a burst of the element, a ring, a little shake and a short pause.
+## Where the stream arrives: a burst of the element, a small ring, a little shake and a short pause.
 ## (one of several is smaller)
 static func _landing(S: Dictionary, whole := true) -> void:
 	var at: Vector2 = S.to
-	for i in S.els.size(): Run.ring(at.x, at.y, (80 if S.verb != "create" else 120 if whole else 70) - 14 * i, C(S.els[i]), .6)
-	Run.ring(at.x, at.y, 60, Color(1, 1, 1, .7), .35)
+	# (small and short: what grows from here is what there is to see)
+	for i in S.els.size(): Run.ring(at.x, at.y, (44 if whole else 30) - 7 * i, C(S.els[i]), .3)
 	for i in 30 if whole else 12:
 		var v := Vector2.from_angle(randf() * TAU) * randf_range(60, 220)
 		if S.verb == "absorb": v *= .5

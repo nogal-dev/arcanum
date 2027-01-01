@@ -545,9 +545,7 @@ static func _solve(t: Dictionary) -> void:
 		_record(t, "saved", after, cap(T("You {helped} by {doing}.").format({"helped": T(t.def.helped), "doing": T(did_b[1])})), rows2)
 	else:
 		Run.card = {"title": cap(T("{name} saved!").format({"name": T(t.def.name)})), "sub": "%s: %s" % [who_name(t.def), T(t.def.thanks)], "rows": rows, "c": c, "good": true, "big": false, "t": 0.0, "life": 5.0}
-	for rl in [[60, .5], [120, .8], [200, 1.1]]:
-		Run.ring(t.def.x, t.def.y, rl[0], "#ffd76a", rl[1])
-		Run.ring(t.def.x, t.def.y, rl[0] * .7, c, rl[1] * .8)
+	# (no rings round it: what the scene does, and their thanks, already say it)
 	say(t, T(t.def.thanks))
 	_end(t)
 	t.after = 0.0
