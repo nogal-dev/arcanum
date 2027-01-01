@@ -119,6 +119,15 @@ Iver lleva el timón y tú la vela. El carro va por su carril: no se gira ni se 
 
 Por decidir: en qué zona vive Sunna y cómo se llama él.
 
+## El hámster de grano (aprobado por el dueño, 2 de enero de 2027)
+
+Criatura corriente de los trigales de abajo, y también de Los molinos, el campo de batalla y cualquier sitio con grano. Entera en `zonas/pedido-bajada-criaturas.md`, pedidos los bocetos.
+
+- Escupe semillas que brotan donde caen y te sujetan los pies un momento. Enseña **orbe de planta.**
+- Con cada ráfaga se le vacían los mofletes. Sin nada, corre al trigo a llenarlos: ahí está vendido, y si te pones en medio no recarga.
+- Fuego: el grano revienta como palomitas y queda atontado. Agua: se hincha, no escupe y anda torpe.
+- **No baja al pueblo,** porque en el puerto sin mar guardan el grano en alto. Sus madrigueras, en los trigales de fuera.
+
 ## Según lo que hiciste en el Risco
 
 | El ave | La cuesta |
@@ -135,4 +144,4 @@ Por decidir: en qué zona vive Sunna y cómo se llama él.
 
 ## Por decidir
 
-Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+En qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.

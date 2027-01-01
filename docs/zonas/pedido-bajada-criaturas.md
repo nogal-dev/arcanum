@@ -1,4 +1,4 @@
-# Para el Cartógrafo: la polilla de la lana y sus gusanos (de Arcanum, 2 de enero de 2027)
+# Para el Cartógrafo: la polilla de la lana, sus gusanos y el hámster de grano (de Arcanum, 2 de enero de 2027)
 
 Viven en una cuesta larguísima por la que bajaban **carros con velas,** como barcos con ruedas, cargados de lana. El más grande lleva cuarenta años parado, en equilibrio sobre una roca, y cada racha de viento lo inclina entero. Dentro, a oscuras, entre fardos de lana y lona vieja, se ha criado una polilla enorme. La cuesta se ve en `C:/Users/Nogal/Documents/ClaudeCode/Arcanum/docs/zonas/bajada.jpg`; el carro es el número 6, y a la derecha está cortado en sus tres inclinaciones.
 
@@ -36,8 +36,29 @@ Viven en una cuesta larguísima por la que bajaban **carros con velas,** como ba
 
 **Que no se confunda** con la marmota de alud, que también rueda: esa es una bola de nieve que crece, y estos son tubos pequeños de tela, en grupo.
 
-## Para las dos
+## 3. El hámster de grano (criatura corriente, en campos de trigo)
 
-Vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. El juego pone la sombra en el suelo, el polvo, el fuego y las pelusas que saltan. Con la zona de golpe de cada postura: en la polilla, el cuerpo y las alas por separado; en el gusano, el tubo y el cuerpo por separado.
+Vive al pie de la cuesta, entre trigales amarillos, y en otras zonas con grano. No tiene que ver con las otras dos.
 
-**Reutilizar, adaptar o hacer nuevo,** a vuestro criterio. De las dos, primero los bocetos.
+**Aspecto.** Un hámster de campo de verdad, de los que se ponen de pie y plantan cara: gordo, lomo marrón rojizo, **tripa negra,** manchas blancas en los mofletes y el hocico, patas rosadas, orejas redondas y cola muy corta. Lleva los mofletes tan llenos de grano que son más anchos que el cuerpo, y se ven los bultos de las semillas bajo la piel. Gracioso de lejos y con mala cara de cerca: dientes largos y ceño.
+
+**Tamaño:** 1,1 de largo. De ancho, 0,6 el cuerpo; 1 con los mofletes llenos y 0,5 con ellos vacíos. De pie, visto desde arriba, 0,7 × 1.
+
+| Qué hace | Aviso | Golpe | Después |
+|---|---|---|---|
+| **Escupe una ráfaga** de cinco semillas en abanico, hasta 5 casillas. Donde caen brotan unos tallos que sujetan los pies un momento | 0,8 s: se pone de pie y se aprieta los mofletes con las patas | 0,4 s | 1 s |
+| **Vuelve a llenarse,** cuando no le queda nada (tres ráfagas) | Corre al trigo más cercano | | 2,5 s comiendo de espaldas, vendido |
+
+**Lo que le hace la magia:** con fuego, el grano revienta dentro de los mofletes como palomitas y queda atontado. Con agua se hincha: mofletes enormes, no puede escupir y anda torpe.
+
+**Posturas:** andando a cuatro patas; corriendo; de pie, apretándose los mofletes; escupiendo; llenándose de trigo; atontado, sentado y con palomitas asomando por la boca; hinchado, arrastrando los mofletes; muerto.
+
+**Piezas sueltas:** los dos mofletes, aparte del cuerpo, en cinco tamaños: vacíos, a un tercio, a dos tercios, llenos e hinchados de agua. La semilla que vuela, tres distintas. El brote, en tres momentos (sale, crecido, seco), de 0,8 de ancho. Una palomita, tres distintas. La madriguera: un agujero de 1,2 con un montón de trigo robado al lado.
+
+**Variantes:** dos o tres, por el tono del lomo y las manchas.
+
+## Para todas
+
+Vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. El juego pone la sombra en el suelo, el polvo, el fuego y las pelusas que saltan. Con la zona de golpe de cada postura: en la polilla, el cuerpo y las alas por separado; en el gusano, el tubo y el cuerpo por separado; en el hámster, el cuerpo y los mofletes por separado.
+
+**Reutilizar, adaptar o hacer nuevo,** a vuestro criterio. De las tres, primero los bocetos.
