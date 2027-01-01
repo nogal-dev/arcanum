@@ -1421,7 +1421,7 @@ Parched,Parched,Reseco
 {name} is dying! {n}s,{name} is dying! {n}s,¡{name} se muere! {n} s
 Water soaks into the cracked earth.,Water soaks into the cracked earth.,El agua empapa la tierra agrietada.
 The shoots stand up and turn green.,The shoots stand up and turn green.,Los brotes se levantan y se ponen verdes.
-Lightning wakes the soil: green rings where it strikes.,Lightning wakes the soil: green rings where it strikes.,El rayo despierta la tierra: anillos verdes donde cae.
+"A small storm breaks: burnt where it strikes, green where it rains.","A small storm breaks: burnt where it strikes, green where it rains.","Estalla una tormenta pequeña: quemado donde cae el rayo, verde donde llueve."
 Fresh furrows turn up the damp earth below.,Fresh furrows turn up the damp earth below.,Los surcos nuevos sacan la tierra húmeda de abajo.
 "Steam settles on the shoots, a little.","Steam settles on the shoots, a little.",El vapor se posa un poco sobre los brotes.
 Frost bites the dead shoots.,Frost bites the dead shoots.,La escarcha muerde los brotes muertos.
@@ -1535,21 +1535,21 @@ Wenna's field,Wenna's field,el campo de Wenna
 It's dead. All of it. Not a shoot left.,It's dead. All of it. Not a shoot left.,Está muerto. Todo. No queda ni un brote.
 "You found Wenna's field on the Cinder Road dying of drought, the shoots grey and the earth cracked.","You found Wenna's field on the Cinder Road dying of drought, the shoots grey and the earth cracked.","Encontraste el campo de Wenna en el Camino de Ceniza muriéndose de sequía, los brotes grises y la tierra agrietada."
 helped Wenna save her field from the drought,helped Wenna save her field from the drought,ayudaste a Wenna a salvar su campo de la sequía
-You brought the rain all by yourself! The field hasn't looked this good in years.,You brought the rain all by yourself! The field hasn't looked this good in years.,¡Trajiste la lluvia tú solo! El campo no estaba así de bien desde hace años.
+"A spring, in my own field! It hasn't looked this good in years.","A spring, in my own field! It hasn't looked this good in years.","¡Un manantial, en mi propio campo! Hacía años que no estaba tan bien."
 "Green, overnight! The neighbours think I've a witch in the family.","Green, overnight! The neighbours think I've a witch in the family.","¡Verde, de la noche a la mañana! Los vecinos creen que tengo una bruja en la familia."
-"Lightning, on my field! And now green rings wherever it struck. Strange magic.","Lightning, on my field! And now green rings wherever it struck. Strange magic.","¡Rayos, en mi campo! Y ahora anillos verdes donde cayeron. Magia extraña."
+"Lightning, on my field! Three burnt patches, and green all round them. Strange magic.","Lightning, on my field! Three burnt patches, and green all round them. Strange magic.","¡Rayos, en mi campo! Tres corros quemados, y verde alrededor. Magia extraña."
 "Fresh furrows, deep and dark. It's drinking from below now.","Fresh furrows, deep and dark. It's drinking from below now.","Surcos nuevos, hondos y oscuros. Ahora bebe desde abajo."
 "A warm mist over the field, and the shoots came back. Thank you.","A warm mist over the field, and the shoots came back. Thank you.","Una niebla templada sobre el campo, y los brotes volvieron. Gracias."
 Thawing the frost with fire... I'd never have thought of that.,Thawing the frost with fire... I'd never have thought of that.,Deshelar la escarcha con fuego... Nunca se me habría ocurrido.
 "It's all dead... You tried, mage. The heat was too much.","It's all dead... You tried, mage. The heat was too much.","Está todo muerto... Lo intentaste, [mago|maga]. El calor pudo más."
 "The field's still green, thanks to you.","The field's still green, thanks to you.","El campo sigue verde, gracias a ti."
-Every time it rains I think of you.,Every time it rains I think of you.,Cada vez que llueve me acuerdo de ti.
+That spring of yours hasn't stopped once.,That spring of yours hasn't stopped once.,Ese manantial tuyo no ha parado ni un día.
 We had the best harvest on the whole road.,We had the best harvest on the whole road.,Tuvimos la mejor cosecha de todo el camino.
-Those green rings still come back every spring.,Those green rings still come back every spring.,Esos anillos verdes vuelven cada primavera.
+Nothing grows where the lightning hit. I plant round it.,Nothing grows where the lightning hit. I plant round it.,Donde cayó el rayo no crece nada. Planto alrededor.
 I plough your furrows every year. They never crack.,I plough your furrows every year. They never crack.,Aro tus surcos cada año. Nunca se agrietan.
 "Mornings, there's still a mist over the field, just like that day.","Mornings, there's still a mist over the field, just like that day.","Por las mañanas aún hay niebla sobre el campo, como aquel día."
 I tell everyone how you melted the frost into water.,I tell everyone how you melted the frost into water.,Le cuento a todo el mundo cómo convertiste la escarcha en agua.
-I've sown it again. It's coming up slowly. Thank you for trying.,I've sown it again. It's coming up slowly. Thank you for trying.,Lo he vuelto a sembrar. Va saliendo despacio. Gracias por intentarlo.
+I'll sow it again when the ground lets me. Thank you for trying.,I'll sow it again when the ground lets me. Thank you for trying.,Lo volveré a sembrar cuando la tierra me deje. Gracias por intentarlo.
 Get off my land! You killed my field!,Get off my land! You killed my field!,¡Fuera de mis tierras! ¡Mataste mi campo!
 You burned the last of our crop!,You burned the last of our crop!,¡Quemaste lo último de nuestra cosecha!
 I'll tell everyone on the road what you did here!,I'll tell everyone on the road what you did here!,¡Le contaré a todo el camino lo que hiciste aquí!
@@ -1836,21 +1836,27 @@ drawing the water out of the mud,drawing the water out of the mud,sacando el agu
 A ring of fire sweeps in from the edge of the field!,A ring of fire sweeps in from the edge of the field!,¡Un anillo de fuego entra en el campo desde el borde!
 set a ring of fire round the field,set a ring of fire round the field,prendiste un anillo de fuego alrededor del campo
 setting a ring of fire round the field,setting a ring of fire round the field,prendiendo un anillo de fuego alrededor del campo
-"A channel opens from the stream, and water runs along the furrows.","A channel opens from the stream, and water runs along the furrows.",Se abre un canal desde el arroyo y el agua corre por los surcos.
-dug a channel from the stream,dug a channel from the stream,abriste un canal desde el arroyo
-digging a channel from the stream,digging a channel from the stream,abriendo un canal desde el arroyo
-An earth bank rises round the field to hold the water.,An earth bank rises round the field to hold the water.,Un caballón de tierra rodea el campo y retiene el agua.
-raised a bank round the field,raised a bank round the field,levantaste un caballón alrededor del campo
-raising a bank round the field,raising a bank round the field,levantando un caballón alrededor del campo
+"A spring breaks out at the head of the field, and water runs down every furrow.","A spring breaks out at the head of the field, and water runs down every furrow.",Brota un manantial en la cabecera del campo y el agua baja por todos los surcos.
+opened a spring at the head of the field,opened a spring at the head of the field,abriste un manantial en la cabecera del campo
+opening a spring at the head of the field,opening a spring at the head of the field,abriendo un manantial en la cabecera del campo
+"The ridges turn over, and damp earth comes up from below.","The ridges turn over, and damp earth comes up from below.",Los caballones se dan la vuelta y sube tierra húmeda de abajo.
+"turned the field over, down to the damp earth","turned the field over, down to the damp earth",volteaste el campo hasta la tierra húmeda
+"turning the field over, down to the damp earth","turning the field over, down to the damp earth",volteando el campo hasta la tierra húmeda
 The wind herds a rain cloud over the field.,The wind herds a rain cloud over the field.,El viento trae una nube de lluvia sobre el campo.
 herded a rain cloud over the field,herded a rain cloud over the field,trajiste una nube de lluvia sobre el campo
 herding a rain cloud over the field,herding a rain cloud over the field,trayendo una nube de lluvia sobre el campo
-"A steel hand pump rises by the well, with pipes to the furrows.","A steel hand pump rises by the well, with pipes to the furrows.","Una bomba de mano de acero se alza junto al pozo, con tubos hasta los surcos."
-built a pump to water the field,built a pump to water the field,pusiste una bomba para regar el campo
-building a pump to water the field,building a pump to water the field,poniendo una bomba para regar el campo
-A deep-rooted cover crop springs up and holds the damp.,A deep-rooted cover crop springs up and holds the damp.,Brota un cultivo de raíces hondas que guarda la humedad.
-sowed a deep-rooted cover crop,sowed a deep-rooted cover crop,sembraste un cultivo de raíces hondas
-sowing a deep-rooted cover crop,sowing a deep-rooted cover crop,sembrando un cultivo de raíces hondas
+"An old hand pump drives itself into the ground, and its gutter feeds every furrow.","An old hand pump drives itself into the ground, and its gutter feeds every furrow.","Una vieja bomba de mano se clava en el suelo, y su canalón llena todos los surcos."
+set an old pump to water the field,set an old pump to water the field,pusiste una vieja bomba a regar el campo
+setting an old pump to water the field,setting an old pump to water the field,poniendo una vieja bomba a regar el campo
+"A low cover spreads along the furrows, shades the ground and holds the damp.","A low cover spreads along the furrows, shades the ground and holds the damp.","Una mata baja se extiende por los surcos, da sombra a la tierra y guarda la humedad."
+covered the furrows with green,covered the furrows with green,cubriste los surcos de verde
+covering the furrows with green,covering the furrows with green,cubriendo los surcos de verde
+The pump squeaks. I don't mind it one bit.,The pump squeaks. I don't mind it one bit.,La bomba chirría. No me importa lo más mínimo.
+"A cloud, and only over my field. The neighbours are furious.","A cloud, and only over my field. The neighbours are furious.","Una nube, y solo encima de mi campo. Los vecinos están que trinan."
+"Ice, in this heat! I watched it melt down the furrows. I may have licked some.","Ice, in this heat! I watched it melt down the furrows. I may have licked some.","¡Hielo, con este calor! Lo vi deshacerse surco abajo. Puede que lamiera un poco."
+I grease your pump every week. It'll outlive me.,I grease your pump every week. It'll outlive me.,Engraso tu bomba todas las semanas. Me enterrará.
+"I still look up when a cloud goes by, in case it's one of yours.","I still look up when a cloud goes by, in case it's one of yours.","Aún miro arriba cuando pasa una nube, por si es de las tuyas."
+Nell keeps asking when the ice is coming back.,Nell keeps asking when the ice is coming back.,Nell no para de preguntar cuándo vuelve el hielo.
 Blocks of ice settle on the field and melt into the soil.,Blocks of ice settle on the field and melt into the soil.,Unos bloques de hielo caen sobre el campo y se funden en la tierra.
 laid ice blocks to melt into the soil,laid ice blocks to melt into the soil,dejaste bloques de hielo que se fundieron en la tierra
 laying ice blocks to melt into the soil,laying ice blocks to melt into the soil,dejando bloques de hielo que se funden en la tierra

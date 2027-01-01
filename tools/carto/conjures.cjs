@@ -11,7 +11,7 @@ const { openCarto, savePng } = require('./carto.cjs');
 const app = process.argv[2];
 if (!app) { console.error('Usage: node tools/carto/conjures.cjs <cartografo.html>'); process.exit(1); }
 const OUT = 'godot/assets/troubles';
-const SCENES = { dryfield: 'dryField', fogroad: 'foggyRoad' };
+const SCENES = { fogroad: 'foggyRoad' };
 
 (async () => {
   const c = await openCarto(app);

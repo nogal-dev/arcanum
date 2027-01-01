@@ -23,8 +23,7 @@ const MARK_CUTS = [.34, .67, 1];
 // combinations, as ground (without its loose pieces) plus each loose piece (the cart, the mule...) and where the
 // pieces go (CARTO.parts). Godot lays the ground and moves the pieces.
 const SCENES = [
-  { id: 'dryfield', scene: 'dryField', seed: 3, stages: ['dry', 'dead'], pieces: [], states: { frosted: ['fire', 'steam'] } },
-  // (the rockslide is slide.cjs's, the cart cart.cjs's and the well well.cjs's)
+  // (the rockslide is slide.cjs's, the cart cart.cjs's, the well well.cjs's and the field field.cjs's)
   // the fog itself is drawn by Godot; the scene is the road and what each element leaves on it
   { id: 'fogroad', scene: 'foggyRoad', seed: 2, stages: ['foggy'], pieces: [] },
 ];

@@ -250,7 +250,7 @@ func _field() -> void:
 	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "water saves it: a perfect fit")
 	await _shut(60)
 	await t.shot("v058-field-watered.png")
-	t.check(Quests.talk("wenna", func(): pass, func(): pass).text == tr(Troubles.def("dryfield").memory.soon.water), "Wenna remembers the water")
+	t.check(Troubles.talk("wenna").text == tr(Troubles.def("dryfield").memory.soon.water), "Wenna remembers the water (what she has to ask of you comes first)")
 	Save.d.played += TroubleData.AFTERMATH + 10
 	await t.step(30)
 	await t.shot("v058-field-later.png")

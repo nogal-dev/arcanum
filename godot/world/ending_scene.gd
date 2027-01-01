@@ -9,7 +9,7 @@ extends TroubleScene
 ##   plain                       those that do neither, but are seen
 ##   mild                        {ending: the one shown in its place until it is lost}
 ##   waits, sinks                where each can be left halfway; from where to where the bad ones go with the bar
-##   levels, turn, fade, stir
+##   levels, turn, fade, stir; film: how high the film lies (3)
 
 var q: Dictionary
 var _look := ""                  # the ending that is shown or laid ("antes": as it was found; "peor": as bad as it gets by itself)
@@ -33,7 +33,7 @@ func setup(d: Dictionary) -> void:
 	position = Vector2(d.x, d.y)
 	scale = Vector2.ONE * TroubleArt.TILE / q.px
 	add_to_group("endings")
-	_pic = _sprite(null, 3)
+	_pic = _sprite(null, q.get("film", 3))
 	_pic.visible = false
 	var w := _wanted()
 	_lay(w[0])

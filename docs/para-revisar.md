@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.205: el campo seco de Wenna, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo. Con el libro lo riegan agua (manantial), acero (bomba), viento (nube), vapor (rocío), hielo (bloques), planta, tierra y rayo (con tres corros quemados). Lo estropean fuego, arena y absorber la planta.
+
+**Lo que decidí yo:** los dibujos del viento, el hielo y el acero lanzados como hechizo, que lo estropean, y el del deshielo. El campo helado aguanta helado hasta el final: antes, el segundo fuego ya quemaba. La bomba no se puede pisar. El campo se queda como lo dejaste. Frases nuevas de Wenna.
+
+**Por decidir:** si con el libro el viento y el hielo deben empeorarlo, si el acero es tan perfecto como el agua, y lo de encadenar dos conjuros.
+
 ## v0.204.1: absorber ya no es perfecto en los problemas
 
 Absorber el fuego de la granja, el hielo del pozo y la niebla pasa de perfecto (40) a bien (28). Con el barro y las piedras ya era así. **Duda:** absorber sigue dando además una bendición; y absorber el calor de la lava para cruzar sigue contando como perfecto, porque eso no es un problema.

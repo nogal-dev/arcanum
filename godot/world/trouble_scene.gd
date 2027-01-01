@@ -1,7 +1,7 @@
 class_name TroubleScene
 extends Node2D
-## A trouble that is a whole little scene rather than a building (Cartographer v891+: the dry field, the frozen well, the foggy
-## road; the rockslide is SlideScene and the cart CartScene): its ground under everything, and its loose
+## A trouble that is a whole little scene rather than a building (Cartographer v891+: the foggy road; the rockslide is
+## SlideScene, the cart CartScene, the well WellScene and the field FieldScene): its ground under everything, and its loose
 ## pieces (the winch) over the ground, where the Cartographer says they go for the scene's stage, state and
 ## the element that has done most to it. The ground changes by cross-fading, the pieces glide to their new places.
 ## Laid along the road at the trouble's angle.
