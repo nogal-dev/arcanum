@@ -51,6 +51,14 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 - **Un elemento que lo resuelve no necesita otro detrás.** Juntar dos se guarda para donde el primero no baste y merezca la pena, como en los problemas; en todas partes cansa.
 - No en cada puerta: conjurar no puede ser un trámite. Y lo abierto se queda abierto.
 
+**Pasos entre zonas que abre tu magia,** como en los Metroidvania (dueño, 2 de enero de 2027; modelos y lista en `docs/pasos.md`). Uno o dos por zona, más en las montañas:
+
+- **Funciona o no funciona:** lo abren uno, dos o tres elementos, los que tengan sentido. Se queda abierto para siempre y desde los dos lados.
+- **Se ve antes de poder abrirlo,** y si se puede, lo que hay detrás.
+- **Nunca hace falta para una misión principal,** y siempre hay un camino largo.
+- **Ahorra de verdad** (dos minutos de vuelta se quedan en veinte segundos) y de camino hay algo pequeño.
+- Los mejores, por dentro de la montaña, donde no se podrá volar.
+
 Una zona de paso no lleva misión principal: un sitio propio, un par de secundarias y un secreto.
 
 ## Tamaños
