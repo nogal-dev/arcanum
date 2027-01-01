@@ -95,7 +95,7 @@ c=plan('planta',330,260); im.paste(c,(2720,500)); d=ImageDraw.Draw(im); d.rectan
 for q in([(581,1600),(604,1500),(575,1370),(480,1275)],[(554,1990),(530,2070),(430,2160),(382,2275)]): d.line([(q[0][0]*(1-t)**3+3*q[1][0]*t*(1-t)**2+3*q[2][0]*t*t*(1-t)+q[3][0]*t**3,q[0][1]*(1-t)**3+3*q[1][1]*t*(1-t)**2+3*q[2][1]*t*t*(1-t)+q[3][1]*t**3) for t in(i/30 for i in range(31))],fill=(70,124,162),width=26,joint='curve')
 c=plan('hielo',250,170); im.paste(c,(60,1590)); d=ImageDraw.Draw(im); d.rectangle([60,1590,60+c.width,1590+c.height],outline=PLAN,width=4)
 # the city of water, in the middle of the gulf
-c=plan('agua',250,210); im.paste(c,(2790,1150)); d=ImageDraw.Draw(im); d.rectangle([2790,1150,2790+c.width,1150+c.height],outline=PLAN,width=4)
+c=plan('agua',274,234); im.paste(c,(2760,1130)); d=ImageDraw.Draw(im); d.rectangle([2760,1130,2760+c.width,1130+c.height],outline=PLAN,width=4)
 # the gallery from the Forge's drain, on the Cinder Road, to the city of fire, inside the volcano
 q=[at(541,90),at(556,92),at(575,86),at(598,96),at(620,104)]; q=[(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12) for a,b in zip(q,q[1:]) for i in range(12)]
 for i in range(0,len(q)-3,6): d.line(q[i:i+4],fill=(40,26,22),width=20,joint='curve'); d.line(q[i:i+4],fill=(255,206,110),width=10,joint='curve')
@@ -112,7 +112,7 @@ def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(282,535,'La Punta Verde'),(190,-330,'El camino de la piedra'),(495,-262,'La ciudad de la tierra'),(750,132,'La ciudad del fuego'),(1130,97,'La ciudad de la arena'),(-180,-812,'La ciudad del rayo')): U(*a,26,(255,222,120))
-T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36); T(3060/K,1626/K,'La ciudad de Agua',26,(255,222,120)); T(360/K,1966/K,'La ciudad de Hielo',26,(255,222,120)); T(3116/K,1100/K,'La ciudad de Planta',26,(255,222,120))
+T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36); T(3060/K,1664/K,'La ciudad de Agua',26,(255,222,120)); T(360/K,1966/K,'La ciudad de Hielo',26,(255,222,120)); T(3116/K,1100/K,'La ciudad de Planta',26,(255,222,120))
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 
 for a in ((96,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))

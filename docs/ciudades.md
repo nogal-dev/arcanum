@@ -420,12 +420,13 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 ![El plano](zonas/agua-plano.jpg)
 ![Mientras bajas en la campana](zonas/agua-corte.jpg)
 
-Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 250 × 210 casillas, en mitad del golfo.
+Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 274 × 234 casillas, en mitad del golfo. La parte seca mide casi 100 de ancho y 112 de alto: el dueño la pidió un poco mayor, porque al principio es lo único que se puede andar.
 
 **Aprobado por el dueño (1 de enero):**
 
 - **La cúpula tiene lados** (idea suya), y **cada lado era de un mago. Al principio eran doce; ahora quedan seis,** porque se han ido muriendo y el conjuro no se ha podido enseñar.
-- **Cada pared mide siempre lo mismo.** Con una menos, las demás se tienen que juntar: de doce a seis queda menos de la cuarta parte del suelo. Si muere otro, un pentágono.
+- **Los doce pilares están en la torre, y solo seis siguen ocupados** (dueño): la forma se cambia desde el centro. Fuera no hay nada que mover ni que volver a construir; las paredes se juntan solas.
+- **Cada pared mide siempre lo mismo.** Con una menos, las demás se juntan: de doce a seis queda menos de la cuarta parte del suelo. Si muere otro, un pentágono.
 - **Por qué no hay aprendices que valgan:** cada mago aprendió solo su pared, de memoria, de la voz de un monje. La de un aprendiz aguanta un rato y se cae. Lo que falta está en el libro.
 - **Cada pared la llevan dos, uno de día y otro de noche** (doce magos en total). Cuando muere uno, el otro aguanta lo que puede.
 - **Ahora hay una pared con uno solo,** que lleva semanas casi sin dormir. Por eso la misión empieza cuando llegas tú.
@@ -435,10 +436,10 @@ Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 250 × 210 casillas, 
 **Puesto por Claude al dibujarla, sin hablar:**
 
 - **Las calles siguen el borde del abismo,** no rodean el centro. Dos calles de agua sobre arcos se cruzan en la torre.
-- **Seis pilares perdidos,** cada uno donde estaba la pared el día que murió su mago, con su nombre y una luz. El primero se cayó al abismo, y allí está, junto a la criatura.
+- **Dónde estuvo cada pared** se ve en el suelo, en una raya de sal. Y las casas de fuera tienen más coral cuanto más lejos están, porque llevan más años en el agua.
 - **La campana no cuelga de una isla que flota:** hay una aguja de roca que sube del fondo, con el puerto encima, y de ella sale un muelle sobre postes que alargan cada vez que la cúpula encoge.
 - **Casas partidas por la pared:** media cocina seca y media en el agua, y los vecinos siguen comiendo juntos.
-- **La torre por dentro, de noche:** seis sosteniendo y, detrás, las camas de quienes los relevan. Una está hecha y vacía.
+- **La torre por dentro, de noche:** seis sosteniendo, y quienes los relevan, dormidos al pie de los pilares apagados, que llevan el nombre de los que murieron. Una cama está hecha y vacía.
 - **Una fuente de agua dulce** que sale de la roca, **las tiendas** de las familias que tenían la casa fuera, **las huertas de algas** de las que comen los dos pueblos, la sucursal del gremio y la casa del cartógrafo, pegada a la pared que mira al abismo.
 - **Vistas de frente:** la bajada en la campana y la sala de la torre.
 - **Criaturas:** todas fuera de la cúpula. Dentro no hay.
