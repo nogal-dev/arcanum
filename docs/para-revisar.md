@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.196.1: la costra de hielo se rompe al pisarla
+
+**Qué trae:** la regla del dueño (1 de enero de 2027). Cada trozo se rompe poco después de pisarlo; si te paras encima caes a la lava, pierdes vida y vuelves a la orilla de la que saliste.
+
+**Lo que decidí yo:** el trozo tarda entre 0,8 y 1,3 s; la caída quita el 15 % de la vida, como la de la sima; los 20 s se quedan para lo que nadie pisa, y si se acaban contigo encima caes igual. La esquiva pasa por encima de los agujeros. A los enemigos les pasa lo mismo, menos a los de fuego, los que vuelan y los jefes; los demás rodean los agujeros. Las cabras no la rompen, pero no suben a una que ya esté agrietada. Quien te acompaña tampoco la rompe ni cae.
+
+**Sin decidir:** las losas de tierra sobre la lava siguen como estaban: si se hunden contigo encima, te quemas y sales andando.
+
 ## v0.196: los cruces con su dibujo final
 
 **Qué trae:** conjurar sobre el río, la lava y las simas, con los dibujos aprobados: cómo se forma cada cruce, qué le hace un segundo elemento y cómo se deshace. Las reglas no cambian.
@@ -9,8 +17,6 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 **Lo que decidí yo:** los cruces que se deshacen tardan entre 1,5 y 2,1 s (antes 1,4), y las raíces o lianas que arden, 3,6 s, para que se vea entero. Dejan de sostenerte en el mismo instante que antes: al empezar. El fuego sobre el agua se dibuja con llamas del juego, no con las del encargo.
 
 **Para mirar jugando:** la crecida del río es lo que más cuesta de dibujar (unos 20 ms por paso en mis pruebas, cuando lo demás va a 16,5).
-
-**Sin decidir:** el Cartógrafo propone que la costra de hielo sobre la lava se rompa trozo a trozo donde pisas. Hoy aguanta 20 s y se rompe entera.
 
 ## v0.195: los escudos con Búsqueda
 

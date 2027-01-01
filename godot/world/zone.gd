@@ -201,7 +201,7 @@ func bad_step(p: Vector2, r: float, storey := -1, swims := false) -> bool:
 	q.shape = s
 	q.transform = Transform2D(0, p)
 	q.collision_mask = Storeys.walk(Storeys.here(p, storey))
-	if not space.intersect_shape(q, 1).is_empty() or Forge.burns(self, p): return true
+	if not space.intersect_shape(q, 1).is_empty() or Forge.burns(self, p) or Crossing.hole(self, p): return true
 	s.radius = maxf(.5, r * .5)
 	q.collision_mask = L_LAVA
 	q.collide_with_bodies = false

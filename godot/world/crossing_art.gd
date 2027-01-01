@@ -528,7 +528,13 @@ func _top_of() -> void:
 func _air_of() -> void:
 	match c["as"]:
 		"obsidian": if e < 0 and s < 4: _hiss(s, 1.7)
-		"settled", "icecrust": if s < 4: _ice_steam()
+		"settled", "icecrust":
+			if s < 4: _ice_steam()
+			if c.has("trod"):
+				var L := _floes()
+				for i in c.trod:
+					var u: float = (c.trod[i] - Crossing.cracks(i)) / .9
+					if u > 0 and u < 1: puff(world(L[i].x + .05 * u, L[i].y - .2 * u), .15 + .25 * u, (1 - u) * .7, Color("#fff4ee"))
 		"cooled": if e < 0 and s < 4: _hiss(s, 2.0, 1.9)
 		"glass", "glassbar": _glass_air()
 		"scar":
@@ -1293,9 +1299,49 @@ func _ice_steam() -> void:
 
 # ---- the crust over the lava, that gives way
 
+## Which floe of a crust is under p (its place in _floes), or -1.
+func floe_at(x: Dictionary, p: Vector2) -> int:
+	if not _hold(x): return -1
+	var q: Vector2 = xf.affine_inverse() * p / S + Vector2(N / 2.0, 0)
+	var L := _floes()
+	var best := -1
+	var near := .6
+	for i in L.size():
+		var d: Vector2 = q - Vector2(L[i].x, L[i].y)
+		if Geometry2D.is_point_in_polygon(d, L[i].P): return i
+		if d.length() < near:
+			near = d.length()
+			best = i
+	return best
+
+
+## Somebody has stepped on it: each piece cracks under them, its edges redden, and the lava takes it.
+func _trodden() -> void:
+	var L := _floes()
+	for i in L.size(): if not c.trod.has(i): cut("crust-low", L[i], Vector2(L[i].x, L[i].y))
+	flush("crust-low-%d" % N)
+	for i in c.trod:
+		var o: Dictionary = L[i]
+		var t: float = c.trod[i]
+		var z := Crossing.cracks(i)
+		var p := Vector2(o.x, o.y) + Vector2(sin(Run.time * 31 + i), cos(Run.time * 27 + i)) * .012 * seg(t, .3, z)
+		if t < z:
+			rim(o, p, Vector2.ONE * .97, 0, 1.5 + 2.5 * seg(t, .2, z), Color(HOT[2], seg(t, 0, .5)))
+			_melt("crust-cracked-low", o, 0.0, p)
+			flush("crust-cracked-low-%d" % N)
+		else:
+			_melt("crust-cracked-low", o, (t - z) / .5, p, (o.h - .5) * .5 * (t - z))
+			splash(p, (t - z) / .6, o.r * .7, o.sd, 4, HOT[1])
+	flush("crust-cracked-low-%d" % N)
+	for f in c.get("fell", []): splash(xf.affine_inverse() * f.p / S + Vector2(N / 2.0, 0), (Run.time - f.s) / .8, .42, f.s, 9, HOT[0])
+
+
 func _crust_low() -> void:
 	if e >= 0:
-		for o in _floes():
+		var L := _floes()
+		for i in L.size():
+			var o: Dictionary = L[i]
+			if Crossing.broken(c, i): continue
 			var t: float = (e - .5 * o.x / N - .25 * o.h) / .5
 			_melt("crust-cracked-low", o, t, Vector2(o.x, o.y), (o.h - .5) * .5 * maxf(0, t))
 			if o.h > .4: splash(Vector2(o.x, o.y), (t - .3) / .7, o.r * .7, o.sd, 3, HOT[1])
@@ -1303,6 +1349,7 @@ func _crust_low() -> void:
 		return
 	var f := -.55 + (N + 1.5) * clampf((s - .3) / 1.1, 0, 1)
 	if f <= -.4: return
+	if s > 1.5 and c.get("trod", {}): return _trodden()
 	columns("crust-low", -.7, minf(f, N + .7), func(x): return 1.0 if s > 1.5 else _tongue(x, f), _white)
 	# (it cracks more and more, all the while it lasts)
 	var worn := clampf(1 - (c.until - Save.d.played) / float(CrossData.LOOKS.icecrust.secs), 0, 1)

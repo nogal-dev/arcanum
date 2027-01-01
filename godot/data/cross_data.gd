@@ -136,5 +136,8 @@ const PATCH_SECS := 9.0
 const PATCH_R := 26.0
 ## A fall into the chasm, when what you stood on goes: a share of your health.
 const FALL := .15
+## The crust of ice over lava (v0.196.1, the owner's rule): a piece breaks this long after it is first stepped on (from, to). Whoever
+## is on it then falls in, hurt as in a chasm, and comes out on the bank they set off from.
+const CRACKS := [.8, 1.3]
 ## Making a place worse once you know what it does.
 const HARM := 2.0

@@ -38,7 +38,7 @@ Letras como en los Troubles: **P** perfecto, **G** bien, **W** funciona, **N** n
 | Viento | X aviva la lava, salpica chispas que queman | — |
 | Acero | N el acero se funde y se hunde | — |
 | Planta | X las raíces arden y el fuego sube a la orilla | — |
-| Hielo | W costra que se agrieta y se rompe pronto | — |
+| Hielo | W costra que se agrieta y se rompe al pisarla: cada trozo, entre 0,8 y 1,3 s después del primer paso (dueño, 1 de enero de 2027). Si te pilla encima, caes a la lava: 15 % de la vida y vuelves a la orilla desde la que empezaste. Lo que nadie pisa aguanta 20 s | — |
 | Rayo | N chispas sobre la lava | — |
 | Vapor | N un chorro de vapor que tapa la vista | — |
 | Arena | G la arena se funde en un camino de vidrio; se queda pero se resquebraja | — |

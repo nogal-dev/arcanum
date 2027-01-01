@@ -2,7 +2,7 @@ extends RefCounted
 ## Conjuring at the world's crossings (v0.80), from the late test save: the river of Saltmarsh, the lava of Cinder Road
 ## and the chasm of Galecrag. Run one part alone: node tools/godot/test.mjs crossing <part>
 
-const PARTS := ["glow", "table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
+const PARTS := ["glow", "table", "river", "ford", "lava", "crust", "worse", "chasm", "mix", "most", "book"]
 const RIVER := Vector2(1820, 3590)
 const LAVA := Vector2(8335, 3060)
 const CHASM := Vector2(3400, 7170)
@@ -172,6 +172,61 @@ func _lava() -> void:
 	Run.P.iframes = 0
 	await t.step(5)
 	t.check(Run.P.hp < Run.P.max, "and beside it the lava still burns")
+
+
+## The crust of ice breaks under whoever stays on it (v0.196.1).
+func _crust() -> void:
+	var c := await _go("cinder", LAVA)
+	await _cast("frost")
+	await _form()
+	var x: Dictionary = c.list[0]
+	# running over it, and then a while in the middle
+	t.check(await _walk(x) and Run.P.hp >= Run.P.max - 1, "straight over, it holds")
+	t.check(not x.trod.is_empty(), "but it has cracked where you trod")
+	await t.step(90)
+	t.check(Crossing.hole(Run.zone, x.p) and Run.zone.in_lava(x.p), "and a second later there is a hole")
+	t.check(Run.zone.bad_step(x.p, 14), "that creatures go round")
+	for side in [-1, 1]:
+		c = await _go("cinder", LAVA)
+		await _cast("frost")
+		await _form()
+		x = c.list[0]
+		Run.P.position = x.p + x.n * side * (c.reach() + 10)
+		for i in 200:
+			var d: float = (Run.P.position - x.p).dot(x.n) * side
+			main.world.test_input = {"move": -x.n * side} if d > -30 else {}      # (past the middle: the other bank is nearer)
+			await t.step(1)
+			if Run.P.hp < Run.P.max * .9: break
+		main.world.test_input = {}
+		var lost := 1 - Run.P.hp / Run.P.max
+		t.check(lost > .1 and lost < .2, "you stop and fall in: %d %%" % roundi(lost * 100))
+		t.check((Run.P.position - x.p).dot(x.n) * side > c.site.w / 2, "and come out on the bank you set off from")
+		var hp := Run.P.hp
+		await t.step(60)
+		t.check(Run.P.hp >= hp - 1, "where nothing burns")
+	# nobody on it: whole until its time, and then whoever is on it falls too
+	c = await _go("cinder", LAVA)
+	await _cast("frost")
+	await _form()
+	x = c.list[0]
+	await t.step(300)
+	t.check(x.trod.is_empty() and not x.going, "nobody treads on it: whole")
+	var e: Enemy = main.world.add_creature(Enemy.make("spiker", x.p, 5))
+	e.stun = 9.0
+	for i in 130:
+		if e.hp < e.max: break
+		await t.step(1)
+	t.check(e.hp < e.max and absf((e.position - x.p).dot(x.n)) > c.site.w / 2, "a creature falls as you do")
+	c = await _go("cinder", LAVA)
+	await _cast("frost")
+	await _form()
+	x = c.list[0]
+	x.from = {Run.P.get_instance_id(): 1.0}
+	Run.P.position = x.p + x.n * 20
+	await t.step(1)
+	x.until = Save.d.played
+	await t.step(4)
+	t.check((Run.P.position - x.p).dot(x.n) > c.site.w / 2 and Run.P.hp < Run.P.max, "its time over, you fall the same")
 
 
 func _worse() -> void:

@@ -270,6 +270,7 @@ static func pace(p: Vector2) -> float:
 ## The lava beyond its bed, and the fire on its banks (Zone.in_lava).
 static func burns(zone: Zone, p: Vector2) -> bool:
 	if not here() or live.get_parent() != zone: return false
+	if hole(zone, p): return true
 	for c in all:
 		if c.burning.any(func(b): return b.t > .8 and b.t < CrossData.PATCH_SECS and p.distance_to(b.p) < CrossData.PATCH_R): return true
 		if c.grow <= 0 or c.list.any(func(x): return open_to_walk(x) and c.on(p, x)): continue
@@ -458,6 +459,7 @@ func _tick(dt: float) -> void:
 		var was: bool = open_to_walk(c)
 		c.s = c.get("s", 99.0) + dt
 		if c.going: c.e = c.get("e", 0.0) + dt
+		if c["as"] == "icecrust" and was: _tread(c, dt)
 		c.k = clampf(c.k + dt / (-(CrossData.BURN if c.get("burnt", false) else L.get("undo", CrossData.UNDO)) if c.going else L.form), 0, 1)
 		if was != open_to_walk(c):
 			changed = true
@@ -479,9 +481,70 @@ func _tick(dt: float) -> void:
 
 ## What you stood on is gone: the river carries you to the nearest bank, soaked; a chasm hurts; lava needs no help.
 func _drop(c: Dictionary) -> void:
+	if c["as"] == "icecrust":
+		for b: Body in [Run.P] + Run.E: if c.get("from", {}).has(b.get_instance_id()) and absf((b.position - c.p).dot(c.n)) < site.w / 2 and _heavy(b): _sunk(b, c)
 	if site.kind == "lava": return
 	for b: Body in [Run.P] + Run.E:
 		if absf((b.position - c.p).dot(c.n)) < site.w / 2 + b.r and on(b.position, c): _wash(b)
+
+
+## The crust of ice over lava: each piece cracks under whoever steps on it and breaks a moment later. c.trod: {piece: seconds since};
+## c.from: {who: the bank they came on by, -1 or 1}.
+func _tread(c: Dictionary, dt: float) -> void:
+	var trod: Dictionary = c.get_or_add("trod", {})
+	var from: Dictionary = c.get_or_add("from", {})
+	for i in trod: trod[i] += dt
+	for b: Body in [Run.P] + Run.E:
+		var id := b.get_instance_id()
+		if b.hp <= 0 or not on(b.position, c):
+			from.erase(id)
+			continue
+		var x: float = (b.position - c.p).dot(c.n)
+		if not from.has(id): from[id] = -1.0 if x < 0 else 1.0
+		if absf(x) >= site.w / 2 or not _heavy(b): continue
+		for o: Vector2 in [Vector2.ZERO, Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var i := _art.floe_at(c, b.position + o * b.r * .6)
+			if i >= 0 and not trod.has(i):
+				trod[i] = 0.0
+				if randf() < .35: Sound.play("hit_frost", b.position, -12, 1.5)
+		if broken(c, _art.floe_at(c, b.position)): _sunk(b, c)
+
+
+## Does it weigh on the crust? Not what flies, nor what is at home in the lava; nor you, in the middle of a dash.
+func _heavy(b: Body) -> bool:
+	if b is Enemy: return b.trouble == "" and not Spire.flyer(b) and b.tier != "boss" and not b.def.attacks.any(func(a): return a.el == "fire")
+	return Run.P.iframes <= 0
+
+
+## When a piece breaks, in seconds since it was stepped on.
+static func cracks(i: int) -> float: return lerpf(CrossData.CRACKS[0], CrossData.CRACKS[1], CrossingArt.rnd(i * 3.7))
+static func broken(c: Dictionary, i: int) -> bool: return c.has("trod") and c.trod.get(i, 0.0) > cracks(i)
+
+
+## Is there a hole in a crust of ice at p? (Creatures go round it, and it burns: Zone.bad_step, burns.)
+static func hole(zone: Zone, p: Vector2) -> bool:
+	if not here() or live.get_parent() != zone: return false
+	for c in all:
+		if c.site.kind != "lava": continue
+		for x in c.list: if x.get("trod", {}) and open_to_walk(x) and absf((p - x.p).dot(x.n)) < c.site.w / 2 and c.on(p, x) and broken(x, c._art.floe_at(x, p)): return true
+	return false
+
+
+## Into the lava: out again on the bank you set off from.
+func _sunk(b: Body, c: Dictionary) -> void:
+	var side: float = c.from.get(b.get_instance_id(), -1.0)
+	c.get_or_add("fell", []).append({"p": b.position, "s": Run.time})
+	Sound.play("hit_fire", b.position, 0, .7)
+	b.position = c.p + c.n * side * (reach() + maxf(14, b.r))
+	b.kx = 0.0
+	b.ky = 0.0
+	b.lava_t = .5
+	c.from.erase(b.get_instance_id())
+	Combat.deal(b, b.max * CrossData.FALL, Color("#ff8a4a"), false)
+	Run.ring(b.x, b.y, 44, "#ff7a2a", .5)
+	if b == Run.P:
+		Run.shake = maxf(Run.shake, 6.0)
+		Run.txt(b.x, b.y - 34, "Lava!", "#ff7a2a", true)
 
 
 func _wash(b: Body) -> void:

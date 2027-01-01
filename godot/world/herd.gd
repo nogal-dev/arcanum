@@ -215,7 +215,8 @@ static func _once(what: String, s: String) -> void:
 static func _way() -> Dictionary:
 	var c := ring()
 	if c == null: return {}
-	for x in c.list: if Crossing.open_to_walk(x) and not x.going and (x.until <= 0 or x.until - Save.d.played > HerdData.SPARE): return x
+	# (nor onto ice somebody heavier has cracked, v0.196.1: they are light, and don't crack it)
+	for x in c.list: if Crossing.open_to_walk(x) and not x.going and not x.get("trod", {}) and (x.until <= 0 or x.until - Save.d.played > HerdData.SPARE): return x
 	return {}
 
 
@@ -278,7 +279,7 @@ static func _walk(g: Dictionary, dt: float) -> void:
 		"goes", "mid":
 			var on_way: bool = g.way.size() == 2      # (past the end on the rock, not yet at the other)
 			if g.way.size() == 3 and g.i == HerdData.OLD: on_way = false
-			if on_way and g.c != null and (g.c.going or g.c.k < 1) and g.p.distance_to(g.c.p) < 66: return _falls(g)
+			if on_way and g.c != null and (g.c.going or g.c.k < 1 or Crossing.hole(Run.zone, g.p)) and g.p.distance_to(g.c.p) < 66: return _falls(g)
 			if on_way and g.st == "goes" and g.c["as"] == "glass" and g.p.distance_to(g.c.p) < 14 and not g.get("slid", false):
 				g.st = "mid"
 				_once("slip", HerdWords.SLIP)

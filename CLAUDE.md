@@ -87,7 +87,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.196)
+## The game today (Godot, v0.196.1)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -118,7 +118,7 @@ Core principles (from the owner):
 
 **Conjuring** (F: a ring round the mage, by steps: where, element, what, and, for what stays put, the exact spot up to 5 squares away; absorbing is one of the choices)
 - Troubles: all six answer all ten elements. Blessings from absorbing.
-- Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasms (Galecrag, Stoneheart Deep) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore. **In final art since v0.196** (the Cartographer's; `world/crossing_art.gd` what can be walked on, `crossing_fx.gd` what can't, `crossing_flow.gdshader` the river and the lava out of their beds): each one forms and comes undone in its own way, and what a second element does to it runs from your bank to the other. The rules are as they were. `node tools/godot/test.mjs crossing_look <site>-<element>[-<second>][-off or -end]` films one.
+- Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasms (Galecrag, Stoneheart Deep) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore. **In final art since v0.196** (the Cartographer's; `world/crossing_art.gd` what can be walked on, `crossing_fx.gd` what can't, `crossing_flow.gdshader` the river and the lava out of their beds): each one forms and comes undone in its own way, and what a second element does to it runs from your bank to the other. Since v0.196.1 the crust of frost over lava breaks piece by piece, about a second after each is stepped on: cross without stopping, or you fall in (15 % of your health) and come out on the bank you set off from; creatures too. It is the one thing there that changed (`Crossing._tread`, `hole`; `CrossData.CRACKS`; goats and those with you are light enough; what is of fire, flies or is a boss doesn't fall). `node tools/godot/test.mjs crossing_look <site>-<element>[-<second>][-off, -end, -walk or -stay]` films one.
 - Right here: campfire (with ring, spring, breeze and leaving gifts), will-o'-wisp, spark lantern, stalk, torch, glowing mushrooms, a rock (v0.87: a weight that stays, one at a time). The other elements do nothing right here yet (table approved by the owner, not built: `docs/conjurar-aqui-mismo.md`).
 - Secrets behind elements: the Forge's broken channel (conjure steel), the Spire's lightning rod (strike it with lightning), Stoneheart Deep's hanging tank (fill it with sand) and the Drowned Archive's mirror (mist it with steam; it shows four signs, and dots under them that say the order of four books to pull).
 - **Not built:** brambles, rockslides closing hidden places, hidden chests, the lake, absorbing from pools and braziers, known compounds in one cast, books that teach them, conjurings earned by mastery.
@@ -401,4 +401,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.196: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.196.1: one row per version in `docs/design.md`, newest on top.
