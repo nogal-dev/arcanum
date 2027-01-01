@@ -34,7 +34,7 @@ for k,a,b in WAY:
 def ring(p,r_,c,o,w=6): x,y=p[0]*K,p[1]*K; d.ellipse([x-r_,y-r_,x+r_,y+r_],fill=c,outline=o,width=w)
 def isle(x,y,s): d.polygon([(x-26*s,y),(x+26*s,y),(x+12*s,y+18*s),(x+2*s,y+30*s),(x-12*s,y+14*s)],fill=(140,116,104),outline='white',width=3); d.polygon([(x-28*s,y+2),(x-16*s,y-7*s),(x+18*s,y-7*s),(x+28*s,y+2)],fill=(150,196,116),outline='white',width=3)
 def tag(p,t,dx,dy,c=(252,246,228),a='mm',s=32): x,y=p[0]*K+dx,p[1]*K+dy; b=d.textbbox((x,y),t,font=F(s),anchor=a); d.rectangle([b[0]-12,b[1]-8,b[2]+12,b[3]+10],fill=c,outline=(92,70,48),width=3); d.text((x,y),t,font=F(s),fill=INK,anchor=a)
-for x,y,u,v in((1338,690,1505,842),(1082,772,1249,914)):                       # room for a zone of some 200 squares
+for x,y,u,v in((1338,690,1505,842),):                       # room for a zone of some 200 squares
     for a in range(int(x*K),int(u*K),26): d.line([a,y*K,a+14,y*K],fill='white',width=5); d.line([a,v*K,a+14,v*K],fill='white',width=5)
     for b in range(int(y*K),int(v*K),26): d.line([x*K,b,x*K,b+14],fill='white',width=5); d.line([u*K,b,u*K,b+14],fill='white',width=5)
 for i,(t,p) in enumerate(STOP): ring(p,34,(190,60,40),'white',7); d.text((p[0]*K,p[1]*K-3),str(i+1),font=F(39),fill='white',anchor='mm')

@@ -168,7 +168,7 @@ Los caminos por los que corre el maná, de punta a punta del continente. **Donde
 
 **De Claude, aprobado:** la fuerte que viene del este acaba en la ciudad de la tierra, porque las cuatro runas de los enanos se la beben. Más allá no llega, y a alguien le faltará.
 
-**Los cruces 3 y 4 necesitan su sitio** (dueño, 1 de enero): caen donde aún no hay nada dibujado. El 3 estaba en la misma punta de la costa y se ha metido hacia tierra, para que quepa una zona de unas 200 casillas con el mar al este: los acantilados con el pueblo de los desterrados y la playa de lo que cae. El 4, entre Acero, Fuego y Arena, tiene otro hueco igual, para la feria de las dos ciudades. **Propuesta de Claude:** que la feria sea un sitio aunque no haya feria, con los postes donde amarran las cuerdas de la isla, las rodadas de la ciudad de acero, los puestos vacíos y alguien que se queda a guardarlos.
+**Los cruces 3 y 4 necesitan su sitio** (dueño, 1 de enero): caen donde aún no hay nada dibujado. El 3 estaba en la misma punta de la costa y se ha metido hacia tierra, para que quepa una zona de unas 200 casillas con el mar al este: los acantilados con el pueblo de los desterrados y la playa de lo que cae. El 4, entre Acero, Fuego y Arena, es la feria de las dos ciudades, ya con su plano (`zona-feria.md`): un sitio que está siempre, aunque casi siempre vacío.
 
 **Hay libertad** (dueño, 1 de enero): es algo nuevo y no hay nada escrito que lo ate. Se va apuntando aquí cada sitio que salga, y los recorridos se trazan cuando haya bastantes.
 

@@ -170,7 +170,7 @@ Propuesta de Claude. **Las dos conexiones grandes nuevas están aprobadas** (due
 | Capital | Es el mercado donde se cruzan | Que nadie corte los caminos |
 
 - **El orgullo de los alados:** son los carteros del continente. Ellos dicen que hacen un favor, y lo cobran.
-- **La feria de las dos ciudades:** la de acero y vapor y la isla se mueven las dos, y se cruzan junto al desierto. La sombra se para encima de la ciudad mecánica, bajan cuerdas y cestas, y hay mercado hasta que una de las dos se marcha. Los alados no pisan el suelo si pueden evitarlo. Hay que torcer un poco la ruta de la isla en el boceto. Es también una manera de subir sin permiso, escondido en una cesta.
+- **La feria de las dos ciudades:** la de acero y vapor y la isla se mueven las dos, y se cruzan junto al desierto. La sombra se para encima de la ciudad mecánica, bajan cuerdas y cestas, y hay mercado hasta que una de las dos se marcha. Los alados no pisan el suelo si pueden evitarlo. Hay que torcer un poco la ruta de la isla en el boceto. Es también una manera de subir sin permiso, escondido en una cesta. Tiene su zona y su plano: `zona-feria.md`.
 - **Que se vea en pequeño:** un plato de la ciudad del fuego en una mesa de la capital, un vendedor que se queja de que el hielo no llega. Con frases y objetos basta.
 
 ### Lo grande: qué ha cambiado en un sitio por lo que pasó en otro
