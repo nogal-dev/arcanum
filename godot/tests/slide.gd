@@ -79,7 +79,11 @@ func _conj(el: String, verb := "create", v := 30.0) -> void:
 	Run.trouble.v = v
 	Run.trouble.peak = maxf(v, Run.trouble.peak)
 	Run.trouble.blessed = true
+	# (here only what each one leaves: the questions between one and the next are in tests/pairs.gd)
+	Run.trouble.tried = true
+	Run.trouble.first = ""
 	Troubles.conjure(el, verb)
+	if not Run.trouble.is_empty(): Run.trouble.chain = {}
 
 
 func _ends(list: Array) -> void:

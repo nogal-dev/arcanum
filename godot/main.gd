@@ -44,6 +44,7 @@ func _ready() -> void:
 	layer.add_child(NamePad.new())
 	layer.add_child(RestView.new())
 	layer.add_child(WaitView.new())
+	layer.add_child(ChoiceView.new())
 	debug = DebugPanel.new()
 	debug.world = world
 	layer.add_child(debug)

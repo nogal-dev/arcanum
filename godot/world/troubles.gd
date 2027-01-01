@@ -103,6 +103,8 @@ static func update(dt: float) -> void:
 		if t.after > 4: Run.trouble = {}
 		return
 	var k := kind_of(t.def)
+	if not t.chain.is_empty() and _chained(t, dt): return
+	if Run.trouble != t or t.after >= 0: return
 	t.age += dt
 	t.v = minf(100, t.v + k.grow * dt)
 	t.peak = maxf(t.peak, t.v)
@@ -152,7 +154,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "cvia": {}, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "cvia": {}, "first": "", "pair": {}, "chain": {}, "tried": false, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	# the cry comes from where the person is, not from the notifications (owner, 21 December)
 	var who := who_of(d)
 	Run.call_out(who_name(d), T(d.cry), Vector2(who.x, who.y) if who else Vector2(d.x, d.y))
@@ -163,6 +165,8 @@ static func _begin(d: Dictionary) -> void:
 static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	var t: Dictionary = Run.trouble
 	if t.is_empty() or t.ent != e or t.after >= 0: return
+	# (a spell answers for you: no more waiting)
+	t.chain = {}
 	var k := kind_of(t.def)
 	# a state (frozen mud...) changes how some elements react, and some of them undo it
 	var st_def: Dictionary = k.get("states", {}).get(t.state, {})
@@ -233,6 +237,8 @@ static func answers(el: String, verb: String) -> Dictionary:
 	if t.is_empty() or t.after >= 0: return {}
 	if Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) > t.def.r + TroubleData.CONJURE.reach: return {}
 	var k := kind_of(t.def)
+	var two := PairData.of(k.id, t.first, el) if verb == "create" else {}
+	if not two.is_empty(): return two
 	# (what was done to it before can change what an element does: fire on a field that is white with frost)
 	var then: Dictionary = k.get("states", {}).get(t.state, {}).get("conjure", {}).get(verb, {}).get(el, {})
 	return then if not then.is_empty() else k.get("conjure", {}).get(verb, {}).get(el, {})
@@ -246,12 +252,13 @@ static func knows(k: Dictionary, wk: String) -> bool:
 
 ## The first harm with an element: no karma, but a warning over the reaction line (under it is the bar), in the colour of lost karma,
 ## that people will remember. Once per trouble kind and element; the field notes keep a cracked seal for it.
-static func warn(k: Dictionary, wk: String) -> void:
+static func warn(k: Dictionary, wk: String, asked := false) -> void:
 	var id := "%s:%s" % [k.id, wk]
 	if Save.d.warned.has(id): return
 	Save.d.warned.append(id)
 	var t: Dictionary = Run.trouble
-	Run.txt(t.def.x, t.def.area[1] - 126, TroubleData.WARN.get(k.id, {}).get(wk, TroubleData.WARN_ANY), "#c07060", true, WARN_TIME)
+	# (unless they are about to say it to your face)
+	if not asked: Run.txt(t.def.x, t.def.area[1] - 126, TroubleData.WARN.get(k.id, {}).get(wk, TroubleData.WARN_ANY), "#c07060", true, WARN_TIME)
 	Save.save()
 
 
@@ -264,6 +271,10 @@ static func conjure(el: String, verb: String) -> bool:
 	if cj.is_empty(): return false
 	var t: Dictionary = Run.trouble
 	var k := kind_of(t.def)
+	t.chain = {}
+	if cj.has("fit") and not cj.has("v"):
+		_paired(t, cj, el)
+		return true
 	var dv: float = cj.v
 	t.v = clampf(t.v + dv, 0, 100)
 	var key := "%s:%s" % [verb, el]
@@ -281,7 +292,7 @@ static func conjure(el: String, verb: String) -> bool:
 	if cj.has("state"): t.state = cj.state
 	# (a malign one counts from the first time, double: it is sabotage, never a mistake)
 	var wk := el if verb == "create" else key
-	if dv > 0 and not cj.get("malign", false) and not Save.d.notes.has("%s:%s" % [k.id, key]) and not knows(k, wk): warn(k, wk)
+	if dv > 0 and not cj.get("malign", false) and not Save.d.notes.has("%s:%s" % [k.id, key]) and not knows(k, wk): warn(k, wk, verb == "create" and PairData.mends(k.id, el))
 	elif dv > 0:
 		t.knowing[el] = t.knowing.get(el, 0.0) + dv * (2.0 if cj.get("malign", false) else 1.0)
 	var a: Array = t.def.area
@@ -298,8 +309,93 @@ static func conjure(el: String, verb: String) -> bool:
 		t.blessed = true
 		Conjure.offer(el, t.def.id)
 	Save.save()
+	if verb == "create":
+		t.first = el
+		if dv > 0 and PairData.mends(k.id, el): t.chain = {"side": "harm", "el": el, "wait": PairData.WAIT.harm, "cried": false, "save": Save.d}
+		elif dv < 0 and t.v > 0: t.chain = {"side": "help", "wait": PairData.WAIT.help}
+		elif t.v <= 0 and not t.tried and _ending(t).fit != "perfect":
+			t.chain = {"side": "settled", "wait": PairData.WAIT.settled, "save": Save.d}
+			return true
 	if t.v <= 0: _solve(t)
 	return true
+
+
+## Two that go together: it is over, and what the first one harmed is put right.
+static func _paired(t: Dictionary, two: Dictionary, el: String) -> void:
+	var k := kind_of(t.def)
+	if two.get("mend", false): t.knowing.erase(t.first)
+	t.did[el] = maxf(0.0, t.did.get(el, 0.0)) + t.v
+	t.marks[el] = 1.0
+	t.v = 0.0
+	t.recent = 0.0
+	t.last_el = el
+	t.pair = {"el": el, "fit": two.fit, "did": two.did}
+	if not k.get("states", {}).get(t.state, {}).get("react", {}).has(el): t.state = ""
+	else: t.via[el] = t.state
+	Run.txt(t.def.x, t.def.area[1] - 96, T(two.line), MagicData.ELEMENTS[el].c, true)
+	if t.fx.size() < 8: t.fx.append({"el": el, "help": true, "at": Vector2(t.def.x, t.def.y)})
+	var note := "%s:pair:%s+%s" % [k.id, t.first, el]
+	if not Save.d.notes.has(note):
+		var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
+		Save.d.notes.append(note)
+		Rules.gain(el, n, false)
+		t.found.append({"el": el, "n": n, "line": two.line})
+	_solve(t)
+
+
+## Between one conjuring and the next (v0.206) the trouble stands still. Returns whether it does.
+static func _chained(t: Dictionary, dt: float) -> bool:
+	var c: Dictionary = t.chain
+	if Run.P.hp <= 0:
+		t.chain = {}
+		if t.v <= 0: _solve(t)
+		return false
+	var busy: bool = Conjure.is_open() or not Run.cfx.get("stream", {}).is_empty()
+	if c.wait > 0:
+		c.wait -= dt
+		if c.wait > 0: return true
+		match c.side:
+			"harm":
+				var ask: String = T(PairData.ASK[kind_of(t.def).id][c.el])
+				# (already at it: they say it all the same)
+				if busy: say(t, ask)
+				else: ChoiceView.me.ask(who_name(t.def), ask, PairData.MEND.map(T), func(i: int): _answer(t, i == 0))
+			"settled":
+				if not busy: ChoiceView.me.ask(who_name(t.def), T(PairData.BETTER), PairData.SETTLE.map(T), func(i: int): _answer(t, i == 1))
+			# (in the middle of a fight your hands stay free)
+			"help": if not busy and Run.fight <= 0: Conjure.again()
+		return true
+	if c.side == "harm":
+		var far: float = Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) - t.def.r - TroubleData.CONJURE.reach
+		if far > PairData.GONE: _left(t)
+		elif far > PairData.CRY and not c.cried:
+			c.cried = true
+			say(t, T(PairData.DONT_GO))
+		return true
+	if busy: return true
+	t.chain = {}
+	if c.side == "settled": _solve(t)
+	return false
+
+
+static func _answer(t: Dictionary, more: bool) -> void:
+	if Run.trouble != t or t.chain.is_empty(): return
+	if more:
+		t.tried = true
+		Conjure.again()
+	elif t.chain.side == "harm": _left(t)
+	else:
+		t.chain = {}
+		_solve(t)
+
+
+## You made it worse, it could be put right, and you went: that is having wanted it.
+static func _left(t: Dictionary) -> void:
+	t.chain = {}
+	t["left"] = true
+	_lose(t)
+	Run.bubble = {"who": t.def.who, "text": T(PairData.LEFT), "t": 5.0}
+	said[t.def.id] = true
 
 
 ## The conjuring of an element that did most of what that element did here (helping or harming), or {}.
@@ -362,9 +458,10 @@ static func _worst(t: Dictionary) -> String:
 	return w
 
 
-static func _solve(t: Dictionary) -> void:
+## How it would end as it is now: {el, fit, did}. Two conjurings that go together decide it; otherwise, the element that did most of the work.
+static func _ending(t: Dictionary) -> Dictionary:
+	if not t.pair.is_empty(): return t.pair
 	var k := kind_of(t.def)
-	# The element that did most of the work decides the fit.
 	var best := "water"
 	var top := 0.0
 	for el in t.did:
@@ -375,8 +472,15 @@ static func _solve(t: Dictionary) -> void:
 	# (if a conjuring of that element did most of its work, the conjuring's fit and words are the ones that count)
 	var cj := _conjured(t, best)
 	if not cj.is_empty(): via = {"fit": {best: cj.fit}, "did": {best: cj.did}}
-	var fit_of: String = via.get("fit", {}).get(best, k.fit[best])
-	var fit: String = fit_of if TroubleData.GOOD_FITS.has(fit_of) else "works"
+	var fit: String = via.get("fit", {}).get(best, k.fit[best])
+	return {"el": best, "fit": fit if TroubleData.GOOD_FITS.has(fit) else "works", "did": via.get("did", {}).get(best, k.did[best])}
+
+
+static func _solve(t: Dictionary) -> void:
+	var k := kind_of(t.def)
+	var end := _ending(t)
+	var best: String = end.el
+	var fit: String = end.fit
 	var key := "%s:%s" % [k.id, best]
 	var first: bool = not Save.d.solved.has(key)
 	var base: int = TroubleData.BASE.mastery
@@ -427,7 +531,7 @@ static func _solve(t: Dictionary) -> void:
 	var worst := _worst(t)
 	if deed_of(t.def.id).is_empty():
 		var how := T("A perfect fit.") if fit == "perfect" else T("A good fit.") if fit == "good" else T("It worked, though slowly.")
-		var did_b: Array = via.get("did", {}).get(best, kd.did[best])
+		var did_b: Array = end.did
 		var after := cap(T("You {did}.").format({"did": T(did_b[0])})) + " " + how
 		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(_did(t, worst)[0])}))
 		var rows2 := rows.duplicate()
@@ -451,7 +555,7 @@ static func _lose(t: Dictionary) -> void:
 	for el in t.did:
 		if t.did[el] < 0: harm -= t.did[el]
 		else: help += t.did[el]
-	var razed: bool = (harm > 20 and harm > help) or t.overdone != ""
+	var razed: bool = (harm > 20 and harm > help) or t.overdone != "" or t.get("left", false)
 	if razed:
 		Save.d.razed = int(Save.d.get("razed", 0)) + 1
 		Guild.on_trouble_razed()
@@ -523,6 +627,13 @@ static func _end(t: Dictionary) -> void:
 
 ## Leaving the place: the trouble waits for you to come back (no one is punished for not noticing it).
 static func leave() -> void:
+	# (by another road is going off too; not if you died, nor if it is another game)
+	var c: Dictionary = Run.trouble.get("chain", {})
+	if c.get("side", "") in ["harm", "settled"] and is_same(c.save, Save.d):
+		if c.side == "harm": _left(Run.trouble)
+		else: _solve(Run.trouble)
+		# (there is nothing here to take a picture of)
+		Run.snap_after = {}
 	Run.trouble = {}
 	Run.bubble = {}
 	said.clear()

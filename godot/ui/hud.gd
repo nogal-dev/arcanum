@@ -664,7 +664,7 @@ var _call_up := 0.0
 ## A call (Run.calls): it flies in from the side of whoever speaks, stays near the top to be read, then goes back
 ## to them, shrinking, so the last thing you see is the way to them. A small point on its frame shows where they are.
 func _call() -> void:
-	if Run.calls.is_empty() or Run.banner.t >= .5: return
+	if Run.calls.is_empty() or Run.banner.t >= .5 or ChoiceView.up(): return
 	var k: Dictionary = Run.calls[0]
 	var src: Vector2 = _screen_or_edge(k.at, 40)[1]
 	# (it makes room for the ring you conjure from)

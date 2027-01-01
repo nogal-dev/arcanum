@@ -1686,6 +1686,17 @@ static func _notes() -> Array:
 		if Save.d.warned.has(k.id + ":" + e) or Save.d.warned.has(k.id + ":absorb:" + e): row.add_child(_cracked_seal())
 		row.add_child(Kit.label(T(TroubleData.FIT_NAME[f]) if tried else "?", 12, Kit.PAGE_HINT, Look.BODY_BOLD))
 		right.add_child(row)
+	# (one conjuring after another: only those you have found; nothing says that there are more)
+	for id in PairData.PAIRS.get(k.id, {}):
+		if not Save.d.notes.has("%s:pair:%s" % [k.id, id]): continue
+		var two: PackedStringArray = id.split("+")
+		var pr := Kit.hbox(8)
+		for e in two: pr.add_child(_glyph(e, Magic.color(e), true, 26))
+		var pt := Kit.rich("[b]%s[/b]  %s" % [T("{a}, then {b}").format({"a": T(MagicData.ELEMENTS[two[0]].name), "b": T(MagicData.ELEMENTS[two[1]].name).to_lower()}), T(PairData.PAIRS[k.id][id].line)], 14, Kit.PAGE_INK)
+		pt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pr.add_child(pt)
+		pr.add_child(Kit.label(T(TroubleData.FIT_NAME[PairData.PAIRS[k.id][id].fit]), 12, Kit.PAGE_HINT, Look.BODY_BOLD))
+		right.add_child(pr)
 	right.add_child(h3(T("Places")))
 	var rows := []
 	for d in TroubleData.TROUBLES.filter(func(d): return d.kind == k.id):

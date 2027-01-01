@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.206: encadenar dos conjuros
+
+**Qué trae:** lo que empeoras a veces tiene arreglo con otro elemento, y dos que ayudan un poco pueden ser perfectos juntos. Las parejas, en `docs/conjuros-encadenados.md`.
+
+**Lo que decidí yo:** marcharte pierde el problema en el acto. Una pareja lo resuelve del todo. Si ayudaste pero falta, el círculo vuelve solo (no en una pelea). Solo te preguntan si lo dejas así cuando ya está salvado.
+
+**Para probar:** si molesta que el círculo vuelva solo.
+
 ## v0.205.1: el campo seco de Wenna, con un final para cada elemento
 
 **Qué trae:** el dibujo nuevo del Cartógrafo. Lo riegan agua (manantial) y acero (bomba), los dos perfectos; vapor y planta, bien; tierra y rayo, a medias. Lo estropean fuego, arena, viento (arranca matas), hielo y absorber la planta. Helado, el fuego lo salva.

@@ -47,6 +47,18 @@ static func eat() -> void:
 	for i in 4: Run.eat_slots[i] = Input.is_action_pressed("cast_%d" % (i + 1))
 
 
+## The ring again at the trouble you were at, to follow one conjuring with another (v0.206).
+static func again() -> void:
+	close()
+	open()
+	if not is_open() or offering(): return
+	if not "trouble" in Run.conj.places:
+		close()
+		return
+	Run.conj.place = "trouble"
+	_enter()
+
+
 static func close() -> void:
 	var C: Dictionary = Run.conj
 	if C.open:

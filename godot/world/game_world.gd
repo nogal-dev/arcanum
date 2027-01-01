@@ -403,6 +403,8 @@ func _physics_process(dt: float) -> void:
 	if P.hp <= 0 and (Witch.stays_hand() or Hired.raises() or Artifacts.pull()): return
 	if P.hp <= 0:
 		Run.mode = "dead"
+		# (you didn't walk away: you fell)
+		if Run.trouble.has("chain"): Run.trouble.chain = {}
 		Bestiary.lost()
 		Run.dead_t = 2.2
 		return

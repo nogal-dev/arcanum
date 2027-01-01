@@ -358,7 +358,9 @@ func _feel() -> void:
 	await t.step(20)
 	await t.shot("v062-landed.png")
 	await t.step(60)
-	t.check(not Conjure.is_open(), "and your hands are free")
+	t.check(Conjure.is_open() and Conjure.step() == "element", "it helped: the ring comes back, for another")
+	Conjure.back()
+	t.check(not Conjure.is_open(), "shut it, and your hands are free")
 	# absorbing: the fire runs from the house to you
 	Run.P.mana = Run.P.max_mana
 	t.conjure("fire", "absorb")
