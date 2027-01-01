@@ -33,6 +33,23 @@ El viento del Risco soplaba siempre cuesta abajo, y la gente bajaba en **carros 
 
 El carro más grande que hubo, un barco con ruedas. Las primeras rachas la sacaron del carril, y quedó montada sobre una roca. **Cada racha la inclina entera:** lo que era suelo pasa a ser pared, lo suelto se va al otro lado, y se llega a puertas a las que quieta no se llega. Sin rachas habrá que inclinarla de otra manera: con peso, o con tu propio viento. Así sirve también si soltaste o vendiste al ave.
 
+### Por dentro (idea aprobada por el dueño, 2 de enero de 2027; el plano, por aprobar)
+
+![La Galana por dentro](zonas/galana.jpg)
+
+Programa: `python tools/planos/zonas/galana.py docs/zonas/galana.jpg`. Tres pisos de 50 × 16 casillas, lo mismo que mide por fuera.
+
+1. **La bodega rota.** Entras por el agujero del casco. Cada racha echa un fardo encima de la escalera y la siguiente lo quita: así se entiende.
+2. **Literas y cocina** (entrepuente). Los gusanos ruedan todos a la vez; te pones detrás de un tabique. En las puntas, el cuarto del patrón y las velas de repuesto.
+3. **La cubierta.** Con viento contra el mástil inclinas tú el carro. Una cuerda baja a la entrada. Aquí se ve la vela, abierta por la costura.
+4. **El lastre.** Las piedras deciden hacia qué lado **descansa** el carro entero. Vista de frente del carro cortado, para ver qué pasa al moverlas.
+5. **La bodega grande.** La polilla. Las rachas mueven los fardos sueltos; el montón grande solo se mueve si el carro descansa al otro lado.
+6. **El freno.** Ese montón tapa su puerta: por eso Gudmar no pudo salir, y por eso nadie ha entrado. Con las piedras al otro lado queda libre, y se abre también un atajo del lastre a la entrada.
+
+**Con tu magia, sin que haga falta:** la tierra pesa como el lastre, el hielo hace resbalar más lejos, y acero o raíces sujetan un fardo. Quien no lo tenga mueve las piedras a mano y espera las rachas. Sin rachas, las piedras y los fardos empujados bastan.
+
+**Cómo se nota desde arriba:** las lámparas cuelgan hacia un lado, el lado bajo queda más oscuro y todo cruje un segundo antes de moverse. Cuesta abajo corres más, y cuesta arriba menos.
+
 ## La misión principal: «Una puntada floja» (aprobada por el dueño, 1 de enero de 2027)
 
 **En una frase:** una mujer cree que su costura mató a su marido, y dentro del carro descubres que esa costura salvó a los demás.
@@ -98,4 +115,4 @@ Por decidir: en qué zona vive Sunna y cómo se llama él.
 
 ## Por decidir
 
-Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; La Galana sala a sala; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
+Las demás criaturas de abajo; en qué otras zonas hay almacenes de lana; cómo se lleva la vela; el premio, y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, entre esta cuesta, Los molinos, la cantera y La carretera vieja, queda un hueco de unas 110 × 230 casillas que aún no es de nadie.
