@@ -32,6 +32,7 @@ func _blank() -> void:
 	Run.LANCES.clear()
 	Run.LINKS.clear()
 	Umbra.clear()
+	Run.FLAMES.clear()
 	Spells.step_cd = 0.0
 	await t.step(3)
 
@@ -51,7 +52,7 @@ func _tongues(els: Array) -> void:
 			_point(Vector2(100, 0))
 			await t.step(1)
 			Novas.open(el, t.player().position, FAR, 100.0, _runed(["seeking"] if on else []), 1.0, el in ["water", "light"])
-			await _through(row, 260)
+			await _through(row, 380 if el == "steam" else 260)
 			var got: Array = row.map(_lost)
 			t.check(got[0] > 0 and (got[1] > 0) == (on or el == "steel") and got[2] == 0, "%s %s: %s" % [el, "seeking" if on else "plain", got])
 			if on and el != "sand" and el != "steel" and el != "steam": t.check(got[1] >= got[0] * .45 and got[1] <= got[0] * 1.6, "%s: and as hard outside" % el)

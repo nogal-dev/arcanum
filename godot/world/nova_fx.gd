@@ -22,6 +22,7 @@ static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var p := 1 - pow(1 - clampf(x / w.open, 0, 1), 2.0)
 		var gone := clampf((x - d.spin) / (d.crash - d.spin), 0, 1)
 		if x > .2: fx.low(_patch.bind(fx, c, w.R * .24, w.R * .97, w.seed, Color(.08, .13, .16, .22 * (1 - smoothstep(d.crash + .2, d.life, x)))))
+		if not w.tongues.is_empty(): fx.low(NovaSeekFX.arms.bind(fx, w, x, t))
 		if gone < 1: fx.square(OrbFX.VORTEX, "water", c, w.R / .9, w.way.angle(), p, w.seed, t, w.tier, gone)
 	elif w.el == "frost":
 		var a := smoothstep(0, .3, x) * (1 - smoothstep(w.life - .7, w.life, x))
@@ -59,6 +60,7 @@ static func _under(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float) -> 
 	var ink := OrbFX.inks(w.el)
 	var R: float = w.R
 	var d: Dictionary = NovaData.KINDS[w.el]
+	if not w.tongues.is_empty() and w.el != "earth": NovaSeekFX.under(fx, w, x, t)
 	match w.el:
 		"fire":
 			var a := smoothstep(.1, .4, x) * (1 - smoothstep(1.3, w.life, x))
@@ -68,9 +70,11 @@ static func _under(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float) -> 
 				var g := OrbFX.rnd(w.seed + i * 3)
 				var hot := clampf(1.6 - (x - .5) * (1.0 + g), 0, 1) * a
 				fx.disc(c + Vector2.from_angle(i * 2.4 + w.seed) * R * (.45 + .5 * OrbFX.rnd(w.seed * 5 + i)), 1.0 + 1.7 * g * hot, Color(ink[1] if hot > .6 else ink[2], hot))
-		"earth": _step(fx, w, c, R, x, ink, d)
+		"earth":
+			NovaSeekFX.under(fx, w, x, t)      # (it comes out from under the print)
+			_step(fx, w, c, R, x, ink, d)
 		"lightning":
-			var a := smoothstep(d.blow, d.blow + .1, x) * (1 - smoothstep(1.1, w.life, x))
+			var a := smoothstep(w.get("blow", d.blow), w.get("blow", d.blow) + .1, x) * (1 - smoothstep(1.1, w.life, x))
 			for p in w.get("on", []):
 				fx.disc(p, 15, Color(.08, .06, .05, .42 * a))
 				for i in 6: fx.crack(p, i * TAU / 6 + p.x, 26, 1.6, Color(.08, .06, .05, .7 * a), i)
@@ -92,7 +96,7 @@ static func _under(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float) -> 
 			_vines(fx, w, c, x, t, ink, d)
 		"frost":
 			for q in w.ice: if not q.has("gone"): fx.disc(q.at + Vector2(5, 7), q.r + 11, Color(0, 0, 0, .22 * clampf((x - q.from) / .12, 0, 1)))
-		"sand": if x > w.open: fx.ring(c, R, 24, Color(.25, .18, .08, .16 * _whole(w)))
+		"sand": if x > w.open and w.tongues.is_empty(): fx.ring(c, R, 24, Color(.25, .18, .08, .16 * _whole(w)))
 
 
 # ---- earth: a giant's foot
@@ -250,7 +254,7 @@ static func _vines(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float, ink
 	var back := smoothstep(.62, d.tie, x)
 	for e in w.met:
 		if not is_instance_valid(e) or e.hp <= 0 or e.trouble != "" or back >= 1: continue
-		if x < .40 and w.tongues.any(func(q): return is_same(q.e, e)): continue
+		if not NovaSeeker.sought(w, e).is_empty(): continue
 		_braid(fx, e.position, c, clampf(1 - back, 0, 1), 0, w.seed + e.get_instance_id() % 9, ink) if back > 0 else _braid(fx, c, e.position, clampf(x / .40, 0, 1), 7 * sin(x * 9 + e.x), w.seed + e.get_instance_id() % 9, ink)
 	if w.alone:
 		# (to the ground: short roots all round it)
@@ -280,52 +284,6 @@ static func _vines(fx: OrbFX, w: Dictionary, c: Vector2, x: float, t: float, ink
 
 # ---------------------------------------------------------------- over them
 
-## (Seeking) What reaches out of it to whoever was just outside: of its own matter, out in a moment and gone in another.
-static func _tongues(fx: OrbFX, w: Dictionary) -> void:
-	var ink := OrbFX.inks(w.el)
-	var c := _c(w)
-	for q in w.tongues:
-		var way := c.direction_to(q.at)
-		var a: Vector2 = c + way * float(q.edge) * .86
-		var g := smoothstep(0, RuneData.TONGUE_T * w.pace, w.t - q.t0)
-		var gone := smoothstep(.06, .34, w.t - q.t0 - RuneData.TONGUE_T * w.pace)
-		if gone >= 1: continue
-		var b := a.lerp(q.at, g)
-		var sd: int = w.seed + int(q.at.x) % 97
-		match w.el:
-			"steel": continue
-			"lightning":
-				var tick := int(Run.time * 20)
-				for i in 2: fx.zap(a, b, 2.6 * (1 - gone) + .3, tick * 7 + i * 31 + sd, ink, ink[2], i == 0)
-			"earth":
-				for i in 3: fx.crack(a, way.angle() + (i - 1) * .1, a.distance_to(b) * (1 - .18 * absi(i - 1)), 4.2 - absi(i - 1) * 1.6, Color(.16, .10, .06, .92 * (1 - gone)), sd + i)
-				for i in 5:
-					var u := (i + .6) / 5.0
-					if u < g: TrapFX._rock(fx, a.lerp(q.at, u) + way.orthogonal() * (7 if i % 2 else -7), 11 + 5 * OrbFX.rnd(sd + i), i * 1.7, 1 - gone)
-			"plant": if gone <= 0: _braid(fx, a, b, 1, 5, sd, ink)
-			"frost":
-				for i in 7:
-					var u := (i + .5) / 7.0
-					if u < g: _shard(fx, a.lerp(q.at, u) + way.orthogonal() * (OrbFX.rnd(sd + i) - .5) * 12, way.angle() + (OrbFX.rnd(sd * 3 + i) - .5) * .5, 21 * (1 - gone), 5, ink, 1)
-			_:
-				# a tongue: it peels off the ring the way that turns, and goes for them; out in a point, and it eats itself up from behind
-				var side := way.orthogonal() * (1 if w.el in ["fire", "wind", "dark"] else -1)
-				var from: Vector2 = c + way.rotated(-.42 * signf(way.cross(side))) * float(q.edge) * .90
-				var mid: Vector2 = from.lerp(q.at, .45) + side * -4 + way * 10
-				for s in 3:
-					var pts := []
-					var ws := []
-					var wide: float = [10.5, 6.6, 3.0][s]
-					for i in 21:
-						var u := lerpf(gone, 1.0, i / 20.0) * g
-						var lap := sin(u * 9 - w.t * 22 + sd) * 2.4 * u
-						pts.append(from.lerp(mid, u).lerp(mid.lerp(q.at, u), u) + side * lap)
-						# (broadest a third of the way, and nothing at either end)
-						ws.append(wide * pow(sin(PI * pow(i / 20.0, .62)), .8) + .2)
-					if s == 0: fx.ribbon(pts, ws.map(func(v): return v + 1.5), ink[2])
-					fx.ribbon(pts, ws, [ink[2].lerp(ink[1], .55), ink[1], ink[0]][s])
-
-
 ## (How whole the wall of sand is.)
 static func _whole(w: Dictionary) -> float:
 	var d: Dictionary = NovaData.KINDS.sand
@@ -334,7 +292,7 @@ static func _whole(w: Dictionary) -> float:
 
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
-	if not w.tongues.is_empty(): fx.lines(_tongues.bind(fx, w))
+	if w.seeks and w.el != "light": fx.lines(NovaSeekFX.over.bind(fx, w, w.t, t))
 	if w.el in MagicData.LATE: return fx.lines((LateFX.beams if w.el == "light" else LateFX.claws).bind(fx, w))
 	var c := _c(w)
 	var R: float = w.R
@@ -343,6 +301,7 @@ static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
 	match w.el:
 		"fire":
 			if x < .9: fx.square(OrbFX.BLAZE, "fire", c, R * 1.02, 0, x / .9 * d.open / w.open, w.seed, t, w.tier)
+			if not w.tongues.is_empty(): NovaSeekFX.flames(fx, w, x, t)
 			for q in w.get("reaped", []):
 				var s: float = x - q[1]
 				var at: Vector2 = q[0].position if is_instance_valid(q[0]) and q[0].hp > 0 else q[2]
@@ -365,9 +324,11 @@ static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
 					var far: float = _out(w, (x - d.fall) / (w.open - d.fall)) - 22
 					fx.square(OrbFX.PUFF, "earth", c + Vector2.from_angle(a) * (far + 4 * q), 22 + 7 * OrbFX.rnd(w.seed * 3 + i), 0, .18 + .82 * q, w.seed + i, t, w.tier, .75)
 		"sand":
-			fx.square(OrbFX.DUNE, "sand", c, R / .82, 0, clampf(_out(w, x / w.open) / R, 0, 1), w.seed, t, w.tier, _whole(w))
+			var p := clampf(_out(w, x / w.open) / R, 0, 1)
+			if w.tongues.is_empty(): fx.square(OrbFX.DUNE, "sand", c, R / .82, 0, p, w.seed, t, w.tier, _whole(w))
+			else: fx.bent(OrbFX.DUNE, "sand", c, R / .82, p, w.seed, t, w.tier, _whole(w), func(a: float): return NovaSeeker.bulge(w, a))
 			for m in w.marks: if x - m[1] < .4: fx.square(OrbFX.PUFF, "sand", m[0], 22, 0, (x - m[1]) / .4, w.seed + int(m[0].x) % 9, t, 0, .9)
-		"steam": fx.square(OrbFX.MIST, "steam", c, w.far / .84, 0, w.r / w.far, w.seed, t, w.tier, (1 - .62 * smoothstep(.8, d.open, x)) * (1 - smoothstep(d.open - .1, w.life, x)) * smoothstep(0, .18, x))
+		"steam": fx.square(OrbFX.MIST, "steam", c, w.far / .84, 0, w.r / w.far, w.seed, t, w.tier, (1 - .62 * smoothstep(.8, d.open, x)) * (1 - smoothstep(d.open - .1, d.life, x)) * smoothstep(0, .18, x))
 		"frost": for b in w.bursts: if x - b[1] < .45: fx.square(OrbFX.PUFF, "frost", b[0], 40, 0, (x - b[1]) / .45, w.seed, t, w.tier, .75)
 	fx.lines(_over.bind(fx, w, c, R, x, t, d))
 
@@ -439,7 +400,8 @@ static func _crown(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, t: 
 	var tick := int(t * 20) + int(w.seed)
 	var r := _out(w, x / w.open)
 	var on: Array = w.met.filter(func(e): return is_instance_valid(e) and e.hp > 0)
-	if x < d.blow + .05:
+	var blow: float = w.get("blow", d.blow)
+	if x < blow + .05:
 		var n := 15
 		var wide := 1.7 + minf(2.2, .3 * on.size())
 		var at := func(i: int) -> Vector2: return c + Vector2.from_angle(i * TAU / n) * r * (.95 + .06 * OrbFX.rnd(tick * 3 + i % n))
@@ -451,9 +413,9 @@ static func _crown(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, t: 
 		for e in on:
 			var p: Vector2 = e.position
 			var u := c.direction_to(p)
-			for s in [-.30, .30]: fx.zap(c + u.rotated(s) * r, p + u.rotated(s * 3) * e.r * .7, wide * .8, tick * 11 + int(s * 10), ink, edge, false)
+			if NovaSeeker.sought(w, e).is_empty(): for s in [-.30, .30]: fx.zap(c + u.rotated(s) * r, p + u.rotated(s * 3) * e.r * .7, wide * .8, tick * 11 + int(s * 10), ink, edge, false)
 			for i in 4: fx.zap(p + Vector2.from_angle(tick + i * 1.6) * (e.r + 4), p + Vector2.from_angle(tick + i * 1.6 + 1.3) * (e.r + 4), 1.3, tick * 13 + i, ink, edge)
-	var s: float = x - d.blow
+	var s: float = x - blow
 	if s < 0: return
 	for k in w.get("on", []).size():
 		var p: Vector2 = w.on[k]
@@ -488,11 +450,8 @@ static func _spikes(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, in
 		var up := minf(1, x / .12)
 		if s.on != null:
 			if not is_instance_valid(s.on): continue
-			if s.has("tongue") and not s.tongue.hit:
-				# (the Seeking rune: it goes on past the edge)
-				var g: float = clampf((x - s.tongue.t0) / (RuneData.TONGUE_T * w.pace), 0, 1)
-				var to_: Vector2 = s.on.position - c.direction_to(s.on.position) * s.on.r * .3
-				_spike(fx, (c + u * R).lerp(to_, g), lerp_angle(s.a, c.angle_to_point(to_), minf(1, g * 2)), 1, ink, 1)
+			if s.has("tongue"):      # (the Seeking rune: it goes on past the edge)
+				NovaSeekFX.spike(fx, w, s, x, ink)
 				continue
 			# (it goes to whoever it struck, and stays in)
 			var foe: Vector2 = s.on.position
@@ -547,7 +506,7 @@ static func _coffins(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, i
 			_shard(fx, c + u * r, u.angle(), (13 + 9 * OrbFX.rnd(w.seed * 5 + i)) * minf(1, g * 2), 3.4, ink, al)
 	for q in w.ice:
 		if q.has("gone"): continue
-		_coffin(fx, q.at, q.r, clampf((x - q.from) / .16, 0, 1), c.direction_to(q.at).angle(), clampf((x - q.till + .42) / .42, 0, 1), int(q.at.x) + w.seed, ink)
+		_coffin(fx, q.at, q.r, clampf((x - q.from) / .16, 0, 1), c.direction_to(q.at).angle(), clampf((x - q.till + .42) / .42, 0, 1), int(q.at.x) + w.seed, ink, not w.seeks)
 	for b in w.bursts:
 		var s: float = (x - b[1]) / .7
 		if s >= 1: continue
@@ -570,10 +529,10 @@ static func _shard(fx: OrbFX, p: Vector2, a: float, L: float, wide: float, ink: 
 
 
 ## The block somebody is shut in: seen through, with splinters at its corners. `crack`: how near it is to bursting.
-static func _coffin(fx: OrbFX, at: Vector2, r: float, k: float, a: float, crack: float, sd: int, ink: Array) -> void:
+static func _coffin(fx: OrbFX, at: Vector2, r: float, k: float, a: float, crack: float, sd: int, ink: Array, spikes := true) -> void:
 	var g := k + .18 * sin(PI * k)
 	var p := func(x: float, y: float) -> Vector2: return at + Vector2(x, y).rotated(a) * (r + 7) * g + (Vector2(sin(sd + crack * 60), cos(crack * 70)) * 1.3 * crack)
-	for q: Array in [[-1.0, -.8, 2.5], [-.9, .85, -2.4], [1.0, -.75, -.7], [1.1, .7, .7], [.1, 1.0, 1.5], [0.0, -1.0, -1.6]]:
+	if spikes: for q: Array in [[-1.0, -.8, 2.5], [-.9, .85, -2.4], [1.0, -.75, -.7], [1.1, .7, .7], [.1, 1.0, 1.5], [0.0, -1.0, -1.6]]:
 		_shard(fx, p.call(q[0], q[1]), a + q[2], (13 + 5 * OrbFX.rnd(sd + int(q[2] * 10))) * g, 4.2 * g, ink, 1)
 	var hexa := [p.call(-1.45, -.50), p.call(-.85, -.95), p.call(.95, -.90), p.call(1.65, 0.0), p.call(.95, .90), p.call(-.85, .95), p.call(-1.45, .50)]
 	_fill(fx, at, hexa, Color(ink[1], .62))

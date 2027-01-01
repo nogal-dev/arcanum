@@ -38,6 +38,28 @@
 
 **De lo que ya quería el dueño:** el remolino de agua y la prisión de arena se mantienen, cambiados para no repetir la trampa.
 
+## Con Búsqueda, cada una a su manera
+
+**Aprobado por el dueño el 1 de enero de 2027 y montado (v0.198)**, con dibujos en `encargos/arcanum-hechizos/entrega/novas-busqueda/`, en la carpeta del Cartógrafo. Lo que va a por los de fuera es un trozo de la propia nova, que sale en el sentido en que gira. Alcanza hasta la mitad más que ella, y cada uno recibe lo mismo que si estuviera dentro, nunca dos veces. Cifras en `NovaData.SEEK`.
+
+| Elemento | Qué va a por él | Daño (de 100) | Segundo daño |
+|---|---|---|---|
+| Fuego | Un trozo del anillo se suelta, se curva y lo prende | 80 | Lo que le quedara por arder |
+| Agua | Un brazo lo engancha y lo mete en el remolino | 30 | 40 al chocar |
+| Tierra | Una grieta y una losa bajo los pies; le corta el ataque | 60 | No |
+| Viento | Una racha lo recoge y se lo lleva | 70 | El choque, si da contra algo |
+| Rayo | Salta desde el enemigo alcanzado más cercano, y él cuenta en el total | 70, y 10 más por cada otro, hasta 120 | No |
+| Acero | La cuchilla libre más cercana gira en el aire y va | 60 | 90 si está solo: las doce |
+| Planta | Una liana lo ata con los demás 4 s; si está solo, al suelo | 75 | No |
+| Hielo | Corre por el suelo y lo encierra 1 s | 40 | 45 a cada vecino al reventar |
+| Arena | El muro se abomba, pasa por encima y lo deja dentro | 40 | 15 cada vez que lo toca |
+| Vapor | Una voluta se adelanta y lo envuelve | 50 | Hasta 100 en total si se queda |
+| Luz | El haz se alarga. Si están todos a un lado, va y vuelve | 45 y 45 | 20 y 20 a la vuelta |
+| Oscuridad | Un dedo de noche llega a sus pies y su sombra lo araña; oscurece dos veces | 75 | No |
+
+- **Tierra y planta** van bajo los muros. **Rayo y luz** tienen que verlo. El resto dobla una esquina como mucho.
+- **A los maestros,** todo el daño, pero ni se mueven ni se quedan encerrados.
+
 ## Lo que hay que vigilar
 
 - **Chocar contra algo** tiene su propia regla, igual para todas las formas: `choques.md`.

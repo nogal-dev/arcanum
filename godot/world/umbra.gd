@@ -82,7 +82,7 @@ static func update(dt: float) -> void:
 
 
 static func _pulled(e: Enemy) -> bool: return holes.any(func(h): return h.t < LateData.SHUTS and (is_same(h.main, e) or h.on.any(func(q): return is_same(q[0], e))))
-static func _loomed(e: Enemy) -> bool: return Run.NOVAS.any(func(w): return w.el == "dark" and w.t < NovaData.KINDS.dark.claw + .6 and w.met.has(e))
+static func _loomed(e: Enemy) -> bool: return Run.NOVAS.any(func(w): return w.el == "dark" and w.get("loom", []).any(func(l): return is_same(l.e, e) and w.t < l.claw + .6))
 
 
 static func _fight(s: Dictionary, dt: float) -> void:
@@ -204,4 +204,7 @@ static func _holes(dt: float) -> void:
 
 
 ## (Novas) Midnight has reached it: its shadow begins to rise.
-static func loom(w: Dictionary, e: Enemy) -> void: w.get_or_add("loom", []).append({"e": e, "t": w.t, "pic": shape(e), "face": e.rotation_face, "side": -1 if w.get("loom", []).size() % 2 else 1})
+static func loom(w: Dictionary, e: Enemy) -> void:
+	var claw: float = maxf(NovaData.KINDS.dark.claw, w.t + NovaData.SEEK.rises)
+	w.life = maxf(w.life, claw + .89)
+	w.get_or_add("loom", []).append({"e": e, "t": w.t, "claw": claw, "pic": shape(e), "face": e.rotation_face, "side": -1 if w.get("loom", []).size() % 2 else 1})

@@ -29,3 +29,20 @@ const KINDS := {
 	"dark": {"dmg": [.75], "hit": .75, "open": .34, "claw": .86, "again": 1.0, "life": 1.75,
 		"desc": "Night falls round you. Everyone's shadow rises at once and claws them, and is darkened twice."},
 }
+
+## Seeking on a nova (v0.198, docs/novas.md): the nova opens as ever, and something of its own goes to each one just outside it (up to RuneData.TONGUES times as far).
+## `corner`: how much longer than that the way may be when it goes round one. `from`: when it leaves, if the nova opens at its usual pace; `fast`: how fast it goes, in units a
+## second, and `least`, `most`: how long it may take; `after`: how long something of it is seen once there. `starts`: how far round the ring, in radians, it comes loose.
+const SEEK := {
+	"corner": 1.35, "least": .2, "most": .7,
+	"from": {"fire": .36, "water": .28, "earth": .5, "wind": .38, "lightning": .5, "steel": .5, "plant": .3, "frost": .34, "sand": .2, "steam": 2.85, "dark": .22},
+	"fast": {"fire": 340.0, "water": 480.0, "earth": 300.0, "wind": 350.0, "steel": 420.0, "plant": 340.0, "frost": 270.0, "steam": 95.0},
+	"takes": {"lightning": .25, "sand": .48, "dark": .46}, "slowest": {"steam": 1.8}, "quickest": {"steam": .8, "frost": .3, "plant": .28, "water": .3},
+	"after": {"fire": .7, "water": .6, "earth": 1.3, "wind": .75, "lightning": .8, "steel": .95, "plant": .6, "frost": 1.5, "sand": .6, "steam": 1.7, "dark": 1.0},
+	"starts": {"fire": 1.05, "water": 1.75, "wind": 1.35, "frost": .55, "steam": .42},
+	# lightning: how far it leaps from one it has hit, and how long after the last leap it goes off; steel: how long the spike takes to turn in the air; frost: how long its pieces fly
+	"leap": 3.2 * 48.0, "goes_off": .09, "turns": .1, "flies": .14,
+	# sand: how much farther than them the wall goes, and how wide the bulge is, in radians; steam: how big the cloud is and how long it stays on them; dark: how long their shadow takes to get up
+	"past": 22.0, "wide": .47, "cloud": 30.0, "stays": 1.3, "rises": .44,
+	# light: if they are all within `arc`, both beams go that way, one `gap` behind the other, and come back: each pass takes `pass`; `beyond`: how far past the last of them, and `alone`, to each side of one alone
+	"arc": PI / 2, "pass": .42, "gap": .17, "beyond": .44, "alone": .8, "back": .2}

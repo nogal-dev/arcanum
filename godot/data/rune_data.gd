@@ -42,7 +42,7 @@ const ON := {
 		"trail": "Every second it leaves its element on the ground where you tread. Three patches at most.",
 		"step": "When you light it, you appear beside the enemy you aim at, up to 6 squares away. Once every 3 seconds."},
 	"nova": {
-		"seeking": "It reaches out to each enemy just outside it, up to half as far again. Water's whirlpool and sand's wall grow whole.",
+		"seeking": "It goes after each enemy just outside it, up to half as far again and round a corner, and does to them what it does to those inside. With nobody on the other side, light's beams go and come back.",
 		"step": "If it hits anyone, you appear at its edge, toward where you aim. Once every 3 seconds.",
 		"gemini": "One round you and another 3 squares away, toward where you aim, each at 60%. Whoever is in both takes both."},
 	"shield": {
@@ -134,9 +134,8 @@ const TWIN_K := .6
 const TWIN_A := .21
 const TWIN_OFF := 55.0
 const TWIN_NOVA := 3 * 48.0
-## Seeking on a nova: how much farther its tongues reach, and how long each takes.
+## Seeking on a nova: how much farther than its edge it finds them (the rest in NovaData.SEEK).
 const TONGUES := 1.5
-const TONGUE_T := .15
 ## On what you hold (HeldRunes): how much of it Resonance repeats; how many patches Trail leaves; Step on an orbit: how far, and how near your aim they must be;
 ## Distance on a channel: how fast its circle follows your aim, and how far ahead of it goes what you draw or carry.
 const ECHO_LONG := 2.0

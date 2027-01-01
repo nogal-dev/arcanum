@@ -9,7 +9,6 @@ static func open(el: String, at: Vector2, R: float, base: float, mods: Dictionar
 	var d: Dictionary = NovaData.KINDS[el]
 	var P := Run.P
 	var seeks: bool = mods.get("runes", []).has("seeking")
-	if seeks and el in ["water", "sand"]: R = minf(R * RuneData.TONGUES, Kilns.flame(at))
 	var pace: float = mods.get("flip", 1.0)
 	var w := {"el": el, "x": at.x, "y": at.y, "R": R, "t": 0.0, "k": k, "base": base, "mods": mods, "met": [], "out": [], "life": d.life, "open": d.open / (1 + mods.speed) * pace if el != "steam" else d.open,
 		"tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "storey": Storeys.yours_now() if Storeys.on() else -1, "follow": follow, "way": _way(at), "r": 0.0,
@@ -95,55 +94,11 @@ static func update(dt: float) -> void:
 			w.x = Run.P.x
 			w.y = Run.P.y
 		_spread(w)
-		if w.seeks: _tongues(w)
+		if w.seeks: NovaSeeker.update(w)
 		_go(w, was)
 	Storeys.acting = -1
 	Run.fx_ctx = {}
 	Run.NOVAS = Run.NOVAS.filter(func(w): return w.t < w.life)
-
-
-## (Seeking) To each one just outside, a tongue of it, once it has opened. Light's are its own beams, that stretch (`stretch`).
-static func _tongues(w: Dictionary) -> void:
-	if w.el in ["water", "sand", "light"]: return
-	var edge: float = w.far if w.el == "steam" else w.R
-	var c := _c(w)
-	if w.t >= w.open and not w.has("sent"):
-		w.sent = true
-		for e in Run.enemies_near(c.x, c.y, edge * RuneData.TONGUES):
-			if w.met.has(e) or e.trouble != "" or not _here(e) or not Storeys.reaches(maxi(0, w.storey), e): continue
-			var L: float = c.distance_to(e.position)
-			if lit(c, c.direction_to(e.position), L, w.storey) < L - e.r - 6: continue
-			var q := {"e": e, "t0": w.t, "at": e.position, "edge": edge, "hit": false}
-			if w.el == "steel":
-				var u := c.angle_to_point(e.position)
-				var free: Array = w.spikes.filter(func(s): return s.on == null)
-				if not free.is_empty():
-					q.spike = free.reduce(func(a, b): return b if absf(angle_difference(b.a, u)) < absf(angle_difference(a.a, u)) else a)
-					q.spike.on = e
-					q.spike.tongue = q
-			w.tongues.append(q)
-		if not w.tongues.is_empty(): w.life = maxf(w.life, w.t + .6)
-	for q in w.tongues:
-		if _here(q.e) and not q.hit: q.at = q.e.position
-		if q.hit or w.t < q.t0 + RuneData.TONGUE_T * w.pace: continue
-		q.hit = true
-		if not _here(q.e) or w.met.has(q.e): continue
-		w.met.append(q.e)
-		if w.el == "steam": _hit(w, q.e, NovaData.KINDS.steam.hit)
-		else: _met(w, q.e)
-
-
-## How much farther light's beams get when they look that way.
-static func stretch(w: Dictionary, a: float) -> float:
-	if not w.seeks: return 1.0
-	var c := _c(w)
-	var far: float = w.R * NovaData.KINDS.light.far
-	var most := 0.0
-	for e in Run.enemies_near(c.x, c.y, far * RuneData.TONGUES):
-		if e.trouble != "" or not _here(e) or c.distance_to(e.position) + e.r < far: continue
-		var off := absf(wrapf(c.angle_to_point(e.position) - a, -PI / 2, PI / 2))
-		most = maxf(most, 1 - smoothstep(.12, .5, off))
-	return lerpf(1.0, RuneData.TONGUES, most)
 
 
 ## (Step) The first time it hits anybody: you, at its edge, the way you were aiming. What went with you stays where it was.
@@ -187,7 +142,8 @@ static func _spread(w: Dictionary) -> void:
 	if w.el == "wind": _sweep(w)
 
 
-static func _met(w: Dictionary, e: Enemy) -> void:
+## `way`: which way what sought it was going (NovaSeeker), if it wasn't its edge.
+static func _met(w: Dictionary, e: Enemy, way := Vector2.ZERO) -> void:
 	var d: Dictionary = NovaData.KINDS[w.el]
 	var v: Vector2 = e.position - _c(w)
 	var u := v.normalized() if v.length() > 1 else w.way as Vector2
@@ -222,10 +178,12 @@ static func _met(w: Dictionary, e: Enemy) -> void:
 		"wind":
 			_hit(w, e, d.hit)
 			if _here(e):
+				if way != Vector2.ZERO: u = way
 				Combat.shove(e, u.x * d.throw, u.y * d.throw)
 				Crash.fling(e, Crash.HARD)
 		"steel":
 			_hit(w, e, d.hit)
+			if way != Vector2.ZERO: return      # (it has its spike already)
 			var best := -1
 			for i in w.spikes.size():
 				if w.spikes[i].on == null and (best < 0 or absf(angle_difference(w.spikes[i].a, u.angle())) < absf(angle_difference(w.spikes[best].a, u.angle()))): best = i
@@ -294,7 +252,7 @@ static func _go(w: Dictionary, was: float) -> void:
 				Sound.play("boom", _c(w))
 				Run.shake = maxf(Run.shake, .26)
 		"lightning":
-			if at.call(d.blow):
+			if at.call(w.get("blow", d.blow)):
 				var on := _alive(w.met.filter(func(e): return is_instance_valid(e) and e.trouble == ""))
 				w.on = on.map(func(e): return e.position)
 				var share: float = minf(d.most, d.hit + d.more * (on.size() - 1))
@@ -312,11 +270,13 @@ static func _go(w: Dictionary, was: float) -> void:
 				if now >= c.till or c.hit or not _here(c.e): _break(w, c)
 		"light": _beams(w, was)
 		"dark":
-			if at.call(d.claw):
-				Sound.play("hit_dark", _c(w))
-				for e in w.met.filter(func(q): return _here(q) and q.trouble == ""):
-					_hit(w, e, d.hit)
-					if _here(e): Umbra.darken(e, w.base, w.mods)
+			var some := false
+			for l in w.get("loom", []):
+				if was > l.claw or now <= l.claw or not _here(l.e): continue
+				some = true
+				_hit(w, l.e, d.hit)
+				if _here(l.e): Umbra.darken(l.e, w.base, w.mods)
+			if some: Sound.play("hit_dark", _c(w))
 		"sand": pass
 
 
@@ -354,11 +314,23 @@ static func _beams(w: Dictionary, was: float) -> void:
 	var c := _c(w)
 	var far: float = w.R * d.far * (RuneData.TONGUES if w.seeks else 1.0)
 	if w.t < d.from: return
-	if was < d.from + d.turn:
+	if w.seeks and not w.has("sent"): NovaSeeker.swings(w)
+	var swings: bool = w.has("swing")
+	var stop: float = NovaSeeker.ends(w)
+	if was < stop:
 		var a := turned(w, was)
 		var b := turned(w, w.t)
 		for e in Run.enemies_near(c.x, c.y, far):
 			if e.trouble != "" or not _here(e): continue
+			if swings:
+				for k in NovaSeeker.passes(w, was, c, e.position, e.r, far):
+					var had: Array = w.seen.get_or_add(e, [])
+					if k in had: continue
+					had.append(k)
+					if not w.met.has(e): w.met.append(e)
+					w.get_or_add("glints", []).append([e, w.t, e.position, k > 1])
+					_hit(w, e, d.hit if k < 2 else NovaData.SEEK.back)
+				continue
 			var n: Array = w.seen.get_or_add(e, [-9.0, -9.0])
 			var i := _swept(c, e.position, e.r, a, b, far, w.storey)
 			# (against you, one and the other all the same)
@@ -370,7 +342,7 @@ static func _beams(w: Dictionary, was: float) -> void:
 			_hit(w, e, d.hit)
 		for f in Run.FLAMES:
 			if f.t < w.age - .05: continue      # (not those this very nova has lit)
-			if w.small.any(func(q): return is_same(q.f, f)) or _swept(c, f.p, 6, a, b, far, w.storey) == 0: continue
+			if w.small.any(func(q): return is_same(q.f, f)) or (NovaSeeker.passes(w, was, c, f.p, 6, far).is_empty() if swings else _swept(c, f.p, 6, a, b, far, w.storey) == 0): continue
 			w.small.append({"f": f, "p": f.p, "t": w.t, "a": (f.p - c).angle(), "hit": []})
 			w.life = maxf(w.life, w.t + d.turn + .25)
 	for q in w.small:
@@ -383,7 +355,7 @@ static func _beams(w: Dictionary, was: float) -> void:
 			q.hit.append(e)
 			w.get_or_add("glints", []).append([e, w.t, e.position])
 			Combat.hit_enemy(e, w.base * d.small, "light", w.mods, {"form": "nova", "from_nova": true, "again": true, "no_proc": true, "no_status": true})
-	if was < d.from + d.turn and w.t >= d.from + d.turn and w.met.is_empty(): Flames.put(c + Vector2(0, 14), w.base, w.mods)
+	if was < stop and w.t >= stop and w.met.is_empty(): Flames.put(c + Vector2(0, 14), w.base, w.mods)
 
 
 ## In the whirlpool: one behind another, so that they come out of it together.
@@ -450,6 +422,7 @@ static func _pair(a: Enemy, b: Enemy) -> String: return "%d:%d" % [mini(a.get_in
 ## A block of ice bursts: whoever was in it, and whoever is beside it, once from all the others.
 static func _break(w: Dictionary, c: Dictionary) -> void:
 	c.gone = w.t
+	var hits: Array = w.get_or_add("flights", [])
 	var d: Dictionary = NovaData.KINDS.frost
 	var e = c.e
 	w.bursts.append([c.at, w.t])
@@ -461,6 +434,7 @@ static func _break(w: Dictionary, c: Dictionary) -> void:
 	for o in Run.enemies_near(c.at.x, c.at.y, d.near):
 		if is_same(o, e) or o.trouble != "" or w.shards.has(o): continue
 		w.shards.append(o)
+		hits.append([c.at, o, w.t])
 		_hit(w, o, d.burst)
 
 
@@ -542,19 +516,23 @@ static func gate(e: Enemy, v: Vector2, dt: float) -> Vector2:
 		if w.el != "sand" or w.t < w.open or w.t > d.hold or w.has("broken") or not Storeys.reaches(maxi(0, w.storey), e): continue
 		var c := _c(w)
 		var from: Vector2 = e.position - c
-		var far := from.length()
+		if not w.side.has(e) or not w.side[e]:      # (it is on its way over them: they can't hold it off)
+			var q := NovaSeeker.sought(w, e)
+			if not q.is_empty() and not q.hit: continue
+		var out := NovaSeeker.off(w, from)
+		var far: float = out[0]
 		var room: float = d.thick + e.r * .7
-		if not w.side.has(e) or absf(far - w.R) > room + 40: w.side[e] = far < w.R
+		if not w.side.has(e) or absf(far) > room + 40: w.side[e] = far < 0
 		var in_: bool = w.side[e]
-		var next := (from + v * dt).length()
-		if in_ and next < w.R - room or not in_ and next > w.R + room: continue
+		var next: float = far + (out[1] as Vector2).dot(v) * dt
+		if in_ and next < -room or not in_ and next > room: continue
 		if e.tier == "boss":
 			# (nothing holds a master)
 			w.broken = w.t
 			w.life = minf(w.life, w.t + .5)
 			_hit(w, e, d.wall)
 			return v
-		var u := from.normalized() if far > 1 else Vector2.RIGHT
+		var u: Vector2 = out[1]
 		var back: float = -1.0 if in_ else 1.0
 		if v.dot(u) * back < 0: v -= u * v.dot(u)
 		v += u * back * 70
@@ -565,7 +543,7 @@ static func gate(e: Enemy, v: Vector2, dt: float) -> Vector2:
 			e.ky = k.y
 		if w.t - float(w.touch.get(e, -9.0)) > d.every:
 			w.touch[e] = w.t
-			w.marks.append([c + u * w.R, w.t])
+			w.marks.append([e.position - u * far, w.t])
 			_hit(w, e, d.wall)
 			Combat.shove(e, u.x * back * d.push, u.y * back * d.push, .3)
 	return v

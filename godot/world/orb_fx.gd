@@ -77,7 +77,9 @@ func _clear() -> void:
 
 func _paint() -> void:
 	var a := Time.get_ticks_usec()
-	for q in _quads: _squares.draw_primitive(q[0], q[1], q[2])
+	for q in _quads:
+		if q.size() > 3: RenderingServer.canvas_item_add_triangle_array(_squares.get_canvas_item(), q[3], q[0], q[1], q[2])
+		else: _squares.draw_primitive(q[0], q[1], q[2])
 	spent += Time.get_ticks_usec() - a
 
 
@@ -162,6 +164,56 @@ func square(what: int, el: String, at: Vector2, half: float, turn: float, p: flo
 		uv.append(base + Vector2(.5, .5) + (c + Vector2.ONE) / 2)
 	var say := Color(clampf(p, 0, 1), (seed_ % 50) / 255.0, thick, a)
 	_quads.append([pts, PackedColorArray([say, say, say, say]), uv])
+
+
+## The same for a ring that isn't round: `more` says how much farther out it is at each angle.
+func bent(what: int, el: String, at: Vector2, half: float, p: float, seed_: int, t: float, tier: int, thick: float, more: Callable) -> void:
+	_squares.material.set_shader_parameter("t", fmod(t, 600.0))
+	var base := Vector2(what, ELS.find(el) * 2 + (1 if tier > 0 else 0)) * 2.0 + Vector2.ONE
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	var ks := PackedColorArray()
+	var ix := PackedInt32Array()
+	var say := Color(clampf(p, 0, 1), (seed_ % 50) / 255.0, thick, 1.0)
+	const N := 90
+	for i in N + 1:
+		var d := Vector2.from_angle(i * TAU / N)
+		var out: float = more.call(i * TAU / N)
+		for r: float in [.02, .5, 1.12]:
+			pts.append(at + d * (r * half + (out if r > .1 else 0.0)))
+			uv.append(base + d * r / 2)
+			ks.append(say)
+		if i == N: break
+		var o := i * 3
+		for j in 2: ix.append_array([o + j, o + j + 1, o + j + 4, o + j, o + j + 4, o + j + 3])
+	_quads.append([pts, ks, uv, ix])
+
+
+const STRIPS := 10
+## And a stretch of a ring that has come loose, laid along a line: `mid` is the radius of the square that goes on it, `half` its size, `wide` how much of its thickness each point keeps
+## (what is outside the ring goes to the left of the way it goes, and its tips stay behind).
+func strip(what: int, el: String, line: Array, wide: Array, half: float, mid: float, from: float, p: float, seed_: int, t: float, tier := 0, thick := 1.0) -> void:
+	_squares.material.set_shader_parameter("t", fmod(t, 600.0))
+	var base := Vector2(what, ELS.find(el) * 2 + (1 if tier > 0 else 0)) * 2.0 + Vector2.ONE
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	var ks := PackedColorArray()
+	var ix := PackedInt32Array()
+	var say := Color(clampf(p, 0, 1), (seed_ % 50) / 255.0, thick, 1.0)
+	var side := _sides(line)
+	var s := 0.0
+	for i in line.size():
+		if i > 0: s += line[i - 1].distance_to(line[i])
+		var d := Vector2.from_angle(from - s / (half * mid))
+		for j in STRIPS + 1:      # (many thin rows: in big triangles a tip comes out scalloped)
+			var r := mid + lerpf(-.36, .46, j / float(STRIPS))
+			pts.append(line[i] + side[i] * (r - mid) * half * wide[i])
+			uv.append(base + d * r / 2)
+			ks.append(say)
+		if i == line.size() - 1: break
+		var o := i * (STRIPS + 1)
+		for j in STRIPS: ix.append_array([o + j, o + j + 1, o + j + STRIPS + 2, o + j, o + j + STRIPS + 2, o + j + STRIPS + 1])
+	_quads.append([pts, ks, uv, ix])
 
 
 ## Lines under what the shader paints (no pictures nor turns there).

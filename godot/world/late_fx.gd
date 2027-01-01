@@ -381,23 +381,25 @@ static func beams(fx: OrbFX, w: Dictionary) -> void:
 	var x: float = w.t
 	var stop: float = d.from + d.turn
 	var strong := smoothstep(0, d.from, x) * (1 - smoothstep(stop, stop + .14, x))
-	if strong > 0: _lamp(fx, c, Novas.turned(w, x), w.R * d.far * Novas.stretch(w, Novas.turned(w, x)) * minf(1, .3 + x / d.from * .7), 26, TAU * clampf((x - d.from) / d.turn, 0, 1), strong, w.storey, w.seed)
+	if w.seeks: NovaSeekFX.lamps(fx, w, c, x)
+	elif strong > 0: _lamp(fx, c, Novas.turned(w, x), w.R * d.far * minf(1, .3 + x / d.from * .7), 26, TAU * clampf((x - d.from) / d.turn, 0, 1), strong, w.storey, w.seed)
 	for q in w.small:
 		var y: float = x - q.t
 		var s := smoothstep(0, .06, y) * (1 - smoothstep(d.turn, d.turn + .14, y))
 		if s > 0:
 			_lamp(fx, q.p, q.a + TAU * minf(1, y / d.turn), d.small_far, 13, TAU * minf(1, y / d.turn), s, w.storey, w.seed)
 			_ball(fx, q.p, 9.5, s)
-	if strong > 0: _ball(fx, c, 8 * strong, strong, .3 * sin(x * 30))
-	for g in w.get("glints", []): if is_instance_valid(g[0]): _spikes(fx, g[0].position, (x - g[1]) / .32, 9, 20)
+	if strong > 0 and not w.seeks: _ball(fx, c, 8 * strong, strong, .3 * sin(x * 30))
+	for g in w.get("glints", []): if is_instance_valid(g[0]): _spikes(fx, g[0].position, (x - g[1]) / .32, 9, 12 if g.size() > 3 and g[3] else 20)
 
 
 static func midnight(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var c := Novas._c(w)
 	var x: float = w.t
-	var a := 1 - smoothstep(1.4, w.life, x)
+	var a := 1 - smoothstep(w.life - .35, w.life, x)
 	var R: float = w.R * _ease(x / w.open) * 1.0
 	if R < 4: return
+	if not w.tongues.is_empty(): return NovaSeekFX.night(fx, w, t, c, R, a)
 	fx.disc(c, R * .86, Color(INK, .55 * a))
 	fx.disc(c, R * .72, Color(DEEP, .18 * a))
 	# its edge: blades that turn (all of it inside what it reaches)
@@ -415,7 +417,7 @@ static func claws(fx: OrbFX, w: Dictionary) -> void:
 		if not is_instance_valid(l.e): continue
 		var p := Shapes.stands(w, l)
 		var v: Vector2 = l.e.position - p
-		_swipe(fx, p + v * .7, v.angle(), (w.t - NovaData.KINDS.dark.claw + .06) / .34, 15 + l.e.r * .6, 0)
+		_swipe(fx, p + v * .7, v.angle(), (w.t - l.claw + .06) / .34, 15 + l.e.r * .6, 0)
 
 
 ## Three pale scratches across, one after another.
@@ -584,7 +586,7 @@ void fragment() {
 			if w.el != "dark": continue
 			for l in w.get("loom", []):
 				if not is_instance_valid(l.e): continue
-				var claw: float = NovaData.KINDS.dark.claw
+				var claw: float = l.claw
 				var x: float = w.t
 				var out := smoothstep(l.t, l.t + .3, x)
 				var on_feet := x > claw - .2 and x < claw + .36

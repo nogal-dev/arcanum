@@ -571,6 +571,8 @@ v0.196: the crossings' final art. `Crossing` keeps the rules and two clocks per 
 
 v0.196.1: the crust of ice over lava. Its pieces are the drawing's own floes (`CrossingArt.floe_at`): `c.trod` says how long ago each was stepped on and `c.from` by which bank each one came on. Neither is saved: a crust is whole again when you come back.
 
+v0.198: the nova with Seeking. `NovaSeeker` (`world/nova_seeker.gd`) finds whoever is outside once the nova opens and keeps an entry of `w.tongues` for each, with its way and when it sets off and lands; `Novas._met` does to them what it does to the rest. Sand's wall is no longer a circle: `NovaSeeker.bulge` and `off` say where it is, for what stops you and for the shader (`OrbFX.bent`). `NovaSeekFX` draws it; fire's piece is the ring's own shader laid along a line (`OrbFX.strip`).
+
 v0.197: resting. `Rest` (`world/rest.gd`) holds it all and its state is still `Hearth.camp` ({} when you aren't resting). `GameWorld` asks it what the stick and the dash may do (`walks`, `dashes`), `Main` gives every key to `RestView.takes` first, and `Combat.hit_player`, bolts and waves ask `Rest.stops` and `Rest.meets`; a warning line is cut at the wall each frame (`_cut`). `Mates.update` leaves whoever follows you to `Rest.sits`.
 
 v0.195: a shield with Seeking looks at the blow at once (`w.ang`) and is only drawn on its way (`w.turn`, `ShieldSeekFX.view` gives the painters a copy posed as it is seen). A blow answered from afar has `b.far`: who, the line to him, when it leaves and when it arrives; `ShieldSeeker.goes` does the damage on arrival and `ShieldSeekFX` paints it.

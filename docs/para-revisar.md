@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.198: las doce novas con Búsqueda
+
+**Qué trae:** la tabla aprobada, entera en `docs/novas.md`, «Con Búsqueda».
+
+**Lo que decidí yo:** si el enemigo se aparta o muere mientras va hacia él, llega a donde estaba y no le da. El hielo sale un poco antes que en los dibujos, para que se le vea correr. La oscuridad, si tiene que doblar una esquina, es una tira que sale del círculo y no un bulto.
+
+**Para mirar jugando:** si el vapor, que es lento, llega a tiempo a alguien que se mueve; si el ir y volver de la luz se entiende a la primera.
+
 ## v0.197: la hoguera es un descanso
 
 **Qué trae:** lo que decidió el dueño (1 de enero de 2027): encenderla te sienta, te curas, eliges qué hacer y, al levantarte, desaparece todo. Con tierra, un muro de verdad. Está entero en `docs/conjurar-en-el-mundo.md`, apartado 8. Dibujo provisional.
