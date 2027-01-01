@@ -541,7 +541,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 **Aprobado por el dueño antes de dibujarla:**
 
 - **Vuela por magia, y nadie explica más.** No la sostienen los alados ni los que nacen sin alas (descartado: se parecía a la del agua). La isla grande lleva dentro algo que las hace volar a todas, también a las de alrededor. Sin nombre todavía: ni «núcleo», que ya es el del agua, ni «corazón».
-- **Sigue las líneas ley gordas** del continente, que se cierran en una especie de anillo, y se para donde se cruzan varias, a recargar (`mundo.md`). El mercado vino después, porque siempre se paraba ahí.
+- **Sigue las líneas ley fuertes** del continente: va por una hasta que la cruza otra fuerte, se para ahí a recargar y sigue por la nueva (`mundo.md`). No hay una línea que dé la vuelta. El mercado vino después, porque siempre se paraba ahí.
 - **Una bandada:** la grande delante y las demás detrás, cada una a su altura. Sustituye al boceto, que era un plato con tres alrededor.
 - **Dos caras:** arriba, torres y sol; por debajo, colgadas de la roca, las galerías donde esconden a los que nacen sin alas. Subes en la cesta por el hueco, así que es lo primero que ves.
 - **Las islas perdidas** que siguen en el aire son las que se soltaron encima de un cruce.
