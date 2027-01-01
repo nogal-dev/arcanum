@@ -27,7 +27,7 @@ De 140 a 210 casillas de ancho: 50 nuevas por la izquierda, hasta pegarse a la c
 
 ## «El que cambiaba de abrigo» (secundaria)
 
-**Al dueño le gusta mucho (1 de enero de 2027),** y que apenas tenga combate. Los detalles son de Claude, y los nombres, provisionales.
+**Al dueño le gusta mucho (1 de enero de 2027),** y que apenas tenga combate. Los detalles, de Claude, también le valen. Los nombres, provisionales.
 
 **Qué ha pasado.** Tilo vendía lana y cruzaba el puerto cada quince días. Este invierno murió en la nieve, y Ottilie lo enterró: es la séptima tumba, la única reciente, sin nombre. No sabía de quién era, así que mandó recado por los dos lados con sus señas. El paso ha estado cerrado por la nieve hasta esta semana. Hoy suben dos mujeres, **Almut** desde Las cuestas e **Ysbel** desde La bajada, y las dos son su mujer. Ninguna sabe de la otra. Llevaba catorce años así, y tiene dos hijos con cada una.
 
