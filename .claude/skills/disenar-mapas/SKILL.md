@@ -22,6 +22,8 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 
 ## Antes de dibujar
 
+**Al empezar a pensar una zona nueva, se le manda el continente** (`docs/mundo-con-dibujos.jpg`) en el mismo mensaje en que se habla de ella, con un recorte de cerca y el sitio señalado (dueño, 2 de enero de 2027).
+
 1. **Dónde cae:** `docs/mundo.md` (zonas, lindes, qué elemento), `docs/zonas/anillo-junto.jpg` y `docs/mundo-con-dibujos.jpg`.
 2. **Las vecinas:** sus documentos y sus planos. Apunta por qué casilla de cada borde sale cada camino, río, pared y costa.
 3. **Lo que el juego ya cuenta de ese sitio:** diálogos, rumores, bestiario, `node tools/conexiones.mjs <nombre>`.
