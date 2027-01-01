@@ -294,7 +294,7 @@ func _process(dt: float) -> void:
 
 	# every hit shows what the element did
 	if mine and t.has("fx"):
-		for h in t.fx: if not d.id in ["rockslide", "cartmud", "frozenwell", "dryfield"]: _puff(h.el, h.help, h.at)      # (those show it themselves)
+		for h in t.fx: if not d.id in ["rockslide", "cartmud", "frozenwell", "dryfield", "fogroad"]: _puff(h.el, h.help, h.at)      # (those show it themselves)
 		t.fx.clear()
 
 

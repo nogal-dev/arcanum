@@ -182,6 +182,7 @@ estado: hecha
 sitio: zona:crag
 > persona:odo | si lo salvas, la cría es tu amiga y hay puente | un día de cada tres sube a vender a La Calma | world/kite.gd ~ get("fogroad", {}).get("state", "") == "done": return sq(KiteData.ODO_UP)
 > zona:hub | si lo salvas | Ysolde tiene más pociones y más baratas, porque se las trae él; si se perdió, menos | core/purse.gd ~ npc == "ysolde" and _odo() == "done"
+> mision:mirror | un rato después de que salgan de la niebla | el pájaro le roba un espejo | world/chick.gd ~ EndingScene.moving("fogroad")
 
 [persona:wren] Wren
 estado: hecha

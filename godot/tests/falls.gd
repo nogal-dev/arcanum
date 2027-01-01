@@ -1,7 +1,7 @@
 extends RefCounted
 ## Where what you make with the book falls, and what grows from there (v0.206.2, LandData): node tools/godot/test.mjs falls <trouble id>
 ## Each element in turn, with two pictures: as it arrives, and a moment after. "river", "lava", "chasm": the crossings, which grow from your bank.
-const AT := {"rockslide": ["late", "quarry", Vector2(-20, 190)], "cartmud": ["late", "marsh", Vector2(-20, 190)], "frozenwell": ["well", "rime", Vector2(-20, 170)], "dryfield": ["field", "cinder", Vector2(-20, 200)]}
+const AT := {"rockslide": ["late", "quarry", Vector2(-20, 190)], "cartmud": ["late", "marsh", Vector2(-20, 190)], "frozenwell": ["well", "rime", Vector2(-20, 170)], "dryfield": ["field", "cinder", Vector2(-20, 200)], "fogroad": ["fog", "crag", Vector2(-170, 78)]}
 const BANKS := {"river": ["marsh", Vector2(1820, 3590)], "lava": ["cinder", Vector2(8335, 3060)], "chasm": ["crag", Vector2(3400, 7170)]}
 var t
 var main

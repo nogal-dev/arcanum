@@ -8,9 +8,9 @@ const QUEST := "mirror"
 const ZONE := "crag"
 const XP := 300
 
-## Where Odo's cart stands, and how near it (or the first mirror) you must be for her to come.
-const CART := [117.4, 193.2]
+## How near Odo's cart (FogScene.cart_at) or the first mirror you must be for her to come.
 const COMES := 12.0
+const AFTER := 15.0      # seconds after the caravan is out of the fog
 
 ## Where she sits in the meadow, one after another, while she makes up her mind about you.
 const PERCH := [[104.4, 190.0], [96.6, 190.1], [91.0, 188.4]]

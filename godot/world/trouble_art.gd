@@ -75,37 +75,6 @@ static func dir8(v: Vector2) -> String:
 	return ["e", "se", "s", "sw", "w", "nw", "n", "ne"][posmod(roundi(v.angle() / (PI / 4)), 8)]
 
 
-## Whether a trouble is a scene from the Cartographer (the cart in the mud...), not a building.
-static func has_scene(id: String) -> bool: return art().get("scenes", {}).has(id)
-
-
-static func scene(id: String) -> Dictionary: return art().scenes[id]
-
-
-## The look of a scene closest to what is asked: its stage, a state (frozen, overdone), the element that has done most
-## and how much (the next amount up). Falls back to the state alone, then the element alone, then the bare stage.
-static func scene_look(id: String, stage: String, state: String, el: String, amount: float) -> Dictionary:
-	var sc := scene(id)
-	var cut := 0
-	# a conjuring is drawn whole, as it was made
-	if el.begins_with("c:"): amount = 1.0
-	if el != "" and amount > 0:
-		cut = 100
-		for c in sc.cuts:
-			if amount <= c + .001:
-				cut = roundi(c * 100)
-				break
-	var keys := ["%s-%s-%s-%s" % [stage, state, el, cut if el != "" else ""], "%s-%s--" % [stage, state], "%s--%s-%s" % [stage, el, cut if el != "" else ""], "%s---" % stage]
-	# a conjuring with no drawing of its own there (only in its state, or nothing) still shows the state
-	if el.begins_with("c:"): keys.insert(1, "%s--%s-100" % [stage, el])
-	for k in keys:
-		if sc.looks.has(k): return sc.looks[k]
-	return {}
-
-
-static func tex(file) -> Texture2D: return _load(file) if file != null else null
-
-
 ## A stamp of a kind ("patchSand", "charredBeam"...): its variants cycle with n.
 static func stamp(kind: String, n: int) -> Texture2D:
 	var list: Array = art().get("stamps", {}).get(kind, [])

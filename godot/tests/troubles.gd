@@ -417,7 +417,8 @@ func _fog() -> void:
 	await t.step(140)
 	await _shut(120)
 	await t.shot("v059-fog-cleared.png")
-	t.check(Quests.talk("odo", func(): pass, func(): pass).text == tr(Troubles.def("fogroad").memory.soon.wind), "Odo remembers the wind")
+	var says: String = Quests.talk("odo", func(): pass, func(): pass).text
+	t.check(says == tr(Troubles.def("fogroad").memory.soon.wind), "Odo remembers the wind (%s)" % says)
 
 
 func _fog_lost() -> void:

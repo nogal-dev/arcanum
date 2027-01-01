@@ -111,6 +111,7 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Favour.home(n.id)
 		if moved == null: moved = Storm.home(n.id)
 		if moved == null: moved = Skies.home(n.id)
+		if moved == null: moved = FogScene.home(n.id)
 		if moved == null: moved = Kite.home(n.id)
 		if moved == null: moved = Nest.home(n.id)
 		if moved == null: moved = Props.home(n.id)
@@ -338,7 +339,7 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 func _draw() -> void:
 	# (over the dark of the capital's night, v0.96)
-	_labels.z_index = 5 if Lamps.night(zone) or Sight.night else 7 if Daytime.dark_out() and Daytime.open_air(zone) else 0
+	_labels.z_index = 5 if Lamps.night(zone) or Sight.night else 8 if Daytime.dark_out() and Daytime.open_air(zone) or FogScene.hides() else 0
 	_labels.queue_redraw()
 
 

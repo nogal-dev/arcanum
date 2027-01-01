@@ -571,6 +571,10 @@ v0.196: the crossings' final art. `Crossing` keeps the rules and two clocks per 
 
 v0.196.1: the crust of ice over lava. Its pieces are the drawing's own floes (`CrossingArt.floe_at`): `c.trod` says how long ago each was stepped on and `c.from` by which bank each one came on. Neither is saved: a crust is whole again when you come back.
 
+v0.207: the fog. `fog.cjs` writes for each ending two films, under the fog and over it (`-top`), and how thick the fog is, ten times a second (`.thick.frames`); the caravan's way is in each `.json`. `FogScene` paints the fog with one shader over the whole place (a texture of 56 by 43 squares, .2 ms each tenth of a second) and moves the caravan with its own pieces. `TroubleScene` is now only what the five scenes share, and the old pictures of the fog are gone from `assets/troubles`.
+
+v0.206.2: `LandData` says where each thing made at a trouble falls, `Crossing.falls` at a crossing. v0.206.1: `Troubles.whole` lets a mendable harm be seen whole before the question.
+
 v0.206: one conjuring after another. `Run.trouble` keeps the last element created (`first`), what is waited for (`chain`: harm, help or settled) and the pair that ended it (`pair`, which decides the fit and the words). `Troubles._ending` says how it would end as it is. A test that only looks at what one element leaves sets `tried` and empties `chain` (`tests/slide.gd`, `_conj`).
 
 v0.205.1: the field again, after the Cartographer went over its water, gutter and wind. A state can now change what a conjuring does too (`states.<state>.conjure`, read by `Troubles.answers`; `cvia` remembers it, so the fit and the words at the end are right, and the field notes don't take it for what that element does by itself).

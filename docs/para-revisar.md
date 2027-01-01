@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.207: la caravana de Odo en la niebla, con un final para cada elemento
+
+**Qué trae:** el dibujo nuevo del Cartógrafo. La niebla se mueve, y se abre donde cada elemento la aparta. Acero (postes con cadena), tierra (bordillo) y planta (seto) se quedan para siempre en el borde de la grieta. Viento abre un pasillo, fuego pone llamas a los lados, rayo cuelga una bola de luz. La empeoran hielo (el carro patina), agua, vapor y arena.
+
+**Lo que decidí yo:** la caravana vuelve sola al camino y se queda allí; carro y mula ya no se pisan. Postes, bordillo y seto impiden caer por ahí. Las llamas y la bola se apagan al rato. La tierra y el acero lanzados como hechizo lo empeoran, y ese dibujo lo hice yo. El pájaro espera a que Odo te haya dado las gracias antes de robarle el espejo. Frases nuevas de Odo.
+
+**Por decidir:** nada.
+
+## v0.206.1 y v0.206.2: la escarcha entera, y de dónde crece la magia
+
+Lo que empeoras se ve entero antes de que te hablen. El hilo de magia cae donde empieza cada efecto, en los problemas y en los cruces; si empieza en varios sitios salen varios hilos, y con el rayo ninguno.
+
 ## v0.206: encadenar dos conjuros
 
 **Qué trae:** lo que empeoras a veces tiene arreglo con otro elemento, y dos que ayudan un poco pueden ser perfectos juntos. Las parejas, en `docs/conjuros-encadenados.md`.

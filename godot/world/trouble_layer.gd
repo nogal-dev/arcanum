@@ -29,7 +29,7 @@ func _ready() -> void:
 	fx = TroubleFX.new()
 	add_child(fx)
 	over = Node2D.new()
-	over.z_index = 5
+	over.z_index = 8      # (over the fog)
 	over.visibility_layer = GameWorld.LABELS  # left out of the book's pictures
 	over.draw.connect(_over)
 	add_child(over)
@@ -56,8 +56,8 @@ func _scenes() -> void:
 			c.remove_from_group("marked")
 			c.queue_free()
 	for d in TroubleData.TROUBLES:
-		if d.zone == Save.d.zone and d.has("scene") and (d.id in ["rockslide", "cartmud", "frozenwell", "dryfield"] or TroubleArt.has_scene(d.id)):
-			var s: TroubleScene = SlideScene.new() if d.id == "rockslide" else CartScene.new() if d.id == "cartmud" else WellScene.new() if d.id == "frozenwell" else FieldScene.new() if d.id == "dryfield" else TroubleScene.new()
+		if d.zone == Save.d.zone and d.has("scene"):
+			var s: TroubleScene = SlideScene.new() if d.id == "rockslide" else CartScene.new() if d.id == "cartmud" else WellScene.new() if d.id == "frozenwell" else FieldScene.new() if d.id == "dryfield" else FogScene.new()
 			add_child(s)
 			s.setup(d)
 

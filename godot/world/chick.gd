@@ -125,9 +125,11 @@ static func update(dt: float) -> void:
 	_off_the_light(dt)
 	match state():
 		"":
+			# (not while they are coming out of the fog, nor right after: let him say his thanks)
+			if not Run.trouble.is_empty() and Run.trouble.def.id == "fogroad" or EndingScene.moving("fogroad"): w.wait = ChickData.AFTER
 			if w.mode == "gone" and Run.fight <= 0 and Run.trouble.is_empty() and Run.mode == "play":
 				w.wait -= dt
-				if w.wait <= 0 and (P.position.distance_to(sq(ChickData.CART)) < ChickData.COMES * ChickData.T or P.position.distance_to(mirror(0)) < ChickData.COMES * ChickData.T): _steals()
+				if w.wait <= 0 and (P.position.distance_to(FogScene.cart_at()) < ChickData.COMES * ChickData.T or P.position.distance_to(mirror(0)) < ChickData.COMES * ChickData.T): _steals()
 		"seen": _shy(dt)
 		"friend": if not lost(): _leads(dt)
 		"done": pass
@@ -138,7 +140,7 @@ static func update(dt: float) -> void:
 
 static func _steals() -> void:
 	_d().state = "seen"
-	w.at = sq(ChickData.CART) + Vector2(0, -20)
+	w.at = FogScene.cart_at() + Vector2(0, -20)
 	w.carries = true
 	w.gust = 1.2
 	_fly(sq(ChickData.PERCH[0]))
