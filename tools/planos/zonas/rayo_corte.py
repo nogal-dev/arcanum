@@ -63,7 +63,7 @@ def scene(dark=False):
             for X,Z in q: d.ellipse([*T(X-.2,Z+.2),*T(X+.2,Z-.2)],fill=(84,74,70) if dark else (255,234,180)); dark or lamp(X,Z,1,(70,50,20))
         for u in p[1:-1]: box(u[0]-.12,u[0]+.12,DECK,8.4,fill=(66,46,40))
     def house(o,far,low,k):
-        x,y,w,h,t,c,sd,kind,lit=o; i_,dd=R['near'](x,y)
+        x,y,w,h,t,c,sd,kind,lit=o; old=kind=='old'; kind=None if old else kind; i_,dd=R['near'](x,y)
         if low and (i_<3 or i_==3 and dd>34): return
         w=abs(w*math.cos(t))+abs(h*math.sin(t)); fl=dict(game=6,game2=5,show=6,inn=6,inn2=5,mart=4,tav=3,hire=4,guild=4).get(kind,3) if kind else 1+(k%3>0); H=fl*2.1; s=-1 if low else 1; z0=-CR if low else DECK
         if low and i_==3:                                                      # still being built
@@ -82,7 +82,7 @@ def scene(dark=False):
                 elif low: box(X-.42,X+.42,Z-.8,Z+.8,fill=(62,150,146),outline=(150,246,226),width=2); d.ellipse([*T(X-.2,Z+.55),*T(X+.2,Z+.15)],fill=(220,212,194)); box(X-.2,X+.2,Z-.6,Z+.15,fill=(180,178,168)); lamp(X,Z,1.2,(6,44,40))
                 else: on=lit and (j+f+k)%3 and not dark; box(X-.35,X+.35,Z-.45,Z+.45,fill=(255,206,110) if on else (34,28,40)); on and lamp(X,Z,1.2,(60,38,10))
         if kind and not low: pass
-        if lit and not low:                                                    # the signs: glass tubes with a bolt inside
+        if lit and not low and not old:                                                    # the signs: glass tubes with a bolt inside
             r=random.Random(k*7+3); ne=NEON[R['LOOK'][kind][1]] if kind else r.choice(NEON); cc=mix(ne,(40,36,50),.8) if dark else ne; Z=z0+H+1.3; qs=[]
             if kind in('game','game2'):                                        # the wheel, standing up over the door
                 u=3.6 if kind=='game' else 2.8; c0=(x,Z+u+.6); n=12
