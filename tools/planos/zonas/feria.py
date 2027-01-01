@@ -65,7 +65,6 @@ def draw(st):
     for p,w in ROADS:
         for x,y in sm(p): d.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=(226,204,158))
         k.line(P(sm(p)),fill=255,width=int((w+4)*S))
-    for i in range(0,len(sm(PATH)),12): x,y=sm(PATH)[i]; d.ellipse(P([(x-.5,y-.35),(x+.5,y+.35)]),fill=(186,152,100))
     # the dune under the islands, and what falls on it
     k.ellipse(P([(154,36),(200,88)]),fill=255)
     for i in range(9):
@@ -74,6 +73,11 @@ def draw(st):
     # the tower that fell, mouth down
     k.ellipse(P([(TOWER[0]-9,TOWER[1]-9),(TOWER[0]+9,TOWER[1]+9)]),fill=255); d.regular_polygon((TOWER[0]*S,TOWER[1]*S,6.2*S),8,fill=(206,202,196),outline=(64,56,60),width=5); d.regular_polygon((TOWER[0]*S,TOWER[1]*S,4.6*S),8,fill=(112,140,176),outline=(64,56,60),width=3)
     a=L(); ImageDraw.Draw(a).polygon(P(sm([(TOWER[0]-9,TOWER[1]-3),(TOWER[0]-5,TOWER[1]-8),(TOWER[0]+2,TOWER[1]-8.5),(TOWER[0]+9,TOWER[1]-5),(TOWER[0]+7,TOWER[1]-1),(TOWER[0]+2,TOWER[1]+2),(TOWER[0]-3,TOWER[1]-1),(TOWER[0]-9,TOWER[1]-3)])),fill=255); m.paste((226,196,138),(0,0),a.filter(ImageFilter.GaussianBlur(3))); d=ImageDraw.Draw(m); box(TOWER[0]+3,TOWER[1]+5,2.6,1.6,-24,(70,52,44))
+    q=[p for p in sm(PATH) if p[1]>97]; run=0; s=1                         # footprints, from its door to the east
+    for u,v in zip(q,q[1:]):
+        run+=math.dist(u,v)
+        if run>1.5: run=0; s=-s; n=math.dist(u,v) or 1; x,y=u[0]-(v[1]-u[1])/n*s*.7,u[1]+(v[0]-u[0])/n*s*.7; d.ellipse(P([(x-.62,y-.45),(x+.62,y+.45)]),fill=(112,78,46))
+    k.line(P(q),fill=255,width=5*S)
     # the blind well, and its palms
     k.ellipse(P([(WELL[0]-12,WELL[1]-10),(WELL[0]+12,WELL[1]+10)]),fill=255); dot(*WELL,3,(186,166,134),w=5); dot(*WELL,1.9,(206,178,126))
     for x,y in((-7,-4),(6,-6),(8,4),(-5,6)):
@@ -164,11 +168,11 @@ if __name__=='__main__':
     for x,y in((12,90),(54,16),(22,160),(100,128),(136,118),(186,128),(166,20),(130,58),(192,168)): d.ellipse(P([(x-1.3,y-1.3),(x+1.3,y+1.3)]),fill=(140,40,40),outline='white',width=3)
     im=Image.new('RGB',(X0+SZ[0]+900,Y0+SZ[1]+40),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); d.text((X0,16),'La feria, un día cualquiera: sin nadie',font=F(50),fill=INK)
     def N(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(30),fill='white',anchor='mm')
-    for q in((84,62,'1'),(123,76,'2'),(151,36.5,'3'),(108,84,'4'),(166,49,'5'),(186,80,'6'),(165,97,'7'),(182,93,'8'),(163,29,'9'),(28,40,'10'),(166,158,'11')): N(*q)
+    for q in((84,62,'1'),(123,76,'2'),(151,36.5,'3'),(108,84,'4'),(166,49,'5'),(186,80,'6'),(165,97,'7'),(193,102,'8'),(163,29,'9'),(28,40,'10'),(166,158,'11')): N(*q)
     def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=INK,anchor=a)
-    B(46,170,'A la ciudad del fuego','lm'); B(197,136,'A la ciudad de la arena','rm'); B(150,5,'A la costa de los pozos','rm'); B(3,30,'A las tierras del acero','lm'); B(3,127,'Por aquí se va, al túnel','lm'); B(197,118,'A los desterrados','rm')
+    B(46,170,'A la ciudad del fuego','lm'); B(197,136,'A la ciudad de la arena','rm'); B(150,5,'A la costa de los pozos','rm'); B(3,30,'A las tierras del acero','lm'); B(3,127,'Por aquí se va, al túnel','lm'); B(197,119,'A los desterrados','rm')
     X=X0+SZ[0]+70; Y=Y0+10
-    for i,(a,b) in enumerate((('Las rodadas','Aquí se para la ciudad de acero. Cabe justa'),('La plaza de las cestas','El hueco de la isla queda justo encima'),('Los postes','Cinco. Al más alto se sube: vista de frente'),('La calle larga','Los puestos, cerrados con tablas'),('El toldo','Enorme, remendado y demasiado tenso'),('La lluvia de arena','Cae sin parar, y ha hecho la duna'),('La torre caída','Cayó de arriba. Boca abajo, medio enterrada'),('La senda sin nombre','Solo se usa de noche'),('El pozo ciego','Lo cegó el peso de la ciudad de acero'),('El taller de las orugas','Aquí las cambia: las viejas se quedan'),('El campo de los viajeros','Odo y los del teatro, los días de feria'))):
+    for i,(a,b) in enumerate((('Las rodadas','Aquí se para la ciudad de acero. Cabe justa'),('La plaza de las cestas','El hueco de la isla queda justo encima'),('Los postes','Cinco. Al más alto se sube: vista de frente'),('La calle larga','Los puestos, cerrados con tablas'),('El toldo','Enorme, remendado y demasiado tenso'),('La lluvia de arena','Cae sin parar, y ha hecho la duna'),('La torre caída','Cayó de arriba. Boca abajo, medio enterrada'),('Las pisadas','Por aquí se los lleva, de noche'),('El pozo ciego','Lo cegó el peso de la ciudad de acero'),('El taller de las orugas','Aquí las cambia: las viejas se quedan'),('El campo de los viajeros','Odo y los del teatro, los días de feria'))):
         d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-8),a,font=F(35),fill=INK); d.text((X+48,Y+38),b,font=F(28),fill=(96,80,66)); Y+=108
     d.ellipse([X-11,Y+12,X+11,Y+34],fill=(140,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas. Los días de feria se apartan',font=F(30),fill=INK)
     im.save(sys.argv[1],quality=90); print(im.size)

@@ -1,6 +1,6 @@
 # La feria
 
-Zona de paso entre las tierras del acero, la ciudad del fuego y el desierto. 200 × 175 casillas. **La idea está aprobada (dueño, 1 de enero), con la red; el plano, a falta de que lo vea.** Nada construido.
+Zona de paso entre las tierras del acero, la ciudad del fuego y el desierto. 200 × 175 casillas. **Aprobada, con la red y el plano (dueño, 1 de enero).** Nada construido.
 
 Del dueño: que la ciudad de acero y la isla del viento se crucen aquí, junto al desierto, y que cuando la de acero deje de andar la feria la hagan sus carros. Lo demás es de Claude.
 
@@ -35,7 +35,7 @@ Programa: `tools/planos/zonas/feria.py`. La sombra de la isla es el contorno de 
 
 - **Vive aquí y ata las cuerdas de la isla.** Dice que se queda por los puestos.
 - **El toldo es una red.** Los alados echan a los que nacen sin alas también en esta parada, y quien guarda la feria eligió dónde iban los postes para que el salto cayera encima.
-- **Después** los esconde en la torre caída hasta que se hace de noche, y los lleva por una senda que no sale en ningún mapa, hacia los desterrados.
+- **Después** los esconde en la torre caída hasta que se hace de noche, y los lleva hacia los desterrados. No hay camino: solo unas **pisadas** que salen de la torre. Seguirlas es otra manera de encontrar el pueblo sin que nadie te lo cuente.
 - **También cayó de pequeño,** cuando no había red, y lo salvó la duna.
 - **Por qué nadie lo sabe:** la red está justo debajo del borde, y desde arriba se ve un toldo remendado entre otros.
 - Sin nombre todavía.
