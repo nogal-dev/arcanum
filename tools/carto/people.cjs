@@ -11,6 +11,7 @@
 // variants) and carry (two), in every race, robe and cloak, added to what is there.
 // With 'rest' (v0.107): only the mage with nothing in hand (the wizard's plain pose), as ...-rest1.png.
 // With 'walk' [race] (v0.113.1): the calm walk and the two idle shifts, man and woman; with 'hips': where the belt is, in palms.json.
+// With 'ground' [race | hired] (v0.199, Cartographer v1186+): sitting cross-legged on the ground, and on the way down.
 // With 'women' (v0.110.1): the mage as a woman, everything there is of the man (portraits, poses, hands, rest, cloaks),
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 // With 'whole' [race] (Cartographer v1134+): the mage from the front down to the feet, man and woman, every robe and cloak, in
@@ -308,6 +309,27 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         }
       }
       console.log('wrote', n, 'walking mages', only || '');
+      return;
+    }
+    // Sitting cross-legged on the ground (v0.199, Cartographer v1186+): the mage in every robe and cloak, man and woman, as ...-sit1..3 (where the
+    // hands are) and ...-lower1..2 (on the way down). A race after it draws only that one; 'hired' instead, those who come with you for pay.
+    if (GODOT && ONLY === 'ground') {
+      const only = process.argv[5];
+      let n = 0;
+      if (only === 'hired') {
+        for (const [name, spec] of TOWN.filter(p => ['hobb', 'lisbet', 'brida', 'gorm', 'bastian'].includes(p[0]))) for (const [as, npose] of [['sit', 'ground'], ['lower', 'lower']])
+          { savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, npose }), path.join(outDir, 'town', `${name}-${as}.png`)); n++; }
+      } else for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) {
+        const race = spec0.race || 'human';
+        if (only && only !== race) continue;
+        for (const cloak of CLOAKS) for (const her of [false, true]) {
+          const name = `${her ? name0.replace('mage-', 'mage-f-') : name0}${cloak ? '-' + cloak : ''}`;
+          const spec = { ...spec0, staff: 'none', whand: 'right', ...(her ? { sex: 'f', hairs: HER[race] } : {}), ...(cloak ? { cloak } : {}) };
+          for (const [as, pose, v] of [['sit1', 'rest', '1'], ['sit2', 'rest', '2'], ['sit3', 'rest', '3'], ['lower1', 'sitting', '1'], ['lower2', 'sitting', '2']])
+            { savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, wpose: pose, wvar: v }), path.join(outDir, `${name}-${as}.png`)); n++; }
+        }
+      }
+      console.log('wrote', n, 'sitting', only || '');
       return;
     }
     // Where the hip is (the belt your grimoire hangs from), by race, into palms.json.

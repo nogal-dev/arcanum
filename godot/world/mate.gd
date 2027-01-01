@@ -167,7 +167,9 @@ func _draw() -> void:
 	var tone := Color(1, 1, 1, alpha)
 	if Run.time - hurt_at < .15: tone = Color(1.5, .9, .85, alpha)
 	if t != null:
-		if sits > 0: Player.draw_lap(self, look, sits, Color("#4a3f36", alpha))
+		var down := Hired.seated(hire, sits) if hire != "" and p != "down" else null
+		if down != null: t = down
+		elif sits > 0: _lap(sits, Color("#4a3f36", alpha))
 		draw_set_transform(tremble, look + PI / 2 + (Hired.sway(self) if hire != "" else 0.0), Vector2.ONE * Player.SPR * (1 - Player.LOW * sits))
 		draw_texture(t, Vector2(-71, -72), tone)
 		if hire != "": Hired.draw_hands(self, p)
@@ -189,6 +191,15 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, r + 9, 0, TAU, 32, Color(0, 0, 0, .5), 5, true)
 		draw_arc(Vector2.ZERO, r + 9, -PI / 2, -PI / 2 + TAU * clampf(1 - bled / lasts, 0, 1), 32, Color("#ff7a5a"), 3, true)
 	if up > .01: draw_arc(Vector2.ZERO, r + (9 if lasts <= 0 else 14), -PI / 2, -PI / 2 + TAU * up, 24, Color("#e8d8b8", .8), 2.5, true)
+
+
+## The legs of whoever sits with them crossed, before them (a stand-in, for those with no picture of it).
+func _lap(k: float, c: Color) -> void:
+	for side in [-1, 1]:
+		draw_set_transform(Vector2.from_angle(look) * 9 * k + Vector2.from_angle(look + PI / 2) * 8 * side * k, look + side * .95, Vector2(1, .5))
+		draw_circle(Vector2.ZERO, 12, Color(Color("#1d1712"), c.a), true, -1, true)
+		draw_circle(Vector2.ZERO, 10.2, c, true, -1, true)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## Words, and how much they still bear, on the layer the book's pictures leave out.

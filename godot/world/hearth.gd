@@ -2,7 +2,7 @@ class_name Hearth
 extends Node2D
 ## The campfire and light (v0.82): what conjuring does where nothing in the world answers. Fire makes a will-o'-wisp in
 ## the dark, and a campfire otherwise; a stalk burns into a torch; lightning is a lantern your mana feeds. Numbers and
-## texts in data/hearth_data.gd. Drawn in code until the Cartographer's pieces come. In dark places its lights open
+## texts in data/hearth_data.gd, drawing in world/hearth_art.gd. In dark places its lights open
 ## the darkness (Forge.Dark asks lights()).
 ##
 ## Torches and mushrooms stay: Save.d.lights[zone] = [{as, p, lit}]. The rest lives only while the game runs.
@@ -12,9 +12,14 @@ static var live: Hearth
 static var camp := {}
 static var wisp := {}
 static var lantern := false
+static var _lit := 0.0             # for how long your sparks have shone
+static var _hang := Vector2(-36, 26)
+static var _ends: Array = []       # what is coming undone: {n: its strip, p, t, k}
+static var _since := {}            # when each torch was lit or put out, or the mushrooms came up, by where it is (only while you are here)
 static var stalks: Array = []
 ## Your rock (v0.87), one at a time, among Grip.rocks. It stays until you conjure another, or leave.
 static var rock := {}
+static var _next := 0              # which of the four rocks, or of the mushrooms, comes next
 var _over: Node2D
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
@@ -25,6 +30,7 @@ static func fresh() -> void:
 	camp = {}
 	wisp = {}
 	lantern = false
+	_lit = 0.0
 	stalks = []
 	rock = {}
 	Rest.fresh()
@@ -36,6 +42,8 @@ static func lay(zone: Zone) -> void:
 		camp = {}
 	Rest.lay(zone)
 	stalks = []
+	_ends = []
+	_since = {}
 	rock = {}
 	live = Hearth.new()
 	live.name = "Hearth"
@@ -164,7 +172,7 @@ static func conjure(a: Dictionary) -> void:
 	var el := "fire"
 	match what:
 		"campfire": Rest.sit(p)
-		"wisp": wisp = {"p": p, "left": HearthData.WISP_SECS, "total": HearthData.WISP_SECS, "stirred": false}
+		"wisp": wisp = {"p": p, "left": HearthData.WISP_SECS, "total": HearthData.WISP_SECS, "stirred": false, "age": 0.0, "wind": 0.0, "past": PackedVector2Array()}
 		"stirred":
 			el = "wind"
 			if wisp.is_empty(): return
@@ -177,20 +185,28 @@ static func conjure(a: Dictionary) -> void:
 			stalks.append({"p": p, "left": HearthData.STALK_SECS, "age": 0.0, "storey": Storeys.here(p)})
 		"rock":
 			el = "earth"
-			if not rock.is_empty(): Grip.drop_rock(rock)
+			if not rock.is_empty():
+				if not Grip.in_hand(rock): _ends.append({"n": "rock-breaks-%d" % rock.v, "p": rock.p, "t": -.15, "storey": rock.storey})
+				Grip.drop_rock(rock)
 			rock = Grip.add_rock(p, HearthData.ROCK_R, HearthData.ROCK_WEIGHS)
+			rock.merge({"v": _next % 4, "fresh": p})
+			_next += 1
 			Sound.play("hit_earth", p)
 			Deep.rock_set(p)
 		"shrooms":
 			el = "plant"
-			_keep({"as": "shrooms", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p)})
+			_keep({"as": "shrooms", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p), "v": _next % 4})
+			_next += 1
+			_since[p] = Run.time
 		"torch":
 			stalks = stalks.filter(func(s): return s.p != p)
 			var old := kept().filter(func(k): return k["as"] == "torch" and _at(k) == p)
 			if old: old[0].lit = true
 			else: _keep({"as": "torch", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p)})
+			_since[p] = Run.time
 		"torch_out":
 			for k in kept(): if k["as"] == "torch" and _at(k) == p: k.lit = false
+			_since[p] = Run.time
 			Run.P.mana = minf(Run.P.max_mana, Run.P.mana + HearthData.DRINK)
 			what = "out"
 	Run.ring(p.x, p.y, 46, MagicData.ELEMENTS[el].c, .5)
@@ -247,14 +263,43 @@ static func update(dt: float) -> void:
 		wisp.left -= dt
 		var to: Vector2 = P.position + Vector2(34 * cos(Run.time * .9), -38 + 10 * sin(Run.time * 1.7))
 		wisp.p = to if wisp.p.distance_to(to) > 500 else wisp.p.lerp(to, 1 - exp(-3.2 * dt))
+		wisp.age += dt
+		if wisp.stirred: wisp.wind += dt
+		if not wisp.past.is_empty() and wisp.past[-1].distance_to(wisp.p) > 300: wisp.past.clear()
+		wisp.past.append(wisp.p)
+		if wisp.past.size() > 110: wisp.past = wisp.past.slice(20)
 		if wisp.left <= 0: wisp = {}
+	for e in _ends: e.t += dt
+	_ends = _ends.filter(func(e): return e.t < HearthArt.secs(e.n))
+	if not lantern and _lit > 0:
+		_ends.append({"n": "lantern-burst", "p": _hangs(), "t": 0.0, "over": true})
+		_lit = 0.0
 	if lantern:
+		_lit += dt
+		# (behind you, on the side your book isn't; it takes a moment to come round when you turn)
+		_hang = Vector2.from_angle(lerp_angle(_hang.angle(), Run.P.facing() + HearthData.HANGS[0], 1 - exp(-5 * dt))) * HearthData.HANGS[1]
 		P.mana -= P.mana_back() * HearthData.LANTERN_DRINKS * dt
 		if P.mana <= 0:
 			P.mana = 0
 			lantern = false
 			Run.txt(P.x, P.y - 40, T(HearthData.LINES.lantern_dry), MagicData.ELEMENTS.lightning.c)
 	Rest.update(dt)
+
+
+## Where your sparks hang, by your shoulder.
+static func _hangs() -> Vector2: return Run.P.position + _hang + Vector2(0, 3 * sin(Run.time * 2))
+
+
+## Where the wisp was that long ago.
+static func _was(secs: float) -> Vector2:
+	var past: PackedVector2Array = wisp.past
+	if past.is_empty(): return wisp.p
+	var i := maxf(0, past.size() - 1 - secs * 60)
+	return past[int(i)].lerp(past[mini(int(i) + 1, past.size() - 1)], fposmod(i, 1.0))
+
+
+## How long ago this was lit, put out or sprouted.
+static func _ago(p: Vector2) -> float: return Run.time - float(_since.get(p, -99.0))
 
 
 ## [[a, b, reach, strength]] for the darkness (strength below 0: a cold light), the nearest first.
@@ -265,68 +310,48 @@ static func lights() -> Array:
 	if not wisp.is_empty():
 		var w: Array = HearthData.WISP_WIND if wisp.stirred else HearthData.WISP
 		out.append([wisp.p, wisp.p, w[0] * minf(1, wisp.left / 6.0), w[1] * minf(1, wisp.left / 4.0)])
-	if not camp.is_empty(): out.append([camp.p, camp.p, HearthData.CAMP[0] * (1 + .03 * sin(Run.time * 9)), HearthData.CAMP[1] * minf(1, camp.age / .5)])
+	if not camp.is_empty(): out.append([camp.p, camp.p, HearthData.CAMP[0] * (1 + .03 * sin(Run.time * 9)), HearthData.CAMP[1] * (clampf((camp.age - .9) / .7, 0, 1) if camp.own else 1.0)])
 	out.append_array(Flames.lights())
 	for k in kept():
 		var q := _at(k)
 		if q.distance_to(P.position) > 1300 or not k.lit: continue
-		if k["as"] == "torch": out.append([q, q, HearthData.TORCH[0] * (1 + .03 * sin(Run.time * 8 + q.x)), HearthData.TORCH[1]])
-		else: out.append([q, q, HearthData.SHROOMS[0], -HearthData.SHROOMS[1]])
+		if k["as"] == "torch": out.append([q, q, HearthData.TORCH[0] * (1 + .03 * sin(Run.time * 8 + q.x)), HearthData.TORCH[1] * clampf((_ago(q) - .2) / .8, .05, 1)])
+		else: out.append([q, q, HearthData.SHROOMS[0], -HearthData.SHROOMS[1] * (.9 + .1 * sin(Run.time * 1.5)) * clampf((_ago(q) - .3) / .9, .05, 1)])
 	return out
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
+# ---------------------------------------------------------------- drawing
 
 func _process(_dt: float) -> void:
 	queue_redraw()
 	_over.queue_redraw()
 
 
-static func _flame(ci: CanvasItem, p: Vector2, s: float, seed: float, k := 1.0) -> void:
-	if s < 3: return
-	for ring in [[1.0, Color("#d8401c")], [.68, Color("#ff8a2a")], [.36, Color("#ffe08a")]]:
-		var pts := PackedVector2Array()
-		for q in 20:
-			var a := q * TAU / 20
-			pts.append(p + Vector2.from_angle(a) * s * ring[0] * (.8 + .16 * sin(a * 3 + Run.time * 7 + seed) + .1 * sin(a * 5 - Run.time * 11 + seed)))
-		ci.draw_colored_polygon(pts, Color(ring[1], k))
+## A flame by itself, for whoever asks for one.
+static func _flame(ci: CanvasItem, p: Vector2, s: float, seed: float, k := 1.0) -> void: HearthArt.alone(ci, p, s, seed, k)
 
 
-## A soft round light on the ground, for places that aren't dark.
-static func _pool(ci: CanvasItem, p: Vector2, r: float, c: Color, a: float) -> void:
-	for i in 6: ci.draw_circle(p, r * (1 - i / 6.0), Color(c, a / 6))
+## Is it where it can be seen? (Those a zone keeps may be many.)
+func _seen(k: Dictionary, p: Vector2) -> bool:
+	return p.distance_to(Run.P.position) < 1300 and (not Storeys.on() or Storeys.shows(int(k.get("storey", 0)), p))
 
 
 func _draw() -> void:
 	if get_parent() != Run.zone or Run.P == null: return
-	var lit := .1 if is_dark() else .16
+	var dark := is_dark()
+	var day := .1 if dark else .34
 	for k in kept():
 		var p := _at(k)
-		if Storeys.on() and not Storeys.shows(int(k.get("storey", 0)), p): continue
-		if k["as"] == "shrooms":
-			for q in 5:
-				var h := Effects.hh(p.x + q * 7)
-				var o := p + Vector2.from_angle(q * 2.4 + p.x) * (13 + 4.5 * q)
-				Shade.disc(self, o + Vector2(2, 3), 6 + 3 * h)
-				draw_circle(o, 6 + 3 * h, Color("#3f8f86"))
-				draw_circle(o - Vector2(1, 1), 4 + 2 * h, Color("#9ff0dc"))
-			continue
-		_pool(self, p, 110, Color("#ffb14a"), lit if k.lit else 0.0)
-		Shade.disc(self, p + Vector2(4, 5), 11)
-		draw_circle(p, 10, Color("#4a3524"))
-		draw_circle(p, 6, Color("#2a1c12"))
-		if k.lit: _flame(self, p, 13, p.x)
-	for s in stalks:
-		if Storeys.on() and not Storeys.shows(int(s.get("storey", 0)), s.p): continue
-		var g: float = minf(1, s.age / .7)
-		var dry: float = clampf(1 - s.left / 12.0, 0, 1)
-		var c := Color("#8a9a4a").lerp(Color("#7a6238"), .3 + .7 * dry)
-		Shade.disc(self, s.p + Vector2(4, 5), 11 * g)
-		for q in 5: draw_line(s.p, s.p + Vector2.from_angle(q * TAU / 5 + .4) * 19 * g, c.darkened(.25), 5, true)
-		draw_circle(s.p, 9 * g, c)
-		draw_circle(s.p, 5 * g, c.lightened(.25))
+		if not _seen(k, p): continue
+		var ago := _ago(p)
+		if k["as"] == "shrooms": HearthArt.shrooms(self, p, int(k.get("v", absi(hash(p)) % 4)), ago)
+		else:
+			if k.lit: HearthArt.glow(self, p, 72, Color("#ffb050"), day * clampf((ago - .3) / .7, 0, 1))
+			HearthArt.torch(self, p, ago if k.lit else 99.0, -1.0 if k.lit else ago)
+	for s in stalks: if _seen(s, s.p): HearthArt.stalk(self, s.p, s.age, s.left)
+	for e in _ends: if not e.has("over") and _seen(e, e.p): HearthArt.strip(self, e.n, maxf(0, e.t), e.p)
+	if not camp.is_empty(): HearthArt.glow(self, camp.p, 125 * (1 + .05 * sin(Run.time * 9) + .04 * sin(Run.time * 14.3)), Color("#ffb050"), day * (clampf((camp.age - 1) / .6, 0, 1) if camp.own else 1.0))
 	Rest.draw(self)
-	if not camp.is_empty(): _draw_camp(lit)
 
 
 ## The shape of what you are about to put down, where it would go, and how far you reach: red where it can't be.
@@ -358,63 +383,20 @@ static func _shape(what: String) -> Array:
 		for q in n: pts.append(at + Vector2.from_angle(q * TAU / n) * r * out.call(q))
 		return pts
 	match what:
-		"rock": return [_rock_ring(HearthData.ROCK_R * 1.16)]
+		"rock": return [HearthArt.rock_ring(_next % 4, HearthData.ROCK_R)]
 		"stalk": return [blob.call(Vector2.ZERO, 13.0, 30, func(q: int) -> float: return 1 + .5 * maxf(0, cos(q * TAU / 6)))]
-	return range(5).map(func(q: int) -> PackedVector2Array: return blob.call(Vector2.from_angle(q * 2.4) * (13 + 4.5 * q), 8.0, 14, func(_i: int) -> float: return 1.0))
-
-
-static func _rock_ring(R: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for q in 11: pts.append(Vector2.from_angle(q * TAU / 11) * R * (.88 + .2 * Effects.hh(q * 3.3 + 1)))
-	return pts
-
-
-func _draw_camp(lit: float) -> void:
-	var p: Vector2 = camp.p
-	var g: float = minf(1, camp.age / .8)
-	var bright: float = 1.0 if ready() else 0.0
-	_pool(self, p, 130 * g, Color("#ffa040"), lit * 1.6)
-	if camp.els.has("water"):
-		var up: float = clampf((camp.age - .6) / .8, 0, 1) * g
-		var c := p + Vector2.from_angle((camp.seat - p).angle() + PI * .8) * 58      # (out of everybody's way)
-		draw_circle(c, 23 * up, Color("#5d554c"))
-		draw_circle(c, 18 * up, Color("#2f7fa8"))
-		if bright > 0: draw_circle(c, 18 * up, Color("#9fe0ff", .16 + .08 * sin(Run.time * 2)))
-		for q in 2:
-			var u := fmod(Run.time * .6 + q * .5, 1.0)
-			draw_arc(c, 17 * u * up, 0, TAU, 24, Color("#d8f4ff", .7 * (1 - u)), 2, true)
-	if camp.own: for q in 9: draw_circle(p + Vector2.from_angle(q * TAU / 9) * 24 * g, 6, Color("#57504a").darkened(.1 * (q % 3)))
-	for q in 3 if camp.own else 0:
-		var d := Vector2.from_angle(q * PI / 3 + .3) * 17 * g
-		draw_line(p - d, p + d, Color("#3d2817"), 8, true)
-	_flame(self, p, (22 if camp.els.has("wind") else 18) * g, 3)
-	if camp.els.has("wind"):
-		for q in 3:
-			var a := Run.time * 1.4 + q * TAU / 3
-			draw_arc(p, 40 + 7 * sin(Run.time + q), a, a + 1.1, 16, Color("#e8fff4", (.25 + .35 * bright) * g), 2.5, true)
+	return HearthArt.caps(_next % 4)
 
 
 ## Over people: sparks, the wisp and the lantern.
 func _draw_over() -> void:
 	if get_parent() != Run.zone or Run.P == null or Run.quiet: return
 	_draw_ghost()
-	if not camp.is_empty():
-		for q in 6:
-			var u := fmod(Run.time * .55 + q * .167, 1.0)
-			_over.draw_circle(camp.p + Vector2(10 * sin(q * 2.1 + u * 5), -14 - 46 * u), 2.2 * (1 - u) + .6, Color("#ffc266", 1 - u))
-		if camp.rest < HearthData.REST and not camp.els.is_empty() and ready():
-			_over.draw_arc(camp.p, 34, -PI / 2, -PI / 2 + TAU * camp.rest / HearthData.REST, 32, Color("#ffd9a8", .6), 2.5, true)
+	for k in kept():
+		if k["as"] == "shrooms" and is_dark() and _seen(k, _at(k)): HearthArt.spores(_over, _at(k), clampf(_ago(_at(k)) - .9, 0, 1))
+	for e in _ends: if e.has("over"): HearthArt.strip(_over, e.n, e.t, e.p)
 	if not wisp.is_empty():
-		var k: float = minf(1, wisp.left / 5.0)
-		var s := 1.4 if wisp.stirred else 1.0
-		_pool(_over, wisp.p, 34 * s, Color("#ffb85a"), .5 * k)
-		_over.draw_circle(wisp.p, 6.5 * s, Color("#ffd98a", k))
-		_over.draw_circle(wisp.p, 3.2 * s, Color("#fffbe8", k))
-	if lantern:
-		var c := Run.P.position + Vector2(-30, -34 + 3 * sin(Run.time * 2))
-		_pool(_over, c, 46, Color("#ffe97a"), .5)
-		_over.draw_arc(c, 13, 0, TAU, 24, Color("#fff3b0", .55), 1.6, true)
-		for q in 4:
-			var a := floorf(Run.time * 14) * 2.4 + q * TAU / 4
-			var m := c + Vector2.from_angle(a + .5) * 6
-			_over.draw_polyline(PackedVector2Array([c, m, c + Vector2.from_angle(a) * 12]), Color("#fffbe0"), 1.8, true)
+		var st := HearthArt.eo(HearthArt.seg(wisp.wind, .1, .8))
+		HearthArt.glow(_over, wisp.p, 44 * (1 + .4 * st), Color("#ffb85a"), .3 * minf(1, wisp.left / 5.0))
+		HearthArt.wisp(_over, _was, wisp.age, HearthArt.eo(minf(1, wisp.age / .5)) * minf(1, .25 + wisp.left / 5.0), st, wisp.wind)
+	if lantern: HearthArt.lantern(_over, _hangs(), Run.P.position, _lit, 1 - clampf(Run.P.mana / (Run.P.max_mana * .15), 0, 1))

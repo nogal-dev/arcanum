@@ -16,9 +16,10 @@ const CAMP_EARTH := 1.35      # a wall round it: this much faster
 const CAMP_WIND := 1.25       # a breeze: this much faster too
 const CAMP_WATER := .015      # a spring: this much more health, and it clears what is on you
 const RING := 104.0           # the wall: nothing on foot gets in, nor what it throws
-const WALL_N := 15            # its pieces, how deep each is (half), how long they take to come up, one after another, and how long they wait for your people
+const HANGS := [2.5, 44.0]     # where your sparks go: this far round from where your shoulders point, this far off
+const WALL_N := 15            # its pieces, how deep each is (half), how long they take to come up, from the one farthest from you to those at your back, and how long they wait for your people
 const WALL_R := 15.0
-const WALL_UP := .9
+const WALL_UP := 1.07
 const WALL_WAITS := 1.6
 ## Getting up after REST seconds beside it gives what each part gives, for GIFT_SECS; again only GIFT_WAIT after that.
 const REST := 10.0

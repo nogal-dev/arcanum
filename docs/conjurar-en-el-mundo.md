@@ -114,7 +114,7 @@ Lo que admite un segundo conjuro queda con un círculo a medio cerrar. La primer
 
 ## 8. La hoguera (conjuro libre, fuera de combate)
 
-**Encenderla es ponerte a descansar** (dueño, 1 de enero de 2027; montado en la v0.197 con dibujo provisional):
+**Encenderla es ponerte a descansar** (dueño, 1 de enero de 2027; montado en la v0.197, con su dibujo final desde la v0.199):
 
 - Te sientas: ni andas ni lanzas, y te curas mientras el mundo sigue. No se enciende en un combate. Ya no eliges el sitio: se hace delante de ti.
 - Lo que puedes hacer sale solo, en una fila bajo el fuego: «Esperar» (apagado, y con el motivo, cuando no se puede) y «Levantarse». Entero con el joystick, solo con el teclado o con el ratón. **Moverse elige; nunca te levanta.** El botón de atrás también te levanta.

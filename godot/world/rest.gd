@@ -2,9 +2,9 @@ class_name Rest
 ## Resting by a fire (v0.197, docs/conjurar-en-el-mundo.md section 8): lighting a campfire sits you down. You don't walk or cast; you heal while
 ## the world goes on, and choose what to do (ui/rest_view.gd). Get up and the fire goes out, the wall comes down, and only ash is left. With earth
 ## the wall is a real one: nothing on foot, nor what it throws, gets in, and you go on healing. Numbers and texts in HearthData; the state is
-## Hearth.camp; stand-in drawing (it is being drawn).
+## Hearth.camp; its drawing, HearthArt.
 
-## What is left where you rested: {zone, p, age: since you got up, wall: the pieces, as they come down, g: how tall it was}.
+## What is left where you rested: {zone, p, age: since you got up, s: how long it had burnt, wall: the pieces, as they come down, g: how tall it was, els, water, wt}.
 static var ash := {}
 ## After you get up (or are made to) you stay where you are until you let go of the stick, or for this long; and your dash, until you let go of it.
 static var _held := 0.0
@@ -26,7 +26,7 @@ static func lay(zone: Zone) -> void:
 	_held = 0.0
 	# (only the last fire you lit under the sky leaves its mark for good: the lighthouse glass takes you to it)
 	var f: Dictionary = Artifacts._d().get("fire", {})
-	ash = {"zone": zone.id, "p": Vector2(f.x, f.y), "age": 99.0, "wall": [], "g": 0.0} if f.get("zone", "") == zone.id else {}
+	ash = {"zone": zone.id, "p": Vector2(f.x, f.y), "age": 99.0, "s": 9.0, "wall": [], "g": 0.0, "els": [], "water": {}, "wt": 0.0} if f.get("zone", "") == zone.id else {}
 
 
 # ---------------------------------------------------------------- down, and up
@@ -38,7 +38,9 @@ static func sit(p: Vector2, own := true) -> void:
 	var seat := p + u * HearthData.SEAT
 	if Run.zone.bad_step(seat, P.r): seat = P.position
 	var els := ["earth", "water", "wind"].filter(func(e): return Rules.unlocked(e)) if own else []
-	Hearth.camp = {"p": p, "age": 0.0, "rest": 0.0, "els": els, "own": own, "seat": seat, "from": P.position, "wall": _pieces(p) if els.has("earth") else [], "up": 0.0, "warned": false, "foe": null}
+	var wall := _pieces(p, (seat - p).angle()) if els.has("earth") else []
+	Hearth.camp = {"p": p, "age": 0.0, "rest": 0.0, "els": els, "own": own, "seat": seat, "from": P.position, "wall": wall, "up": 0.0, "wt": 0.0, "warned": false, "foe": null,
+		"water": _water(p, (seat - p).angle(), wall) if els.has("water") else {}, "on_ash": not ash.is_empty() and ash.zone == Run.zone.id and ash.p == p}
 	ash = {}
 	Grip.let_go()
 	for i in 4: Spells.release(i)
@@ -50,7 +52,7 @@ static func rise(hit := false) -> void:
 	if not on(): return
 	var C: Dictionary = Hearth.camp
 	Hearth._leave()
-	if C.own: ash = {"zone": Run.zone.id, "p": C.p, "age": 0.0, "wall": C.wall, "g": C.up, "els": C.els}
+	if C.own: ash = {"zone": Run.zone.id, "p": C.p, "age": 0.0, "s": C.age, "wall": C.wall, "g": C.up, "els": C.els, "water": C.water, "wt": C.wt}
 	Hearth.camp = {}
 	_held = HearthData.HELD
 	_dash = true
@@ -111,7 +113,7 @@ static func update(dt: float) -> void:
 	P.thrust = Vector2.ZERO
 	P.velocity = Vector2.ZERO
 	# the wall waits a moment for whoever comes with you
-	if not C.wall.is_empty() and (C.up > 0 or C.age > HearthData.WALL_WAITS or C.age > .3 and mates().all(func(m): return m.position.distance_to(C.p) < HearthData.RING - 30)):
+	if not C.wall.is_empty() and (C.up > 0 or C.age > HearthData.WALL_WAITS or C.age > .5 and mates().all(func(m): return m.position.distance_to(C.p) < HearthData.RING - 30)):
 		if C.up <= 0:
 			for m: Mate in mates():
 				if m.position.distance_to(C.p) < HearthData.RING - 30: continue
@@ -119,6 +121,7 @@ static func update(dt: float) -> void:
 				if m.hire != "": m.alpha = 0.0
 		var was: float = C.up
 		C.up = minf(1, C.up + dt / HearthData.WALL_UP)
+		C.wt += dt
 		for w in C.wall:
 			if was <= w.at and C.up > w.at: Sound.play("hit_earth", w.p, -10, randf_range(.7, .9))
 	if walled():
@@ -171,17 +174,32 @@ static func facing() -> Variant:
 
 # ---------------------------------------------------------------- the wall
 
-## Its pieces, those that fit: {p, a, r, seed, at: when it comes up (0 to 1)}.
-static func _pieces(c: Vector2) -> Array:
+## Its pieces, those that fit, from the one farthest from your seat round: {i, p, a, at: when it comes up (0 to 1)}.
+static func _pieces(c: Vector2, seat: float) -> Array:
 	var out := []
 	var n := HearthData.WALL_N
 	var lv := Heights.level(Run.zone, c)
 	for i in n:
-		var a := TAU * i / n + .2
+		var a := seat + PI + TAU * i / n
 		var p := c + Vector2.from_angle(a) * (HearthData.RING - HearthData.WALL_R)
 		if Run.zone.bad_step(p, HearthData.WALL_R * .6) or absf(Heights.level(Run.zone, p) - lv) > .2 or Tide.deep(Run.zone, p): continue
-		out.append({"p": p, "a": a, "seed": i * 7.3 + c.x, "at": float(i) / n * .7})
+		out.append({"i": i, "p": p, "a": a, "at": HearthArt.LAG * HearthArt.lag(i, n) / HearthArt.rise_secs()})
 	return out
+
+
+## Where the water comes up (the owner's idea): out of a joint of the wall, to one side of whoever sits; with no wall there, from the ground.
+static func _water(c: Vector2, seat: float, wall: Array) -> Dictionary:
+	var n := HearthData.WALL_N
+	var has := func(i: int) -> bool: return wall.any(func(w): return w.i == posmod(i, n))
+	var first := {}
+	for i in [2, 12, 1, 13, 3, 11]:
+		var a: float = seat + PI + TAU * (i + .5) / n
+		if has.call(i) and has.call(i + 1): return {"as": "fountain", "a": a}
+		if has.call(i) or has.call(i + 1): continue
+		var spot := {"as": "spring", "a": a}
+		if first.is_empty(): first = spot
+		if not Run.zone.bad_step(c + Vector2.from_angle(a) * HearthArt.SPRING * HearthArt.S, 18): return spot
+	return first
 
 
 static func walled() -> bool: return on() and not Hearth.camp.wall.is_empty() and Hearth.camp.up > .5
@@ -250,7 +268,7 @@ static func mates() -> Array: return Mates.list.filter(func(m): return m.mind ==
 static func _seat(m: Mate) -> Vector2:
 	var C: Dictionary = Hearth.camp
 	var i := mates().find(m)
-	var a: float = (C.seat - C.p).angle() + 1.15 * (1 + i / 2) * (1 if i % 2 == 0 else -1)
+	var a: float = (C.seat - C.p).angle() + 1.35 * (1 + i / 2) * (1 if i % 2 == 0 else -1)
 	return C.p + Vector2.from_angle(a) * (HearthData.SEAT + 4)
 
 
@@ -274,42 +292,24 @@ static func sits(m: Mate, dt: float, zone: Zone) -> bool:
 	return true
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
+# ---------------------------------------------------------------- drawing
 
 static func draw(ci: CanvasItem) -> void:
-	if not ash.is_empty() and ash.zone == Run.zone.id:
-		var k: float = minf(1, ash.age / .8)
-		var p: Vector2 = ash.p
-		for q in 5: ci.draw_circle(p, (26 - 4 * q) * k, Color("#77716b").darkened(.09 * q), true, -1, true)
-		for q in 9:
-			var h := Effects.hh(q * 5.1 + p.x)
-			ci.draw_circle(p + Vector2.from_angle(q * TAU / 9 + h) * (19 + 11 * h) * k, 2.2 + 2.4 * h, Color("#8f8982") if q % 2 else Color("#3a322c"))
-		if ash.age < 1:
-			for w in ash.wall: _piece(ci, w, clampf((ash.g - w.at) / .3, 0, 1) * (1 - smoothstep(w.at * .4, w.at * .4 + .5, ash.age)))
+	if not ash.is_empty() and ash.zone == Run.zone.id: _all(ci, ash, ash.s, ash.age, ash.g)
 	if on():
-		for w in Hearth.camp.wall: _piece(ci, w, smoothstep(w.at, w.at + .3, Hearth.camp.up))
+		var C: Dictionary = Hearth.camp
+		# (lit again on its own ash)
+		if C.on_ash: HearthArt.strip(ci, "camp-end", 99.0, C.p, 0.0, 1.0, Color(1, 1, 1, 1 - HearthArt.seg(C.age, .3, .9)))
+		_all(ci, C, C.age, -1.0, C.up)
 
 
-## A block of the wall, k of it out of the ground.
-static func _piece(ci: CanvasItem, w: Dictionary, k: float) -> void:
-	if k <= .01: return
-	var R := HearthData.WALL_R
-	var out := Vector2.from_angle(w.a)
-	var side := out.orthogonal()
-	var long: float = PI * (HearthData.RING - R) / HearthData.WALL_N + 2.5
-	var pts := PackedVector2Array()
-	for q in [[-1, -.8], [-.5, -1], [.45, -1], [1, -.75], [1, .7], [.5, 1], [-.4, 1], [-1, .8]]:
-		var h: float = Effects.hh(w.seed + q[0] * 3.1 + q[1] * 5.7)
-		pts.append(w.p + (side * q[0] * long * (.86 + .16 * h) + out * q[1] * R * (.8 + .24 * h)) * (.55 + .45 * k))
-	# (the ground it broke, and its shadow)
-	ci.draw_circle(w.p, long * 1.05 * k, Color("#4a4038", .35 * k))
-	Shade.shape(ci, Transform2D(0, Vector2(5, 7) * k) * pts)
-	ci.draw_colored_polygon(pts, Color("#55493f", k))
-	var face := PackedVector2Array()
-	for q in pts: face.append(w.p + (q - w.p) * .84 - Vector2(1.5, 2.5) * k)
-	ci.draw_colored_polygon(face, Color("#8a7a68").darkened(.14 * Effects.hh(w.seed)).lerp(Color("#e0b070"), .16 if Hearth.ready() else .05) * Color(1, 1, 1, k))
-	var lit := PackedVector2Array()
-	for q in pts: lit.append(w.p + (q - w.p) * .5 - Vector2(4, 5) * k)
-	ci.draw_colored_polygon(lit, Color("#a89782", .55 * k))
-	pts.append(pts[0])
-	ci.draw_polyline(pts, Color("#1d1712", k), 2.2, true)
+## All of it, as the drawings order it: the wall, the water, the fire, and the breeze over them.
+static func _all(ci: CanvasItem, c: Dictionary, s: float, gone: float, up: float) -> void:
+	var wind: bool = c.els.has("wind")
+	var ready := HearthArt.seg(c.rest, HearthData.REST - .8, HearthData.REST) if gone < 0 and Hearth.ready() else 0.0
+	var out: Dictionary = c.water
+	var fount: bool = out.get("as", "") == "fountain"
+	if gone < 1: HearthArt.wall(ci, c.p, c.wall, up, gone, ready, out.a if fount else null)
+	if gone < 1.5: HearthArt.water(ci, c.p, out, c.wt - .3 if fount else s - .7, gone, wind, ready)
+	HearthArt.camp(ci, c.p, s, gone, wind, c.get("own", true))
+	if wind: HearthArt.breeze(ci, c.p, s - 1.3, gone, ready)

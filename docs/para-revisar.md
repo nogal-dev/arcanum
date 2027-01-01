@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.199: la hoguera y las luces, con su dibujo final
+
+**Qué trae:** la hoguera, el muro, la fuente, la brisa, el fuego fatuo, el farol de chispas, el tallo, la antorcha, las setas y la roca, con los dibujos del Cartógrafo, y tu mago y los cinco contratados sentados de verdad.
+
+**Lo que decidí yo:** el farol flota detrás de tu hombro y no delante, porque el libro lo tapaba. La cola del fuego fatuo se acorta cuando va deprisa. Quien va contigo se sienta un poco más lejos, para que no os piséis. El muro tarda 1,07 segundos en subir y no 0,9. La luz en el suelo de día es más floja que en los dibujos.
+
+**Para mirar jugando:** si los que te acompañan sin ser contratados (canteros y demás), que aún se sientan con piernas pintadas a mano, desentonan mucho.
+
 ## v0.198: las doce novas con Búsqueda
 
 **Qué trae:** la tabla aprobada, entera en `docs/novas.md`, «Con Búsqueda».

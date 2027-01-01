@@ -417,6 +417,14 @@ static var _pics := {}
 static func fallen(id: String) -> Texture2D:
 	if not _pics.has(id): _pics[id] = load("res://assets/people/town/%s-down.png" % id)
 	return _pics[id]
+## Sitting on the ground, and on the way there.
+static func seated(id: String, k: float) -> Texture2D:
+	if k <= .1: return null
+	var n := "%s-%s" % [id, "sit" if k > .7 else "lower"]
+	if not _pics.has(n): _pics[n] = load("res://assets/people/town/%s.png" % n)
+	return _pics[n]
+
+
 static func pose(x: Mate, p: String) -> String: return "down" if x.mind == "down" or x.dead else p
 ## A body that walks, for want of legs.
 static func sway(x: Mate) -> float: return sin(x.walked / 13.0) * .07 if x.going.length() > 20 and x.mind != "down" else 0.0

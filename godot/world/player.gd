@@ -12,7 +12,7 @@ const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.
 ## the right hand; a left-handed mage is the same sprite mirrored. book: still or walking, the grimoire floating over
 ## one hand; cast: the other hand forward, while you cast or hold a spell; run: the hands swinging, the book closed.
 const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts
-const CALM := ["rest", "walk", "book", "run"]   # the ways of holding your hands that melt into one another
+const CALM := ["rest", "walk", "book", "run", "sit"]   # the ways of holding your hands that melt into one another
 const PUT_AWAY := 4.0        # seconds with nothing going on before your grimoire goes back to your belt
 const TAKE := .34            # seconds it flies to your hand (a cast makes it twice as fast; no spell waits for it)
 const RETURN := .55          # and back to your belt (.3 when you break into a run)
@@ -32,7 +32,7 @@ var _own := Vector2.ZERO      # (what is left of your dash, out of kx and ky)
 var propelled := false
 var dash_cd := 0.0
 var sits := 0.0               # by your fire (Rest), 0 to 1
-const LOW := .07              # how much smaller somebody sitting is
+const LOW := .045             # how much smaller somebody sitting is
 var _stride := 0.0
 var iframes := 0.0
 var speed_buff := 0.0
@@ -402,6 +402,14 @@ func _pick_pose(dt: float) -> void:
 		_hand_at = position
 		var second := fmod(_hand_step, STRIDE * 2) >= STRIDE
 		v = ("3" if second else "2") if want == "push" and _hand_step > 0 else "2" if want == "carry" and second else "1"
+	elif sits > 0:
+		# (two postures on the way down, the same back up; then your hands to the fire, one, the other, or on your knees)
+		if sits < .75: v = "1" if sits < .4 else "2"
+		want = "lower" if sits < .75 else "sit"
+		if want == "sit":
+			if pose != "sit": _seated = 0.0
+			_seated += dt
+			v = ["1", "2", "1", "3"][int(_seated / SHIFT) % 4]
 	elif running:
 		want = "run"
 		v = "1" if fmod(_t, STRIDE * 2) < STRIDE else "2"
@@ -437,10 +445,12 @@ func _pick_pose(dt: float) -> void:
 
 
 ## Standing still you breathe (owner, 28 December): in, a little quicker than out; fast and deep for a while after a run.
+const SHIFT := 2.2              # seconds each way of holding your hands to the fire lasts
+var _seated := 0.0
 const BREATH := [3.4, 1.5]      # seconds a breath takes, rested and out of breath
 func _breathe(dt: float) -> void:
 	_winded = clampf(_winded + dt / 6 if running and velocity.length() > 20 else _winded - dt / 7, 0, 1)
-	var still := pose in ["rest", "book"] and velocity.length() < 20
+	var still := pose in ["rest", "book", "sit"] and velocity.length() < 20
 	_air_k = move_toward(_air_k, 1.0 if still else 0.0, dt * (2.0 if still else 6.0))
 	_air = fposmod(_air + dt / lerpf(BREATH[0], BREATH[1], _winded), 1.0)
 	var way := sin(PI * _air / .42 - PI / 2) if _air < .42 else cos(PI * (_air - .42) / .58)
@@ -461,18 +471,8 @@ func _walk_step(dt: float) -> String:
 	return "3"
 
 
-## The legs of whoever sits with them crossed, before them (a stand-in).
-static func draw_lap(ci: CanvasItem, look: float, k: float, c: Color) -> void:
-	for side in [-1, 1]:
-		ci.draw_set_transform(Vector2.from_angle(look) * 9 * k + Vector2.from_angle(look + PI / 2) * 8 * side * k, look + side * .95, Vector2(1, .5))
-		ci.draw_circle(Vector2.ZERO, 12, Color(Color("#1d1712"), c.a), true, -1, true)
-		ci.draw_circle(Vector2.ZERO, 10.2, c, true, -1, true)
-	ci.draw_set_transform(Vector2.ZERO)
-
-
 func _draw() -> void:
 	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
-	if sits > 0: draw_lap(self, facing() - PI / 2, sits, robe.darkened(.3))
 	var n := _trail.size()
 	for i in n:
 		draw_circle(_trail[i] - position, r * (.5 + float(i) / n * .5), Color(robe, float(i + 1) / n * .25))
@@ -507,7 +507,7 @@ func _draw_book() -> void:
 	if book_at <= .02: return
 	var side := hand_side()
 	var key := pose + pose_var
-	var in_hand := "book1" if pose in ["rest", "walk", "run"] or Grip.busy() else key  # steady, though your hands swing as you run
+	var in_hand := "book1" if pose in ["rest", "walk", "run", "sit", "lower"] or Grip.busy() else key  # steady, though your hands swing as you run
 	var held := false
 	for c in Run.chan: held = held or c.on
 	# (it claps shut by itself, and opens again)
@@ -528,7 +528,7 @@ func _draw_book() -> void:
 				HeldBook.growth(), HeldBook.ribbons())
 		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, lit)
 		return
-	HeldBook.on_hands(_book, palm(race, in_hand, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, (book_at - 1) * ajar,
+	HeldBook.on_hands(_book, palm(race, in_hand, "book"), palm(race, key if _of(race).has(key) else in_hand, "cast"), SIZE.get(race, 1.0), side, (book_at - 1) * ajar,
 			str(form if form != null else "orb"), col, lit, HeldBook.growth(), HeldBook.ribbons(),
 			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
 			lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)

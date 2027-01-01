@@ -334,33 +334,22 @@ func _draw() -> void:
 		_rock(self, k, k.p, (u * (1.25 - .25 * u)) * Deep.size_at(k.p), true)
 
 
-## The mine's loose rocks have their pictures; the one you raise is drawn.
+## The mine's loose rocks have their pictures, and the one you raise its own.
 static func _rock(ci: CanvasItem, k: Dictionary, p: Vector2, size: float, ground: bool) -> void:
 	if k.has("draw"): k.draw.call(ci, p, size)
 	elif k.has("i"): MineArt.rock(ci, k.i, p, k.r, size, ground)
-	else: draw_rock(ci, p, k.r, size, ground)
+	else: HearthArt.rock(ci, p, k.r, size if k.get("fresh") != k.p else Deep.size_at(k.p), _way(k), k.age, k.get("fresh") == k.p, ground)
+
+
+## Which of the four shapes this one has.
+static func _way(k: Dictionary) -> int: return int(k.get("v", int(k.r) % 4))
 
 
 static func _outline(k: Dictionary) -> PackedVector2Array:
-	if not k.has("i"): return Hearth._rock_ring(k.r * 1.16)
+	if not k.has("i"): return HearthArt.rock_ring(_way(k), k.r)
 	var pts := MineArt.outline("rock-%d" % (int(k.i) % 3 + 1)).duplicate()
 	for q in pts.size(): pts[q] *= MineArt.rock_size(k.r)
 	return pts
-
-
-## It bursts up out of the ground, and settles.
-static func draw_rock(ci: CanvasItem, p: Vector2, r: float, k: float, ground: bool) -> void:
-	if k < .1: return      # (not there yet: nothing to fill)
-	var R := r * 1.16 * k
-	if ground:
-		for q in 9: ci.draw_circle(p + Vector2.from_angle(q * TAU / 9 + r) * R * (1.02 + .16 * Effects.hh(q + r)), 5 * k * r / 29, Color("#5a4c3e"))
-	for ring in [[1.0, "#4b4036", Vector2(5, 8)], [1.0, "#62564a", Vector2.ZERO], [.76, "#85786a", Vector2(-3, -4)], [.4, "#a09282", Vector2(-7, -9)]]:
-		if not ground and ring[1] == "#4b4036": continue
-		var pts := Hearth._rock_ring(R * ring[0])
-		for q in pts.size(): pts[q] += p + ring[2] * k * r / 29
-		ci.draw_colored_polygon(pts, Color(ring[1]))
-	var z := k * r / 29
-	ci.draw_polyline(PackedVector2Array([p + Vector2(-16, 8) * z, p + Vector2(-3, 2) * z, p + Vector2(4, 13) * z, p + Vector2(17, 9) * z]), Color("#4b4036"), 2.5, true)
 
 
 ## What you carry, over you; and where it would go.
