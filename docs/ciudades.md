@@ -514,7 +514,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Por qué nacen cada vez más así:** son pocos y llevan siglos casándose solo entre ellos. (Propuesta de Claude: por eso la afinidad se junta y crece en las mejores familias, y por eso en el pueblo de los desterrados, donde se mezclan, algunos hijos vuelan.)
 - **La primera que nació sin alas** está en `torres.md`, «Quién es el Gran Maestro».
 - **A quien nace así lo echan abajo, también hoy. Solo las familias que mandan esconden a los suyos** (dueño, 1 de enero; antes se contradecía con lo de Solenne y los finales). Dicen que están enfermos o de viaje, y los tienen en unas pocas casas por debajo de la isla grande. Los puentes tapados los pagaron ellas, para que los suyos puedan salir de noche: por eso nadie se atreve a preguntar. Lo que se descubre no es que haya gente sin alas, sino quién los esconde.
-- **Los que echaron tienen un pueblo propio** (dueño), pequeño y algo escondido. Se han ido juntando allí todos los que los alados despreciaron.
+- **Los que echaron tienen un pueblo propio** (dueño; `zona-desterrados.md`), pequeño y algo escondido. Se han ido juntando allí todos los que los alados despreciaron.
   - **Viven aparte del resto:** a los alados se les tiene rencor por racistas, y a ellos también, aunque los echaran, porque son de su raza.
   - **Casi solo viven ellos.** Como mucho llega alguna raza de comerciantes.
   - **Puedes encontrarte a alguno suelto** en las ciudades por las que pasa la isla.

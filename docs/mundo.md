@@ -114,7 +114,7 @@
 | 11 | | El templo de los dioses | En ruinas, y más viejo que la Vela. Nadie recuerda a quién se rezaba |
 | 12 | Costa de los pozos | El patio de las caravanas | Un muro alrededor de un pozo, donde duermen las caravanas y se mezclan todas las razas |
 | 13 | | La aldea del pozo ciego | Vacía: se quedó sin agua. La causa es el peso de la ciudad de acero, y se entiende mucho después (`ciudades.md`) |
-| 14 | | La playa de lo que cae | Al pie del acantilado cae lo que tira la isla del viento al pasar. Alguien lo recoge y lo vende: otra pista de la isla |
+| 14 | | La playa de lo que cae | Al pie del acantilado cae lo que tira la isla del viento al pasar. Alguien lo recoge y lo vende: otra pista de la isla. Son los desterrados (`zona-desterrados.md`) |
 | 15 | Bosque de la horca | El cruce de la horca | La que da nombre al bosque. Alguien sigue dejando flores |
 | 16 | | La casa con guardián | Una luz entre los árboles y una criatura en la puerta que no ataca: la maestra de invocar que tiene una de guardia (`maestros.md`) |
 | 17 | | El camino de los faroles | Postes de piedra, todos apagados, que van a la Estrella Hueca. Era el camino de los peregrinos (`religion.md`) |

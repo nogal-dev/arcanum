@@ -1,4 +1,4 @@
-{"px": 5, "origen": [-400.0, -300.0], "zonas": [
+{"px": 5, "origen": [-400.0, -309.0], "zonas": [
  {"n": "Hollowmere", "caja": [0, 0, 180, 128], "rotulo": [90, 8]},
  {"n": "Cantera", "caja": [0, -280, 180, 170], "rotulo": [90, -268]},
  {"n": "Risco del Vendaval", "caja": [-270, -147, 140, 224], "rotulo": [-200, -136]},
@@ -17,5 +17,6 @@
  {"n": "La ciudad de la tierra", "caja": [390, -290, 210, 260], "rotulo": [495, -262], "plano": true},
  {"n": "La ciudad del fuego", "caja": [620, -36, 210, 190], "rotulo": [750, 132], "plano": true},
  {"n": "La ciudad de la arena", "caja": [1010, -70, 240, 180], "rotulo": [1130, 97], "plano": true},
- {"n": "La feria", "caja": [730, -211, 200, 175], "rotulo": [860, -52], "plano": true}
+ {"n": "La feria", "caja": [730, -211, 200, 175], "rotulo": [860, -52], "plano": true},
+ {"n": "Los desterrados", "caja": [1084, -309, 200, 182], "rotulo": [1184, -150], "plano": true}
 ]}
