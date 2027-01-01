@@ -49,6 +49,8 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 ## La misión
 
 - **¿Se parece a otra que ya tenemos?** Resúmela en una frase sin nombres propios («vigilas algo mientras alguien duerme, y fuera gritan») y busca esa frase en los documentos y en el juego, también por lo que haces y por cómo acaba. Cambiar el carbón por una llama no la hace otra.
+- **¿Qué se hace en ella, además de andar y pelear?** (dueño, 1 de enero de 2027; una guía para el conjunto, con excepciones, no una ley.) No hace falta que haya combate si hay otra cosa interesante: buscar, entender, conjurar para resolver algo, tratar con gente. Lo que es solo matar ya tiene sus cazas y sus contratos. Lo que hay que evitar es que una principal o una secundaria sea solo llevar algo de un sitio a otro: un recado cabe como un paso, y mejor si importa cómo lo entregas o qué haces con ello.
+- **¿Se puede conjurar algo que la resuelva?** No solo para cruzar o poner una hoguera: tapar, descubrir, calentar despacio, distraer.
 - ¿Lo que cambia según dónde estés o lo que lleves **se avisa antes** de hacerlo?
 - ¿Se puede empezar por otro sitio, o con algo ya hecho o roto? ¿Qué pasa entonces?
 - ¿El nombre se entiende cuando aparece?

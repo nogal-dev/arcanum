@@ -18,16 +18,82 @@ De 140 a 210 casillas de ancho: 50 nuevas por la izquierda, hasta pegarse a la c
 
 188 × 200 casillas. Zona de paso, sin misión principal. Une Las cuestas (abajo a la derecha) con La bajada del Risco (arriba), y por un atajo con el valle del Risco.
 
-- **El refugio de la Vela,** en lo alto. La llama que nunca se apaga está en la ventana y guía a los viajeros con niebla; una campana y unos perros grandes para buscar a los perdidos; una charca y siete tumbas de los que no se encontraron a tiempo. Solo queda una persona, que duerme a ratos para que la llama no se apague. Es la primera vez que se ve la Vela, y por su lado bueno.
+- **El refugio de la Vela,** en lo alto. La llama que nunca se apaga está en la ventana y guía a los viajeros con niebla; una campana y unos perros grandes para buscar a los perdidos; una charca y siete tumbas de los que no se encontraron a tiempo. Solo queda **Ottilie,** que duerme a ratos para que la llama no se apague. Es la primera vez que se ve la Vela, y por su lado bueno.
 - **El monte que se sube,** dos escalones y una vista arriba.
 - **La cueva del nevero,** pequeña, al lado del paso: ahí se guardaba la nieve. El otro monte no se sube.
 - **El atajo al valle del Risco:** un derrumbe que se abre desde los dos lados. Desde el puerto, que está encima, las piedras se empujan cuesta abajo. Desde el valle, al quitar las de abajo caen más, así que antes hay que sujetar las de arriba; hecho eso, cada elemento acaba igual de bien que desde el otro lado. Se avisa: caen piedrecitas al acercarte, y al abrir el libro tu mago dice que las de arriba se le vendrán encima.
 - **Postes rojos con cascabel** a lo largo del camino, para no perderlo con nieve.
 - **El campo de los viajeros,** a mitad de cuesta, y un carro caído.
 
+## «El que cambiaba de abrigo» (secundaria)
+
+**Al dueño le gusta mucho (1 de enero de 2027),** y que apenas tenga combate. Los detalles son de Claude, y los nombres, provisionales.
+
+**Qué ha pasado.** Tilo vendía lana y cruzaba el puerto cada quince días. Este invierno murió en la nieve, y Ottilie lo enterró: es la séptima tumba, la única reciente, sin nombre. No sabía de quién era, así que mandó recado por los dos lados con sus señas. El paso ha estado cerrado por la nieve hasta esta semana. Hoy suben dos mujeres, **Almut** desde Las cuestas e **Ysbel** desde La bajada, y las dos son su mujer. Ninguna sabe de la otra. Llevaba catorce años así, y tiene dos hijos con cada una.
+
+**Cómo empieza.** Según por dónde subas, te encuentras en el camino a una o a la otra, y subes con ella. Si llegas por el atajo, ya hay una en el refugio. Ottilie se entera entonces de que la otra viene de camino, y te pide que busques las cosas de Tilo antes de que se vean: quiere saber cuál de las dos miente.
+
+### 1. El rastro
+
+Lo encontraron al pie del monte, sin su saco. Los perros salen de allí oliendo, y se paran donde la nieve nueva lo ha tapado todo.
+
+- **El viento es lo mejor:** se lleva la nieve suelta, y las pisadas, que están prietas, quedan de pie como piedrecitas blancas. Pasa de verdad en la montaña.
+- **Fuego y vapor** derriten la nieve y las pisadas con ella. Los perros tienen que volver atrás y buscar por otro lado.
+- **Sin magia** escarban ellos, más despacio.
+- **Una pelea pequeña,** a mitad del rastro. Con qué, cuando se decidan las criaturas.
+
+### 2. La pared de hielo
+
+El rastro acaba en la cueva del nevero. Al fondo hay una pared de bloques de hielo viejo, y uno no encaja: tiene paja nueva alrededor. Detrás está su escondite.
+
+- **Sacar el bloque** a mano, tirando, o con acero o tierra: todo sale seco.
+- **Derretirlo** con fuego o vapor es más rápido, y el agua cae dentro. Tu mago lo avisa: «Hay algo detrás. Si esto gotea, lo mojo».
+
+**Se mira de frente** (es la vista de frente de la zona): un abrigo azul y uno marrón, dos anillos en dos clavos, dos listas de cumpleaños, una bolsa con sus ahorros, y dos cartas cerradas. Lo entiendes tú; nadie lo explica.
+
+**Si las cartas se han mojado,** hay que secarlas antes de que se corra la tinta: junto a tu hoguera, sentado, no demasiado cerca. Si las secas tarde o con fuego directo, a cada una le faltan líneas.
+
+### 3. Que no se vean
+
+Cuando vuelves ya están las dos en el refugio, una en el comedor y la otra en las tumbas. Ottilie mira los abrigos y suspira: lo veía subir de azul y bajar de marrón, y nunca preguntó. Hay que hablar con cada una a solas, y ninguna se está quieta. Conjurando, o con las manos:
+
+- **Vapor en el patio,** y no se ve de una puerta a la ventana.
+- **Hielo, raíces o una piedra en una puerta,** que se atranca un rato.
+- **La campana:** sale a ver qué pasa quien esté dentro.
+- **Los perros:** si los llamas junto a una, no la dejan andar.
+- **La estufa apagada** con agua o viento, y la que tenga frío va a por leña.
+
+Cada cosa vale una vez; la segunda sospechan. Si se ven antes de tiempo, se enteran de golpe.
+
+### 4. Darle la carta
+
+No es entregarla y ya. Puedes dársela cerrada, contárselo tú antes, o leerla primero, y entonces lo nota. Las dos te hacen la misma pregunta: «¿A ella también la quería?». **Lo que le digas a cada una lo comparan después, en la cena.**
+
+### Cómo acaba
+
+| Lo que haces | Qué queda |
+|---|---|
+| **Las dos cartas, a solas, y la misma respuesta a las dos** (lo difícil, y el bueno para todos) | Lloran, se enfadan con él y cenan juntas. Los cuatro hijos se conocen. Ysbel se queda con los suyos a llevar el refugio con Ottilie, que por fin duerme. En la tumba, el nombre y los dos abrigos |
+| Las cartas, pero a cada una le dices que solo la quería a ella, o les faltan líneas | Se marchan sin cenar. Al cabo de unos días Almut vuelve, sola, a preguntar por Ysbel |
+| Se ven antes de tiempo | Gritos. Cada una se va por su lado, y la tumba se queda sin nombre |
+| Callas, y cada una lo entierra a una hora | Ponen flores las dos. Cada una ve las de la otra y cree que son de Ottilie. Ella sabe que un día coincidirán |
+| **Te pones de parte de Almut.** Ha visto a la otra por la ventana, tiene deudas, y te ofrece un tercio de los ahorros si dices que es una impostora | Ysbel se va sin nada, y sus hijos también. Ottilie lo sabe, y no vuelve a darte cama. Karma malo |
+| Te quedas la bolsa y dices que no había nada | Más dinero. Ninguna cobra, y las dos se culpan de no haberlo encontrado antes |
+
+**Si pasas de largo,** unos días después ya se han encontrado solas: es el tercer final.
+
+### Los Apuntes
+
+- **Arriba:** «En el refugio hay una tumba sin nombre, y dos mujeres que dicen que es su marido».
+- **Abajo, según lo averiguas:** el abrigo con que lo vieron subir y el de bajar; el escondite; qué le has dicho a cada una.
+
+### Lo que falta
+
+El premio, lo que dicen las cartas, y que los de la zona lo comenten.
+
 ## Por decidir
 
-Quién guarda el refugio, qué le pasa, las secundarias y el secreto, las criaturas, y qué se ve de frente (la vista del monte).
+El secreto, las criaturas y quizá una segunda secundaria. **Descartada:** «La noche entera», velar la llama mientras Ottilie duerme; repetía la del carbonero («Una hora de sueño», `zona-cuestas.md`).
 
 ## Cómo se dibuja
 
