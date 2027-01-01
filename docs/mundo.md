@@ -62,7 +62,7 @@
 | Tierra, agua, fuego y viento | Cantera, marisma, ceniza y Risco | En su sitio de siempre | Nada |
 | Hielo | Rimewater | En el glaciar | Nada en el mapa. Rimewater no tiene mazmorra hoy: la propuesta está en `zona-rimewater.md` |
 | **Rayo** | **La sierra,** pegada a la cordillera, donde chocan las tormentas del mar | En el salar | La zona se parte en dos. No hace falta ampliar |
-| **Planta** | **El bosque viejo,** en la punta. Nadie corta ni vive allí, y se llega cruzando el de los elfos | En el bosque | La punta del noreste se alarga |
+| **Planta** | **El bosque viejo,** que rodea al de los elfos por el norte, el este y el sureste (dueño, 1 de enero de 2027; `zonas/bosques.jpg`). Nadie corta ni vive allí. Abiertos quedan el oeste, por donde se llega, y el puerto: a la ciudad se entra sin cruzarlo | En el bosque | La punta del noreste se alarga |
 | **Arena** | **El desierto hondo,** al sur | En las dunas | La costa del sureste se amplía hacia el sur |
 | **Acero** | Las tierras por donde pasa | **La que viaja.** Como la del viento, no está quieta en ninguna zona | Nada. La mazmorra se queda donde está, y la ciudad pasa de largo |
 | **Vapor** | La costa al sur del volcán | La misma que la del acero, porque es doble | Nada. Al final la ciudad puede acabar aquí, cuando la zona ya esté resuelta |

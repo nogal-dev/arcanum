@@ -2,7 +2,8 @@
 Places are those of docs/mundo-con-dibujos.jpg seen at 1500 pixels; one of those pixels is 1.28 squares."""
 import sys,math
 import numpy as np
-from PIL import Image,ImageDraw,ImageFont
+import random
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 sys.path.insert(0,'tools/planos'); import poblacion as PO
 Image.MAX_IMAGE_PIXELS=None; F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z); SQ=1.28
 def warp(b):                                                               # stretches: (up to, how much)
@@ -30,6 +31,14 @@ def move(p):                                                               # a v
         a,b,c,e,_=Z[n]
         if a<=x<=c and b<=y<=e and not(n=='La capital' and x>822): q=put(n); return q[0]+(x-a)/(c-a)*(q[2]-q[0]),q[1]+(y-b)/(e-b)*(q[3]-q[1])
     return fx(x),fy(y)
+NEAR=[((1224,236),'El pueblo de los leñadores','El campo de tocones. Es el lado abierto: por aquí se entra'),((1290,346),'El puerto de la ciudad','El otro lado abierto, hacia el golfo'),((1334,248),'El gran árbol y su bosque','Con la ciudad; vale el plano que ya había'),
+ ((1290,108),'El bosque viejo, por el norte','Más estrecho, entre el árbol y el mar'),((1560,204),'El bosque viejo, hondo','Cuanto más al este, más viejo y más oscuro'),((1530,370),'El bosque viejo, al sureste','Aquí acaba el huerto abandonado de la ciudad'),((1672,304),'La mazmorra','En lo más hondo, lejos de las dos entradas'),((1602,62),'Las raíces','Cruzan el bosque y se meten en el mar')]
+def near(out):
+    u=3.2; x0,y0,x1,y1=1122,0,1790,478; m=draw(None,u).crop([int(v*u) for v in(x0,y0,x1,y1)]); W,H=m.size; O=Image.new('RGB',(W+1010,H+130),(252,244,228)); O.paste(m,(30,100)); d=ImageDraw.Draw(O); d.text((30,14),'El bosque de los elfos, con el viejo alrededor',font=F(58),fill=(44,34,30)); y=110
+    for i,((a,b),n,t) in enumerate(NEAR):
+        for cx,cy in((30+(a-x0)*u,100+(b-y0)*u),(W+90,y+34)): d.ellipse([cx-31,cy-31,cx+31,cy+31],fill=(196,52,44),outline=(255,255,255),width=5); d.text((cx,cy-2),str(i+1),font=F(36),fill=(255,255,255),anchor='mm')
+        d.text((W+146,y-4),n,font=F(38),fill=(44,34,30)); d.text((W+146,y+42),t,font=F(28),fill=(96,80,66)); y+=128
+    O.save(out,quality=90); print(O.size)
 NEW=[
  ('El salar y el río', 'Entre la ciudad del rayo y el Colegio', (352, 152, 242, 180)),
  ('Los llanos altos', 'Entre el hielo y el campo de batalla', (268, 472, 146, 191)),
@@ -41,16 +50,57 @@ NEW=[
  ('La salida del fuego', 'De la ciudad del fuego a La travesía', (1327, 1192, 194, 137)),
  ('Las dunas', 'De La travesía a la ciudad de la arena', (1674, 1176, 163, 135)),
  ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169))]   # the new land, shared out: name, where, and its box
-def draw(out):
-    u=1.6; w,h=fx(1500),fy(1500); W,H=int(w*u),int(h*u); base=np.asarray(Image.open('tools/planos/base/base.png').convert('RGB')); g=np.linspace(0,1500,6001)
+COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
+ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
+ [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)]]   # the last three branch off
+def smooth(P,shut=False,n=3):
+    for _ in range(n):
+        Q=[] if shut else [P[0]]
+        for a,b in zip(P,P[1:]+(P[:1] if shut else [])): Q+=[(a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25),(a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75)]
+        P=Q if shut else Q+[P[-1]]
+    return P
+def woods(m,u):                                                            # the elves' wood with the old one round it, open to the west and at the harbour
+    W,H=m.size; x0=int(1120*u); x1=int(2340*u); y1=int(440*u); a=np.asarray(m).copy(); top=int(366*u); sea=a[int(20*u),x0].astype(float); foot=a[y1,x0:x1].astype(float); side=a[:y1,x0-2].astype(float); near=side.copy(); near[int(149*u):int(250*u)]=(154,188,198); near[int(250*u):int(359*u)]=(154,188,198)
+    k=np.clip((np.arange(y1)-top)/(y1-top),0,1)[:,None,None]; t=np.clip(1-np.arange(x1-x0)/(150*u),0,1)[None,:,None]*np.ones((y1,1,1)); b0,b1=int(112*u),int(386*u); t[b0:b1]=np.clip(1-np.arange(x1-x0)/(45*u),0,1)[None,:,None]; t[int(330*u):b1]=np.where((np.arange(x1-x0)<100*u)[None,:,None],1,t[int(330*u):b1]); far=sea*(1-k)+foot[None]*k; a[:y1,x0:x1]=(far*(1-t)+near[:,None]*t).astype('uint8'); m.paste(Image.fromarray(a))
+    c=smooth(COAST); land=Image.new('L',(W,y1+int(60*u)),0); dl=ImageDraw.Draw(land); S=lambda P:[(x*u,y*u) for x,y in P]
+    dl.polygon(S(c+[(1461,354),(1120,354)]),fill=255); dl.rectangle([1040*u,154*u,1121*u,354*u],fill=255); box=(x0,0,int(1740*u),land.size[1])
+    def grown(px): return Image.fromarray(((np.asarray(land.resize((land.size[0]//4,land.size[1]//4)).filter(ImageFilter.GaussianBlur(px*u/4)))>40)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)).resize(land.size,Image.BICUBIC)
+    for px,col in((27,(138,175,193)),(12,(154,188,198))): m.paste(col,box,grown(px).crop(box))
+    m.paste((166,193,138),box,land.crop(box)); d=ImageDraw.Draw(m); rnd=random.Random(5)
+    old=smooth([(1206,40),(1214,104),(1240,150),(1270,190),(1300,372),(1461,372),(1461,480),(1760,480),(1760,0),(1196,0)],True,2); mo=Image.new('L',land.size,0); ImageDraw.Draw(mo).polygon(S(old),fill=255); mo=Image.fromarray(np.minimum(np.asarray(mo),np.asarray(land)))
+    m.paste((74,110,66),box,mo.crop(box)); L=mo.load()
+    d.line(S(smooth([(1000,258),(1060,250),(1130,266),(1207,269)])),fill=(206,182,134),width=int(4*u))
+    d.line(S(c),fill=(120,102,76),width=int(3*u),joint='curve'); d.line(S([(1118,354),(1207,354)]),fill=(135,119,93),width=int(3*u))
+    under=Image.new('L',(W,land.size[1]),0); du=ImageDraw.Draw(under)
+    for ri,R in enumerate(ROOTS):                                          # the great tree's roots come out through the wood and go into the sea
+        P=smooth(R); n=len(P); Q=[]
+        for i in range(n-1):
+            for t in range(10): f=(i+t/10)/(n-1); x=P[i][0]+(P[i+1][0]-P[i][0])*t/10; y=P[i][1]+(P[i+1][1]-P[i][1])*t/10; Q.append((x+math.sin(f*23+ri)*2.2,y+math.cos(f*19+ri)*2.2,((7.2-5.9*f) if ri<5 else (3.6-2.7*f))+math.sin(f*41+ri)*.35))
+        for off,sh,col in((1.3,0,(54,42,32)),(0,0,(112,88,62)),(-1.4,-1,(140,113,80))):
+            for x,y,z in Q:
+                z=z*(1 if sh==0 else .5)+(off if sh==0 else 0); d.ellipse([(x-z+sh)*u,(y-z+sh)*u,(x+z+sh)*u,(y+z+sh)*u],fill=col)
+        for x,y,z in Q:
+            if math.sin(x*.085+y*.06+ri*2)<.45: du.ellipse([(x-z-3)*u,(y-z-3)*u,(x+z+3)*u,(y+z+3)*u],fill=255)
+    for px in range(7200):                                                 # crowns, darker and bigger the deeper in
+        x,y=rnd.uniform(1125,1715),rnd.uniform(20,440); q=(int(x*u),int(y*u))
+        if q[1]>=land.size[1] or not land.getpixel(q): continue
+        deep=min(1,max(0,(math.hypot((x-1334)/1.25,y-240)-110)/190)); o=L[q]>0
+        if not o and rnd.random()>.16: continue
+        z=rnd.uniform(3,5)+deep*rnd.uniform(1,5) if o else rnd.uniform(2.4,3.8); g=int(112-deep*52+rnd.uniform(-9,9)) if o else int(138+rnd.uniform(-9,9)); col=(int(g*.56),g,int(g*.55)) if o else (int(g*.72),g,int(g*.56))
+        edge=all(land.getpixel((min(W-1,int((x+dx*z*1.1)*u)),max(0,min(land.size[1]-1,int((y+dy*z*1.1)*u))))) for dx,dy in((1,0),(-1,0),(0,1),(0,-1)))
+        if edge and not under.getpixel(q): d.ellipse([(x-z+1)*u,(y-z+1.4)*u,(x+z+1)*u,(y+z+1.4)*u],fill=(int(col[0]*.6),int(col[1]*.62),int(col[2]*.62))); d.ellipse([(x-z)*u,(y-z)*u,(x+z)*u,(y+z)*u],fill=col); d.ellipse([(x-z*.6)*u,(y-z*.7)*u,(x+z*.25)*u,(y+z*.1)*u],fill=tuple(min(255,v+13) for v in col))
+def draw(out,u=1.6):
+    w,h=fx(1500),fy(1500); W,H=int(w*u),int(h*u); base=np.asarray(Image.open('tools/planos/base/base.png').convert('RGB')); g=np.linspace(0,1500,6001)
     X=np.interp((np.arange(W)+.5)/u,[fx(v) for v in g],g)*1.2; Y=np.interp((np.arange(H)+.5)/u,[fy(v) for v in g],g)*1.2
     m=Image.fromarray(base[Y.astype(int).clip(0,1799)][:,X.astype(int).clip(0,1799)]); m=Image.blend(m,Image.new('RGB',m.size,(250,244,226)),.18); src=Image.open('docs/mundo-con-dibujos.jpg').convert('RGB'); d=ImageDraw.Draw(m)
+    woods(m,u)
     d.polygon([(x*u,y*u) for x,y in [(627, 1402), (656, 1404), (758, 1405), (812, 1456), (870, 1443), (870, 1896), (611, 1896), (611, 1402)]],fill=m.getpixel((int(W*.62),int(H*.96))))           # the sea comes up to the marsh, as in the zones' own maps
-    for i,(_,_,(x,y,ww,hh)) in enumerate(NEW):
+    for i,(_,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
         o=m.crop([int(v*u) for v in(x,y,x+ww,y+hh)]); m.paste(Image.blend(o,Image.new('RGB',o.size,(120,232,150)),.55),(int(x*u),int(y*u))); d.rectangle([x*u,y*u,(x+ww)*u,(y+hh)*u],outline=(20,110,60),width=5); d.text(((x+ww/2)*u,(y+hh*(.7 if i==9 else .3))*u),chr(65+i),font=F(46),fill=(14,80,44),anchor='mm')
     for n in list(Z):
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)
-    for i,v in enumerate(PO.V): x,y=FREE.get(i+1) or move(v[2]); x*=u; y*=u; d.ellipse([x-17,y-17,x+17,y+17],fill=(255,255,255),outline=(30,24,22),width=4); d.text((x,y-1),str(i+1),font=F(19),fill=(30,24,22),anchor='mm')
+    for i,v in enumerate(PO.V if u==1.6 else []): x,y=FREE.get(i+1) or move(v[2]); x*=u; y*=u; d.ellipse([x-17,y-17,x+17,y+17],fill=(255,255,255),outline=(30,24,22),width=4); d.text((x,y-1),str(i+1),font=F(19),fill=(30,24,22),anchor='mm')
+    if u!=1.6: return m
     O=Image.new('RGB',(W+1120,H+120),(252,244,228)); O.paste(m,(30,90)); d=ImageDraw.Draw(O); d.text((30,14),'El continente, el doble de grande',font=F(54),fill=(44,34,30)); x=W+80; y=90
     d.text((x,y),'Tierra nueva',font=F(42),fill=(44,34,30)); y+=70
     for i,(a,b,q) in enumerate(NEW): d.rounded_rectangle([x,y,x+56,y+56],8,fill=(160,228,180),outline=(20,110,60),width=4); d.text((x+28,y+27),chr(65+i),font=F(34),fill=(14,80,44),anchor='mm'); d.text((x+76,y-9),a,font=F(35),fill=(44,34,30)); d.text((x+76,y+33),b,font=F(27),fill=(96,80,66)); y+=98
@@ -71,3 +121,4 @@ if __name__=='__main__':
             a,b=put(n),put(k)
             if n<k and min(a[2],b[2])-max(a[0],b[0])>2 and min(a[3],b[3])-max(a[1],b[1])>2: print('PISA',n,k,round(min(a[2],b[2])-max(a[0],b[0])),round(min(a[3],b[3])-max(a[1],b[1])))
     O=draw(sys.argv[1]); O.save(sys.argv[1],quality=88); print(O.size)
+    if len(sys.argv)>2: near(sys.argv[2])
