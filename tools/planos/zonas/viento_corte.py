@@ -64,11 +64,13 @@ def hang(x0,x1):
         d.rectangle([x-4,y+64,x+96,y+72],fill=(104,76,60)); k+=1
         if i: d.line([x-4,y+60,x-4,py+60],fill=(74,50,38),width=10)
         py=y
-hang(1300,1560); hang(1810,2290)
-for x,y,w in((1380,930,150),(1830,950,190),(1830,1060,230),(2060,940,150)): room(x,y,w)
+hang(1300,1560); hang(1810,2110)
+for x,y,w in((1380,930,150),(1830,950,190),(1830,1060,230)): room(x,y,w)
 d.line([(1455,TOP-4),(1455,930)],fill=(66,50,44),width=30); d.line([(1455,TOP-4),(1455,930)],fill=(222,178,104),width=20); [d.line([1446,y,1464,y],fill=(104,72,50),width=4) for y in range(TOP+6,930,15)]; d.rectangle([1432,TOP-16,1478,TOP-6],fill=(112,80,58),outline=(54,40,34),width=3)
-for a,b in(((1455,984),(1455,HY(1455)-50)),((1925,1004),(1925,1062)),((1950,1114),(1950,HY(1950)-50)),((2018,968),(2062,968))): d.line([a,b],fill=(66,50,44),width=26); d.line([a,b],fill=(222,178,104),width=16)
-for x,y,c,s in((1410,974,0,1),(1500,974,1,.7),(1480,974,3,.7),(1860,994,2,1),(1975,994,4,1),(1870,1104,1,1),(1905,1104,0,.7),(2010,1104,3,1),(2110,984,4,1),(2165,984,2,1)): who(x,y,COL[c],s)
+for a,b in(((1455,984),(1455,HY(1455)-50)),((1925,1004),(1925,1062)),((1950,1114),(1950,HY(1950)-50))): d.line([a,b],fill=(66,50,44),width=26); d.line([a,b],fill=(222,178,104),width=16)
+for x,y,c,s in((1410,974,0,1),(1500,974,1,.7),(1480,974,3,.7),(1860,994,2,1),(1975,994,4,1),(1870,1104,1,1),(1905,1104,0,.7),(2010,1104,3,1)): who(x,y,COL[c],s)
+for a,b in((1530,L-4),(R+4,1832)): d.line([(a,968),(b,968)],fill=(66,50,44),width=26); d.line([(a-4,968),(b+2,968)],fill=(222,178,104),width=16)
+for x in range(L+10,R-8,26): d.line([(x,968),(x+14,968)],fill=(150,110,70),width=8)     # the passage goes round behind the shaft
 d.rectangle([1110,TOP-16,1210,TOP-2],fill=(178,172,160),outline=(78,70,68),width=4); [d.ellipse([1122+i*17,TOP-27,1134+i*17,TOP-15],fill=((226,96,112),(246,214,110),(240,240,244))[i%3]) for i in range(4)]
 # what makes them fly, and the thread that comes up when they stop
 gl=Image.new('RGB',(W,H)); e=ImageDraw.Draw(gl); cx,cy=1680,960; e.line([(cx,cy),(cx,1800)],fill=(60,120,120),width=40); e.ellipse([cx-90,cy-110,cx+90,cy+110],fill=(60,130,130)); im.paste(ImageChops.screen(im,gl.filter(ImageFilter.GaussianBlur(20)))); d=ImageDraw.Draw(im)
@@ -88,8 +90,8 @@ def fly(x,y,s=1,c=(150,92,72)):
     d.ellipse([x-7*s,y-8*s,x+7*s,y+12*s],fill=c,outline=(60,44,44),width=2)
 for x,y,s in((800,300,1),(1330,330,.9),(1960,300,1),(2640,520,1),(2120,250,.7),(1010,420,.8),(800,YO+70,.55),(420,760,.8)): fly(x,y,s)
 puff(14,4,1500,1620,120)
-LIST=(('La cara de arriba','Torres, sol y los que vuelan'),('La cara de abajo','Aquí esconden a los que nacen sin alas'),('La trampilla','La única salida para quien no vuela'),('Lo que las hace volar','A todas las islas a la vez'),('El hilo de luz','Solo sale cuando se paran a recargar'),('La cesta','Subes por aquí: lo primero que ves son las ventanas'),('El salto','Desde aquí los tiraban'),('Los puentes con peldaños','Quien vuela no los necesita'),('La casa de los de fuera','Lejos, para que no veas demasiado'),('La red de los pequeños','El que no aprende, desaparece de aquí'),('Las amarras rotas','De las islas que se perdieron'))
-AT=((2130,470),(2330,1120),(1420,770),(1750,960),(1720,1620),(1570,1400),(1120,750),(1290,905),(260,360),(800,YO+230),(200,TA+230))
+LIST=(('La cara de arriba','Torres, sol y los que vuelan'),('La cara de abajo','Las familias que mandan esconden aquí a los suyos'),('La trampilla','La única salida para quien no vuela'),('Lo que las hace volar','A todas las islas a la vez'),('El hilo de luz','Solo sale cuando se paran a recargar'),('La cesta','Subes por aquí: lo primero que ves son las ventanas'),('El salto','A los de las demás familias los echan por aquí'),('Los puentes con peldaños','Para que los escondidos salgan de noche'),('La casa de los de fuera','Lejos, para que no veas demasiado'),('La red de los pequeños','El que no aprende, desaparece de aquí'),('Las amarras rotas','De las islas que se perdieron'))
+AT=((2130,470),(2190,1160),(1420,770),(1750,960),(1720,1620),(1570,1400),(1120,750),(1290,905),(260,360),(800,YO+230),(200,TA+230))
 X0P,Y0P=44,96; out=Image.new('RGB',(W+X0P+900,H+Y0P+40),(252,246,228)); out.paste(im,(X0P,Y0P)); d=ImageDraw.Draw(out); d.rectangle([X0P,Y0P,X0P+W,Y0P+H],outline=(66,48,38),width=6); d.text((X0P,16),'La ciudad de Viento, de lado y con la isla grande abierta',font=F(54),fill=INK)
 def N(x,y,t): d.ellipse([x-28,y-28,x+28,y+28],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(32),fill='white',anchor='mm')
 for i,(x,y) in enumerate(AT): N(x+X0P,y+Y0P,str(i+1))

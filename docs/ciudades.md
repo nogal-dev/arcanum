@@ -513,7 +513,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Los alados viven muchísimo,** cerca de lo que vive un elfo, quizá algo menos (dueño, 30 de diciembre).
 - **Por qué nacen cada vez más así:** son pocos y llevan siglos casándose solo entre ellos. (Propuesta de Claude: por eso la afinidad se junta y crece en las mejores familias, y por eso en el pueblo de los desterrados, donde se mezclan, algunos hijos vuelan.)
 - **La primera que nació sin alas** está en `torres.md`, «Quién es el Gran Maestro».
-- **Antes, a quien nacía así lo echaban abajo.** Ahora son tantos, y de familias tan importantes, que los esconden.
+- **A quien nace así lo echan abajo, también hoy. Solo las familias que mandan esconden a los suyos** (dueño, 1 de enero; antes se contradecía con lo de Solenne y los finales). Dicen que están enfermos o de viaje, y los tienen en unas pocas casas por debajo de la isla grande. Los puentes tapados los pagaron ellas, para que los suyos puedan salir de noche: por eso nadie se atreve a preguntar. Lo que se descubre no es que haya gente sin alas, sino quién los esconde.
 - **Los que echaron tienen un pueblo propio** (dueño), pequeño y algo escondido. Se han ido juntando allí todos los que los alados despreciaron.
   - **Viven aparte del resto:** a los alados se les tiene rencor por racistas, y a ellos también, aunque los echaran, porque son de su raza.
   - **Casi solo viven ellos.** Como mucho llega alguna raza de comerciantes.
@@ -532,7 +532,7 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
-### El plano de la ciudad del viento (aprobado por el dueño, 1 de enero)
+### El plano de la ciudad del viento (1 de enero; corregido con el dueño, a falta de que vea el retoque)
 
 ![Desde arriba](zonas/viento-plano.jpg)
 
@@ -543,14 +543,14 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **Vuela por magia, y nadie explica más.** No la sostienen los alados ni los que nacen sin alas (descartado: se parecía a la del agua). La isla grande lleva dentro algo que las hace volar a todas, también a las de alrededor. Sin nombre todavía: ni «núcleo», que ya es el del agua, ni «corazón».
 - **Sigue las líneas ley fuertes** del continente: va por una hasta que la cruza otra fuerte, se para ahí a recargar y sigue por la nueva (`mundo.md`). No hay una línea que dé la vuelta. El mercado vino después, porque siempre se paraba ahí.
 - **Una bandada:** la grande delante y las demás detrás, cada una a su altura. Sustituye al boceto, que era un plato con tres alrededor.
-- **Dos caras:** arriba, torres y sol; por debajo, colgadas de la roca, las galerías donde esconden a los que nacen sin alas. Subes en la cesta por el hueco, así que es lo primero que ves.
+- **Dos caras:** arriba, torres y sol; por debajo, colgadas de la roca, las cinco casas donde las familias que mandan esconden a los suyos. Subes en la cesta por el hueco, así que es lo primero que ves.
 - **Las islas perdidas** que siguen en el aire son las que se soltaron encima de un cruce.
 - **El pueblo de los desterrados** está debajo de una parada: ahí los bajaban.
 - **No hay misión de robar ni de arreglar lo que la hace volar:** taparía la historia de los que nacen sin alas.
 
 **Solo una posibilidad, sin decidir** (dueño): un final en el que la isla grande acaba cayendo a tierra, sin quedar destruida, y se queda en algún sitio. Las de alrededor seguirían volando, para no quedarnos sin islas en el cielo. Ya se verá si se hace.
 
-**De Claude, aprobado con el plano:** los puentes tapados tienen peldaños, que quien vuela no necesita; una senda en la hierba que va de una trampilla al salto desde donde los tiraban, con flores frescas; la casa de los de fuera, la única con puerta en el suelo, en la isla más lejana; una isla de huertos con redes que sacan agua de las nubes; otra donde los pequeños aprenden a volar sobre una red; y criaturas solo en los islotes.
+**De Claude al dibujarla:** los puentes tapados tienen peldaños, que quien vuela no necesita; una senda en la hierba que va de una trampilla al salto por donde los siguen echando, con flores frescas; la casa de los de fuera, la única con puerta en el suelo, en la isla más lejana; una isla de huertos con redes que sacan agua de las nubes; otra donde los pequeños aprenden a volar sobre una red; y criaturas solo en los islotes.
 
 ### El plano de la ciudad del rayo (31 de diciembre)
 
