@@ -82,7 +82,8 @@ func _wanted() -> Array:
 			if _since[i] >= CartData.TURN[["help", "harm"][i]] and [best, worst][i] != "": _side = ["help", "harm"][i]
 		if t.state == "frozen": _iced = true
 		if [best, worst][int(_side == "harm")] == "": _side = ["harm", "help"][int(_side == "harm")] if best + worst != "" else ""      # (what one element had done, it has undone)
-		if _side == "harm": return [CartData.WORSE[worst], clampf((t.v - 55) / 45, 0, 1), false]
+		# (made with the book, the pond fills up at once; only the loss takes the cart under)
+		if _side == "harm": return [CartData.WORSE[worst], maxf(.97 if Troubles.whole(t, worst) and t.v < 100 else 0.0, clampf((t.v - 55) / 45, 0, 1)), false]
 		# (the ice it was on has been thawed)
 		if _side == "help" and best == "frost" and t.state == "frozen": return ["hielo", 1.0, false]      # (frozen hard, all of it)
 		if _side == "help" and best != "" and not (best == "frost" and _iced and t.state == ""): return [ending(best, SlideScene.drawn_out(t, best)), clampf(1 - t.v / maxf(1, t.peak), 0, 1), false]
@@ -125,6 +126,11 @@ func _process(dt: float) -> void:
 		_cut += dt
 		if _cut >= CartData.LOOSE: _cut_loose()
 	if _along >= 0: _go(dt)
+
+
+func on_its_way() -> bool:
+	var w := _wanted()
+	return _look != w[0] or _film != null and _t < minf(_goal(w), _film.secs) - .02
 
 
 func _goal(w: Array) -> float:

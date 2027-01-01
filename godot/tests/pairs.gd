@@ -52,7 +52,7 @@ func _cast(el: String) -> void:
 	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.create) * 60) + 16)
 
 
-func _asked(secs := 4.0) -> bool:
+func _asked(secs := 8.0) -> bool:
 	for i in int(secs * 60):
 		if ChoiceView.up(): return true
 		await t.step(1)
@@ -94,7 +94,9 @@ func _pairs(kind: String) -> void:
 		await _cast(ab[0])
 		t.check(not Run.trouble.is_empty() and Run.trouble.first == ab[0], "%s: the first lands" % id)
 		if p.get("mend", false):
-			t.check(await _asked(), "%s: they ask" % id)
+			t.check(await _asked(9.0), "%s: they ask" % id)
+			t.check(not Troubles._showing(Run.trouble), "%s: once it is all there" % id)
+			await t.shot("look/whole-%s-%s.jpg" % [kind, id.replace("+", "-")])
 			ChoiceView.me.answer(0)
 			t.check(Conjure.is_open() and Conjure.step() == "element" and Run.conj.place == "trouble", "%s: and the ring is there" % id)
 		await _cast(ab[1])
@@ -285,7 +287,7 @@ func _film(what: String) -> void:
 		await roll.call(1.6)
 	await roll.call(.3)
 	await make.call("frost" if what != "nofix" else "sand")
-	for i in 40:
+	for i in 80:
 		if ChoiceView.up(): break
 		await roll.call(.1)
 	if ChoiceView.up():

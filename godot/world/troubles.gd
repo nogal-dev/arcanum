@@ -354,6 +354,11 @@ static func _chained(t: Dictionary, dt: float) -> bool:
 	if c.wait > 0:
 		c.wait -= dt
 		if c.wait > 0: return true
+		# (first you see all that it did)
+		if c.side == "harm" and _showing(t) and c.get("late", 0.0) < 5.0:
+			c["late"] = c.get("late", 0.0) + dt
+			c.wait = .001
+			return true
 		match c.side:
 			"harm":
 				var ask: String = T(PairData.ASK[kind_of(t.def).id][c.el])
@@ -375,6 +380,19 @@ static func _chained(t: Dictionary, dt: float) -> bool:
 	if busy: return true
 	t.chain = {}
 	if c.side == "settled": _solve(t)
+	return false
+
+
+## Did making this element with the book harm it in a way that can be put right? Then it is done whole, whatever the bar says.
+static func whole(t: Dictionary, el: String) -> bool:
+	return t.get("cdid", {}).get("create:" + el, 0.0) < -1 and PairData.mends(kind_of(t.def).id, el)
+
+
+## Is the scene still on its way to what it has to show?
+static func _showing(t: Dictionary) -> bool:
+	for g in ["endings", "marked"]:
+		for s in Run.zone.get_tree().get_nodes_in_group(g):
+			if s.has_method("on_its_way") and s.def.id == t.def.id: return s.on_its_way()
 	return false
 
 

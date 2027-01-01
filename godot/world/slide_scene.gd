@@ -116,6 +116,11 @@ func _step(dt: float) -> void:
 	_crumbs(dt)
 
 
+func on_its_way() -> bool:
+	var w := _wanted()
+	return _look != w[0] or _film != null and _t < minf(_goal(w), _film.secs) - .02
+
+
 func _goal(w: Array) -> float:
 	if w[2]: return INF
 	var at: Array = SlideData.WAITS.get(w[0], [])

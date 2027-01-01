@@ -390,7 +390,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.206: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.206.1: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -496,6 +496,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.206
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.206.1 | Godot: what you make worse with the book, if it can be put right, is seen whole before they speak to you (the field all white, the pond full). |
 | v0.206 | Godot: one conjuring after another on the same trouble. What you made worse can sometimes be put right, they ask you to your face, and walking away is having meant it; two that help a little can be perfect together. |
 | v0.205.1 | Godot: in Wenna's field wind and frost now ruin it with the book too, steel is as good as water, and fire on a field white with frost saves it, conjured or thrown. |
 | v0.205 | Godot: Wenna's dry field in the Cartographer's new drawing, with an ending of its own for each element; a field covered in frost can be thawed whole with fire. |

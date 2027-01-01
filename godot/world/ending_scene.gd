@@ -57,6 +57,12 @@ static func moving(id: String) -> bool:
 static func _out(t: Dictionary, el: String) -> bool: return absf(t.get("cdid", {}).get("absorb:" + el, 0.0)) * 2 > absf(t.did.get(el, 0.0))
 
 
+## Has it still to get where it is going?
+func on_its_way() -> bool:
+	var w := _wanted()
+	return _look != w[0] or _film != null and _t < minf(_goal(w), _film.secs) - .02
+
+
 func _which(t: Dictionary, el: String, side: String) -> String:
 	var out: Dictionary = q.get(side + "_out", {})
 	return out[el] if out.has(el) and _out(t, el) else q[side].get(el, "")
@@ -84,6 +90,8 @@ func _wanted() -> Array:
 		if _side == "help": return [_which(t, top[0], "clear"), clampf(1 - t.v / maxf(1, t.peak), 0, 1), false]
 		if _side == "harm":
 			var e := _which(t, top[1], "worse")
+			# (made with the book, and about to be put right or not: all of it, not as far as the bar says)
+			if Troubles.whole(t, top[1]): return [q.mild.get(e, e), 1.0, true]
 			return [q.mild.get(e, e), clampf((t.v - 55) / 45, 0, 1), false]
 		for el in q.plain: if t.marks.get(el, 0.0) > 0: return [q.plain[el], clampf(t.marks[el] * 3, 0, 1), false]
 		return ["antes", 0.0, false]
