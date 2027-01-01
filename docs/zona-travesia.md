@@ -1,6 +1,6 @@
 # La travesía
 
-El desierto entre la ciudad del fuego y la de la arena. 180 × 150 casillas. **La idea, aprobada; el plano, por aprobar** (dueño, 1 de enero). Nada construido. El nombre es de Claude.
+El desierto entre la ciudad del fuego y la de la arena. 180 × 150 casillas. **Aprobada, con el plano** (dueño, 1 de enero). Nada construido. El nombre es de Claude.
 
 Del dueño: que entre las dos ciudades hubiera una zona entera, y que la criatura que se hace pasar por pozo sí da sombra, porque es de verdad. Lo demás es de Claude.
 
@@ -14,7 +14,7 @@ Programa: `tools/planos/zonas/travesia.py`.
 |---|---|---|
 | Un pozo | No tiene | Un espejismo. Se deshace al acercarte |
 | Un pozo | Quieta | Un pozo |
-| Un pozo | Respira, y a veces mueve una pata. Sin pisadas alrededor | La criatura: tres en toda la zona |
+| Un pozo | Respira, y a veces mueve una pata. Sin pisadas alrededor | La criatura: dos en toda la zona, una a la vista al entrar y otra junto al camino de la feria |
 | Nada | La de una casa | Una casa escondida tras un espejismo |
 
 - **Pocos espejismos,** seis, para que no cansen. El primero, nada más entrar: dos palmeras falsas junto a una de verdad. Nadie explica la regla.
