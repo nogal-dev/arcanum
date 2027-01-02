@@ -43,6 +43,8 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 
 **Al montarlo (v0.219, decidido por Claude):** en su último momento la criatura entera brilla a golpes rápidos. Cortar ya no espera los 6 segundos de las demás reacciones, porque lo limita el no poder dos seguidas; en los guardianes sigue siendo una vez cada 12. El escarchillo no tenía carga a la vista: ahora junta su esquirla durante 0,6 segundos. La salpicadura también corta. Un ataque cortado no cuenta como que te atacó, para lo de «sin un rasguño». El guardián ahogado, que no está en el juego, sigue siendo de agua.
 
+**Lo que se les nota en el dibujo** (idea del dueño, 2 de enero): la lista entera para el Cartógrafo está en [reacciones-pedido.md](reacciones-pedido.md), sin enviar.
+
 **Hasta la v0.218 no se cumplía:** el hueco eran los 0,6 segundos antes de que empiece la carga, cuando todavía no se ve nada; una criatura lista que espera a tenerte cerca se puede cortar siempre; y a la olla se la apaga en cualquier momento de su carga, todas las veces.
 
 **Guardianes.** El Guardián de Ceniza, el Coloso y el Corazón de Escarcha se quedan: son de brasa, de piedra y de hielo. **Halla e Ivo son personas: nada.** Los jefes de mazmorra, como estaban.
