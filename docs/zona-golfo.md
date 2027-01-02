@@ -1,6 +1,6 @@
 # La orilla del golfo
 
-Entre el camino de la piedra y las tierras del acero, con el paso a la ciudad de la tierra al sur. 292 × 425 casillas, pero casi la mitad es montaña que no se sube. **La idea, aprobada por el dueño** (2 de enero de 2027): la cala que se vacía, los baños y el mar del camino de la piedra alargado son cosas suyas o que le gustaron mucho. **El plano, los nombres y los detalles, propuesta de Claude.**
+Entre el camino de la piedra y las tierras del acero, con el paso a la ciudad de la tierra al sur. 292 × 425 casillas, pero casi la mitad es montaña que no se sube. **La idea, aprobada por el dueño** (2 de enero de 2027): la cala que se vacía, los baños y el mar del camino de la piedra alargado son cosas suyas o que le gustaron mucho. **El plano, los nombres y los detalles, propuesta de Claude.** La cala más honda y los sitios 20 a 22, con el sí del dueño (mismo día).
 
 ![El plano](zonas/golfo.jpg)
 ![Los tres estados](zonas/golfo-estados.jpg)
@@ -14,13 +14,13 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que qu
 ## Los sitios
 
 1. **Bajamar.** Seis casas, una plaza con pozo y una taberna, en un alto de un nivel, apartado de los surcos.
-2. **La cala.** Se baja por una escalera tallada. En el fondo, el embarcadero viejo y dos barcos de antes del muro. Una poza no se seca nunca.
-3. **El muro y la compuerta.** Se anda por encima. Desde la caseta, **la vista de frente:** la cala a tus pies y la ciudad entera detrás, bebiendo.
+2. **La cala.** 86 × 63 casillas y tres escalones de roca: doce metros en el centro. Se baja por tres escaleras talladas. El embarcadero viejo ha quedado a media altura y en el fondo hay dos barcos de antes del muro. Una poza no se seca nunca.
+3. **El muro y la compuerta.** Se anda por encima. Desde la caseta, **la vista de frente:** la cala a tus pies y la ciudad entera detrás, bebiendo. En su costado se ve hasta dónde va llena.
 4. **Donde se para la ciudad.** Con su mercado al lado sur, para quien va de camino.
 5. **Las bocas.** Cinco tomas de hierro. De ahí bajan las mangueras.
 6. **El desagüe.** Devuelve el agua hirviendo por una zanja pelada.
 7. **La cría.** El rincón de agua tranquila donde nacían los peces, ahora blanco y muerto.
-8. **La cueva del fondo.** Su boca queda bajo el agua. Se entra con la cala seca, o buceando con la burbuja de la ciudad del agua (dueño): así el secreto no se pierde aunque la ciudad no vuelva.
+8. **La cueva del fondo.** En una pared de roca, casi abajo del todo. Su boca queda bajo el agua. Se entra con la cala seca, o buceando con la burbuja de la ciudad del agua (dueño): así el secreto no se pierde aunque la ciudad no vuelva.
 9. **El túnel nuevo,** con su puerta de hierro.
 10. **El cruce.** El camino pasa por encima de los surcos. Con la ciudad en marcha no se pasa.
 11. **El cobertizo de las barcas.** Donde se esconde el goliat joven.
@@ -32,6 +32,11 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que qu
 17. **El depósito partido.** Se le cayó a la ciudad.
 18. **El paso de atrás,** a la ciudad de la tierra.
 19. **El banco de los goliats.** Hecho a su medida, con un escalón para los demás.
+20. **La casa que se bajó.** Alguien de la ciudad de acero se hartó del ruido y se bajó aquí con su casa: techo de chapa, número en la puerta, muebles atornillados al suelo y una campana para saludar a sus vecinos cuando para. Sabe cómo enfriar el agua, y sirve para la misión de los peces.
+21. **La grieta.** Una cueva pequeña en la montaña del oeste que acaba en un agujero al túnel nuevo. Si la ciudad pasa con alguien dentro, se ven las ruedas a un palmo y tiembla todo.
+22. **Las piedras de los que se van.** Cada goliat que sale deja una piedra con su marca y la recoge al volver. La del joven no está: no pensaba volver. Una pista para su misión.
+
+**Por qué le basta con esta cala** (lo preguntó el dueño; cuentas a ojo de Claude, con una casilla de un metro y mil personas a bordo): hay unas 20.000 toneladas de agua. La gente gasta menos de 100 al día; las calderas, unas 3.000 si anda sin parar. Da para una semana larga, lo que se supone que dura la vuelta; lo de un día de cada cuatro es cosa del juego. Llena, lleva un depósito de cinco metros de alto debajo de toda la ciudad, así que una cala mayor no le serviría.
 
 ## Las misiones (idea aprobada; los pasos, sin escribir)
 

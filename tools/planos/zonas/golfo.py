@@ -13,9 +13,10 @@ COVE=[(136,48),(139,62),(144,80),(156,97),(174,109),(193,111),(208,104),(217,95)
 WALL=[(136,48),(158,49),(184,58),(206,71),(222,86)]; GATE=(184,58)
 FLOOR=[(-20,-20),(312,-20),(312,272),(270,281),(240,272),(214,285),(186,274),(160,287),(132,276),(112,287),(99,304),(97,320),(104,328),(105,340),(98,348),(90,362),(92,386),(85,408),(81,425),(81,445),(66,445),(66,425),(62,408),(66,384),(60,360),(67,332),(62,306),(70,284),(60,262),(46,240),(36,214),(28,186),(24,158),(29,132),(39,107),(61,57),(52,46),(30,43),(0,43),(-20,43)]
 ROUTE=[(-24,80),(8,74),(30,75),(50,82),(100,111),(154,140),(192,157),(230,171),(264,181),(304,192)]
+TIERS=(5.5,11.5,17.5); al_=lambda e:e
 HILL=[(66,37),(80,31),(97,33),(106,41),(107,52),(98,59),(80,60),(67,54),(62,45)]
 POOLS=[(123,92,6.4),(117,82,5.6),(126,73,6),(119,64,5),(124.6,56,3.6)]
-WAYS=[([(-3,30.3),(14,33),(34,36),(52,38),(64,46),(80,47)],2),([(92,48),(104,55),(110,68),(106,86),(96,112),(86,138),(80,160),(78,190),(86,222),(88,250),(84,290),(78,330),(80,372),(75,402),(74,428)],2),([(80,162),(108,178),(150,192),(196,206),(240,220),(295,236)],2),([(104,55),(118,50.6),(134,50)],1.4),([(232,206),(226,214)],1.3),([(224,90),(232,104),(242,122),(243,140)],1.3)]
+WAYS=[([(-3,30.3),(14,33),(34,36),(52,38),(64,46),(80,47)],2),([(92,48),(104,55),(110,68),(106,86),(96,112),(86,138),(80,160),(78,190),(86,222),(88,250),(84,290),(78,330),(80,372),(75,402),(74,428)],2),([(80,162),(108,178),(150,192),(196,206),(240,220),(295,236)],2),([(104,55),(118,50.6),(134,50)],1.4),([(232,206),(226,214)],1.3),([(81,184),(70,190),(62,200)],1.3),([(89,128),(72,134),(54,138),(36,138)],1.2),([(224,90),(232,104),(242,122),(243,140)],1.3)]
 HUTS=[(73,42,7,5,.1),(74,52,6,5,-.1),(84,37,6,5,0),(95,38.6,6.4,5,.15),(99,48,6,5,1.5),(86,55,6.4,5,.05)]; INN=(88,43.6)
 def dist(k): d=far(np.asarray(Image.fromarray((k*255).astype('uint8')).resize((w//4,h//4)))>127); return np.asarray(Image.fromarray(d.astype('float32')).resize((w,h),Image.BICUBIC))*4/S
 def paint():
@@ -33,8 +34,10 @@ def paint():
         f=blend((190,172,128),(122,120,96),soft((dc-3+mid*3)/13)); f=f*(1-soft((dc-15+big*6)/8)[...,None]*.35); rip=np.sin(dc*3.1+mid*3+big*5)*.06; lay(blur(cm,1),f*(1+fine*.2+rip)[...,None]); lay(cm*soft(1-np.abs(dc-2.4)/.5)*.6,(104,98,74)); lay(cm*soft((3-np.abs(dc-6))/2)*soft((nz(2,51,1.4)-.56)*9)*.7,(86,112,70))
         pu=cm*soft((nz(4.5,52)-.66)*14)*(dc>4); lay(pu,(104,150,160)); lay(pu*soft((nz(1.2,12)-.7)*8),(190,216,220))
         q=np.hypot((Xp-180)/9,(Yp-91)/6.4)+mid*.2+big*.3; lay(cm*soft((1.3-q)*4)*.7,(92,92,78)); lay(cm*soft((1-q)*6),(66,112,134))                    # the one pool that never drains
+        for n,t_ in enumerate(TIERS):                                       # three steps of rock, each darker: twelve metres in the middle
+            e=dc+mid*1.1+big*.9-t_; lay(cm*soft(e*2)*.3,(58,62,60)); ny,nx=np.gradient(dc,1/S); lit=np.clip(.62-ny*.34-nx*.2,.2,1); face=cm*soft(e*3)*soft((2.5-e)*3); lay(face,blend((74,68,64),(176,164,140),lit)*(1+fine*.35+np.sin(al_(e)*2.6)*.06)[...,None]); lay(cm*soft(1-np.abs(e+.2)/.35),(214,200,160)); lay(cm*soft((e-2.3)*2)*soft((4.6-e)/2)*soft(.9-lit)*.9,(34,36,38))
         LV=np.where(cm,96,LV)
-    else: lay(blur(cm,1)*.55,blend((136,186,190),(78,134,158),soft((dc-3)/14))); q=np.hypot((Xp-180)/9,(Yp-91)/6.4)+mid*.2+big*.3; lay(cm*soft((1-q)*3)*.5,(46,88,118))
+    else: lay(blur(cm,1)*.55,blend((136,186,190),(78,134,158),soft((dc-3)/14))); [lay(cm*soft((dc+mid*1.1+big*.9-t_)*1.4)*.3,(24,62,98)) for t_ in TIERS]; q=np.hypot((Xp-180)/9,(Yp-91)/6.4)+mid*.2+big*.3; lay(cm*soft((1-q)*3)*.5,(46,88,118))
     # the city's road
     d,sd,al=along(sm(ROUTE,26)); wob=mid*1.1; k_=.34 if BATHS else 1.; lay(soft((28.4-d+wob)/2.4)*.95*(.25 if BATHS else 1)*(~sea),blend((146,132,106),(130,116,94),soft((nz(7,9)-.4)*3)))
     r=np.abs(np.abs(sd)-23.4); q=soft((3.1-r)*2.2)*(~sea)*(.5 if BATHS else 1); lay(q,(112,116,76) if BATHS else (104,88,72)); lay(q*soft(np.sin(al*4.6)*3)*(r<2.7),(96,104,68) if BATHS else (70,58,50)); BATHS or lay(soft(1-np.abs(r-3.1)/.35)*.6,(150,132,106))
@@ -73,11 +76,11 @@ def things(LV):
     else: [i.line([(GATE[0]-3+k*1.2,GATE[1]-2-abs(k-2)*.2),(GATE[0]-4+k*1.2,GATE[1]+5)],(214,234,238,190),2) for k in range(5)]; i.poly(rect(GATE[0]-4.6,GATE[1]-5.4,7,1.4,gt),(120,92,78),dk,2)
     # what lies at the bottom
     lo=lambda c:c if DRY else tuple(int(v*.45+u*.55) for v,u in zip(c,(84,136,156)))+(210,)
-    [i.poly(rough(ring(a,b,z,8),int(a*3+b),z*.16,2),lo(mix((150,142,124),(112,104,92),q_)),lo(dk),2) for a,b,z,q_ in((212,92,2.6,.3),(213,97,3,.6),(210.6,101,2.8,.2),(206,103,2.4,.5),(208.6,97,3.2,.1))]; i.poly(rough([(204.4,99.6),(204.8,96.4),(206.6,94.6),(208.8,95.4),(209.6,97.6),(208.6,99.8),(206.6,101)],6,.2,2),lo((28,26,32)),lo(dk),2)               # the cave in the cove's side: its mouth is the lowest thing in it
-    for x,y,t in((160,78,.5),(190,76,2.1)): q=[(x+a*math.cos(t)-b*math.sin(t),y+a*math.sin(t)+b*math.cos(t)) for a,b in((-5,-1.5),(0,-2.1),(4,-1.3),(6,0),(4,1.3),(0,2.1),(-5,1.5))]; i.poly(q,lo((104,80,60)),lo(dk),2); [i.line([(x+a*math.cos(t)-b*math.sin(t),y+a*math.sin(t)+b*math.cos(t)) for b in(-1.8,1.8)],lo((70,54,42)),2) for a in(-3,-1.4,.2,1.8,3.2)]
+    [i.poly(rough(ring(a,b,z,8),int(a*3+b),z*.16,2),lo(mix((150,142,124),(112,104,92),q_)),lo(dk),2) for a,b,z,q_ in((177,68.4,2,.3),(181,68,2.4,.6),(184.6,71,2,.2))]; i.poly(rough([(178.4,72.6),(178.8,70),(180.6,68.8),(182.6,69.8),(183,73.6)],6,.2,2),lo((24,22,28)),lo(dk),3)               # the cave in the lowest wall
+    for x,y,t in((169.6,78,.62),(182,82.6,.35)): q=[(x+a*math.cos(t)-b*math.sin(t),y+a*math.sin(t)+b*math.cos(t)) for a,b in((-5,-1.5),(0,-2.1),(4,-1.3),(6,0),(4,1.3),(0,2.1),(-5,1.5))]; i.poly(q,lo((104,80,60)),lo(dk),2); [i.line([(x+a*math.cos(t)-b*math.sin(t),y+a*math.sin(t)+b*math.cos(t)) for b in(-1.8,1.8)],lo((70,54,42)),2) for a in(-3,-1.4,.2,1.8,3.2)]
     for k in range(6): i.poly(rect(149+k*1.5,66+k*.9,.8,2.6,.5),lo((120,92,66)),lo(dk),1)                                                         # the old pier, from before the wall
     for _ in range(46 if DRY else 0): x,y=g.uniform(140,218),g.uniform(56,110); at(x,y)==(96 if DRY else 98) and i.stone(x,y,g.uniform(.4,1.2),g,lo((140,134,116)))
-    for k in range(6): i.poly(rect(147.4+k*1.1,86-k*.9,2.6,.8,-.9),(176,160,128),dk,1)                                                              # steps down, from the village's side
+    for a0,b0 in((147.4,86),(153,82.4),(158.6,79.4)): [i.poly(rect(a0+k*1.05,b0-k*.62,1,3,-.53),mix((196,182,150),(150,138,116),k/5),dk,1) for k in range(5 if a0<150 else 4 if DRY else 0)]                                                              # steps down, from the village's side
     # the village
     roofs=((156,92,66),(120,112,106),(140,104,70),(112,122,128))
     for n,(x,y,a,b,t) in enumerate(HUTS): i.house(x,y,a,b,t,roofs[n%4]); spots.append((x,y,6))
@@ -94,6 +97,16 @@ def things(LV):
     for x,y,t in((243,142.6,0),(232,204,0)): i.poly(rough(ring(x,y,2.5,10),int(x),.3,2),(150,142,128),dk,2); i.poly(rect(x,y+.3,2.6,2.2),(34,32,36),dk,2); [i.line([(x+k*.7,y-.8),(x+k*.7,y+1.4)],(132,122,112),2) for k in(-1,0,1)]
     # travellers; the two goliats' fire; the baskets' beach
     i.poly(rough(rect(146,203,42,9,.28),5,.7,4),(182,162,118,200)); i.dot(146,203,1,(70,64,62),dk,2); [i.line([(128+k*8,197+k*2.2),(132+k*8,202+k*2.2)],(150,128,92),2) for k in range(5)]; spots+=[(x,203+(x-146)*.28,7) for x in range(126,170,7)]
+    # the house that got off: a slice of the city, with its tin roof, its number and a bell on a post
+    x,y=55,204; i.shade(rect(x,y,9,6,.1),2.4); i.poly(rect(x,y,9,6,.1),(104,148,140),dk,4); [i.line([(x-4+k,y-3.1+k*.1),(x-4.5+k,y+2.8+k*.1)],(78,116,110),2) for k in range(9)]; i.poly(rect(x-6.6,y+.6,4,3.4,.1),(184,120,70),dk,3); i.dot(x+2.4,y-1,.9,(96,86,82),dk,2); [i.dot(x+2.6+k*.5,y-2.4-k*1.2,.5+k*.25,(236,236,236,130-k*30)) for k in range(3)]; [i.dot(x+a,y+b,.45,(132,92,72),dk,1) for a,b in((-4.4,-3.4),(4.6,-2.4),(4,3.6))]
+    for k in range(3): i.poly(rect(x-4+k*4.4,y+9,3.6,5,.1),(122,96,66),dk,1); [i.dot(x-5+k*4.4+a*1,y+7.6+b*1.4,.34,(120,160,78)) for a in range(3) for b in range(3)]
+    i.line([(x+8,y-3),(x+8,y-6)],dk,5); i.dot(x+8,y-6,.7,(214,176,84),dk,2); spots.extend([(x,y,9),(x,y+9,9)])
+    # the crack in the western wall, that gives on the tunnel
+    x,y=31,136; [i.stone(x+a,y+b,z,g,(128,122,114)) for a,b,z in((-3,-3.4,2),(1.6,-4,1.7),(-3.4,3,1.8),(2,3.6,1.4),(5,2.6,.8))]; i.poly(rough([(x-6,y-1.4),(x-1,y-2.2),(x+3,y-.8),(x+3.4,y+1),(x-1,y+1.8),(x-6,y+.6)],8,.25,2),(24,22,28),dk,3); spots.append((x,y,7))
+    # a stone for each goliat who has gone out; the last place in the row is empty
+    i.dot(68,352,3,(150,138,104,120))
+    for k in range(8): x,y=65.6+(k%2)*3.4,340+k*3.1; i.stone(x,y,1.15,g,(166,160,148)); k!=3 and i.stone(x-.1,y-.4,.7,g,(186,178,164)); i.line([(x-.3,y-.5),(x+.2,y-.3)],(190,110,70),2)
+    i.dot(65.8,365.4,1.1,(118,102,74)); spots.append((67,346,6)); spots.append((67,358,7))
     x,y=97,334; i.shade(rect(x,y,3.4,11),2); i.poly(rough(rect(x,y,3.4,11),4,.25,2),(150,144,134),dk,3); i.poly(rough(rect(x+1.9,y,1.5,11.4),5,.25,2),(120,114,108),dk,2); i.poly(rect(x-2.6,y+4,1.4,1.4),(176,170,156),dk,2); spots.append((x,y,8))   # a bench to a goliat's measure, with a step for everybody else
     [i.poly(rect(124.4,51+k*.8-1.4,7,.7,.06),(160,118,76),dk,1) for k in range(4)]; i.poly(rect(124.4,51,7.4,3,-.06),(160,118,76),dk,2); [i.line([(121.4+k,49.6),(121.4+k,52.3)],(110,80,54),1) for k in range(7)]
     x,y=100,262; i.dot(x,y,3.6,(150,138,104)); [i.stone(x+math.cos(a)*1.3,y+math.sin(a)*1.3,.4,g) for a in(0,1,2,3,4,5)]; i.dot(x,y,.7,(244,160,60)); [(i.dot(a,b,1.15,(150,144,138),dk,2),i.dot(a-.1,b-.1,.6,(118,110,106))) for a,b in((97.2,260.8),(102.6,263.6))]; i.poly(rect(104,258.6,3.4,2.2,.5),(132,110,84),dk,2); spots.append((x,y,8))
@@ -136,7 +149,7 @@ def things(LV):
 def draw():
     m,LV=paint(); m=Image.fromarray(np.clip(m,0,255).astype('uint8')); i,HEADS,puff=things(LV); m.paste((26,24,30),(0,0),i.s.resize((w,h),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6)).point(lambda v:v*105//255)); t=i.i.resize((w,h),Image.LANCZOS); m.paste(t,(0,0),t)
     if DRY:                                                                # the city, its hoses and its steam
-        f=fort.fort(S).rotate(-(90+25),expand=True,resample=Image.BICUBIC); x,y=int(154*S-f.width/2),int(140*S-f.height/2); sh=Image.new('L',m.size); sh.paste(f.getchannel('A').point(lambda v:v*150//255),(x+26,y+30)); m.paste((20,18,24),(0,0),sh.filter(ImageFilter.GaussianBlur(7))); m.paste(f,(x,y),f); j=R_.Ink(); ends=((156,88),(166,94),(176,93),(184,95),(194,96)); g=random.Random(3); dk=(44,38,40)
+        f=fort.fort(S).rotate(-(90+25),expand=True,resample=Image.BICUBIC); x,y=int(154*S-f.width/2),int(140*S-f.height/2); sh=Image.new('L',m.size); sh.paste(f.getchannel('A').point(lambda v:v*150//255),(x+26,y+30)); m.paste((20,18,24),(0,0),sh.filter(ImageFilter.GaussianBlur(7))); m.paste(f,(x,y),f); j=R_.Ink(); ends=((163,87),(170,90.6),(177,91),(184,90),(190.6,88)); g=random.Random(3); dk=(44,38,40)
         for n,((a,b),(c,e)) in enumerate(zip(HEADS,ends)):
             u=(132+n*12,106+n*5.6); u=(u[0]+4,u[1]+3)
             for q in(sm([u,((u[0]+a)/2+1.4,(u[1]+b)/2-2),(a,b)],16),sm([(a,b),((a+c)/2+2.4,(b+e)/2+1),(c,e)],16)): j.line(q,dk,2.1*S); j.line(q,(126,92,74),1.5*S); j.line([(x_-.2,y_-.3) for x_,y_ in q],(164,126,100),.4*S)
@@ -146,8 +159,8 @@ def draw():
             for _ in range(n): x_,y_=cx+g.gauss(0,r),cy+g.gauss(0,r); z=g.uniform(1.4,4); ds.ellipse([(x_-z)*2,(y_-z)*2,(x_+z)*2,(y_+z)*2],fill=int(a*1.9))
         t=j.i.resize((w,h),Image.LANCZOS); m.paste(t,(0,0),t); m.paste((240,242,242),(0,0),st.filter(ImageFilter.GaussianBlur(5)).resize((w,h),Image.BICUBIC))
     return m
-SITES=((80,26,'Bajamar','Seis casas, una plaza y una taberna'),(168,70,'La cala','Vacía cuando ella bebe. Se baja a su fondo'),(198,58,'El muro y la compuerta','De hace 60 años. Aquí, la vista de frente'),(154,140,'Donde se para','Uno de cada cuatro días. 52 por 80'),(205,118,'Las bocas','Cinco mangueras que llegan al fondo'),(136,88,'El desagüe','Devuelve el agua hirviendo'),(112,38,'La cría','Aquí nacían los peces'),(213,96,'La cueva del fondo','Solo se entra sin agua, o con la burbuja'),(36,80,'El túnel nuevo','Por aquí sale de la montaña'),(90,118,'El cruce','El camino pasa por encima de los surcos'),(30,40,'El cobertizo de las barcas','Alguien demasiado grande duerme ahí'),(250,140,'El paso de debajo','Un atajo bajo los surcos, con reja'),(262,112,'La playa de las nasas','Donde pescan los otros tres días'),(146,214,'El campo de los viajeros','Junto al camino del este'),(112,262,'La lumbre de los dos','Dos goliats que esperan a alguien'),(230,256,'La manguera vieja','Cien pasos de largo. Algo vive dentro'),(281,146,'El depósito partido','Lo que se le va cayendo'),(84,372,'El paso de atrás','A la ciudad de la tierra'),(104,346,'El banco de los goliats','A su medida: a ti te llega al pecho'))
-DOTS=((210,190),(262,200),(200,226),(252,238),(270,240),(284,262),(216,262),(250,118),(252,126),(52,160),(50,190),(120,240),(160,250),(76,310),(84,392))
+SITES=((80,26,'Bajamar','Seis casas, una plaza y una taberna'),(168,70,'La cala','Vacía cuando ella bebe. Se baja a su fondo'),(198,58,'El muro y la compuerta','De hace 60 años. Aquí, la vista de frente'),(154,140,'Donde se para','Uno de cada cuatro días. 52 por 80'),(205,118,'Las bocas','Cinco mangueras que llegan al fondo'),(136,88,'El desagüe','Devuelve el agua hirviendo'),(112,38,'La cría','Aquí nacían los peces'),(189,69,'La cueva del fondo','Solo se entra sin agua, o con la burbuja'),(36,80,'El túnel nuevo','Por aquí sale de la montaña'),(90,118,'El cruce','El camino pasa por encima de los surcos'),(30,40,'El cobertizo de las barcas','Alguien demasiado grande duerme ahí'),(250,140,'El paso de debajo','Un atajo bajo los surcos, con reja'),(262,112,'La playa de las nasas','Donde pescan los otros tres días'),(146,214,'El campo de los viajeros','Junto al camino del este'),(112,262,'La lumbre de los dos','Dos goliats que esperan a alguien'),(230,256,'La manguera vieja','Cien pasos de largo. Algo vive dentro'),(281,146,'El depósito partido','Lo que se le va cayendo'),(84,372,'El paso de atrás','A la ciudad de la tierra'),(104,346,'El banco de los goliats','A su medida: a ti te llega al pecho'),(46,214,'La casa que se bajó','Alguien de la ciudad, harto del ruido'),(44,146,'La grieta','Acaba en un agujero al túnel'),(59,352,'Las piedras de los que se van','Una por goliat. Falta la del joven'))
+DOTS=((210,190),(262,200),(200,226),(252,238),(270,240),(284,262),(216,262),(250,118),(252,126),(52,160),(104,206),(120,240),(160,250),(76,310),(84,392))
 if __name__=='__main__':
     if MODE=='rock': FLOOR[:]=[(-30,-30),(-29,-30),(-29,-29)]; m,_=paint(); Image.fromarray(np.clip(m,0,255).astype('uint8')).crop((1500,200,1500+760,200+2860)).save(sys.argv[2],quality=90); sys.exit()
     m=draw(); len(sys.argv)>3 and m.save(sys.argv[3],quality=92)
