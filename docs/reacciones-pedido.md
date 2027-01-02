@@ -1,6 +1,6 @@
 # Pedido al Cartógrafo: lo que se le nota a cada criatura cuando un elemento la afecta
 
-**Apuntado el 2 de enero de 2027. Sin enviar:** es idea del dueño, para mandarla entera más adelante. La lista de cambios es de Claude y falta que el dueño la repase.
+**Aprobado por el dueño el 2 de enero de 2027. Sin enviar todavía:** la idea es suya, para mandarla entera más adelante; la lista de cambios, de Claude.
 
 Las criaturas reaccionan a los elementos según su cuerpo ([naturalezas.md](naturalezas.md)). Hoy, al apagarle la brasa a la salamandra, sale la palabra «Corta», pero su dibujo sigue igual. Aquí está qué cambia en cada una.
 
