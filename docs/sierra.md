@@ -2,7 +2,7 @@
 
 **Idea del dueño, 28 de diciembre:** aprovechar por dentro la montaña que une el Risco, Rimewater, Las cuestas y el valle del río (`costuras.md`, «La sierra»). Por fuera no se sube por ningún lado. Por dentro, unas cuevas con entradas en dos, tres o las cuatro zonas; un atajo que primero hay que limpiar; quizá alguna misión pequeña; y arriba del todo una salida, con alguna criatura de hielo y difícil. **Al dueño le gusta todo (28 de diciembre).** El detalle es de Claude, sin construir, y los nombres, provisionales.
 
-**Dibujado de nuevo el 2 de enero de 2027,** a la medida del mapa agrandado (propuesta, pendiente del sí del dueño): `python tools/planos/zonas/monte.py rock`, y luego `out` e `in`. De lado, como en el plano viejo: `zonas/sierra-cuevas.jpg`.
+**Dibujado de nuevo el 2 de enero de 2027,** a la medida del mapa agrandado (aprobado): `python tools/planos/zonas/monte.py rock`, y luego `out` e `in`. De lado, como en el plano viejo: `zonas/sierra-cuevas.jpg`.
 
 ![Por fuera](zonas/monte-fuera.jpg)
 

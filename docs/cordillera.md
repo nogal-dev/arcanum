@@ -45,7 +45,7 @@ Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 
 
 ## La Rimewater nueva
 
-Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`). 250 × 146 casillas. **Propuesta, pendiente del sí del dueño.** Lo que ya está en el juego sale de `tools/carto/rime.py` y queda en su casilla; lo nuevo son 50 casillas por la derecha y la subida. Altura 3.
+Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`). 250 × 146 casillas. **Aprobada por el dueño, 2 de enero.** Lo que ya está en el juego sale de `tools/carto/rime.py` y queda en su casilla; lo nuevo son 50 casillas por la derecha y la subida. Altura 3.
 
 - **La nieve acaba poco a poco:** entera hasta pasado el lago (x 150), a trozos hasta x 215, y de ahí a la linde, hierba. El campo de los viajeros, que hoy está en lo verde, queda en la última nieve. El río corre desde el mismo sitio que ahora (x 170).
 - **La subida al valle de la riada** sigue desde el mirador, hacia el oeste, entre la montaña y el hielo: tres escaleras más, de altura 6 a 9. Cerrada hasta que exista el valle. El camino del sur, por la grieta, sigue llevando al pie de la cascada y al pico del gigante.
@@ -57,8 +57,8 @@ Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`).
 
 ## El monte de la cueva
 
-Láminas: `zonas/monte-fuera.jpg` y `zonas/monte-dentro.jpg`; lo de dentro, en `sierra.md`. **Propuesta, pendiente del sí del dueño.** Una sola montaña de unas 187 × 90 casillas entre el Risco, Rimewater, Las cuestas y el valle del río. Se dibuja una vez (`base/monte.png`) y `grande.py` la pone encima de las cuatro, así que no queda costura. Ya no hay hueco sin dibujar entre ellas. Al construir cada zona, su trozo de pared sale de este dibujo.
+Láminas: `zonas/monte-fuera.jpg` y `zonas/monte-dentro.jpg`; lo de dentro, en `sierra.md`. **Aprobada por el dueño, 2 de enero.** Una sola montaña de unas 187 × 90 casillas entre el Risco, Rimewater, Las cuestas y el valle del río. Se dibuja una vez (`base/monte.png`) y `grande.py` la pone encima de las cuatro, así que no queda costura. Ya no hay hueco sin dibujar entre ellas. Al construir cada zona, su trozo de pared sale de este dibujo.
 
 ## Las rodadas
 
-El quinto y último arreglo: 272 × 339 casillas, `zonas/rodadas-nueva.jpg`; está en `zona-rodadas.md`. **Propuesta, pendiente del sí del dueño.** Con ella no queda hueco entre la cantera, Las peñas, el último bosque, la ceniza y Tierra. Sin dibujar, por ahí, solo queda la montaña entre Tierra y la ceniza.
+El quinto y último arreglo: 272 × 339 casillas, `zonas/rodadas-nueva.jpg`; está en `zona-rodadas.md`. **Aprobada por el dueño, 2 de enero.** Con ella no queda hueco entre la cantera, Las peñas, el último bosque, la ceniza y Tierra. Sin dibujar, por ahí, solo queda la montaña entre Tierra y la ceniza.
