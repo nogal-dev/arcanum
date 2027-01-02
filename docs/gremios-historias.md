@@ -179,6 +179,8 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 | Erizo de roca | Vive en las tierras del acero, con chatarra de la ciudad entre las púas | Sus lanzas se quedan clavadas, y luego vuelven a él por el mismo camino |
 | Halcón del vendaval | Forró el nido con plumas del ave | Cuando se lanza trae una ráfaga, que te empuja y desvía los hechizos. Solo si el ave voló |
 
+**Sitios reservados:** el campo del sur de El tendido, sin torres cerca (`zona-tendido.md`; dueño, 2 de enero de 2027). Faltan cacerías para los rangos altos: todas las hechas son de D y C.
+
 **Lo que hay que vigilar:** que no se repitan con las únicas. El Viejo Verde ya hace brotar todo donde duerme, y por eso el rastro de la tortuga no es de hierba.
 
 ### Lo que convendría dejar puesto ya

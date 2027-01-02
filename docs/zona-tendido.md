@@ -51,4 +51,4 @@ Dos pistas que nadie explica (`ciudades.md`): una noche sin tormenta, el cable t
 
 ## Lo que falta
 
-**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: lo ve vacío y propone dejarlo para una cacería futura (dueño, 2 de enero). La misión: alguien busca a un hermano que se llevaron en el carro. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
+**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: **sitio reservado para una cacería de rango alto,** por pensar (dueño, 2 de enero; no tiene que ser una de las que ya hay). No se llena con otra cosa. Idea suelta de Claude: un alce de costra con un trozo del cable caído enredado en los cuernos, al que le caen todos los rayos. La misión: alguien busca a un hermano que se llevaron en el carro. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
