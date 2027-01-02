@@ -321,7 +321,7 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 
 **Las dos torres comparten una pregunta: qué hace cada una con la gente que le estorba.** La Orden la encierra y el Círculo la gasta.
 
-**La torre tiene un piso que no se cuenta: hacia abajo.** Empezó con un solo preso que lo merecía: **el antiguo Archimago del Círculo**, que sabe arrancarles la magia a otros magos. Lo capturó Solenne. Después fue fácil meter a más gente «por prudencia».
+**La torre tiene un piso que no se cuenta: hacia abajo.** Empezó con un solo preso que lo merecía: **el antiguo Archimago del Círculo**, que sabe arrancarles la magia a otros magos. Lo capturó Solenne. **Aprendió a hacerlo viendo a la mano del campo de batalla,** donde los dos mandaban juntos, y empezó con los heridos del hospital (aprobado, 2 de enero de 2027; `final.md`). Después fue fácil meter a más gente «por prudencia».
 
 | Rango | Qué pasa |
 |---|---|
@@ -332,7 +332,7 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 
 **El final, también en dos peleas grandes.**
 
-1. **Tu pueblo, contra el Círculo** (dueño, 26 de diciembre: el pueblo se ataca en los dos caminos, y allí hay una pelea grande). Con Morrow al frente, vienen a por su antiguo Archimago, y pasan por tu pueblo **porque las llaves las tienes tú.**
+1. **Tu pueblo, contra el Círculo** (dueño, 26 de diciembre: el pueblo se ataca en los dos caminos, y allí hay una pelea grande). Con Morrow al frente, vienen a por su antiguo Archimago, el único de ellos que trató de cerca con el ser de la capital, y pasan por tu pueblo **porque las llaves las tienes tú.**
 2. **La torre, contra el preso** (propuesta). Mientras defendías lo tuyo, otros han abierto la última puerta.
 
 **El jefe** sube piso a piso y en cada uno les quita la magia a los que están allí, así que va cambiando de elementos. A ti te arranca un hechizo, que recuperas a golpes; nunca el último que te quede. Arriba, en el observatorio, usa todo lo que ha robado. Los que soltaste suben a ayudarte; a los que dejaste encerrados sin motivo los suelta el Círculo, y pelean contra ti.
@@ -382,7 +382,7 @@ Propuesta de Claude para el detalle:
 ### Para repasar con el dueño (las dos torres)
 
 - **Si Solenne muere.** Aquí decides tú, o la decide la pelea. La Orden la lleva entonces Edric, y la torre vencida no se queda vacía. En el otro camino sobreviven Noctis y quizá Morrow.
-- **El preso roba magia, y el ser de `final.md` se alimenta de ella.** Mejor como pista (lo aprendió escuchándolo) que como casualidad.
+- **El preso roba magia, y el ser de `final.md` se alimenta de ella.** Resuelto: lo aprendió viendo a la mano (`final.md`).
 - **Quedarte con los hilos** no puede dar más daño: solo otra manera de pagar los hechizos.
 - **Que los atados de Noctis no se parezcan al guardián de El funeral,** que lleva dentro a todos los reyes.
 - **El nombre del compañero,** y quiénes están tras las seis puertas.

@@ -105,7 +105,7 @@ Los números, como en el dibujo:
 **Aprobado por el dueño (31 de diciembre),** la entrada por fuera y por dentro, Barnaby y la cara de Noctis:
 
 - **La puerta de atrás, en la loma,** da al almacén: por ahí entra lo que llega al muelle. Y por ahí metieron a la gente del sótano, sin pasar por la admisión.
-- **Quien da los encargos: Barnaby,** sesenta y tantos, con chaleco y un lápiz en la oreja. Se quedó en segundo curso, hace más de cuarenta años, y nunca se fue. Lo sabe todo de todos, y lo cuenta según el trato que tengáis:
+- **Quien da los encargos: Barnaby,** sesenta y tantos, con chaleco y un lápiz en la oreja. Se quedó en segundo curso, hace cincuenta años, y nunca se fue: estuvo en el campo de batalla con Noctis y después no quiso aprender a pelear más (`final.md`). Lo sabe todo de todos, y lo cuenta según el trato que tengáis:
   - al principio, solo el encargo y un chiste malo;
   - con unos cuantos hechos, rumores de los profesores y dónde está lo escondido;
   - con más, que sube cena para veinticuatro y baja para treinta, y no le salen las cuentas (pista de El sótano);
@@ -211,12 +211,11 @@ Debajo, una mini mazmorra de tres salas:
 
 La puerta de los pueblos, en la muralla, cae en el mapa de la capital y hay que contarla al hacer ese barrio. Al Colegio se llega también desde El Alto, sin pasar por la capital. El castillo del acantilado y el templo quedan más al este, en la costa del norte.
 
-**La piedra del sur** está en medio del patio y no marca ninguna hora. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Noctis** (propuesto: lo hicieron Barnaby y él), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
+**La piedra del sur** está en medio del patio y no marca ninguna hora. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cincuenta años, con nombres rascados en la pared, entre ellos **Noctis** (propuesto: lo hicieron Barnaby y él), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
 
 **Pistas de El sótano:** el undécimo tubo de la casa de los posos, los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
 
 ## Por decidir
 
 - Las ideas del dueño sobre la torre, el gremio y ser mago.
-- Si Noctis fue el mejor alumno de Solenne (`torres.md`). Que estudió aquí ya está decidido: es la cara que falta en el cuadro.
 - Cómo queda la zona tras cada final, cuando se cierre El sótano.

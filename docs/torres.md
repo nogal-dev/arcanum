@@ -56,7 +56,7 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **Su frase,** «La luz no es un regalo. Es trabajo»: nacer con maná no enseña nada. Tú llegas sin ese regalo.
 - **Gran Maestro sin ser el Cénit:** el puesto es tuyo, pero el Aro lo sigue sosteniendo ella, y ni ella vuelve ni hay misión.
 - **En el camino oscuro** ataca tu pueblo lejos de sus runas y sosteniendo el Aro a la vez: por eso se la puede vencer.
-- **Noctis** fue su mejor alumno, no su compañero: ella ya llevaba allí más de siglo y medio.
+- **Noctis** fue su mejor alumno, no su compañero: ella ya llevaba allí más de siglo y medio. Estuvo con ella en el campo de batalla, y se fue diez años después porque ella mandó callar lo que vieron (`final.md`).
 
 ### La misión: Que se sostenga solo (dueño, 30 de diciembre; `zonas/aro-techo.jpg`, `tools/planos/colegio_techo.py`)
 

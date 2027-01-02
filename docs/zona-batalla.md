@@ -14,7 +14,7 @@ Aquí pelearon las dos torres hace muchos años, y los hechizos no se han acabad
 
 ## Lo que pasó
 
-Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redondel.** Aquí no se explica qué era; Solenne y Noctis lo saben y se callan.
+Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redondel.** Aquí no se explica qué era; Quienes lo saben se callan (abajo).
 
 **Era una mano** del ser que duerme bajo la capital (`final.md`). Buscó salida por debajo de la tierra, lejos de la ciudad, y las dos torres la hicieron volver abajo. En la capital nadie notó nada, y ellos callan porque puede volver a intentarlo.
 
@@ -22,6 +22,7 @@ Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redo
 - **Andando solo se ven zanjas.** La forma se ve desde el último molino, y nadie dice nada. Cuando haya mapa, en él sale una mancha gris.
 - **El último manotazo** es el golpe que paran Alrik y Thyra (`zona-molinos.md`).
 - **Al final se entiende el tamaño:** dos ejércitos, y era solo una mano.
+- **Quién estaba** (aprobado, 2 de enero; `final.md`): mandaban Solenne y el antiguo Archimago del Círculo, el que hoy está preso; las dos sillas eran suyas. **Noctis, de alumno, con los blancos,** y Barnaby con él. En una tienda blanca, dos camas con sus dos nombres rascados. Quien lo ve se pregunta qué hacía Noctis en ese lado.
 
 Cada pista tiene una explicación corriente, así que sola no basta:
 

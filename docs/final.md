@@ -80,7 +80,16 @@ Propuesta de Claude:
 
 Cayó del cielo en la esquina suroeste del continente, dentro de una piedra que hoy está abierta y vacía: **la Estrella Hueca,** el santuario de la oscuridad. Los primeros de la Vela lo persiguieron y lo encerraron donde hoy está la capital (`religion.md`).
 
-**Hace cincuenta años sacó una mano** en los llanos del oeste, y las dos torres la hicieron volver abajo entre las dos (aprobado, 2 de enero de 2027; `zona-batalla.md`). Solenne y Noctis lo callan. Su huella mide unas 85 casillas, y la capital entera unas 290 de lado a lado: al dibujarlo, que cuadre.
+**Hace cincuenta años sacó una mano** en los llanos del oeste, y las dos torres la hicieron volver abajo entre las dos (aprobado, 2 de enero de 2027; `zona-batalla.md`). Lo callan Solenne, Noctis, Barnaby y el preso. Su huella mide unas 85 casillas, y la capital entera unas 290 de lado a lado: al dibujarlo, que cuadre.
+
+### Por qué Noctis ayudó a encerrarla y ahora la quiere despertar (aprobado, 2 de enero de 2027)
+
+El dueño vio el agujero; la razón es de Claude.
+
+- **Noctis no mandaba.** Tenía unos dieciocho años, era alumno de Solenne y estaba en el lado blanco. Dejó el Colegio diez años después.
+- **A los negros los mandaba el antiguo Archimago,** el preso del sótano (`gremios-historias.md`). Ayudó porque la mano salió sola: nadie la llamó ni la mandaba, y se bebía la magia de todos. Viéndola aprendió a arrancar la magia a otros, y empezó con los heridos del hospital, de los dos bandos. Por eso lo encerró Solenne.
+- **Lo que Noctis sacó de aquel día:** hicieron falta dos ejércitos para una mano, así que encerrarla solo es esperar a que salga entera. Quiso estudiarla y avisar a la gente; Solenne mandó callar, y por eso acabó yéndose.
+- **Lo que cree ahora:** que puede mandarla si la despierta él, con el círculo de la capital de riendas. Los hilos con que ata a la gente son su ensayo. Se equivoca: no obedece a nadie.
 
 ## Con qué encaja de lo que ya hay
 
