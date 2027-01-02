@@ -119,7 +119,22 @@ Idea del dueño (2 de enero de 2027): volver con la burbuja de la ciudad del agu
 - **Bajar a los túneles,** la parte de pelea de la zona.
 - **Seguir el agua de colores** hasta el castillo y darte cuenta tú de por qué se cae la costa.
 
-Las misiones sueltas y las criaturas están por pensar.
+Las misiones sueltas están por pensar.
+
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Descritas enteras en `zonas/pedido-costa-norte-criaturas.md`; faltan los bocetos del Cartógrafo.
+
+| | Qué hace | Cómo se le gana | Enseña | Dónde más |
+|---|---|---|---|---|
+| **Almeja de roca** (pesada) | Sorbe, te arrastra, se traga los hechizos y los escupe de vuelta. Cerrada no le entra nada | Mientras sorbe, métele algo sólido: no puede cerrarse | Agua, escudo | La de tamaño normal: la cueva de la marisma y el fondo del mar |
+| **Camarón de chasquido** | Su pinza suelta una burbuja hirviendo que revienta | Tarda 3 s en volver a abrirla. Espanta a su pez y dispara a ciegas | Vapor, orbe | La cueva de la marisma y el fondo del mar |
+| **Cangrejo de bolitas** | En grupo, tiran bolas de arena mojada que dejan polvo | Seca su arena o tápale el agujero | Arena, orbe | El arenal de la marisma y otras playas |
+| **Fulmar** | Escupe un aceite que frena y deja un charco, que arde con cualquier fuego | Que le caiga el aceite de otro: no puede volar | Tierra, sin forma (corrección del dueño: el aceite no es viento) | Los acantilados del Colegio y de los elfos |
+
+- **Del hoyo de «La rueda»** salen camarones: viven en los túneles que dejan las almejas.
+- **Si se cura a Ambros,** se van solo las almejas gigantes. Las demás criaturas siguen.
+- **Lejos de la gente:** los cangrejos, en las puntas de la playa, no donde se bota el barco; los fulmares, en el acantilado del castillo, no en las casas colgadas.
 
 ## Cómo casa con las vecinas
 
