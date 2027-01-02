@@ -94,6 +94,7 @@ func _ground() -> void:
 	OrbitFX.ground(fx, t_now)
 	WaveFX.ground(fx, t_now)
 	ArtifactFX.ground(fx, t_now)
+	if Clashes.any(): ClashFX.ground(self, fx)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -219,6 +220,7 @@ func _air() -> void:
 	for p in Run.PR:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
+		if p.has("met") and ClashFX.flies(fx, p): continue
 		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13, p.get("dress", ""))
 		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		elif p.get("look", "") == "pond": WaterFoes.ink(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy), WaterFoes.POND)
@@ -256,6 +258,7 @@ func _air() -> void:
 			if ft > 0: draw_line(p1, p2, Color(rim(f.el), a), f.w + 5, true)
 			draw_line(p1, p2, c, f.w, true)
 			if ft >= 2: _motes_on(PackedVector2Array([p1, p2]), f.el, ft, Run.time, a)
+	if Clashes.any(): ClashFX.air(fx)
 	var P := Run.P
 	if P == null: return
 	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01, "")

@@ -98,6 +98,14 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Clear"), _clear))
 	buttons.add_child(_button(tr("Where blows land"), func(): Hits.show = not Hits.show))
 	buttons.add_child(_button(tr("Close"), close))
+	# one that throws you orbs of the element you choose (v0.223), to meet them in the air with yours
+	var orow0 := HBoxContainer.new()
+	orow0.add_theme_constant_override("separation", 8)
+	box.add_child(orow0)
+	orow0.add_child(_label(tr("A target that throws orbs of")))
+	var thrown := _options(MagicData.ELS + MagicData.LATE, func(id): return tr(MagicData.ELEMENTS[id].name))
+	orow0.add_child(thrown)
+	orow0.add_child(_button(tr("Set it there"), func(): _thrower(thrown.get_selected_metadata())))
 
 	# karma, to try both paths: shift it, or leave word of a deed here
 	var krow := HBoxContainer.new()
@@ -806,6 +814,15 @@ func _spawn(tier: String) -> void:
 	for e: Enemy in made:
 		if not _fight.button_pressed: e.make_dummy()
 		world.add_creature(e)
+
+
+## One that stands seven squares away, where you aim, and throws orbs of `el` at you (Clashes).
+func _thrower(el: String) -> void:
+	var P := world.player
+	var dir := (P.aim - P.position).normalized()
+	if dir == Vector2.ZERO: dir = Vector2.RIGHT
+	world.add_creature(Clashes.thrower(el, P.position + dir * 7 * 48, Rules.zone_levels(world.zone.id)[1]))
+	close()
 
 
 func _clear() -> void:

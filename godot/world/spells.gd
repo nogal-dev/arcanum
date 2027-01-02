@@ -40,6 +40,7 @@ static func overcrit_sound(tier: int) -> void:
 ## A projectile lands: an orb bursts as its element does (OrbFX), the rest leave a ring.
 static func _seen(p: Dictionary, at: Vector2, r: float, life: float, who = null) -> void:
 	if p.get("look", "") == "ink": return WaterFoes.splash(at)
+	if p.has("hot") and Clashes.breaks(p, at): return
 	if p.form != "orb" or not OrbFX.LASTS.has(p.el) or p.get("look", "") != "":
 		Run.ring(at.x, at.y, r, C(p.el), life)
 		return
@@ -708,8 +709,11 @@ static func update_spells(dt: float) -> void:
 			nova(slot.el, MagicData.FORM_BASE.nova.dmg, Rules.mods_for(slot.el, "nova"), .3)
 
 	var spawned := []
+	Clashes.meet(dt)
 	for p in Run.PR:
 		if Artifacts.still(): break      # (the knot: all that is in the air stays where it is)
+		if p.life <= 0: continue      # (spent against another: Clashes)
+		if p.has("turned") and Clashes.swing(p, dt): continue
 		Run.fx_ctx = ctx_of(p)
 		var sought: bool = p.get("seek", false) and p.form == "orb"
 		if sought and p.child:      # (its bits just turn toward somebody)
@@ -819,7 +823,9 @@ static func update_spells(dt: float) -> void:
 				else:
 					p.life = 0.0
 					p.hit.append(P)
+					var had := P.hp
 					Combat.hit_player(p.dmg, p.el, p.form, p)
+					if P.hp < had: Clashes.burns(p, P)
 					_seen(p, Vector2(p.x, p.y), 24, .2)
 			continue
 		# every creature the orb touches: an orb made bigger by area can strike two close together, each with its own burst
@@ -831,6 +837,7 @@ static func update_spells(dt: float) -> void:
 			_seen(p, hit, maxf(p.sr, 16), .22, t)
 			var sandy: bool = t.st.sand > 0
 			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y), "fly": Vector2(p.vx, p.vy)})
+			Clashes.burns(p, t)
 			if p.form == "orb" and p.el == "sand" and t.trouble == "":
 				# (in its eyes; it doesn't slow them: that is frost's)
 				if not sandy: t.mag.sand = 0.0
@@ -918,6 +925,7 @@ static func update_spells(dt: float) -> void:
 		if p.team == "enemy" and p.life <= 0 and not p.hit.has(P) and p.near < P.r + 34: Combat.dodged(p.el, p.form, false, p.get("who", ""))
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
+	Clashes.update(dt)
 	Traps.update(dt)
 	ForgeFoes.tread()
 	Novas.update(dt)
