@@ -58,3 +58,7 @@ Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`).
 ## El monte de la cueva
 
 Láminas: `zonas/monte-fuera.jpg` y `zonas/monte-dentro.jpg`; lo de dentro, en `sierra.md`. **Propuesta, pendiente del sí del dueño.** Una sola montaña de unas 187 × 90 casillas entre el Risco, Rimewater, Las cuestas y el valle del río. Se dibuja una vez (`base/monte.png`) y `grande.py` la pone encima de las cuatro, así que no queda costura. Ya no hay hueco sin dibujar entre ellas. Al construir cada zona, su trozo de pared sale de este dibujo.
+
+## Las rodadas
+
+El quinto y último arreglo: 272 × 339 casillas, `zonas/rodadas-nueva.jpg`; está en `zona-rodadas.md`. **Propuesta, pendiente del sí del dueño.** Con ella no queda hueco entre la cantera, Las peñas, el último bosque, la ceniza y Tierra. Sin dibujar, por ahí, solo queda la montaña entre Tierra y la ceniza.

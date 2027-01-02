@@ -47,7 +47,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | Marisma | 0, 228 | 210 × 190 |
 | El valle del río | -182, 128 | 182 × 190 |
 | Rimewater | -382, 77 | 200 × 144 |
-| Las rodadas (propuesta, 29 de diciembre) | 180, -280 | 210 × 280; las diez últimas filas, solo desde x 130 |
+| Las rodadas (propuesta, 29 de diciembre) | 180, -280 | 210 × 280; las diez últimas filas, solo desde x 130. En el mapa agrandado, 272 × 339 y pegada a la cantera (2 de enero, `zona-rodadas.md`) |
 | El bosque de la horca | 0, 418 | 210 × 250 |
 | Risco de la Horca | 0, 668 | 240 × 115 |
 | La ciudad de la tierra | 390, -290 | 210 × 260; propuesta. El túnel sale de Las rodadas por la misma casilla, y al norte solo la toca el paso del golfo |
