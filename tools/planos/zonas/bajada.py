@@ -25,7 +25,6 @@ def draw():
     p=Plano(W,H,ground,((150,150,96),(176,166,100),(168,166,142)),17,760); g=random.Random(11)
     for _ in range(150):                                                     # the snow, whole above and in patches lower down
         y=min(396,max(190,g.gauss(312,34))); x=g.uniform(10,232); p.soft(rough(ring(x,y,g.uniform(3,10),10),g.randrange(999),1.8,3),(231,236,241),6,.9) if math.dist((x,y),(122,346))>46 and g.random()<(.85 if y>270 else .5) else None
-    for x,y in((238,26),(252,30),(236,40)): p.soft(rough(ring(x,y,3.6,9),int(x),1.1,3),(228,234,238),4,.85)
     for x,y,w,h,t in((172,52,26,16,.1),(203,50,22,15,-.05),(66,62,26,17,.12),(60,38,28,15,-.04),(88,24,17,13,.05),(128,16,20,13,-.06),(160,14,22,12,.04)):
         q=rect(x,y,w,h,t); p.soft(q,(214,180,84),2); [p.d.line(P([rect(x,y,w,h,t)[0] and (x+(k-w/2)*math.cos(t)+h/2*math.sin(t),y+(k-w/2)*math.sin(t)-h/2*math.cos(t)),(x+(k-w/2)*math.cos(t)-h/2*math.sin(t),y+(k-w/2)*math.sin(t)+h/2*math.cos(t))]),fill=(190,152,66),width=3) for k in [i*1.3+.6 for i in range(int(w/1.3))]]; p.k.polygon(rect(x,y,w+2,h+2,t),fill=255)
     # how it goes down: steps on both sides of the lanes, that the oxen's way climbs in turns

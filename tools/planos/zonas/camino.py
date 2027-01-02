@@ -1,4 +1,5 @@
-import math,random
+import math,random,sys,os; sys.path.insert(0,'tools/planos/zonas'); import carretera as C, trazos as TZ
+if os.environ.get('CLEAN'): BARE=sys.argv[1]
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 STAGE=globals().get('STAGE',0); OFF=50; S=8; MW,MH=270,270; X0,Y0=40,80; W,H=X0+MW*S+800,Y0+MH*S+40
 F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z); T=lambda x,y:(X0+(x+OFF)*S,Y0+y*S); g=random.Random(7)
@@ -29,6 +30,9 @@ m=Image.new('RGB',(MW*S,MH*S)); d=Dr(m,OFF*S)
 for y in range(MH*S): d.line([-OFF*S,y,MW*S,y],fill=mix((126,150,84),(150,136,82),min(1,max(0,(y/S-90)/150))))
 for _ in range(400):
     x,y=g.uniform(-OFF,220),g.uniform(0,MH); r=g.uniform(4,13); t=min(1,max(0,(y-90)/150)); c=mix(g.choice(((112,140,76),(138,156,92),(122,138,78))),g.choice(((156,128,86),(136,136,72),(166,146,94))),t); d.ellipse([(x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S],fill=c)
+WEST=Image.new('RGB',(1,MH)); [WEST.putpixel((0,y),mix((150,163,92),(138,142,84),min(1,y/214))) for y in range(MH)]
+FADE=Image.new('L',(MW,1)); [FADE.putpixel((x,0),max(0,int(255*(1-x/75)))) for x in range(MW)]
+m.paste(WEST.resize(m.size),(0,0),FADE.resize(m.size))                     # from the battlefield's ground to its own, little by little
 m=m.filter(ImageFilter.GaussianBlur(24)); d=Dr(m,OFF*S); keep=Image.new('L',(MW,MH)); k=Dr(keep,OFF)
 def way(p,w,c,free=1.6):
     for x,y in sm(p,40): d.ellipse([(x-w/2)*S,(y-w/2)*S,(x+w/2)*S,(y+w/2)*S],fill=c)
@@ -47,13 +51,17 @@ d.ellipse(P([(c0[0]-132,c0[1]-132),(c0[0]+132,c0[1]+132)]),fill=(176,166,146),ou
 for r in(118,104): d.ellipse(P([(c0[0]-r,c0[1]-r),(c0[0]+r,c0[1]+r)]),outline=(138,126,108),width=6)
 # rock that is not climbed, as at the quarry's north edge
 rocks=[]
-for p in([(-50,240),(-34,236),(-18,243),(-4,238),(10,241),(18,250),(19,262),(18,270)],[(46,270),(45,260),(52,250),(70,247),(92,252),(118,250),(140,254),(166,247),(196,250),(220,243)]):
-    q=sm(p); a=q+([(-50,270)] if p[0][0]<0 else [(220,270)]); d.polygon(P(a),fill=(120,116,84)); d.line(P(q),fill=(58,52,48),width=16); d.line(P([(x,y+1.2) for x,y in q]),fill=(190,184,170),width=5); k.line(q,fill=255,width=7); rocks.append(a)
+class Sheet:                                                               # what the mountains of the other plans ask for, over this one
+    sz=m.size; m=m; d=ImageDraw.Draw(m); late=[]; sd=ImageDraw.Draw(Image.new('L',(8,8))); k=ImageDraw.Draw(Image.new('L',(8,8))); L=lambda s:Image.new('L',s.sz); _rock=TZ.Plano._rock
+def mountain(l,close):
+    C.W,C.H=MW,MH; s=Sheet(); s.late=[]; C.rock(s,l,close,(112,108,98),len(l)); [f(ImageDraw.Draw(m),*q) for f,q in s.late]
+for p in([(-50,203),(-41,206),(-33,215),(-25,224),(-13,230),(-2,237),(10,241),(18,250),(19,262),(18,270)],[(46,270),(45,260),(52,250),(70,247),(92,252),(118,250),(140,254),(166,247),(196,250),(220,243)]):
+    q=sm(p); a=q+([(-50,270)] if p[0][0]<0 else [(220,270)]); mountain([(x+OFF,y) for x,y in p],[(0,270)] if p[0][0]<0 else [(270,270)]); k.polygon(a,fill=255); k.line(q,fill=255,width=7); rocks.append(a)
 stream=[(-50,167),(-24,172),(0,174),(30,180),(58,187),(84,188),(112,183),(140,176),(162,166),(176,157)]
-way(stream,4.8,(58,104,136)); way(stream,3.4,(84,138,166))
+way(stream,4.6,(70,110,132)); way(stream,3.2,(96,146,168))
 # fields nobody has ploughed for twenty years, and the two that the town still works
 G1,G2,G3=(150,140,84),(126,130,62),(208,176,84)
-FI=[(62,112,24,18,4,1,3),(58,140,22,20,-3,0,3),(28,104,30,20,-5,1,4),(24,138,26,22,3,1,4),(30,162,28,14,5,0,4),(-16,98,28,22,4,1,9),(-20,128,26,24,-3,1,9),(-18,155,30,18,2,1,9),(-34,72,24,20,-6,1,9),(-30,196,30,16,3,1,9)]
+FI=[(62,112,24,18,4,1,3),(58,140,22,20,-3,0,3),(28,104,30,20,-5,1,4),(24,138,26,22,3,1,4),(30,162,28,14,5,0,4),(-16,98,28,22,4,1,9),(-20,128,26,24,-3,1,9),(-18,155,30,18,2,1,9),(-34,72,24,20,-6,1,9),(-27,189,30,16,3,1,9)]
 for x,y,w,h,a,c in[(x,y,w,h,a,(G1 if old else G2) if STAGE<2 else (G3 if (x*7+y)%3 else G2)) for x,y,w,h,a,old,gone in FI if STAGE<gone and not(STAGE<2 and gone==9 and x!=-16 and x!=-20)]:
     box(x,y,w,h,a,c,(104,104,58),4); free(x,y,min(w,h)*.7)
     for i in range(int(w/2)):
@@ -172,7 +180,7 @@ for _ in range(90):
     x,y=g.uniform(-46,216),g.uniform(212,245)
     if keep.getpixel((int(x+OFF),int(y))): continue
     v=g.randint(120,156); r=g.uniform(5,12); d.regular_polygon((x*S,y*S,r),6,rotation=g.uniform(0,60),fill=(v,v-4,v-12),outline=(70,64,58))
-for x,y in((20,214),(100,218),(178,222),(-24,40),(140,30),(18,20),(-34,222),(200,214)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
+for x,y in((20,214),(100,218),(178,222),(-24,40),(140,30),(18,20),(-8,222),(200,214)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
 TU=sm([(138,322),(147,298),(182,281),(228,273)],14)
 TT=[(a[0]+(b[0]-a[0])*t/6,a[1]+(b[1]-a[1])*t/6) for a,b in zip(TU,TU[1:]) for t in range(6)]
 for w_,c_ in((26.6,(66,60,58)),(25,(38,34,36))):
@@ -187,7 +195,7 @@ if STAGE<2:
         n=gr.choice((6,7,8)); t0=gr.uniform(0,6); q=[(x+r*gr.uniform(.8,1.08)*math.cos(t0+i*6.283/n),y+r*gr.uniform(.8,1.08)*math.sin(t0+i*6.283/n)) for i in range(n)]
         d.polygon(P([(u+.4,v+.6) for u,v in q]),fill=(58,50,42)); c=gr.randint(-14,12); d.polygon(P(q),fill=(142+c,136+c,126+c),outline=(74,68,62)); d.polygon(P([(x+(u-x)*.5-.2*r,y+(v-y)*.5-.25*r) for u,v in q]),fill=(164+c,158+c,146+c))
 if globals().get('BARE'): m.save(BARE)
-if STAGE: raise SystemExit
+if STAGE or os.environ.get('CLEAN'): raise SystemExit
 # how far it will go
 lim=[p for p in sm(LV[4]+LV[4][:1],20) if not(p[0]>166 and 74<p[1]<184)]
 for i in range(0,len(lim)-4,10): 

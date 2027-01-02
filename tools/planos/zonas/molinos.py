@@ -1,21 +1,22 @@
 """The mills, the southern half of the western plains: python tools/planos/zonas/molinos.py <plan.jpg>   (CLEAN=1: no numbers, labels or frame)"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from trazos import *
+import carretera as C
 CLEAN=os.environ.get('CLEAN'); W,H=200,190
-ROAD=[(48,196),(47,172),(53,152),(70,132),(94,114),(111,90),(109,60),(99,32),(96,10),(98,-4)]
+ROAD=[(48,196),(47,172),(53,152),(70,132),(94,114),(111,90),(109,60),(99,32),(93,12),(92,-4)]
 MILLS=[(38,118),(45,94),(43,69),(50,45),(62,16)]; HILL=[(26,136),(44,133),(57,119),(62,98),(59,76),(66,55),(60,38),(41,33),(30,46),(25,70),(23,100),(20,122)]; LAST=[(62,2.5),(51,4),(47,13),(51,24),(64,29),(76,23),(79,11),(74,4)]; STILL=(158,112)
 def ground(u,v):
     n=mix((172,160,92),(138,142,84),min(1,max(0,(200*u-15)/250))); s=mix((158,150,92),(146,136,88),u); c=mix(n,s,v); e=max(0,(u-.8)/.2)*min(1,v*2); return mix(c,(140,130,86),e*.8)
 def draw(wind=True):
     p=Plano(W,H,ground,((178,174,100),(146,150,82),(190,172,104),(150,136,90)),9); g=random.Random(8)
-    p.way(ROAD,2.4,(190,162,116)); p.way(ROAD[:4],2.6,(150,140,122),2,lambda t:max(0,1-t*1.15)); p.way([(92.5,-4),(94,10),(98,26)],2.2,(176,156,116),1,lambda t:.5)
+    p.way(ROAD,2.4,(190,162,116));
     way=lambda q,w=1.6:p.way(q,w,(190,166,120),1.4)
-    way([(70,132),(58,140),(44,140),(36,128),(38,122),(44,108),(49,94),(47,82),(47,69),(53,58),(54,47)]); way([(99,34),(90,38),(78,36),(70,30)]); way([(111,90),(126,86),(140,84)]); way([(105,48),(118,44),(128,42)]); way([(140,84),(150,96),(154,106)],1.1)
-    for x,y in((30,140),(60,148),(40,160),(57,166),(39,178),(56,182),(44,150)): p.soft(rough(ring(x,y,g.uniform(3,5.5),9),g.randint(0,99),1.2,3),(228,234,238),3,.9)
-    # mountains on both sides of the way in, and round the corner nobody owns yet
-    p.rock([(37,196),(36,180),(33,164),(28,150),(14,142),(9,122),(12,96),(6,70),(13,44),(10,22),(19,-6)],[(-6,-6),(-6,196)],(112,108,104),60,5)
-    p.rock([(62,196),(61,178),(65,162),(78,152),(96,150),(118,158),(142,154),(164,163),(184,170),(206,172)],[(206,196)],(116,110,100),26,6)
-    p.rock([(195,-6),(190,12),(196,30),(189,46),(192,62),(206,68)],[(206,-6)],(118,112,92),0,7); p.rock([(206,80),(195,84),(191,100),(194,116),(206,123)],[(206,100)],(112,110,84),0,8)
+    way([(70,132),(58,140),(44,140),(36,128),(38,122),(44,108),(49,94),(47,82),(47,69),(53,58),(54,47)]); way([(99,34),(90,38),(78,36),(70,30)]); way([(111,90),(126,86),(140,84)]); way([(105,48),(118,44),(128,42)]); way([(140,84),(150,96),(154,106)],1.1); way([(154,106),(166,114),(184,118),(204,118)],1.3)
+    C.W,C.H=W,H; rock=lambda l,c,n:C.rock(p,l,c,(112,108,98),n)
+    # the mountain round it: it joins La bajada, the hidden valley and the old road, and only toward that one is it open meadow, with a step down
+    rock([(37,196),(36,180),(33,164),(28,150),(14,142),(9,122),(12,96),(6,70),(13,44),(10,22),(19,-6)],[(-6,-6),(-6,196)],5)
+    rock([(62,196),(61,178),(65,162),(78,152),(96,150),(118,158),(142,154),(160,161),(175,160),(186,149),(193,139),(206,133)],[(206,196)],6)
+    rock([(195,-6),(190,12),(196,30),(189,46),(192,58),(206,67)],[(206,-6)],7)
     # the height of the mills, and that of the last one by itself
     for q in(HILL,LAST): l=sm(q+q[:1],10); p.soft(l,(186,180,106),6,.55); p.step(l,(150,134,90),2.4); p.k.line(l,fill=255,width=4)
     for x,y,t in((36,133,.1),(71,27.4,-.4)):
@@ -47,9 +48,8 @@ def draw(wind=True):
     p.poly(rough(ring(160,80,4.2,12),4,.5,2),(96,146,168),(84,110,90),5); p.free(160,80,6)
     for x,y,w,h,t in((168,62,26,13,.05),(171,94,20,16,.02),(132,106,22,14,-.1),(132,64,18,11,.05)):
         p.free(x,y,w*.55); q=rect(x,y,w,h,t); p.poly(q,(214,182,92),(128,118,100),7); [p.line([(x+u*math.cos(t)-(-h/2+1)*math.sin(t),y+u*math.sin(t)+(-h/2+1)*math.cos(t)),(x+u*math.cos(t)-(h/2-1)*math.sin(t),y+u*math.sin(t)+(h/2-1)*math.cos(t))],(184,150,68),3) for u in [-w/2+1+i*1.8 for i in range(int((w-1)/1.8))]]
-    # the place where the grass keeps still, and the old wall that lies on the way in
+    # the place where the grass keeps still, 
     p.soft(ring(*STILL,8,16),(168,166,94),5,.8); p.dot(*STILL,1.3,(150,142,124),(104,98,84),3); [p.dot(STILL[0]+3.4*math.cos(i),STILL[1]+3.4*math.sin(i),.35,(150,142,124),None) for i in(.4,1.3,2.6,4.1,5.2)]; p.free(*STILL,8)
-    p.soft(rect(197,134,14,20),(206,182,138),9,.8)
     def wood(x,y,r):
         k=.5*(x>184)*(y>56)+.35*(y>140)*(x>40)*(x<62)+.14*(y<36)*(x>150)+.02
         if r.random()<k: p.tree(x,y,r.uniform(1.,1.9),r.choice(((84,112,56),(70,100,54),(112,126,60))))
@@ -58,8 +58,8 @@ def draw(wind=True):
 WH,RD,TL=(222,214,194),(150,62,46),(70,118,120)
 if __name__=='__main__':
     if CLEAN: draw().save(sys.argv[1]); sys.exit()
-    im=sheet(draw(),'Los molinos',((55,172),(30,112),(50,76),(64,38),(84,16),(128.5,20),(174,47),(145,98),(166,118),(104,76)),((98,6,'Al campo de batalla','lm'),(50,186,'Al Risco','lm')),
-      (('La entrada','Entre dos paredes, con la última nieve'),('Los molinos','Cuatro trabajan para medio reino'),('El que no gira','Alguien lo ha parado, o se ha atascado'),('El salto','Le tiraron la cuesta: se sube por las aspas'),('El último molino','Bandidos. Y la vista a la batalla'),('La posada del camino','Dos casas, una cuadra y todos los rumores'),('El campo de los viajeros','Junto a la posada'),('La aldea de los molineros','Trigo entre muros de piedra'),('Donde la hierba no se mueve','Pasa la racha y ahí no'),('El camino de siempre','El viento se ve venir por la hierba')),
+    im=sheet(draw(),'Los molinos',((55,172),(30,112),(50,76),(64,38),(84,16),(128.5,20),(174,47),(145,98),(166,118),(104,76),(194,98)),((98,6,'Al campo de batalla','lm'),(50,186,'A La bajada del Risco','lm')),
+      (('La entrada','Entre dos paredes. Se llega desde La bajada'),('Los molinos','Cuatro trabajan para medio reino'),('El que no gira','Alguien lo ha parado, o se ha atascado'),('El salto','Le tiraron la cuesta: se sube por las aspas'),('El último molino','Bandidos. Y la vista a la batalla'),('La posada del camino','Dos casas, una cuadra y todos los rumores'),('El campo de los viajeros','Junto a la posada'),('La aldea de los molineros','Trigo entre muros de piedra'),('Donde la hierba no se mueve','Pasa la racha y ahí no'),('El camino de siempre','El viento se ve venir por la hierba'),('El escalón','Prado abierto: de un salto bajas a La carretera vieja')),
       ((88,140),(120,136),(96,52),(176,142),(74,92),(150,20)),600)
     d=ImageDraw.Draw(im); Y=Y0+H*S+50; q=draw(False).resize((int(W*2.9),int(H*2.6)),Image.LANCZOS); im.paste(q,(X0,Y+56)); d.rectangle([X0,Y+56,X0+q.width,Y+56+q.height],outline=(66,48,38),width=5); d.text((X0,Y),'Si le diste la cría a Corin',font=F(36),fill=INK)
     X=X0+q.width+60; [d.text((X,Y+90+i*56),t,font=F(31),fill=c) for i,(t,c) in enumerate((('No vuelve a haber viento en el Risco, ni aquí.',INK),('Los molinos se paran y la hierba se queda quieta.',(96,80,66)),('En la aldea saben de dónde venía el viento,',(96,80,66)),('pero no por qué se ha acabado.',(96,80,66)),('Al último molino se sube entonces con tu propio viento.',INK)))]

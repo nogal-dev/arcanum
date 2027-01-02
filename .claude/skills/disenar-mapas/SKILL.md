@@ -70,12 +70,12 @@ Una zona de paso no lleva misión principal: un sitio propio, un par de secundar
 
 ## Que case con las vecinas
 
-**Lo que toca un borde sigue al otro lado,** en la misma casilla, con la misma altura y el mismo color.
+**Lo que toca un borde sigue al otro lado,** en la misma casilla, con la misma altura y el mismo color. **Al aprobarse una zona se retocan en el mismo momento los bordes de sus vecinas** que solo son plano (dueño, 2 de enero de 2027); al proponerla se dice cuáles cambiarían.
 
 - **Caminos:** misma casilla y mismo ancho. Todo camino del borde tiene su continuación. Y dentro de la zona **se cruza con un carro de un borde a otro sin pasar por una casa, un muelle ni un patio:** el camino principal rodea el pueblo, o es su calle, y de él salen los ramales.
   Se comprueba con `python tools/planos/cruces.py tools/planos/zonas/<zona>.py`, que dice qué casa o tabla pisa cada camino.
 - **Ríos:** nacen en un sitio alto, bajan, y acaban en un mar, un lago o un pantano. Nunca se cortan. Un río no sube ni pasa por encima de un camino sin puente. La lava puede salir de la tierra, pero se dibuja por dónde sale y dónde acaba.
-- **Montañas:** si una zona tiene montaña en una esquina, la vecina también. Entre cuatro mapas no queda un hueco que no sea de nadie.
+- **Montañas:** si una zona tiene montaña en una esquina, la vecina también. Entre cuatro mapas no queda un hueco que no sea de nadie: si es pequeño, se cierra ya con montaña.
 - **Alturas:** el mismo nivel a los dos lados. Suben y bajan poco a poco, y se escribe qué nivel es.
 - **Suelo:** el elemento se va notando poco a poco cerca de la linde (escarcha en la hierba, ceniza en las hojas). Nada de nieve que se corta en una línea recta.
 - **Lo ya construido manda.** La zona nueva se adapta; a la hecha, como mucho se le retoca el borde, y se apunta en `docs/costuras.md` lo que falta.

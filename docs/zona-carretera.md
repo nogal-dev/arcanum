@@ -17,7 +17,7 @@ Por los dos lados queda un hueco por el que cabe una persona y no un carro. Por 
 |---|---|
 | Sur, la cantera | El derrumbe del sur, el que ya se ve en el juego, con su sendero al lado |
 | Norte, el camino de la piedra | El derrumbe del norte: la primera obra de tu pueblo |
-| Oeste, Los molinos | Dos pasos entre la montaña, a prado abierto |
+| Oeste, Los molinos | Prado abierto, con un escalón: los molinos quedan un nivel más arriba. Se baja de un salto y se sube a pie por unos peldaños; un carro no pasa |
 | Este y sureste | Montaña que no se sube. Dentro, el segundo túnel |
 
 ## Los sitios

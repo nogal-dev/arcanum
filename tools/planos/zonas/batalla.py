@@ -2,6 +2,7 @@
 Two camps that seem to face each other. Every spell that is still going points at AIM, in the middle, and none goes past it."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from trazos import *
+import carretera as C
 CLEAN=os.environ.get('CLEAN'); W,H=250,214; AIM=(118,94); SUN=(38,88); ASH=(198,92)
 GOLD,WHITE,BLACK,RUST=(214,166,62),(214,206,186),(62,54,58),(150,62,46)
 ROAD=[(77,218),(92,207),(124,200),(160,196),(188,184),(202,163),(220,130),(231,88),(236,42),(239.6,-4)]; OLD=[(77,216),(84,190),(100,150),(118,94),(150,60),(196,26),(239,-2)]
@@ -16,9 +17,9 @@ def draw(quiet=False):
     if quiet: p.soft([to(a,64) for a in range(0,360,20)],(142,164,86),60,.8)
     else: p.soft([to(a,62+6*math.sin(a)) for a in range(0,360,20)],(132,118,88),60,.9)
     p.way(STREAM,4.6,(70,110,132)); p.way(STREAM,3.2,(96,146,168)); p.way(OLD,2.2,(176,156,116),1,lambda t:.25 if .24<t<.6 else .7); p.way(ROAD,2.4,(190,162,116))
-    p.way([(46,64),(70,44),(104,34),(118,33),(140,35),(170,48),(190,66)],1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
-    p.rock([(0,20),(9,40),(5,70),(11,100),(6,126),(13,146),(7,170),(12,196),(4,214)],[(-6,214),(-6,20)],(112,108,104),40)
-    p.rock([(184,220),(192,207),(206,203),(222,205),(238,201),(256,204)],[(256,220)],(118,112,92),0,8)
+    p.way([(46,64),(70,44),(100,37),(118,38.5),(140,38),(170,48),(190,66)],1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
+    C.W,C.H=W,H; C.rock(p,[(0,20),(9,40),(5,70),(11,100),(6,126),(13,146),(7,170),(12,196),(4,214)],[(-6,214),(-6,20)],(112,108,98),3)
+    C.rock(p,[(184,220),(192,207),(206,203),(222,205),(238,201),(256,204)],[(256,220)],(112,108,98),8)
     p.free(*AIM,15)
     # ---- what each spell left, from its caster to just short of the middle
     for n,a,r0,r1 in SPELLS:
