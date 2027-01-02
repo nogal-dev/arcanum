@@ -85,7 +85,7 @@ En grupos de cinco o seis, cada uno con su agujero.
 
 ## 4. El fulmar
 
-**Aspecto.** Un ave marina rechoncha, de cabeza y pecho blancos y alas grises, estrechas y rectas. Pico amarillo corto, con **un tubo encima.** Anida en los agujeros del acantilado y, si alguien se acerca, le escupe un aceite espeso, ámbar oscuro, que huele a pescado podrido. Las patas son flojas: en el suelo anda casi sentado. **Desde arriba se reconoce por las alas grises rectas y la cabeza blanca y gorda.**
+**Aspecto.** Un ave marina rechoncha, de cabeza y pecho blancos y alas grises, estrechas y rectas. Pico amarillo corto, con **un tubo encima.** Anida en los agujeros del acantilado y, si alguien se acerca, le echa un chorro de aceite espeso, ámbar oscuro, que huele a pescado podrido. Las patas son flojas: en el suelo anda casi sentado. **Desde arriba se reconoce por las alas grises rectas y la cabeza blanca y gorda.**
 
 **Tamaño:** 2 de ala a ala y 0,9 de largo. Posado, 0,9 por 0,5.
 
@@ -93,13 +93,13 @@ De dos en dos o de tres en tres, cada uno junto a su agujero.
 
 | Qué hace | Aviso | Golpe | Después |
 |---|---|---|---|
-| **Escupe aceite,** posado o volando bajo | 0,9 s: echa la cabeza atrás y se le hincha el cuello | Hasta 5 casillas. Frena a quien le cae y deja un charco pegajoso de 1,5, que arde si le llega fuego | 1,5 s tragando, con el pico abierto |
-| **Vuela** a otro saliente después de dos escupitajos | | | Se posa |
+| **Echa un chorro de aceite,** posado o volando bajo | 0,9 s: echa la cabeza atrás y se le hincha el cuello | **Seguido, 2 s,** hasta 5 casillas. Gira la cabeza despacio detrás de ti. Frena a quien le cae y deja en el suelo una tira pegajosa, que arde si le llega fuego | 1,5 s vacío, con el cuello flojo y el pico abierto |
+| **Vuela** a otro saliente después de dos chorros | | | Se posa |
 | **Aceitado,** si le cae el de otro | | | **Cae al suelo:** las plumas se le pegan y no vuela en 5 s |
 
-**Posturas:** posado; cabeza atrás, con el cuello hinchado; escupiendo; volando, alas arriba y abajo; planeando; aceitado en el suelo, con las alas abiertas; derribado; dentro del agujero, asomando la cabeza; muerto.
+**Posturas:** posado; cabeza atrás, con el cuello hinchado; echando el chorro, con el cuello estirado y el pico abierto; vacío, con el cuello flojo; volando, alas arriba y abajo; planeando; aceitado en el suelo, con las alas abiertas; derribado; dentro del agujero, asomando la cabeza; muerto.
 
-**Piezas sueltas:** cada ala, con el punto por el que gira; la cabeza con el cuello, normal e hinchado; el escupitajo en el aire; el charco de aceite, en tres formas; manchas de aceite para poner encima de las plumas.
+**Piezas sueltas:** cada ala, con el punto por el que gira; la cabeza con el cuello, normal e hinchado; el chorro, en un tramo que se repite sin que se note, con su principio y su punta; el aceite del suelo, en tramos que casen y tres manchas sueltas; manchas de aceite para poner encima de las plumas.
 
 **Cómo reacciona:** con **agua,** se le lava el aceite y vuelve a volar. Con **fuego,** si está aceitado, arde. Nada más.
 

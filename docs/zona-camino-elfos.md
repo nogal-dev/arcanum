@@ -96,7 +96,19 @@ Así queda gente que lo vio entero: quien tiene setenta años jugó aquí a la s
 - **Si ya has resuelto la ciudad de la planta con un acuerdo,** nadie arranca brotes. Taimwen viene de día a enseñar a Otmar, y la misión es solo llevarla hasta la hoja.
 - **Si ganaron los elfos o los leñadores,** se puede hacer igual, salvo que con los leñadores el arbolito es el último hijo que queda por aquí y Casimir ofrece el doble.
 
-Las criaturas están por pensar.
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Enteras en `zonas/pedido-camino-elfos-criaturas.md`; faltan los bocetos del Cartógrafo.
+
+| | Qué hace | Cómo se le gana | Enseña | Dónde más |
+|---|---|---|---|---|
+| **Ciervo volante** (pesado) | Se planta con las pinzas abiertas y para lo que le llega de frente. Cerca, te agarra y te lanza | Por detrás, o dándole la vuelta: 4 s patas arriba | Planta, escudo | La ciudad de la planta, el bosque viejo, el bosque de la Horca |
+| **Avispa taladradora** | Clava la aguja en un tocón y sale por el siguiente, hasta ti | 2 s con la aguja clavada, sin poder volar | Planta, cadena | Los mismos bosques, de árbol en árbol |
+| **Babosa de pedos de lobo** | Se hincha y suelta esporas alrededor | Antes de que se hinche. El viento se las echa a las demás | Planta, nova | Los mismos bosques; siempre acompaña a otras |
+| **Calamar luciérnaga** | Desde el mar, un chorro largo y fino hacia quien lleve luz | Se empuja hacia atrás: con una roca detrás, queda varado. Otra luz se los lleva | Agua, haz | De noche, el mar de La costa del norte y de la marisma |
+
+- **El calamar sale solo de noche y solo en la punta.** Es quien ataca en «El barco que no paga»: los trae tu propia luz.
+- **La avispa y el ciervo volante crían en los tocones grises.** Ninguna junto a la posada, el campo de los viajeros, las cabras ni la loma de Otmar.
 
 ## Cómo casa con las vecinas
 

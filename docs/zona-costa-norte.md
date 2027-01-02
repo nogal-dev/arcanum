@@ -147,7 +147,7 @@ Descritas enteras en `zonas/pedido-costa-norte-criaturas.md`; faltan los bocetos
 | **Almeja de roca** (pesada) | Sorbe, te arrastra, se traga los hechizos y los escupe de vuelta. Cerrada no le entra nada | Mientras sorbe, métele algo sólido: no puede cerrarse | Agua, escudo | La de tamaño normal: la cueva de la marisma y el fondo del mar |
 | **Camarón de chasquido** | Su pinza suelta una burbuja hirviendo que revienta | Tarda 3 s en volver a abrirla. Espanta a su pez y dispara a ciegas | Vapor, orbe | La cueva de la marisma y el fondo del mar |
 | **Cangrejo de bolitas** | En grupo, tiran bolas de arena mojada que dejan polvo | Seca su arena o tápale el agujero | Arena, orbe | El arenal de la marisma y otras playas |
-| **Fulmar** | Escupe un aceite que frena y deja un charco, que arde con cualquier fuego | Que le caiga el aceite de otro: no puede volar | Tierra, sin forma (corrección del dueño: el aceite no es viento) | Los acantilados del Colegio y de los elfos |
+| **Fulmar** | Echa un chorro de aceite seguido, que frena y va pringando el suelo; arde con cualquier fuego | Que le caiga el aceite de otro: no puede volar | Tierra, canalización (el aceite no es viento: dueño) | Los acantilados del Colegio y de los elfos |
 
 - **Del hoyo de «La rueda»** salen camarones: viven en los túneles que dejan las almejas.
 - **Si se cura a Ambros,** se van solo las almejas gigantes. Las demás criaturas siguen.

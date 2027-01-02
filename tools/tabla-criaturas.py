@@ -4,7 +4,7 @@
 import csv, glob, re
 from PIL import Image, ImageDraw, ImageFont
 EL = {"fire": "Fuego", "water": "Agua", "earth": "Tierra", "wind": "Viento", "lightning": "Rayo", "steel": "Acero", "plant": "Planta", "frost": "Hielo", "sand": "Arena", "steam": "Vapor", "light": "Luz", "dark": "Oscuridad"}
-FO = {"orb": "Orbe", "lance": "Lanza", "nova": "Nova", "wave": "Ola", "trap": "Trampa", "chain": "Cadena", "channel": "Canalización", "shield": "Escudo", "beam": "Haz", "aura": "Aura", "orbit": "Órbita", "solo": "Sin forma"}
+FO = {"orb": "Orbe", "lance": "Lanza", "nova": "Nova", "wave": "Ola", "trap": "Trampa", "chain": "Cadena", "channel": "Canalización", "shield": "Escudo", "beam": "Haz", "aura": "Aura", "orbit": "Órbita", "barrier": "Barrera", "ring": "Giratorios", "solo": "Sin forma"}
 es = {r[1]: r[2] for f in glob.glob("godot/i18n/*.csv") for r in csv.reader(open(f, encoding="utf-8")) if len(r) > 2}
 S, sec = {}, ""
 for l in open("docs/criaturas-tabla.txt", encoding="utf-8"):
@@ -25,15 +25,18 @@ for m in re.finditer(r'"id":"(\w+)","name":"([^"]+)".*?"attacks":\[(.*)\]', src)
     seen.add(m[1])
     if m[1] in words("fuera"): continue
     at = [(a, b if b in FO else "solo") for a, b in re.findall(r'"el":"(\w+)","form":"(\w+)"', m[3])]
+    for l in S["cambian"]:
+        if l.split("|")[0].strip() == m[1]: at = [tuple(l.split("|")[1].split())]
     put(es.get(m[2], m[2]), at, "unica" if m[1] in words("unicas") else "circulo" if m[1] in words("circulo") else "hecha")
 for k in ("circulo", "unicas", "fuera"): assert set(words(k)) <= seen, set(words(k)) - seen
 pairs = lambda t: [tuple(x.split()) for x in t.split(",")]
 for l in S["comunes"]: n, a = l.split("=")[1].split("|"); put(n.strip(), pairs(a), "hecha")
-for l in S["pensadas"]: n, a, _ = l.split("|"); put(n.strip(), pairs(a), "pensada")
+for k in ("pensadas", "pedidas"):
+    for l in S[k]: n, a, _ = l.split("|"); put(n.strip(), pairs(a), k[:-1])
 
 font = lambda s, b=0: ImageFont.truetype("C:/Windows/Fonts/segoeui%s.ttf" % ("b" if b else ""), s)
 ink = (42, 34, 32); F, B, H, h1 = font(21), font(21, 1), font(27, 1), font(46, 1)
-CO = {"hecha": (ink, "● "), "circulo": ((178, 84, 20), "○ "), "pensada": ((44, 92, 170), "+ "), "unica": ((140, 132, 124), "")}
+CO = {"hecha": (ink, "● "), "circulo": ((178, 84, 20), "○ "), "pensada": ((44, 92, 170), "+ "), "pedida": ((120, 60, 150), "· "), "unica": ((140, 132, 124), "")}
 probe = ImageDraw.Draw(Image.new("RGB", (9, 9)))
 def wrap(t, f, w):
     out = [""]
@@ -57,7 +60,7 @@ o = Image.new("RGB", (W, 340 + sum(rows.values()) + 40), (253, 246, 230)); d = I
 d.text((30, 14), "Qué criaturas hay de cada elemento y cada forma", font=h1, fill=ink)
 total = lambda h: len({n for v in cell.values() for n, how in v if how == h} | ({n for n in S.get('golpe', [])} if h == 'hecha' else set()))
 x = 30
-for t, c in (("● Diseño hecho y en el juego (%d)" % total("hecha"), ink), ("○ En el juego, pero es una bola: falta el diseño (%d)" % total("circulo"), CO["circulo"][0]), ("+ Diseño elegido, aún no está en el juego (%d)" % total("pensada"), CO["pensada"][0]), ("Jefe: no cuenta", CO["unica"][0])):
+for t, c in (("● Diseño hecho y en el juego (%d)" % total("hecha"), ink), ("○ En el juego, pero es una bola: falta el diseño (%d)" % total("circulo"), CO["circulo"][0]), ("+ Diseño elegido, aún no está en el juego (%d)" % total("pensada"), CO["pensada"][0]), ("Jefe: no cuenta", CO["unica"][0]), ("· Aprobada, falta elegir el diseño (%d)" % total("pedida"), CO["pedida"][0])):
     d.text((x, 84), t, font=font(25, 1), fill=c); x += probe.textlength(t, font=font(25, 1)) + 46
 x = 30
 for t, c in (("Dos o más", (205, 230, 196)), ("Solo una", (252, 232, 168)), ("Ninguna, ni bola ni diseño", (255, 253, 248))):
@@ -79,3 +82,5 @@ d.text((30, y + 14), "Solo golpe, sin elemento ni forma: " + ", ".join(S["golpe"
 o = o.crop((0, 0, W, y + 30)); o.save("docs/criaturas-tabla.jpg", quality=90)
 print(o.size)
 for f in FO: print("%-13s" % FO[f], " ".join("%s:%d" % (EL[e], many((e, f))) for e in EL))
+
+g = [e for e in EL if e not in ("light", "dark")]; print("casillas llenas:", sum(many((e, f)) > 0 for e in g for f in FO if f != "solo"), "de", 130)

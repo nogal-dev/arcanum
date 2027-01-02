@@ -14,6 +14,10 @@ golem warden2
 [comunes] comunes que viven en otro archivo
 minegolem = Gólem de la mina | earth nova, earth orb
 
+[cambian] en el juego todavía no enseñan su forma: id | elemento forma (quitarlas cuando el juego lo diga)
+windweasel | wind orbit
+frostworm | frost lance
+
 [golpe] del juego, con su diseño, que no enseñan elemento ni forma
 Ermitaño de tintero
 
@@ -21,7 +25,7 @@ Ermitaño de tintero
 Murciélago de pizarra | earth lance | cantera, noche
 Escarabajo pelotero | earth orb | cantera, noche
 Escorpión de rescoldo | fire lance | ceniza, noche
-Polilla de fuego | fire solo | ceniza, noche
+Polilla de fuego | fire orbit | ceniza, noche
 Garza nocturna | water lance | marisma, noche
 Coro de sapos | water wave | marisma, noche
 Erizo de roca | earth lance | montañas de Tierra
@@ -37,6 +41,26 @@ Quitapiedras | steel wave | Las rodadas y tierras del acero
 Carnero de vaho | steam aura | Las rodadas y tierras del acero
 Lombriz de aros | steel orbit, steam trap | Las rodadas y tierras del acero
 Enlosada | earth trap, earth nova | La carretera vieja y otros caminos abandonados
-Marmota de alud | frost solo | el puerto, el Risco y tierras del hielo
-Quebrantahuesos | wind solo | el puerto, lo alto del Risco y la sierra
+Marmota de alud | frost orb | el puerto, el Risco y tierras del hielo
+Quebrantahuesos | earth chain | el puerto, lo alto del Risco y la sierra
 Hámster de grano | plant orb | la bajada, Los molinos y campos con grano
+
+[pedidas] aprobadas, a falta de elegir el diseño: igual que las pensadas. El escarabajo bebehechizos no está: su haz es del elemento que bebe
+Nutria de témpano | frost shield | el paso, Rimewater, el valle del río
+Flamenco de sal | sand wave | el paso, el salar, las salinas
+Alce de costra | sand nova | el paso, El tendido
+Longicornio de cobre | lightning orb | El tendido, la ciudad del rayo
+Siluro de charca | lightning trap | El tendido, el valle del río, la marisma
+Liebre erizada | lightning lance | El tendido, los campos del Colegio
+Gato de espigas | plant lance | Los molinos, El Alto, los llanos altos
+Ganso de fuelle | wind channel | Los molinos, la batalla, el paso
+Jabalí de hierro | steel lance | la batalla, Las peñas, la Horca
+Sombra sin dueño | dark trap | la batalla, la Estrella Hueca
+Almeja de roca | water shield | la costa del norte, la marisma
+Camarón de chasquido | steam orb | la costa del norte, la marisma
+Cangrejo de bolitas | sand orb | la costa del norte, playas
+Fulmar | earth channel | la costa del norte, el Colegio, los elfos
+Ciervo volante | plant shield | el camino de los elfos y bosques
+Avispa taladradora | plant chain | el camino de los elfos y bosques
+Babosa de pedos de lobo | plant nova | el camino de los elfos y bosques
+Calamar luciérnaga | water beam | el camino de los elfos, la costa del norte, la marisma

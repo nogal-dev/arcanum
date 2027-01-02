@@ -86,7 +86,7 @@ El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
 
 Enteras en `zonas/pedido-llanos-criaturas.md`. El hámster de grano, en `zona-bajada.md`.
 
-- **Gato de espigas** (planta, sin forma): en la hierba alta no se ve; la racha dobla la hierba hacia un lado y por donde va él la línea va al revés. Aquí, en El Alto y en los llanos altos. Con el ave vendida no hay rachas, y entonces se ve moverse la única hierba que se mueve.
+- **Gato de espigas** (planta, lanza: se tira encima desde lejos): en la hierba alta no se ve; la racha dobla la hierba hacia un lado y por donde va él la línea va al revés. Aquí, en El Alto y en los llanos altos. Con el ave vendida no hay rachas, y entonces se ve moverse la única hierba que se mueve.
 - **Ganso de fuelle** (canalización de viento), de tres en tres, en las orillas del arroyo y la charca grande, lejos de la aldea. También en el río de la batalla, y en el lago de Hollowmere si vuelve.
 
 ## Lo que toca
