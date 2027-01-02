@@ -1,6 +1,6 @@
 # Las barreras, elemento por elemento (escudo + nova, 28 de diciembre)
 
-**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. «Una barrera a tu alrededor» es de `design.md`.
+**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar; los dibujos, entregados el 2 de enero de 2027** en `Artifacts/DND/encargos/arcanum-hechizos/entrega/barreras/` (empezar por `LEEME.md`), con sus iconos, que el dueño aún no ha visto en su última versión. Los tiempos de los GIF van condensados: mandan los de aquí. Los nombres, en `nombres-hechizos.md`. «Una barrera a tu alrededor» es de `design.md`.
 
 ![Boceto](barreras.png)
 

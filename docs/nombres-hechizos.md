@@ -276,7 +276,7 @@ Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el
 | Acero | Tañido atronador | Thundering Toll |
 | Planta | Guardián del bosque | Guardian of the Forest |
 | Hielo | Refugio polar | Polar Refuge |
-| Arena | Emboscada de arena | Sand Ambush |
+| Arena | Alcázar de arena | Alcazar of Sand |
 | Vapor | Globo enloquecido | Maddened Balloon |
 | Luz | Prisma irisado | Iridescent Prism |
 | Oscuridad | Manto de murciélagos | Cloak of Bats |
