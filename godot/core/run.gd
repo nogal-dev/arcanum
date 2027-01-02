@@ -49,7 +49,7 @@ var counters := {}
 var pulse_t := 0.0
 var orbs: Array = []
 var aura := {"r": 0.0, "el": "fire"}
-var beam_hits := {}
+var BEAMS := []      # (your beams: Beams)
 ## Seconds left in which hits carry an extra element (Convergence).
 var converge := 0.0
 var second_wind := 0.0
@@ -163,7 +163,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); Beams.wipe(BEAMS); BEAMS = []; ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
@@ -171,7 +171,6 @@ func clear_zone() -> void:
 		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "upwelling": 0, "novas": 0}
 	orbs = []
 	aura = {"r": 0.0, "el": "fire"}
-	beam_hits = {}
 	shield = {"t": 0.0, "total": 0.0, "age": 0.0, "ang": 0.0, "half": 0.0, "R": 44.0, "el": "fire", "mods": null, "dmg": 0.0, "touched": {}}
 
 

@@ -21,7 +21,7 @@ static func _here(e) -> bool: return is_instance_valid(e) and e.hp > 0 and e.yie
 
 ## (Combat.hit_enemy) One of your dark spells has struck it.
 static func hit(e: Enemy, base: float, mods: Dictionary, opts: Dictionary) -> void:
-	if opts.has("again") or e.trouble != "" or opts.get("form", "") == "channel": return      # (a channel pulls it off: Channels)
+	if opts.has("again") or e.trouble != "" or opts.get("form", "") in ["channel", "beam"]: return      # (a channel pulls it off: Channels; a beam counts one a second: Beams)
 	darken(e, base, mods)
 
 

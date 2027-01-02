@@ -489,6 +489,7 @@ static func borne(e: Enemy, dt: float, zone: Zone) -> bool:
 	var m: Dictionary = e.get_meta("borne")
 	if m.has("chain"): return Chains.borne(e, m, dt, zone)
 	if m.has("wave"): return Waves.borne(e, m, dt, zone)
+	if m.has("pit"): return Traps.borne(e, m, zone)
 	var w: Dictionary = m.w
 	if e.hp <= 0 or not Run.LANCES.any(func(o): return is_same(o, w)):
 		_drop(e)

@@ -21,6 +21,8 @@ const NAMES := {
 		"light": "Candelabra", "dark": "Sinister Double"},
 	"wave": {"fire": "Burning Gorge", "water": "Steed of Foam", "earth": "Rock Stampede", "wind": "Squall", "lightning": "Storm Front", "steel": "Executioner's Scythe", "plant": "Rolling Bramble", "frost": "Glacial Avalanche", "sand": "Walking Dune", "steam": "Fog Bank",
 		"light": "Aurora", "dark": "Tide of Nightmares"},
+	"beam": {"fire": "Powder Trail", "water": "Sky Cascade", "earth": "Stone Penance", "wind": "Hurricane Cannon", "lightning": "Thunder Loom", "steel": "Reaper's Thread", "plant": "Spring Slumber", "frost": "Frozen Frontier", "sand": "Voracious Wear", "steam": "Geyser",
+		"light": "Inner Radiance", "dark": "Hands of the Abyss"},
 	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
 		"light": "False Dawn", "dark": "Wolf's Maw"},
 }

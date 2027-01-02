@@ -125,4 +125,7 @@ static func lights() -> Array:
 		var s: Array = LateData.SHINES_BIG if f.big else LateData.SHINES
 		var k := minf(1, f.t / .2) * clampf((f.life - f.t) / 1.0, 0, 1)
 		out.append([heart(f), heart(f), s[0] * (1 + .02 * sin(Run.time * 8 + f.seed)), s[1] * k])
+	# (and the trap of light, a lantern)
+	for r in Run.TR: if r.el == "light": out.append([Vector2(r.x, r.y), Vector2(r.x, r.y), LateData.SHINES[0] * Traps.stage(r)[0], LateData.SHINES[1]])
+	for w in Run.SPRUNG: if w.el == "light": out.append([Vector2(w.x, w.y), Vector2(w.x, w.y), LateData.SHINES_BIG[0], LateData.SHINES_BIG[1] * (1.0 if w.boom < 0 else maxf(0, 1 - (w.t - w.boom) / .5))])
 	return out

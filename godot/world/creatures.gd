@@ -311,9 +311,11 @@ static func update(dt: float, zone: Zone) -> void:
 		if (NightFoes.is_it(e) or Sickles.is_it(e)) and (e.has_meta("dazed") or e.has_meta("aloft") or e.has_meta("borne") or e.has_meta("whirl") or e.has_meta("spun")): NightFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
+		if not Beams.on.is_empty() and Beams.dozes(e, dt, zone): continue
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
 		if e.has_meta("hooked") and Channels.hooked(e, dt, zone): continue
 		if e.has_meta("spun") and Shields.spun(e, dt, zone): continue
+		if e.has_meta("moth") and Traps.moth(e, dt, zone): continue
 		if e.has_meta("scared") and not e.has_meta("aloft") and Waves.scared(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
 		if e.has_meta("whirl") and Novas.whirled(e, dt, zone): continue

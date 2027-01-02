@@ -270,6 +270,7 @@ func _every() -> void:
 	await _open()
 	var P: Player = t.player()
 	for id in Magic.ALL_IDS: Save.d.xp[id] = 999999
+	Save.d.seen = Array(Magic.ALL_IDS).duplicate()
 	Rules.invalidate()
 	for el in MagicData.LATE:
 		for form in MagicData.FORM_IDS:
@@ -283,10 +284,10 @@ func _every() -> void:
 			_point(Vector2.RIGHT)
 			var hurt := Run.E.map(func(e): return e.hp)
 			Spells.cast_slot(0, P.x + 150, P.y)
-			await t.step(80)
+			await t.step(190 if form == "trap" else 80)
 			var some: bool = range(Run.E.size()).any(func(i): return i < hurt.size() and Run.E[i].hp < hurt[i])
-			if form in LateData.FORMS and not form in ["channel", "shield", "chain", "orbit", "wave"]: t.check(some, "%s %s, from the bar" % [el, form])
-			elif not form in ["channel", "shield", "chain", "orbit", "wave"]: t.check(not some, "%s %s: not yet" % [el, form])
+			if form in LateData.FORMS and not form in ["channel", "shield", "chain", "orbit", "wave", "beam"]: t.check(some, "%s %s, from the bar" % [el, form])
+			elif not form in ["channel", "shield", "chain", "orbit", "wave", "beam"]: t.check(not some, "%s %s: not yet" % [el, form])
 			t.check(Spellbook.title(el, form) != "", "it has a name: %s" % Spellbook.title(el, form))
 	t.check(Icons.texture("light") != null and Icons.texture("dark") != null, "their signs")
 

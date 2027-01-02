@@ -19,6 +19,8 @@ const FLIES := {"fire": [FLAME, 3.5], "water": [DROP, 1.55], "wind": [WHIRL, 2.5
 const LASTS := {"fire": .7, "water": .62, "wind": .55, "earth": .8, "lightning": .34, "steel": .34, "plant": .95, "frost": .95, "sand": .5, "steam": .4, "light": .4, "dark": .3}
 
 var _squares: Node2D
+var _flows: Node2D     # (what pours along the beams, under the lines: beam_flow.gdshader)
+var _pours := []
 var _low: Node2D      # (lines that go under the squares)
 var _lows := []
 var _rid := RID()      # (whose the triangles are, while they are being laid)
@@ -59,16 +61,26 @@ func _init() -> void:
 	_squares.material = m
 	_squares.draw.connect(_paint)
 	add_child(_squares)
+	_flows = Node2D.new()
+	_flows.show_behind_parent = true
+	var k := ShaderMaterial.new()
+	k.shader = load("res://world/beam_flow.gdshader")
+	_flows.material = k
+	_flows.draw.connect(func():
+		for q in _pours: RenderingServer.canvas_item_add_triangle_array(_flows.get_canvas_item(), q[3], q[0], q[1], q[2]))
+	add_child(_flows)
 
 
 func _process(_dt: float) -> void:
 	# whoever draws has nothing to say any more
-	if _frame < Engine.get_process_frames() - 1 and not (_quads.is_empty() and _lines.is_empty() and _lows.is_empty()): _clear()
+	if _frame < Engine.get_process_frames() - 1 and not (_quads.is_empty() and _lines.is_empty() and _lows.is_empty() and _pours.is_empty()): _clear()
 
 
 func _clear() -> void:
 	_quads.clear()
 	_lines.clear()
+	if not _pours.is_empty(): _flows.queue_redraw()
+	_pours.clear()
 	if not _lows.is_empty(): _low.queue_redraw()
 	_lows.clear()
 	queue_redraw()
@@ -214,6 +226,20 @@ func strip(what: int, el: String, line: Array, wide: Array, half: float, mid: fl
 		var o := i * (STRIPS + 1)
 		for j in STRIPS: ix.append_array([o + j, o + j + 1, o + j + STRIPS + 2, o + j, o + j + STRIPS + 2, o + j + STRIPS + 1])
 	_quads.append([pts, ks, uv, ix])
+
+
+## What pours out of `o` along `way`: `kind` (beam_flow.gdshader), `L` how far and `from` where its tail has got to (squares), `half` how wide it may get, `wide` how much wider than usual.
+func flow(kind: int, o: Vector2, way: Vector2, L: float, from: float, k: float, half: float, wide: float, t: float) -> void:
+	_flows.material.set_shader_parameter("t", fmod(t, 600.0))
+	var side := way.orthogonal()
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for c: Vector2 in [Vector2(0, -1), Vector2(1, -1), Vector2(1, 1), Vector2(0, 1)]:
+		pts.append(o + way * c.x * L * 48 + side * c.y * half * wide * 48)
+		uv.append(Vector2(c.x * L, c.y * half))
+	var say := Color(kind, L, from, k)
+	_pours.append([pts, PackedColorArray([say, say, say, say]), uv, PackedInt32Array([0, 1, 2, 0, 2, 3])])
+	_flows.queue_redraw()
 
 
 ## Lines under what the shader paints (no pictures nor turns there).
@@ -574,6 +600,15 @@ func _plain(pts: Array, c: Color) -> void:
 		_p.append(p)
 		_k.append(c)
 	_i.append_array([o, o + 1, o + 2] if pts.size() == 3 else [o, o + 1, o + 2, o, o + 2, o + 3])
+
+
+## Any shape seen whole from its first point.
+func fan(pts: Array, c: Color) -> void:
+	var o := _p.size()
+	for p in pts:
+		_p.append(p)
+		_k.append(c)
+	for i in range(1, pts.size() - 1): _i.append_array([o, o + i, o + i + 1])
 
 
 func _bit(p: Vector2, s: float, a: float, c: Color, dark: bool, long := 1.0) -> void:

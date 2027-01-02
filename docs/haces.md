@@ -1,10 +1,10 @@
 # Los haces, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Los doce, aprobados por el dueño (28 de diciembre). Nada montado.** Los nombres, elegidos también, en `nombres-hechizos.md`. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
+**Los doce, aprobados por el dueño (28 de diciembre). Montados en la v0.213** (`world/beams.gd`, `beam_fx.gd`, `data/beam_data.gd`), con las siete runas. Falta quien cae de rodillas: aún no tiene dibujo propio. Los nombres, elegidos también, en `nombres-hechizos.md`. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
 
 ![Boceto](haces.png)
 
-## Cómo es hoy
+## Cómo era antes de la v0.213
 
 Mantienes el botón y sale una línea continua de unas ocho casillas, que atraviesa a todos. Es la forma que más maná gasta, 20 por segundo. Todos los elementos hacen lo mismo con otro color.
 
@@ -58,7 +58,7 @@ La canalización se ocupa de quien tienes cerca y delante. El haz llega lejos y 
 - **Oscuridad:** lo que se mueve es la sombra, no ellos: cada uno se queda pegado a la sombra donde lo agarraron, y **solo van con ella cuando mueves la puntería** (dueño). **La sombra acaba en el punto del suelo donde apuntas** (dueño), entre dos y ocho casillas: si lo acercas, se encoge y los trae, cada vez más juntos; si lo alejas, se estira y los aparta; si giras, van de lado. Con mando, la distancia la da cuánto inclinas la palanca. Si andas sin mover la puntería, el punto se queda en su sitio del suelo y ellos también; si te alejas a más de ocho casillas, se sueltan. Que copien tus pasos queda para el Titiritero. Al soltar, se quedan donde estén. Los agarrados siguen pudiendo atacar. Con alguien agarrado, el haz gira más despacio, porque pesa: en la punta, los lleva al paso de quien anda. A cada uno lo sujetan tres segundos como mucho, y luego descansa otros tres. A los jefes no los mueven: las manos les arañan, 80 por segundo.
 - **Mejoras que chocan:** «Burn-in» y «Overheat» con el vapor y el fuego, «Prism» con el agua y el acero, «Twin rays» con el acero. Para el repaso de las maestrías.
 
-## Los dibujos, entregados (2 de enero de 2027; sin montar)
+## Los dibujos, entregados (2 de enero de 2027; montados en la v0.213)
 
 En `Artifacts/DND/encargos/arcanum-hechizos/entrega/haces/` (`LEEME.md` lo explica todo), con sus iconos. Según la sesión del Cartógrafo, cambia el dibujo y no las reglas:
 

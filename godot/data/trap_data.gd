@@ -30,6 +30,12 @@ const KINDS := {
 		"desc": "Swallows them slowly toward the middle. They can get out, but it takes them a while."},
 	"steam": {"hit": .8, "cloud": .05, "times": 4, "every": .5, "again": .7, "life": 2.8,
 		"desc": "A jet of steam, and a cloud where whoever stays hits less hard."},
+	# (docs/luz-oscuridad.md) calls: how long it draws them in at most, and least; far: from how far
+	"light": {"hit": 1.0, "calls": 1.6, "least": .5, "far": 4 * 48.0, "blind": 1.5, "boss": .5, "gone": .55, "again": 2.35, "life": 2.2,
+		"desc": "A lit lantern. Those up to four squares away go to it like moths, and when they get there it bursts and leaves them blind for a second and a half. Masters don't go to it, and are blind for half a second."},
+	# holds: how long they are down there; comes: how long before they come out its mouth opens under another's shadow
+	"dark": {"hit": .8, "holds": {"normal": 1.0, "elite": .6}, "falls": .42, "comes": .5, "jumps": .16, "far": 8 * 48.0, "throws": 260.0, "again": 2.0, "life": 1.9,
+		"desc": "A pit of shadow. They fall in, are gone for a second and come out through the shadow of another, crashing into them. With nobody else there, they come out where they fell and their own shadow rises. Masters don't fall in: it counts as three blows for their shadow."},
 }
 ## A creature's is only its blow: what stays of it is seen for a moment and does nothing.
 const THEIRS := {"earth": 1.1, "frost": .9, "plant": 1.1, "steam": .7, "sand": .7, "lightning": .45}

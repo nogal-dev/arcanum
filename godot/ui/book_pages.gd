@@ -365,7 +365,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 	var m := Rules.mods_for(el, form)
 	var held := MagicData.HELD.has(form)
 	var base: Dictionary = MagicData.FORM_BASE[form]
-	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else ChainData.KINDS.get(el) if form == "chain" else OrbitData.KINDS.get(el) if form == "orbit" else WaveData.KINDS.get(el) if form == "wave" else null
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else ChainData.KINDS.get(el) if form == "chain" else OrbitData.KINDS.get(el) if form == "orbit" else WaveData.KINDS.get(el) if form == "wave" else BeamData.KINDS.get(el) if form == "beam" else null
 	v.add_child(h3(T("What it does")))
 	var ed: String = T(MagicData.ELEMENTS[el].desc)
 	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
@@ -378,7 +378,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		sp.add_child(rich(T(sig.desc), 15))
 		v.add_child(sp)
 	var worth: float = base.dmg * (1 + m.dmg)
-	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield", "chain", "orbit", "wave"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
+	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield", "chain", "orbit", "wave", "beam"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
 	# (a nova or a lance may hit twice, or more or less hard: their data say how that is written)
 	if form in ["nova", "lance"] and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k))))
 	# (a channel, by the second)
@@ -392,8 +392,14 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * WaveData.HIT * k))))
 		if sig.has("times"): dmg = "%d x %s" % [sig.times, dmg]
 		if el == "steam": dmg = T("{n} per second").format({"n": dmg})
+	# (a beam, by the second; what it does besides has rows of its own)
+	if form == "beam" and sig: dmg = " - ".join((sig.dmg if sig.get("sep", "") == "-" else sig.dmg.slice(0, 1)).map(func(k): return str(roundi(worth * BeamData.HIT * k))))
 	var rows := [[T("Damage per second") if held and not (sig and sig.get("blow", false)) else T("Damage per hit"), dmg],
 		[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
+	if form == "beam" and sig:
+		for i in sig.get("then", []).size():
+			var q: Array = sig.then[i]
+			rows.insert(1 + i, [T(q[0]), " - ".join(q.slice(1).map(func(k): return str(roundi(worth * BeamData.HIT * k))))])
 	if dmg == "": rows.pop_front()
 	if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(el, form)])
 	rows.append([T("Critical chance"), Combat.crit_label(Combat.crit_chance(m, form))])

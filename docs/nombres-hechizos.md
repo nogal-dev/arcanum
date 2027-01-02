@@ -188,7 +188,7 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, montados en la v0.211.
 
 ### Haz: una línea continua hacia donde apuntas
 
-Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre, sin montar. «Hilo de la parca» es por las Parcas, que cortan el hilo de la vida.
+Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre, en el juego desde la v0.213. «Hilo de la parca» es por las Parcas, que cortan el hilo de la vida.
 
 | Elemento | Español | Inglés |
 |---|---|---|

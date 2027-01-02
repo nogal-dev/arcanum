@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.213: los doce haces, y las trampas de luz y oscuridad
+
+**Qué trae:** lo aprobado en `haces.md`, con sus nombres, iconos y las siete runas; y el farol y el pozo de `luz-oscuridad.md`.
+
+**Lo que decidí yo:** el haz de fuego, al encenderse, estalla por el camino que recorre la punta hasta donde apuntas. Con Lejanía, el haz sale de un círculo y sigue desde ahí: menos trecho el agua, el fuego y la oscuridad. Con Búsqueda se curva hacia el más cercano, igual en todos los elementos. El farol espera como mucho 1,6 segundos a que lleguen y estalla aunque falte alguno. En el pozo, a los élites los suelta a los 0,6 segundos, y si caen varios sale cada uno por la sombra de uno distinto.
+
+**Por mirar jugando:** si barrer con el hilo de acero andando se entiende a la primera; si guiar hechizos por el viento sale con el mando; y si se nota a tiempo que el vapor va a reventar.
+
+**Por decidir:** «Burn-in» y «Overheat» repiten lo que ya hacen el vapor y el fuego, «Prism» lo del agua y el acero, y «Twin rays» lo del acero. Van al repaso de maestrías.
+
 ## v0.212: dos diseños por criatura, sus retratos y las noches de Aguaescarcha
 
 **Qué trae:** veinte criaturas corrientes salen con un diseño o con otro; 41 retratos de frente en el bestiario; el gusano de hielo y la araña de carámbano.

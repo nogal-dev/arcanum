@@ -161,6 +161,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	mods.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
 	if Shields.sharp(form): mods.tier = maxi(1, mods.tier)
 	if mods.tier >= 2: overcrit_sound(mods.tier)
+	if not Run.BEAMS.is_empty(): Beams.blown(mods, P.position, Vector2(tx, ty), form)
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
 	# Distance: a nova or a wave starts where you aim
@@ -586,75 +587,20 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		ch.crit_t = 1.0
 		if ch.tier >= 2: overcrit_sound(ch.tier)
 	mods.tier = ch.tier
+	mods.slot = i
 	Run.fx_ctx = {"tier": ch.tier, "el": el}
 	if Run.fight > 0 and not Run.safe():
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
 	var base: float = MagicData.FORM_BASE[form].dmg
 	var c := C(el)
-	var a := atan2(ty - P.y, tx - P.x)
-	if form == "beam" and mods.runes.has("seeking"): a = _seek_aim(P.position, a, 420 * (1 + mods.range))
-	var ca := cos(a)
-	var sa := sin(a)
 	match form:
 		"channel": Channels.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001))
-		"beam": _beam(ch, el, base, mods, c, a, ca, sa, dt)
+		"beam": if not Beams.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001)): P.mana += drain
 		"orbit": Orbits.hold(ch, el, base, mods, Vector2(tx, ty), dt)
 		_: _aura(ch, el, base, mods, c)
 	Run.fx_ctx = {}
 	Sight.noise(P.position, el)
-
-
-static func _beam(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, a: float, ca: float, sa: float, dt: float) -> void:
-	var P := Run.P
-	# the ray reaches out from your gem first, faster with spell speed; Prism splits it once it is at full length
-	var full_len: float = 380 * (1 + mods.range) * (1.3 if M("beam", "Long beam") else 1.0)
-	ch.reach = minf(full_len, ch.reach + MagicData.TRAVEL.beam * (1 + mods.speed) * dt)
-	var len: float = ch.reach
-	var hw: float = 10 * (1 + mods.area) * (3 if M("beam", "Sunbeam") else 1) * (1.5 if M("beam", "Wide beam") else 1.0)
-	if M("beam", "Ignite"): mods.statusDur += 1
-	if M("beam", "Lens"): mods.crit += .25
-	# Twin rays: two parallel rays (60%, or full when merged with Prism); Prism splits each ray at its end.
-	var offs := [-14, 14] if M("beam", "Twin rays") else [0]
-	var ray_k := .6 if M("beam", "Twin rays") and not Rules.merged("beam", 14) else 1.0
-	# Gemini: every ray doubled, side by side, each at 60% (v0.69)
-	if mods.runes.has("gemini"):
-		var two := []
-		for o in offs: two.append_array([o - 12, o + 12])
-		offs = two
-		ray_k *= RuneData.TWIN_K
-	var ends := []
-	for o: int in offs:
-		var sx := P.x - sa * o
-		var sy := P.y + ca * o
-		var x2 := sx + ca * len
-		var y2 := sy + sa * len
-		Run.line(sx, sy, x2, y2, c, hw * 1.6, .06)
-		ends.append([sx, sy, x2, y2, ray_k])
-		if M("beam", "Prism") and len >= full_len:
-			for da: float in [-.45, .45]:
-				var ex := x2 + cos(a + da) * 160
-				var ey := y2 + sin(a + da) * 160
-				Run.line(x2, y2, ex, ey, c, hw, .06)
-				ends.append([x2, y2, ex, ey, ray_k * .5])
-	if M("beam", "Overheat") and floori(ch.held / 2) > floori((ch.held - dt) / 2):
-		for en in ends:
-			Run.line(en[0], en[1], en[2], en[3], Color.WHITE, hw * 3, .3)
-			for e in Run.E:
-				if e.hp > 0 and Hits.along(e, en[0], en[1], en[2], en[3], hw * 2) >= 0: Combat.hit_enemy(e, base * 2, el, mods, {"form": "beam", "no_proc": true})
-	if ch.t <= 0:
-		ch.t = .2 / (1 + mods.cdr)
-		var hit := []
-		for en in ends:
-			for e in Run.E:
-				if e.hp > 0 and not hit.has(e) and Hits.along(e, en[0], en[1], en[2], en[3], hw) >= 0:
-					hit.append(e)
-					var n: int = Run.beam_hits.get(e, 0) + 1
-					Run.beam_hits[e] = n
-					var burn := minf(2, 1 + n * .08) if M("beam", "Burn-in") else 1.0
-					Combat.hit_enemy(e, base * (1.2 if M("beam", "Focus") else 1.0) * burn * en[4], el, mods, {"form": "beam", "no_proc": Run.rand() > .3})
-		for e in Run.beam_hits.keys():
-			if not hit.has(e): Run.beam_hits.erase(e)
 
 
 static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color) -> void:
@@ -694,7 +640,6 @@ static func release(i: int) -> void:
 		Run.ring(P.x, P.y, R, C(el), .5)
 		for e in Run.enemies_near(P.x, P.y, R): Combat.hit_enemy(e, MagicData.FORM_BASE.aura.dmg * 3.0, el, m, {"form": "aura"})
 	if slot.form == "aura": Run.aura = {"r": 0.0, "el": "fire"}
-	if slot.form == "beam": Run.beam_hits.clear()
 
 
 static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.0) -> void:
@@ -803,6 +748,7 @@ static func update_spells(dt: float) -> void:
 				var na := a + clampf(d, -turns, turns)
 				p.vx = cos(na) * sp
 				p.vy = sin(na) * sp
+		if not Run.BEAMS.is_empty(): Beams.pipe(p, dt)
 		# (inside a circle of your sand time goes slowly for what they throw)
 		var slow := Orbits.clock(Vector2(p.x, p.y), p.get("by")) if p.team == "enemy" and not Run.ORBITS.is_empty() else 1.0
 		if sought: OrbSeeker.move(p, dt)
@@ -850,6 +796,10 @@ static func update_spells(dt: float) -> void:
 					p.y = clampf(p.y, p.r, Run.zone.size.y - p.r)
 			var d := Vector2(P.x - p.x, P.y - p.y).length()
 			p.near = minf(p.near, d)
+			if not Run.BEAMS.is_empty() and Beams.halts(p):
+				p.life = 0.0
+				p.hit.append(P)
+				continue
 			if not Run.SHIELDS.is_empty() and Shields.halts(p, true):
 				p.life = 0.0
 				p.hit.append(P)
@@ -992,6 +942,7 @@ static func update_spells(dt: float) -> void:
 	Lances.update(dt)
 	HeldRunes.update(dt)
 	Channels.update(dt)
+	Beams.update(dt)
 	Shields.update(dt)
 	Chains.update(dt)
 	Orbits.update(dt)

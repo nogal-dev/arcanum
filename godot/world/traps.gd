@@ -19,7 +19,7 @@ static func spring(r: Dictionary, k := 1.0) -> Dictionary:
 	Storeys.acting = w.storey
 	w.got = _inside(w)
 	# (what isn't a creature, a quest's thing or somebody's trouble, takes it all at once)
-	for e in w.got: if e.trouble != "": _hit(w, e, 1.0)
+	for e in w.got: if e.trouble != "": _hit(w, e, d.hit if r.el in MagicData.LATE else 1.0)
 	w.got = w.got.filter(func(e): return e.trouble == "")
 	match r.el:
 		"fire": for e in w.got: _hit(w, e, d.hit)
@@ -42,6 +42,10 @@ static func spring(r: Dictionary, k := 1.0) -> Dictionary:
 			w.got.sort_custom(func(a, b): return _off(w, a) < _off(w, b))
 			for i in w.got.size(): _hit(w, w.got[i], d.hit if i == 0 and _off(w, w.got[0]) - w.got[0].r < w.R * d.mid else d.rest)
 		"steam", "frost": for e in w.got: _hit(w, e, d.hit)
+		"light": w.merge({"boom": -1.0, "called": []})
+		"dark":
+			w.outs = []
+			for e in w.got: _swallow(w, d, e)
 	Storeys.acting = floor_
 	return w
 
@@ -156,6 +160,149 @@ static func _go(w: Dictionary, was: float) -> void:
 				for e in _creatures(w):
 					_hit(w, e, d.cloud)
 					if _here(e): e.st.steam = maxf(e.st.steam, .8)
+
+
+		"light": _call(w, d)
+
+
+# ---- light: a lantern they go to like moths
+
+static func _call(w: Dictionary, d: Dictionary) -> void:
+	if w.boom >= 0: return
+	var c := Vector2(w.x, w.y)
+	var far: float = d.far * (1 + w.r.mods.area if w.r.mods != null else 1.0)
+	var on_way := false
+	for e in Run.E:
+		if not _here(e) or e.trouble != "" or e.tier == "boss" or e.sunk or not Storeys.reaches(w.storey, e) or e.position.distance_to(c) > far or not Sight.clear_line(c, e.position): continue
+		e.set_meta("moth", [c, Run.time + .12, maxf(.1, d.calls - w.t)])
+		if not w.called.has(e):
+			w.called.append(e)
+			Novas.cut(e)
+		if e.position.distance_to(c) - e.r > w.R * .55: on_way = true
+	# (the second time it only goes off)
+	if w.k >= 1 and w.t < d.least or w.t < d.calls and on_way: return
+	w.boom = w.t
+	w.life = w.t + d.gone
+	Sound.play("hit_light", c, 3, .9)
+	for e in _creatures(w):
+		_hit(w, e, d.hit)
+		if _here(e): Shields.lose(e, (d.boss if e.tier == "boss" else d.blind) * _k(w), true)
+
+
+## (Creatures.update) Going to the lantern, and nothing else on its mind.
+static func moth(e: Enemy, dt: float, zone: Zone) -> bool:
+	var m: Array = e.get_meta("moth")
+	if Run.time > m[1]:
+		e.remove_meta("moth")
+		return false
+	if e.hp <= 0 or e.has_meta("aloft"): return false
+	var left: float = e.position.distance_to(m[0]) - e.r - 24
+	e.cd = maxf(e.cd, .3)
+	if left < 3:
+		e.move(dt, Vector2.ZERO, zone)
+		return true
+	var go := Creatures.steer(e, e.position.direction_to(m[0]), zone)
+	e.move(dt, go * clampf(left / m[2], maxf(e.sp, 70), 200) * (.6 if e.tier == "elite" else 1.0) * Combat.speed_factor(e, true), zone)
+	return true
+
+
+# ---- darkness: it swallows them, and they come out through another's shadow
+
+static func _swallow(w: Dictionary, d: Dictionary, e: Enemy) -> void:
+	if not _here(e): return
+	if e.tier == "boss":
+		_hit(w, e, d.hit)
+		for i in 2: if _here(e): Umbra.darken(e, w.r.dmg * w.k, w.r.mods if w.r.mods != null else Spells.ZERO)
+		return
+	if e.has_meta("borne") or e.sunk: return
+	Novas.cut(e)
+	for k in ["aloft", "moth", "ride", "scared"]: if e.has_meta(k): e.remove_meta(k)
+	e.kx = 0
+	e.ky = 0
+	e.sunk = true      # (nothing reaches it there)
+	e.set_meta("borne", {"pit": true, "w": w, "t": Run.time, "from": e.position, "n": w.outs.size(), "holds": d.holds[e.tier], "to": null, "out": Vector2.ZERO})
+	w.outs.append({"e": e, "r": e.r, "p": e.position, "t": -1.0, "hit": -1.0})
+	Sound.play("hit_dark", Vector2(w.x, w.y), 2, .7)
+
+
+## Whose shadow it comes out through: the nearest that hasn't fallen, and not the same twice if it can be helped.
+static func _other(w: Dictionary, e: Enemy) -> Enemy:
+	var best: Enemy = null
+	var bd := INF
+	for o in Run.E:
+		if o == e or not _here(o) or o.trouble != "" or o.sunk or o.has_meta("borne") or not Storeys.reaches(w.storey, o): continue
+		var far = o.position.distance_to(Vector2(w.x, w.y))
+		if far > TrapData.KINDS.dark.far: continue
+		far += 1000.0 * w.outs.filter(func(q): return q.has("of") and is_same(q.of, o)).size()
+		if far < bd:
+			bd = far
+			best = o
+	return best
+
+
+static func _mouth(e: Enemy, o: Enemy, zone: Zone) -> Vector2:
+	for i in 8:
+		var p := o.position + Vector2(.76, .65).rotated([0, .8, -.8, 1.6, -1.6, 2.4, -2.4, PI][i]) * (o.r + e.r + 12)
+		if Sight.clear_line(o.position, p) and not zone.blocks_magic(p, e.r * .7, e.storey): return p
+	return Vector2.INF
+
+
+## (Lances.borne) Down there, and out again.
+static func borne(e: Enemy, m: Dictionary, zone: Zone) -> bool:
+	var w: Dictionary = m.w
+	var d: Dictionary = TrapData.KINDS.dark
+	var q: Dictionary = w.outs[m.n]
+	var x: float = Run.time - m.t
+	if x < m.holds:
+		var k := clampf(x / d.falls, 0, 1)
+		e.position = m.from.lerp(Vector2(w.x, w.y) + Vector2.from_angle(m.n * 2.2 + .4) * 7, .85 * (1 - pow(1 - k, 2)))
+		e.scale = Vector2.ONE * (1 - .76 * k)
+		e.modulate = Color.WHITE.lerp(Color(.12, .06, .2), k)
+		e.visible = k < 1
+	if x > m.holds - d.comes:
+		if q.t < 0:
+			q.t = w.t
+			m.to = _other(w, e)
+			if m.to != null: q.of = m.to
+		# (it may walk on: the mouth goes with its shadow)
+		var o = m.to if m.to != null and is_instance_valid(m.to) and _here(m.to) else null
+		if x < m.holds or q.p == Vector2.INF:
+			q.p = _mouth(e, o, zone) if o != null else m.from
+			if q.p == Vector2.INF:
+				q.p = m.from
+				m.to = null
+				o = null
+		if x >= m.holds:
+			var k := clampf((x - m.holds) / d.jumps, 0, 1)
+			e.visible = true
+			e.scale = Vector2.ONE * lerpf(.4, 1, k)
+			e.modulate = Color(.25, .14, .4).lerp(Color.WHITE, k)
+			e.position = q.p if o == null else q.p.lerp(o.position + o.position.direction_to(q.p) * (o.r + e.r + 1), k)
+			if k >= 1:
+				out(e)
+				q.hit = w.t
+				Run.fx_ctx = Spells.ctx_of(w.r)
+				_hit(w, e, d.hit)
+				Run.fx_ctx = {}
+				if o != null:
+					var v: Vector2 = e.position.direction_to(o.position) * d.throws
+					Crash.blow(e, Crash.FAIR)
+					Crash.blow(o, Crash.FAIR)
+					Combat.shove(o, v.x, v.y)
+					o.aggro = true
+					if _here(e): Combat.shove(e, -v.x * .4, -v.y * .4)
+				elif _here(e): for i in 2: Umbra.darken(e, w.r.dmg * w.k, w.r.mods if w.r.mods != null else Spells.ZERO)
+				Sound.play("hit_dark", e.position, 2, 1.1)
+	return true
+
+
+## As it was before it fell.
+static func out(e: Enemy) -> void:
+	e.remove_meta("borne")
+	e.sunk = false
+	e.scale = Vector2.ONE
+	e.modulate = Color.WHITE
+	e.visible = true
 
 
 ## The second time holds half as long.

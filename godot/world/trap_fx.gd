@@ -229,6 +229,17 @@ static func _still(fx: OrbFX, r: Dictionary, c: Vector2, R: float, open: float, 
 			_leaf(fx, c + Vector2(-1.4, -1.6) * k, -.6, 7 * k, Color("#b98a45"))
 			fx.ribbon([c + Vector2(6, -4) * k, c + Vector2(11, -10) * k, c + Vector2(10, -15) * k], [1.3, 1.1, .5], ink[1])
 			_leaf(fx, c + Vector2(13, -16) * k, -.4, 4.6 * k, ink[0])
+		"light":
+			_dawn(fx, c, R * 1.03 * open, t, sd, 1.0)
+			_lamp(fx, c, open * (1 + .05 * click), t)
+		"dark":
+			# rags of shade that creep in from all round and join; then a shadow that is nobody's
+			if open < 1:
+				for i in 13:
+					var q := clampf((open - .03 * i) / .6, 0, 1)
+					if q > 0 and q < 1: _blot(fx, c + Vector2.from_angle(i * 2.4 + sd + .5 * (1 - q)) * R * lerpf(1.45 + .35 * OrbFX.rnd(sd + i), .38, q * q * (3 - 2 * q)), R * (.11 + .14 * OrbFX.rnd(sd * 3 + i)) * (.5 + .8 * q), sd + i, 0, Color(.07, .04, .11, .5 * sin(PI * minf(1, .12 + .8 * q))))
+			_blot(fx, c, R * .96 * lerpf(.45, 1, open), sd, t, Color(.05, .03, .07, .46 * open))
+			if click > 0: _blot(fx, c, R * (.96 + .03 * click), sd, t, Color(ink[1], .35 * click))
 		"frost":
 			fx.disc(c, R * .93 * open, Color(ink[1], .16))
 			_flake(fx, c + Vector2(.6, 1.2), R * .90, sd, open, 1.7 + .9 * click, Color(ink[2], .7), Color(ink[2], .5))
@@ -320,6 +331,67 @@ static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
 	fx.lines(_under.bind(fx, w, c, R, x, k, t))
 
 
+# ---- light and darkness
+
+## Dawn on the ground round the lantern, with the shadow of its ribs sweeping slowly.
+static func _dawn(fx: OrbFX, c: Vector2, r: float, t: float, sd: int, a: float) -> void:
+	if r < 2: return
+	for q in [[1.0, .10, "#ffc76e"], [.8, .12, "#ffdf86"], [.56, .16, "#fff0b4"], [.36, .2, "#fffbe6"]]: fx.disc(c, r * q[0] * (1 + .02 * sin(t * 3 + q[0] * 9)), Color(Color(q[2]), q[1] * a))
+	for i in 8:
+		var d := Vector2.from_angle(sd + t * .35 + i * TAU / 8)
+		fx.ribbon([c + d * 24, c + d * r * .95], [1.5, r * .075], Color(.30, .18, .05, .10 * a))
+
+
+## Seen from above: a bronze foot, glass all round with the light behind it, bars, a cap, and the thin handle over all.
+static func _lamp(fx: OrbFX, c: Vector2, k: float, t: float) -> void:
+	var r := 23.0 * k
+	if r < 1.5: return
+	var ink_ := Color("#5a3a10")
+	fx.disc(c + Vector2(5, 7) * k, r * 1.1, Color(.04, .03, .02, .34))
+	fx.disc(c, r * 1.1 + 1.6, ink_)
+	fx.disc(c, r * 1.1, Color("#744a1a"))
+	fx.disc(c - Vector2(.5, .7) * k, r * 1.04, Color("#e0b25a"))
+	fx.disc(c, r * .95, Color("#3f2610"))
+	for i in 6:
+		var a0 := .26 + i * TAU / 6 + .05
+		var a1 := .26 + (i + 1) * TAU / 6 - .05
+		var w := .5 + .5 * sin(t * 5 + i * 2.1)
+		for q in [[.9, "#ffd06a"], [.8 + .04 * w, "#ffeb9c"], [.64 + .06 * w, "#ffffff"]]:
+			var pts := [c + Vector2.from_angle((a0 + a1) / 2) * r * .3]
+			for j in 7: pts.append(c + Vector2.from_angle(lerpf(a0, a1, j / 6.0)) * r * q[0])
+			fx.fan(pts, Color(q[1]))
+	fx.disc(c, r * .47 + 1, ink_)
+	fx.disc(c, r * .45, Color("#744a1a"))
+	fx.disc(c - Vector2(.03, .04) * r, r * .38, Color("#a8742c"))
+	fx.disc(c - Vector2(.07, .09) * r, r * .24, Color("#e0b25a"))
+	for i in 6: fx.disc(c + Vector2.from_angle(.26 + (i + .5) * TAU / 6) * r * .35, r * .05, Color("#fff6c8"))
+	fx.disc(c, r * .1, Color("#3f2610"))
+	var side := Vector2.from_angle(-.55)
+	var lean := side.orthogonal() * r * (.1 + .07 * sin(t * 2.2))
+	var arch := range(13).map(func(i):
+		var u = i / 6.0 - 1
+		return c + side * u * r * 1.03 + lean * sqrt(maxf(0, 1 - u * u)))
+	for q in [[r * .06 + 1.2, ink_], [r * .055, Color("#744a1a")], [r * .026, Color("#e0b25a")]]: fx.ribbon(arch, arch.map(func(_p): return q[0]), q[1])
+	for i in [0, 12]: fx.disc(arch[i], r * .085, Color("#a8742c"))
+
+
+## A shape with a slow, uneven edge.
+static func _rim(a: float, sd: int, t: float) -> float: return 1 + .06 * sin(a * 2 + t * .7 + sd) + .04 * sin(a * 3 - t * 1.1 + sd * 2) + .016 * sin(a * 11 + t * 2)
+static func _blot(fx: OrbFX, c: Vector2, r: float, sd: int, t: float, col: Color, deep := 0.0) -> void:
+	if r < .6: return
+	var n := 40 if r > 24 else 14
+	var pts := [c + Vector2(.06, .1) * r * deep]
+	for i in n + 1: pts.append(c + Vector2.from_angle(i * TAU / n) * r * _rim(i * TAU / n, sd, t))
+	fx.fan(pts, col)
+
+
+## A mouth of shadow in the ground, with its walls going down.
+static func _maw(fx: OrbFX, c: Vector2, r: float, sd: int, t: float) -> void:
+	if r < 1: return
+	_blot(fx, c, r + 2, sd, t, Color("#0d0718"))
+	for q in [[1.0, "#4a2d7e", 0.0], [.9, "#33205c", .05], [.75, "#1a1033", .12], [.55, "#08040f", .19]]: _blot(fx, c + Vector2(.6, 1) * q[2] * r * .6, r * q[0], sd, t, Color(q[1]))
+
+
 static func _under(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, k: float, t: float) -> void:
 	var ink := OrbFX.inks(w.el)
 	var out := 1 - smoothstep(k * .7, k, x)
@@ -348,6 +420,30 @@ static func _under(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, k: 
 		"plant":
 			# roots all over it, from the seed outward
 			_roots(fx, c, R * 1.04, w.seed, minf(x / .85, (k - x) / .5), t, ink)
+		"light":
+			if w.boom < 0: _dawn(fx, c, R * (1.03 + .62 * smoothstep(0, .35, x) * (.9 + .1 * sin(t * 3.2))), t, w.seed, 1.0)
+		"dark":
+			var d: Dictionary = TrapData.KINDS.dark
+			var shut := smoothstep(.62, 1.0, x)
+			var open := 1 - pow(1 - minf(1, x / .22), 3)
+			if open < 1: _blot(fx, c, R * .96, w.seed, t, Color(.05, .03, .07, .46 * (1 - open)))
+			_maw(fx, c, R * .96 * lerpf(.8, 1, open) * (1 - shut), w.seed, t)
+			# claws of shade, all different, that bend in over who has fallen
+			for q in [[.55, 1.0, 5.5, 1.0, 0.0], [2.35, .75, 4.4, 1.2, .05], [4.7, .9, 5.2, 1.1, .02]]:
+				var e_ := sin(PI * clampf((x - q[4]) / .95, 0, 1))
+				if e_ < .05 or shut > .9: continue
+				var pts := []
+				for j in 9:
+					var u := j / 8.0
+					pts.append(c + Vector2.from_angle(q[0] + w.seed + q[3] * u * e_ * .8) * R * .92 * (1 - shut) * (1 - u * .72 * q[1] * e_))
+				fx.ribbon(pts, range(9).map(func(j): return (q[2] + 1.2) * (1 - j / 8.0)), Color("#0d0718"))
+				fx.ribbon(pts, range(9).map(func(j): return q[2] * (1 - j / 8.0)), Color("#5a3a94"))
+				fx.ribbon(pts, range(9).map(func(j): return q[2] * .35 * (1 - j / 8.0)), Color("#8a63c9"))
+			# and the one each comes out through
+			for o in w.get("outs", []):
+				if o.t < 0 or o.p == Vector2.INF: continue
+				var up := smoothstep(0, d.comes, x - o.t) * (1 - (smoothstep(.1, .5, x - o.hit) if o.hit >= 0 else 0.0))
+				_maw(fx, o.p, (o.r + 15) * up, w.seed + 7, t)
 		"frost": _flake(fx, c, R * .92, w.seed, 1, 1.5, Color(ink[0], .75 * out), Color(ink[0], .5 * out))
 
 
@@ -445,6 +541,13 @@ static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
 
 static func _over(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, k: float, t: float) -> void:
 	var ink := OrbFX.inks(w.el)
+	if w.el == "light": return _lantern(fx, w, c, R, x, t)
+	if w.el == "dark":
+		for o in w.get("outs", []):
+			var q: float = (x - o.hit) / .26 if o.hit >= 0 else 2.0
+			if q >= 1: continue
+			for i in 7: LateFX._ray(fx, o.p, Vector2.from_angle(i * TAU / 7 + w.seed), 6 + 14 * q, (16 + 20 * OrbFX.rnd(w.seed + i)) * (.5 + q), 2.8 * (1 - q), Color("#eadcff"), Color("#5a3a94"))
+		return
 	var f := {"seed": w.seed, "ang": 0.0}
 	if w.tier > 0: fx.ring(c, R * (1 + .35 * minf(x / .4, 1)), 3, Color(Effects.rim(w.el), .85 * maxf(0, 1 - x / .4)))
 	match w.el:
@@ -607,3 +710,37 @@ static func _legs(fx: OrbFX, e: Enemy, k: float, ink: Array) -> void:
 		fx._plain([foot - o * 1.2 - d, foot + out * 1.25, foot + o * 1.2 - d, foot + up * 1.15], Color(ink[2], .95))
 		fx._plain([foot - o, foot + out, foot + o * .1, foot + up], ink[0])
 		fx._plain([foot + o * .1, foot + out, foot + o, foot + up], ink[1])
+
+
+static func _lantern(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, t: float) -> void:
+	if w.boom < 0:
+		var near := 1 - smoothstep(0, .22, TrapData.KINDS.light.calls - x)
+		_lamp(fx, c, 1 + .02 * sin(t * 3.2) + .16 * near, t)
+		for i in 9:      # (motes that go in to it)
+			var e := fposmod(t * .55 + i / 9.0, 1.0)
+			var p := c + Vector2.from_angle(i * 2.4 + e * .9 + w.seed) * R * lerpf(1.6, .4, e)
+			LateFX._star(fx, p, 4.5 * sin(PI * e), .3 + i, LateFX.RIM)
+			LateFX._star(fx, p, 3.4 * sin(PI * e), .3 + i, LateFX.PALE)
+		return
+	var q: float = (x - w.boom) / TrapData.KINDS.light.gone
+	if q >= 1: return
+	var o := 1 - pow(1 - q, 3)
+	var edge: Color = Effects.rim("light") if w.tier > 0 else Color("#5a3a10")
+	fx.disc(c, R * minf(1, .5 + o), Color(LateFX.SOFT, .42 * (1 - q)))
+	if q < .3:
+		var pts := [c]
+		for i in 33: pts.append(c + Vector2.from_angle(i * TAU / 32) * R * (.5 + .9 * q) * (1.0 if i % 2 else .68 + .2 * OrbFX.rnd(w.seed + i)))
+		fx.fan(pts.map(func(p): return c + (p - c) * 1.05), edge)
+		fx.fan(pts, LateFX.GOLD)
+		fx.fan(pts.map(func(p): return c + (p - c) * .84), LateFX.PALE)
+		fx.fan(pts.map(func(p): return c + (p - c) * .62), LateFX.WHITE)
+	# rays of different lengths, hollow in the middle as they go
+	for i in 12:
+		var far: float = R * (.62 + .36 * OrbFX.rnd(w.seed * 3 + i))
+		LateFX._ray(fx, c, Vector2.from_angle(i * TAU / 12 + .2 * OrbFX.rnd(w.seed + i)), lerpf(8, far * .85, q * q), lerpf(far * .5, far, o), (3.0 + 2.6 * OrbFX.rnd(w.seed + i * 5)) * (1 - q * q), LateFX.PALE if i % 3 else LateFX.GOLD, edge)
+	for i in 12:      # (and its glass)
+		var p := c + Vector2.from_angle(i * 2.4 + w.seed) * R * (.2 + .78 * OrbFX.rnd(w.seed + i * 7) * o)
+		var s := 5.0 * (1 - q * q)
+		var v := Vector2.from_angle(i + q * 6)
+		fx._plain([p - v * s - v.orthogonal() * s, p + v * s * 1.3, p + v.orthogonal() * s * 1.2], edge)
+		fx._plain([p - v * s * .6 - v.orthogonal() * s * .6, p + v * s * .8, p + v.orthogonal() * s * .7], LateFX.PALE if i % 2 else LateFX.GOLD)

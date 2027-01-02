@@ -51,6 +51,6 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 ## Lo que hay que vigilar
 
 - **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.
-- **Haz y aura** tienen sus doce efectos diseñados y sin montar. Sus cruces se montan con ellas, no antes.
+- **Haz:** montado con sus cruces (v0.213). La Búsqueda lo curva hacia quien esté más cerca de donde apuntas; no tiene una manera propia por elemento. **Aura:** diseñada y sin montar; sus cruces van con ella.
 - **Los versos** (`versos-runicos.md`) decían que una runa que no le va a un hechizo cuenta solo como palabra. Si esto se aprueba, ya no pasa nunca.
 - **«Retorno», la maestría de la cadena, y la runa «Regreso»** suenan a lo mismo. Mejor cambiarle el nombre a la maestría cuando se repasen.

@@ -466,6 +466,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if not Run.NOVAS.is_empty(): Novas.struck(e, opts)
 	if e.has_meta("upheld"): OrbWays.struck(e, opts)
 	if e.has_meta("boil"): Chains.struck(e)
+	if not Beams.on.is_empty(): base = Beams.plucked(e, base, el, opts)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return

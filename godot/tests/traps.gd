@@ -3,14 +3,14 @@ extends "res://tests/stone.gd"
 ## cast: thrown for real, with what mastery changes in them; harm: what each does to whoever it catches; hold: who can walk and attack; wait: those that lie in wait; again: Afterburst; theirs: a creature's;
 ## solo-<element>: that one alone, from close, for a video (the owner wants them one at a time);
 ## one, two: five elements each, frames to test/look; many: how long a frame takes.
-const ALL := ["cast", "harm", "hold", "wait", "again", "theirs", "strong", "one", "two", "red", "many"]
+const ALL := ["cast", "harm", "hold", "wait", "again", "theirs", "strong", "one", "two", "red", "many", "lantern", "pit"]
 const HALF := {"one": ["fire", "water", "earth", "wind", "lightning"], "two": ["steel", "plant", "frost", "sand", "steam"]}
 const LOOK := "C:/Users/Nogal/Documents/ClaudeCode/Arcanum/test/look"
 
 
 func run(runner) -> void:
 	t = runner
-	for el in MagicData.ELS:
+	for el in MagicData.ELS + MagicData.LATE:
 		if OS.get_cmdline_user_args().has("solo-" + el):
 			await _solo(el)
 			return
@@ -339,20 +339,23 @@ func _solo(el: String) -> void:
 	t.main.hud.hide()
 	Run.quiet = true
 	var cam: Camera2D = t.main.world.camera
-	cam.zoom = Vector2.ONE * 2.3
+	cam.zoom = Vector2.ONE * (2.3 if not el in MagicData.LATE else 1.9)
 	cam.position_smoothing_enabled = false
 	cam.set_process(false)
 	cam.set_physics_process(false)
 	for take in 3:
 		# two inside, one by the edge and one just outside
 		var foes := []
-		for q: Array in [["pebble", Vector2(10, 6)], ["spiker", Vector2(-42, 22)], ["pebble", Vector2(20, -46)], ["pebble", Vector2(98, 26)]]:
+		var where := [["pebble", Vector2(10, 6)], ["spiker", Vector2(-42, 22)], ["pebble", Vector2(20, -46)], ["pebble", Vector2(98, 26)]]
+		if el == "light": where = [["pebble", Vector2(150, 60)], ["spiker", Vector2(-40, 120)], ["pebble", Vector2(30, -125)], ["brute", Vector2(-170, -40)]]
+		if el == "dark": where = [["pebble", Vector2(20, 26)], ["spiker", Vector2(-22, -14)], ["pebble", Vector2(140, 50)], ["brute", Vector2(-140, -50)]]
+		for q: Array in where:
 			foes.append(_doll(c + q[1] - t.player().position, "normal", q[0]))
 		await t.step(6)
 		_put(el, c, 5.0)
 		Run.TR[-1].seed = 211 + take * 37 + MagicData.ELS.find(el) * 5
 		DirAccess.make_dir_recursive_absolute(LOOK)
-		for i in 140:
+		for i in (140 if not el in MagicData.LATE else 230):
 			# (on the ice they have to be going somewhere: that they slide is what there is to see)
 			if el == "frost" and i == 26:
 				for e in foes:
@@ -396,3 +399,89 @@ func _many() -> void:
 		mid[part] = all[40]
 		print("      %s: middle %.1f ms, worst %.1f" % [part, all[40], all[-1]])
 	t.check(mid.sprung < 16.6 and mid.waiting < 16.6, "ten at once: %.1f ms sprung, %.1f waiting, %.1f with none" % [mid.sprung, mid.waiting, mid.empty])
+
+
+## The lantern: whom it calls, when it bursts and who is left blind.
+func _lantern() -> void:
+	await _open()
+	var P: Player = t.player()
+	var c: Vector2 = P.position
+	P.position = c + Vector2(0, 330)
+	await t.step(4)
+	var off := c - P.position
+	var near := _doll(off + Vector2(150, 0))
+	var by := _doll(off + Vector2(0, -60))
+	var far := _doll(off + Vector2(-260, 0))
+	var elite := _doll(off + Vector2(-110, 50), "elite")
+	var boss := _doll(off + Vector2(0, 120), "boss", "brute")
+	var at := [far.position, boss.position]
+	_put("light", c)
+	for i in 72: await t.step(1)
+	t.check(near.position.distance_to(c) > 145, "waiting, it calls nobody")
+	var n := 0
+	while not Run.SPRUNG.is_empty() and Run.SPRUNG[0].boom < 0 and n < 140:
+		await t.step(1)
+		n += 1
+	t.check(n > 20 and n < 105, "it bursts after %.2f s" % (n / 60.0))
+	t.check(near.position.distance_to(c) < 75, "the one three squares away has come (%d)" % near.position.distance_to(c))
+	t.check(far.position.distance_to(at[0]) < 2 and boss.position.distance_to(at[1]) < 2, "one farther and a master have not")
+	for e in [near, by]: t.check(absf(99999 - e.hp - 100) < 12, "100 (%d)" % (99999 - e.hp))
+	t.check(far.hp == far.max and OrbWays.blinded(near) and OrbWays.blinded(by), "and they are blind")
+	t.check(elite.hp < elite.max, "an elite comes too, slower (%d away)" % elite.position.distance_to(c))
+	for i in 100: await t.step(1)
+	t.check(not OrbWays.blinded(near), "a second and a half")
+	_clean()
+	await t.step(3)
+	var still := _doll(off + Vector2(20, 120), "boss", "brute")
+	_put("light", c + Vector2(20, 90))
+	for i in 110: await t.step(1)
+	t.check(still.hp < still.max and OrbWays.blinded(still), "a master inside is hurt and dazzled")
+	for i in 32: await t.step(1)
+	t.check(not OrbWays.blinded(still), "half a second")
+
+
+## The pit: gone for a second, out through another's shadow, and both crash.
+func _pit() -> void:
+	await _open()
+	var P: Player = t.player()
+	var c: Vector2 = P.position
+	P.position = c + Vector2(0, 330)
+	await t.step(4)
+	var off := c - P.position
+	var a := _doll(off + Vector2(20, 0))
+	var b := _doll(off + Vector2(-20, 20))
+	var o := _doll(off + Vector2(150, 0))
+	var u := _doll(off + Vector2(-150, 0))
+	_put("dark", c)
+	for i in 75: await t.step(1)
+	t.check(a.sunk and b.sunk and a.hp == a.max, "they fall in")
+	t.check(Run.enemies_near(c.x, c.y, 60).is_empty(), "and nothing reaches them there")
+	for i in 30: await t.step(1)
+	t.check(not a.visible, "gone")
+	for i in 50: await t.step(1)
+	t.check(not a.sunk and not b.sunk and a.visible and a.scale == Vector2.ONE and a.modulate == Color.WHITE, "out again, whole")
+	var mine := [a, b].map(func(e): return minf(e.position.distance_to(o.position), e.position.distance_to(u.position)))
+	t.check(mine.max() < 90 and (a.position.x - c.x) * (b.position.x - c.x) < 0, "each by another (%s)" % [mine])
+	for e in [a, b]: t.check(absf(99999 - e.hp - 80 - 5000 / 1.0) < 400, "80 and a fair crash (%d)" % (99999 - e.hp))
+	for e in [o, u]: t.check(absf(99999 - e.hp - 5000) < 300, "and the other, the crash (%d)" % (99999 - e.hp))
+	_clean()
+	await t.step(3)
+	var alone := _doll(off + Vector2(30, 10))
+	var from := alone.position
+	_put("dark", c)
+	for i in 155: await t.step(1)
+	t.check(not alone.sunk and alone.position.distance_to(from) < 30, "alone, it comes out where it fell")
+	t.check(Umbra.risen(alone), "with its shadow up")
+	_clean()
+	await t.step(3)
+	var boss := _doll(off + Vector2(0, 0), "boss", "brute")
+	_put("dark", c)
+	for i in 75: await t.step(1)
+	t.check(not boss.sunk and Umbra.risen(boss) and boss.hp < boss.max, "a master doesn't fall: its shadow rises")
+	_clean()
+	await t.step(3)
+	var dies := _doll(off + Vector2(10, 0))
+	dies.hp = 20
+	_put("dark", c)
+	for i in 160: await t.step(1)
+	t.check(not is_instance_valid(dies) or dies.hp <= 0, "one that dies of it, dies")
