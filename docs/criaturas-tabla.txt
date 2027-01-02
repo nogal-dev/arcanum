@@ -24,8 +24,6 @@ Escorpión de rescoldo | fire lance | ceniza, noche
 Polilla de fuego | fire solo | ceniza, noche
 Garza nocturna | water lance | marisma, noche
 Coro de sapos | water wave | marisma, noche
-Gusanos de hielo | frost solo | Aguaescarcha, noche
-Araña de escarcha | frost trap | Aguaescarcha, noche
 Erizo de roca | earth lance | montañas de Tierra
 Ciempiés de guijarros | earth orb | montañas de Tierra
 Oruga de rocas | earth wave | el túnel
@@ -39,3 +37,5 @@ Quitapiedras | steel wave | Las rodadas y tierras del acero
 Carnero de vaho | steam aura | Las rodadas y tierras del acero
 Lombriz de aros | steel orbit, steam trap | Las rodadas y tierras del acero
 Enlosada | earth trap, earth nova | La carretera vieja y otros caminos abandonados
+Marmota de alud | frost solo | el puerto, el Risco y tierras del hielo
+Quebrantahuesos | wind solo | el puerto, lo alto del Risco y la sierra

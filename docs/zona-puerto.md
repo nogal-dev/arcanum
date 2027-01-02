@@ -104,6 +104,8 @@ El premio, lo que dicen las cartas, y que los de la zona lo comenten.
 
 ## Las criaturas (aprobadas, 1 de enero de 2027; bocetos pedidos en `zonas/pedido-puerto-criaturas.md`)
 
+**Entregadas por el Cartógrafo** (2 de enero de 2027): láminas, zonas de golpe, retratos y movimiento, en `Artifacts/DND/encargos/arcanum-criaturas-bocetos/puerto/`; cómo se leen, en `Artifacts/DND/para-arcanum-puerto.md`. Sin montar en el juego.
+
 ### Marmota de alud
 
 - **Naturaleza:** hielo. **Enseña:** hielo, sin forma. **Dónde:** el puerto, la nieve del Risco y las tierras del hielo. Tres o cuatro juntas; acaban de despertarse del invierno, con hambre. Es la pelea del rastro de Tilo.
