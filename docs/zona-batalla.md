@@ -128,7 +128,9 @@ Enteras en `zonas/pedido-llanos-criaturas.md`. También hay hámsteres de grano 
 - **Jabalí de hierro** (acero, sin forma), el pesado, de uno en uno: entre las trincheras. También en Las peñas, mayor que los de allí, en el bosque de la Horca y en las tierras del acero.
   - **Se estampa contra lo que le pongas delante** (dueño): piedra, parapeto, máquina, árbol o un muro tuyo. Se queda con los colmillos clavados y las patas de atrás escarbando, unos tres segundos.
   - **Una tienda se la lleva puesta** y corre a ciegas hasta que choca. **Esa tienda ya no vuelve:** la lona se queda rota donde cayó. Es un regalo cuando lo hay, no la manera normal de ganarle.
-- **Sombra sin dueño** (oscuridad, sin forma): solo de noche, y solo por el hueco de un hechizo apagado. Junto a un fuego o una luz se queda pegada al suelo. También en la Estrella Hueca. **Solo te enseña oscuridad si ya la has aprendido.**
+- **Sombra sin dueño** (oscuridad, sin forma): solo de noche, y solo por el hueco de un hechizo apagado. Junto a un fuego o una luz se queda pegada al suelo. También en la Estrella Hueca. 
+  - **No te enseña oscuridad: te deja un rumor** (dueño, 2 de enero). La primera vez que te enfrentas a una, aunque huyas, lo apuntas tú en el libro, con tu voz: «He visto una criatura como ninguna otra. Parecía hecha de la más pura oscuridad. No sé qué magia es esa, pero no está en ningún libro que haya leído.» Es el primer rumor que no oyes a nadie.
+  - **Adónde lleva** (propuesta de Claude): a la Vela (`religion.md`). Cualquier cura al que se lo cuentes se queda callado y te manda a la catedral. Se cierra cuando alguien de allí te dice qué era, o al aprender oscuridad por otro lado. Quien ya la haya aprendido no recibe el rumor: la reconoce, y entonces sí le enseña.
 
 ## Lo que se hace
 
