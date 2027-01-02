@@ -8,13 +8,13 @@ U=3; X0,Y0,X1,Y1=0,640,470,1522
 RISCO=(142,1087,306,1288); RIME=(69,1288,265,1402); HIELO=(20,676,214,807)
 # the two crests, and the valley between them: (x, y, level)
 OUT=[(8,560,24),(14,650,26),(10,740,24),(6,830,27),(22,900,25),(12,980,28),(30,1060,25),(18,1140,29),(26,1210,26),(8,1290,25),(14,1370,24),(34,1440,26),(60,1510,23),(70,1600,22)]
-IN=[(232,640,17),(238,700,19),(234,770,20),(226,836,22),(214,900,24),(196,960,25),(176,1020,27),(146,1076,26),(126,1130,28),(120,1186,26),(114,1236,24),(110,1278,18)]
+IN=[(232,640,17),(238,700,19),(234,770,20),(226,836,22),(214,900,24),(196,960,25),(176,1020,27),(146,1076,26),(126,1130,28),(120,1186,26),(114,1236,24),(112,1270,19),(136,1290,14)]
 MID=[(96,560,22),(112,640,21),(104,700,20),(110,790,21),(104,860,23),(92,920,20),(74,970,17)]; MID2=[(200,1600,20),(150,1540,19),(110,1510,19)]   # between the two crests, north of the valley's bend; and south
 SIDE=[(226,836,22),(244,880,19),(246,960,18),(238,1030,18),(246,1072,15)]                # the spur behind La bajada
 SUR=[(60,1510,23),(110,1452,21),(150,1430,20),(200,1432,18),(244,1470,16),(262,1520,14)]   # the south side of Rimewater, down to the river's valley
-CAVE=[(222,1288,12),(248,1288,19),(278,1294,23),(302,1292,20),(326,1292,15)]; CAVE2=[(278,1294,23),(290,1316,18),(306,1330,13)]           # the mountain with the caves: between the Galecrag, Rimewater, Las cuestas and the river's valley
-RIDGE=[(250,1078,19),(252,1110,18),(250,1146,16),(254,1180,14),(251,1210,13),(252,1236,11),(250,1252,6)]                  # the Galecrag's own, with the frozen gully down it
-EAST=[(330,1104,17),(308,1120,18),(304,1150,20),(305,1184,19),(312,1212,15),(330,1222,12)]; BACK=[(226,1020,20),(210,1052,21),(216,1076,18)]
+CAVE=[(204,1300,9),(224,1290,14),(250,1288,19),(278,1294,23),(302,1292,20),(326,1292,15)]; CAVE2=[(278,1294,23),(290,1316,18),(306,1330,13)]           # the mountain with the caves: between the Galecrag, Rimewater, Las cuestas and the river's valley
+RIDGE=[(262,1078,21),(264,1106,20),(260,1134,19),(265,1162,17),(260,1190,16),(263,1212,13),(260,1230,7)]                  # the Galecrag's own, with the frozen gully down it
+EAST=[(324,1128,15),(312,1142,19),(308,1166,20),(314,1190,18),(320,1212,13)]; EASTN=[(322,1066,14),(312,1086,12)]; BACK=[(226,1020,20),(210,1052,21),(222,1078,17)]
 VALE=[(206,560,8),(200,620,9.5),(190,676,11.6),(186,740,12.4),(188,796,12.4),(186,842,12),(168,900,11.6),(140,960,11.2),(108,1020,10.8),(84,1080,10.5),(76,1140,10.2),(70,1200,9.9),(58,1260,9.5),(46,1304,9.2),(50,1334,9),(72,1338,8.6)]
 def sm(p,n=12):
     o=[]
@@ -44,7 +44,7 @@ def relief(box=(X0,Y0,X1,Y1),u=U,seed=7):
     fw,fh=int((X1+200-X0)*u),int((Y1+200-Y0)*u); oy,ox=int((box[1]-Y0)*u),int((box[0]-X0)*u); cut=lambda c,s:noise(fw,fh,c*u,s)[oy:oy+h,ox:ox+w]
     wx=X+(cut(26,1)-.5)*17+(cut(9,2)-.5)*7+(cut(3.4,3)-.5)*2.6; wy=Y+(cut(26,4)-.5)*17+(cut(9,5)-.5)*7+(cut(3.4,6)-.5)*2.6
     H=np.zeros((h,w),'float32'); g=random.Random(seed)
-    for R,s,sp in((OUT,.5,50),(IN,.62,40),(MID,.6,36),(MID2,.6,30),(SIDE,.72,24),(SUR,.55,32),(CAVE,.72,20),(CAVE2,.8,12),(BACK,.7,18),(RIDGE,.78,13),(EAST,.72,14)):
+    for R,s,sp in((OUT,.5,50),(IN,.62,40),(MID,.6,36),(MID2,.6,30),(SIDE,.72,24),(SUR,.55,32),(CAVE,.72,20),(CAVE2,.8,12),(BACK,.7,18),(RIDGE,.78,13),(EAST,.74,15),(EASTN,.8,9)):
         P=sm(R,8 if R in(OUT,IN,SUR,MID) else 5); P=[(x+g.uniform(-3,3)*(z>16),y,z*((1.06,.9,.78,.9)[i%4]+g.uniform(-.06,.06))) for i,(x,y,z) in enumerate(P)]   # a peak, and the saddle to the next
         for a,b in zip(P,P[1:]): seg(H,wx,wy,a,b,s,u,box)
         for i in range(1,len(P)-1,2):                                      # spurs, by turns to one side and the other
@@ -91,11 +91,12 @@ def leaning(m):                                                            # the
             q=(262,773,472,1087)
         t=b.crop([int(v*U) for v in q]); m.paste(t,(int((q[0]-X0)*U),int((q[1]-Y0)*U))); d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(255,246,214),width=5)
     q=G.DONE['El puerto'][1]; t=b.crop([int(v*U) for v in q]); m.paste(t,(int((q[0]-X0)*U),int((q[1]-Y0)*U))); d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(255,246,214),width=5)
-    for q in(RISCO,RIME): d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(206,28,40),width=7)
+    t=Image.open('tools/planos/base/risco-nuevo.jpg').convert('RGB').resize((int((RISCO[2]-RISCO[0])*U),int((RISCO[3]-RISCO[1])*U)),Image.LANCZOS); m.paste(t,(int((RISCO[0]-X0)*U),int((RISCO[1]-Y0)*U)))
+    for q in(RIME,): d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(206,28,40),width=7)
     return m
 WALK=[(212,1352),(186,1342),(168,1330),(152,1312),(132,1302),(108,1306),(86,1316),(64,1306),(54,1278),(62,1230),(72,1180),(78,1130),(88,1080),(112,1016),(144,956),(172,896),(188,842),(186,806)]   # the way that is walked, from Rimewater up to the glacier
 WALK2=[(76,1142),(96,1134),(118,1130),(142,1132),(158,1122)]                 # from the Galecrag's last crag, through the cave
-ROAD=[(262,1338),(236,1336),(212,1334),(204,1312),(206,1290),(212,1268),(232,1256),(262,1252),(306,1250)]
+ROAD=[(262,1338),(236,1338),(206,1336),(182,1324),(174,1302),(174,1288),(182,1268),(198,1254),(226,1243),(262,1240),(306,1240)]
 SIGNS=(('La ciudad del hielo','De su lago bajó la riada',(232,742)),('El valle de la riada','Nuevo. El hielo llenó todo el fondo',(150,920)),('La cascada parada','Por aquí se sube desde Rimewater',(58,1338)),('La espalda del Risco','Altísima. No se sube nunca',(118,1206)),('La boca de la cordillera','Una cueva une el Risco con el valle',(132,1118)),('El barranco del trineo','Ya no es una pared: baja por un monte',(266,1172)),('El monte del este','El mismo que el del puerto',(296,1150)),('El monte de la cueva','Lo comparten cuatro zonas',(276,1304)),('El paso','Del Risco a Rimewater, entre dos montes',(190,1282)),('La cresta de fuera','El final del mapa. No se cruza',(22,1040)))
 def cuts(d,x,y,w,H):                                                       # the range seen from the side, twice, with the heights of the map itself
     def one(y,t,pts,back,low,tags):

@@ -1,6 +1,6 @@
 # La cordillera, de la ciudad del hielo a Rimewater
 
-**Propuesta, sin aprobar todavía** (2 de enero de 2027). Láminas: `docs/zonas/cordillera.jpg` (desde arriba) y `docs/zonas/cordillera-lado.jpg` (de lado). Las hace `python tools/planos/cordillera.py <lámina.jpg>`; con `CLEAN=1`, solo el dibujo.
+**Aprobada por el dueño** (2 de enero de 2027). Láminas: `docs/zonas/cordillera.jpg` (desde arriba) y `docs/zonas/cordillera-lado.jpg` (de lado). Las hace `python tools/planos/cordillera.py <lámina.jpg>`; con `CLEAN=1`, solo el dibujo.
 
 Es una sola montaña con sus alturas de verdad, y las zonas que se apoyan en ella toman de ahí su roca: así sigue de una a otra. Las alturas son los niveles del juego, con el mar a 0.
 
@@ -19,9 +19,24 @@ Es una sola montaña con sus alturas de verdad, y las zonas que se apoyan en ell
 
 Por aquí bajó el agua del glaciar hasta Rimewater: sale del lago de la ciudad del hielo por el canal del sur, pasa por detrás del Risco y cae por la cascada parada. Se entra por tres sitios: la ciudad, los escalones de Rimewater junto a la cascada y la boca de la cordillera, una cueva que sale del Risco más allá de La Calma.
 
-De punta a punta son unas 810 casillas, tres minutos largos andando: es una zona propia, sin diseñar. Mientras no se diseñe, es el hueco entre las dos.
+De punta a punta son unas 810 casillas, tres minutos largos andando: **es una zona propia, o dos seguidas** (dueño, 2 de enero), sin diseñar: nada de un valle larguísimo y vacío. Idea de Claude para cuando toque: los restos de lo que arrastró la riada, atrapados en el hielo.
+
+## Los pasos entre montañas no son rectos
+
+Del dueño (2 de enero): una montaña no baja como una pared recta, baja en cuesta, así que un paso se ensancha y se estrecha y queda desigual. Le gustó el valle del camino del Risco por eso. Vale para La bajada cuando se haga en el juego, para cualquier zona entre montañas y para las que haya que rehacer.
 
 ## Lo que cambia en las zonas
 
-- **El Risco:** se alarga 26 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio pasa a ser un monte ancho.
+- **El Risco:** se alarga 33 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio pasa a ser un monte ancho.
 - **Rimewater:** se alarga 50 casillas. En el continente crece hacia la izquierda, debajo de la cordillera, hasta la cascada; en su propio mapa crece por la derecha, y lo construido no se mueve. El lago queda entero en la nieve.
+
+## El Risco nuevo
+
+Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 257 casillas. **Propuesta, pendiente del sí del dueño.** Dibujado de cero, no estirado; sustituye al ancho de `zona-puerto.md`. Cuando se rehaga en el juego:
+
+- **Se sube en el mismo orden:** prado, dos escalones de pinar con la sima en el segundo, dos de roca dentro de la nube, la repisa, La Calma y la nieve alta. Cada escalón es más claro que el de abajo y se le ve la pared. La nube es blanca, nunca un hueco oscuro.
+- **El nido pasa a la izquierda** (dueño): en (76, 18), pegado a la montaña. La Aguja queda a su derecha, en (116, 16), porque le quitaba el sitio. Las dos siguen en la nieve alta, así que las misiones no cambian.
+- **La Calma entera** se corre 12 casillas a la izquierda respecto a lo demás, con las mismas peñas y los mismos puentes, para dejar sitio al monte del trineo.
+- **El monte del trineo** ocupa de x 138 a 170: el barranco baja por su ladera, del borde de la nieve al prado, y al otro lado está el valle del camino.
+- **Las salidas:** a Las cuestas por el este (y 196), a La bajada por arriba (x 169,6), al puerto por el derrumbe (y 24), a Rimewater por abajo (x 40).
+- **Los montes de los lados no se suben.**

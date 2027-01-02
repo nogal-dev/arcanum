@@ -6,6 +6,8 @@
 
 ## El Risco, más ancho
 
+**El Risco se ha vuelto a dibujar de cero** (2 de enero de 2027): manda `cordillera.md`, «El Risco nuevo». Lo que sigue dice qué es cada sitio añadido, y vale igual.
+
 De 140 a 210 casillas de ancho: 50 nuevas por la izquierda, hasta pegarse a la cordillera, y 20 en el valle del camino. Lo construido no cambia de sitio entre sí; en el juego no se toca nada todavía. Lo nuevo:
 
 - **La cascada que sube.** Cae de la cordillera a la sima, y cada racha la devuelve al aire. Con el ave libre (viento seguido, sin rachas) o sin viento, cae como cualquiera.

@@ -76,6 +76,7 @@ Una zona de paso no lleva misión principal: un sitio propio, un par de secundar
   Se comprueba con `python tools/planos/cruces.py tools/planos/zonas/<zona>.py`, que dice qué casa o tabla pisa cada camino.
 - **Ríos:** nacen en un sitio alto, bajan, y acaban en un mar, un lago o un pantano. Nunca se cortan. Un río no sube ni pasa por encima de un camino sin puente. La lava puede salir de la tierra, pero se dibuja por dónde sale y dónde acaba.
 - **Montañas:** si una zona tiene montaña en una esquina, la vecina también. Entre cuatro mapas no queda un hueco que no sea de nadie: si es pequeño, se cierra ya con montaña.
+- **Un paso entre montañas nunca es un pasillo recto** (dueño): la montaña baja en cuesta, así que se ensancha y se estrecha. La roca de la cordillera del oeste sale de `cordillera.py`, para que siga de una zona a otra; ejemplo, `zonas/risco.py`.
 - **Alturas:** el mismo nivel a los dos lados. Suben y bajan poco a poco, y se escribe qué nivel es.
 - **Suelo:** el elemento se va notando poco a poco cerca de la linde (escarcha en la hierba, ceniza en las hojas). Nada de nieve que se corta en una línea recta.
 - **Lo ya construido manda.** La zona nueva se adapta; a la hecha, como mucho se le retoca el borde, y se apunta en `docs/costuras.md` lo que falta.
