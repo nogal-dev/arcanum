@@ -25,7 +25,14 @@ El nivel y la maestría de cada fila son supuestos, con las seis mejoras del ár
 1. **El maná deja de contar muy pronto.** Cuando vuelve más deprisa de lo que gasta el hechizo más caro que se mantiene, ya no es un límite, y eso pasa hacia el nivel 8 si subes todas las maestrías a la vez. Casi todo viene de la perspicacia.
 2. **La armadura es lo único que corta la regeneración,** y por eso es donde más se nota que 8 se queda corto.
 
-**Propuestas, sin aprobar:**
+## Lo que ha decidido el dueño (2 de enero de 2027)
+
+- **Estos números no son definitivos.** Muchos vienen de cuando el juego iba a ser un incremental, y las maestrías se van a repasar enteras.
+- **Cuándo:** con todas las formas ya metidas en el juego, para ver lo fuerte que es cada cosa. Hasta entonces no se toca nada, tampoco lo que gasta la armadura.
+- **La regla para ese repaso:** que lanzar cueste menos o se aguante más es un premio de los últimos niveles (hacia el 28 de 32), no del 8. Si llega pronto, todo lo demás es trivial y habría que hacer enemigos exageradamente fuertes para compensarlo.
+
+## Ideas para ese repaso (Claude, sin aprobar)
+
 
 - **Armadura:** un 6 % de tu maná máximo por segundo en vez de 8 fijos, y que lo que la abarata no pase de un tercio. Así dura 17 segundos sin golpes a cualquier nivel, y 25 con todo a favor.
 - **Perspicacia:** +2 % de regeneración en vez de +8 %. Con todo al máximo volverían unos 28 por segundo en vez de 60.
