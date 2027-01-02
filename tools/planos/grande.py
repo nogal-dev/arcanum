@@ -41,7 +41,7 @@ def near(out):
     O.save(out,quality=90); print(O.size)
 NEW=[
  ('El salar y el río', 'Entre la ciudad del rayo y el Colegio', (352, 152, 242, 158)),
- ('Los llanos altos', 'Entre el hielo y el campo de batalla', (268, 472, 146, 191)),
+ ('Los llanos altos', 'Entre el hielo y el campo de batalla', (214, 472, 213, 301)),
  ('La bajada del Risco', 'Del Risco a Los molinos', (262, 773, 210, 314)),
  ('La carretera vieja', 'De la cantera al pueblo de la luz', (583, 681, 180, 264)),
  ('La costa del norte', 'Con el puerto y las afueras de la capital', (887, 160, 158, 178)),
@@ -51,7 +51,7 @@ NEW=[
  ('Las dunas', 'De La travesía a la ciudad de la arena', (1674, 1176, 163, 135)),
  ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169)),
  ('El puerto', 'El paso de montaña, junto al Risco', (306, 1040, 147, 156))]   # the new land, shared out: name, where, and its box
-DONE={'Las rodadas':('tools/planos/base/rodadas-nueva.jpg',(593.5,955,805.8,1219.8),(716,1130)),'Rimewater':('tools/planos/base/rimewater-nueva.jpg',(69,1288,265,1402),(196,1392)),'La bajada del Risco':('tools/planos/base/bajada.jpg',(262,773,472,1087),(360,1030)),'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-nuevo.jpg',(142,1087,306,1288),(250,1266)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196)),'El valle escondido':('tools/planos/base/valle-escondido.jpg',(472,773,558,956)),
+DONE={'La ciudad de Hielo':('tools/planos/base/hielo.jpg',(20,676,214,807),(117,798)),'Los llanos altos':('tools/planos/base/llanos.jpg',(214,472,426.8,773),(330,640)),'Las rodadas':('tools/planos/base/rodadas-nueva.jpg',(593.5,955,805.8,1219.8),(716,1130)),'Rimewater':('tools/planos/base/rimewater-nueva.jpg',(69,1288,265,1402),(196,1392)),'La bajada del Risco':('tools/planos/base/bajada.jpg',(262,773,472,1087),(360,1030)),'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-nuevo.jpg',(142,1087,306,1288),(250,1266)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196)),'El valle escondido':('tools/planos/base/valle-escondido.jpg',(472,773,558,956)),
  'Los molinos':('tools/planos/base/molinos.jpg',(415.8,626,570.8,773)),'El campo de batalla':('tools/planos/base/batalla.jpg',(426.8,312,621.8,625),(513,612)),'El camino de la piedra':('tools/planos/base/camino.jpg',(621.8,459,831.8,669)),'':('tools/planos/base/hueco.jpg',(570.8,625,621.8,669))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
 COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
 ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
@@ -99,11 +99,11 @@ def draw(out,u=1.6,names=True):
     woods(m,u)
     d.polygon([(x*u,y*u) for x,y in [(627, 1402), (656, 1404), (758, 1405), (812, 1456), (870, 1443), (870, 1896), (611, 1896), (611, 1402)]],fill=m.getpixel((int(W*.62),int(H*.96))))           # the sea comes up to the marsh, as in the zones' own maps
     for i,(n,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
-        if n in DONE: continue
+        if n in DONE or n=='Hielo': continue
         o=m.crop([int(v*u) for v in(x,y,x+ww,y+hh)]); m.paste(Image.blend(o,Image.new('RGB',o.size,(120,232,150)),.55),(int(x*u),int(y*u))); d.rectangle([x*u,y*u,(x+ww)*u,(y+hh)*u],outline=(20,110,60),width=5); d.text(((x+ww/2)*u,(y+hh*(.7 if i==9 else .3))*u),chr(65+i),font=F(46),fill=(14,80,44),anchor='mm')
     for n,(f_,q,*at) in DONE.items(): t=Image.open(f_).convert('RGB').resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); n and d.rectangle([v*u for v in q],outline=(255,246,214),width=3); d.text((at[0][0]*u,at[0][1]*u) if at else ((q[0]+q[2])/2*u,(q[3]-9)*u),n,font=F(int(14*u)),fill=(255,222,120),stroke_width=int(3*u),stroke_fill=(40,28,20),anchor='ms')
     for n in list(Z):
-        if n in DONE: continue
+        if n in DONE or n=='Hielo': continue
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)
     clear=m.copy(); t=Image.open('tools/planos/base/monte.png').resize((round(156*u),round(88*u)),Image.LANCZOS); m.paste(t,(round(196*u),round(1258*u)),t)                                  # the mountain that four zones share (zonas/monte.py), over the corners of them all
     if names:                                                              # (names that were there stay on top)

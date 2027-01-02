@@ -57,6 +57,7 @@ def draw(st='open'):
     # the ways on rock
     def way(p,w,a=(188,186,180),b=(96,98,104)): p=sm(p); d.line(P(p),fill=b,width=int((w+.8)*S),joint='curve'); d.line(P(p),fill=a,width=int(w*S),joint='curve')
     way(*WAY[0]); way(*WAY[2]); way(*WAY[3])
+    way([(212,25),(211,15),(217,11),(228,8.6),(240,7.4),(253,8)],2.2); q=[(212.6,8.4),(222.4,5.8),(224,11.6),(214.2,14.4)]; d.polygon(P(q),fill=(168,164,164),outline=(56,54,64),width=5); [d.line(P([(212.6+k*2.45,8.4-k*.65),(214.2+k*2.45,14.4-k*.7)]),fill=(110,108,116),width=3) for k in range(1,4)]   # the herd's road, over the canal and on to the door in Los llanos altos
     # the glacier, blue in its depths and white on top, lined by the way it goes
     e=L(); ImageDraw.Draw(e).polygon(P([(x+1.5,y+2.6) for x,y in GL]),fill=170); m.paste((30,40,60),(0,0),e.filter(ImageFilter.GaussianBlur(14))); ice=Image.new('RGB',SZ,(214,232,242)); q=ImageDraw.Draw(ice)
     for j in range(46):
