@@ -127,7 +127,7 @@ static func air(ci: CanvasItem, fx: OrbFX, p: Dictionary, tier: int, t: float) -
 					var from: Vector2 = c[i][0] if i >= 0 else s.tail[0][0]
 					var old: float = 0.0 if i == c.size() - 1 else s.t - c[i + 1][1]
 					if old > .16 or (i < 0 and c.size() > 1): break
-					if from.distance_to(a) > 6: fx.zap(a, from, (2.0 - old * 8) * k, s.seed + i + int(t * 20), ink, ink[2], false)
+					if from.distance_to(a) > 6: fx.bolt(a, from, (2.0 - old * 8) * k, s.seed + i + int(t * 20), ink, ink[2], false)
 					a = from)
 			Effects.orb(ci, at, p.r, "lightning", tier, t, "orb", way, 0.0)
 		"steel":

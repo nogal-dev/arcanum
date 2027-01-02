@@ -140,7 +140,7 @@ func _p_alone() -> void:
 	Troubles.leave()
 	Save.d.troubles.farmfire.at = -1e6
 	await t.step(60)
-	t.check(s._look == "antes" and not s.visible, "and much later it stands again")
+	t.check(s._look == "antes" and not s._ruin.visible, "and much later it stands again, and can burn once more")
 
 
 func _p_back() -> void:

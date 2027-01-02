@@ -407,14 +407,14 @@ static func _crown(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, t: 
 		var at := func(i: int) -> Vector2: return c + Vector2.from_angle(i * TAU / n) * r * (.95 + .06 * OrbFX.rnd(tick * 3 + i % n))
 		fx.ring(c, r * .97, 15, Color(ink[1], .13))
 		for i in n:
-			fx.zap(at.call(i), at.call(i + 1), wide, tick * 7 + i, ink, edge, false)
-			if OrbFX.rnd(tick + i * 5) > .62: fx.zap(at.call(i), at.call(i) + Vector2.from_angle(i * TAU / n + PI + (OrbFX.rnd(tick + i) - .5)) * 24, wide * .6, tick * 5 + i, ink, edge)
+			fx.bolt(at.call(i), at.call(i + 1), wide, tick * 7 + i, ink, edge, false)
+			if OrbFX.rnd(tick + i * 5) > .62: fx.bolt(at.call(i), at.call(i) + Vector2.from_angle(i * TAU / n + PI + (OrbFX.rnd(tick + i) - .5)) * 24, wide * .6, tick * 5 + i, ink, edge)
 		# each one it has touched is part of it
 		for e in on:
 			var p: Vector2 = e.position
 			var u := c.direction_to(p)
-			if NovaSeeker.sought(w, e).is_empty(): for s in [-.30, .30]: fx.zap(c + u.rotated(s) * r, p + u.rotated(s * 3) * e.r * .7, wide * .8, tick * 11 + int(s * 10), ink, edge, false)
-			for i in 4: fx.zap(p + Vector2.from_angle(tick + i * 1.6) * (e.r + 4), p + Vector2.from_angle(tick + i * 1.6 + 1.3) * (e.r + 4), 1.3, tick * 13 + i, ink, edge)
+			if NovaSeeker.sought(w, e).is_empty(): for s in [-.30, .30]: fx.bolt(c + u.rotated(s) * r, p + u.rotated(s * 3) * e.r * .7, wide * .8, tick * 11 + int(s * 10), ink, edge, false)
+			for i in 4: fx.bolt(p + Vector2.from_angle(tick + i * 1.6) * (e.r + 4), p + Vector2.from_angle(tick + i * 1.6 + 1.3) * (e.r + 4), 1.3, tick * 13 + i, ink, edge)
 	var s: float = x - blow
 	if s < 0: return
 	for k in w.get("on", []).size():
@@ -422,10 +422,10 @@ static func _crown(fx: OrbFX, w: Dictionary, c: Vector2, R: float, x: float, t: 
 		if s < .34:
 			var l := 1 - s / .34
 			if s < .07: fx.disc(p, 19, ink[0])
-			for i in 8: fx.zap(p, p + Vector2.from_angle(i * TAU / 8 + OrbFX.rnd(tick + i + k * 9) * .6) * (18 + 18 * OrbFX.rnd(tick * 3 + i + k)), 2.6 * l + .4, tick * 17 + i + k * 31, ink, edge)
+			for i in 8: fx.bolt(p, p + Vector2.from_angle(i * TAU / 8 + OrbFX.rnd(tick + i + k * 9) * .6) * (18 + 18 * OrbFX.rnd(tick * 3 + i + k)), 2.6 * l + .4, tick * 17 + i + k * 31, ink, edge)
 		elif s < .85:
 			# a stray spark now and then
-			for i in 2: if OrbFX.rnd(tick * 5 + i + k * 3) > .6: fx.zap(p + Vector2.from_angle(tick * 2.4 + i) * 8, p + Vector2.from_angle(tick * 2.4 + i + .7) * 22, 1.0, tick * 3 + i, ink, edge)
+			for i in 2: if OrbFX.rnd(tick * 5 + i + k * 3) > .6: fx.bolt(p + Vector2.from_angle(tick * 2.4 + i) * 8, p + Vector2.from_angle(tick * 2.4 + i + .7) * 22, 1.0, tick * 3 + i, ink, edge)
 
 
 # ---- steel

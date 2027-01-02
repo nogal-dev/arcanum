@@ -290,6 +290,10 @@ static func falls(cr: Dictionary, el: String, from: Vector2) -> Vector2:
 	return cr.p - d if from.distance_to(cr.p - d) < from.distance_to(cr.p + d) else cr.p + d
 
 
+## Lightning with no crossing to change falls from the sky by itself: nothing leaves your hand.
+static func from_sky(cr: Dictionary, el: String) -> bool: return el == "lightning" and not cr.does.has("as") and cr.mix.is_empty()
+
+
 ## What answers this element here: {} or {does, p, n, mix (the crossing it changes)}.
 static func answers(el: String, verb: String) -> Dictionary:
 	if not here(): return {}
@@ -414,7 +418,7 @@ func _harm(note: String, known: bool, at: Vector2) -> void:
 
 ## What an element does without leaving a crossing.
 func _do(what: String, at: Vector2, n: Vector2, el := "") -> void:
-	fx.append({"do": what, "el": el, "p": at, "n": n, "t": 0.0, "life": {"fog": 9.0, "foam": 4.0, "steam": 3.5, "zap": 1.7, "sparks": 1.6, "melt": 3.0, "fall": 2.0, "spit": 2.6, "climb": 4.0}.get(what, .1)})
+	fx.append({"do": what, "el": el, "p": at, "n": n, "t": 0.0, "life": {"fog": 9.0, "foam": 4.0, "steam": 3.5, "zap": 1.9, "sparks": 1.9, "melt": 3.0, "fall": 2.0, "spit": 2.6, "climb": 4.0}.get(what, .1)})
 	match what:
 		"ford":
 			flood = 0.0

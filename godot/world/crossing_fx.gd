@@ -6,7 +6,9 @@ class_name CrossingFX
 const S := 48.0
 const BOLT := [[Color("#5a3606"), 1.75], [Color("#e8a21c"), 1.2], [Color("#ffe14a"), .8], [Color("#fffbd6"), .38]]
 ## Where each fish leaps: along the river, across it, which way, when and for how long.
-const FISH := [[.85, -.2, -2.5, .12, .62], [-.95, -.05, .7, .2, .7], [1.35, .2, 2.6, .27, .66], [-.25, .15, -.7, .16, .58], [-1.75, -.25, 1.5, .33, .6]]
+const FISH := [[.95, -.08, -2.5, .34, .62], [-1.0, 0.0, .7, .36, .7], [2.0, .14, 2.6, .52, .66], [-2.2, .08, -.7, .56, .58], [-.3, -.15, -2.9, .22, .6]]
+## The ways the current takes from where the bolt falls: up or down the river, how far over (of its width), how long and how thick, in squares.
+const ARMS := [[-1, .50, 3.5, .066], [-1, .24, 2.3, .048], [-1, .77, 2.8, .052], [1, .52, 3.4, .066], [1, .78, 2.2, .048], [1, .25, 2.9, .052]]
 const LEAF := Color("#6fae3d")
 
 
@@ -47,15 +49,24 @@ static func _ribbon(ci: Node2D, P: PackedVector2Array, w: Callable, col: Color) 
 		ci.draw_primitive(PackedVector2Array([up[i], down[i + 1], down[i]]), PackedColorArray([col, col, col]), PackedVector2Array())
 
 
-static func _jag(a: Vector2, b: Vector2, n: float, amp: float) -> PackedVector2Array:
-	var m := maxi(3, roundi(a.distance_to(b) / 15))
-	var o := (b - a).normalized().orthogonal()
-	var P := PackedVector2Array()
-	for i in m + 1: P.append(a.lerp(b, i / float(m)) + (o * amp * (.1 + 1.5 * pow(rnd(n + i * 3), 1.4)) * (1 if i % 2 else -1) if i > 0 and i < m else Vector2.ZERO))
-	return P
+static func _jag(a: Vector2, b: Vector2, n: float) -> PackedVector2Array: return PackedVector2Array(OrbFX.broken(a, b, int(n)))
+
+## The same, its colour a different one at each point.
+static func _fade(ci: Node2D, P: PackedVector2Array, w: Callable, tone: Callable) -> void:
+	var m := P.size()
+	for i in m - 1:
+		var da := (P[mini(i + 1, m - 1)] - P[maxi(i - 1, 0)]).normalized().orthogonal() * float(w.call(i / float(m - 1)))
+		var db := (P[mini(i + 2, m - 1)] - P[i]).normalized().orthogonal() * float(w.call((i + 1) / float(m - 1)))
+		var ca: Color = tone.call(i / float(m - 1))
+		var cb: Color = tone.call((i + 1) / float(m - 1))
+		ci.draw_primitive(PackedVector2Array([P[i] + da, P[i + 1] + db, P[i + 1] - db]), PackedColorArray([ca, cb, cb]), PackedVector2Array())
+		ci.draw_primitive(PackedVector2Array([P[i] + da, P[i + 1] - db, P[i] - da]), PackedColorArray([ca, cb, ca]), PackedVector2Array())
 
 
-static func _bolt(ci: Node2D, P: PackedVector2Array, w: float) -> void: for q in BOLT: _ribbon(ci, P, func(p): return w * q[1] * (1.25 - .95 * p), q[0])
+## A light that goes out toward its rim.
+static func _halo(ci: Node2D, p: Vector2, r: float, col: Color, squash := Transform2D.IDENTITY) -> void:
+	var rim := Color(col, 0)
+	for i in 20: ci.draw_primitive(PackedVector2Array([p, p + squash.basis_xform(Vector2.from_angle(i * TAU / 20) * r), p + squash.basis_xform(Vector2.from_angle((i + 1) * TAU / 20) * r)]), PackedColorArray([col, rim, rim]), PackedVector2Array())
 
 
 # ---------------------------------------------------------------- on the water, the lava or in the gap
@@ -141,22 +152,94 @@ static func _comb(ci: Node2D, x: Transform2D, t: float, W: float) -> void:
 			ci.draw_circle(x * (o + Vector2.from_angle(j * TAU / 7 + u * 1.5 + i) * r * Vector2(1.6, .9)), (.02 + .035 * rnd(j * 5 + i)) * S, Color("#f4fbfe") if j % 3 else Color("#cfe6f2"))
 
 
-## Lightning from bank to bank, a different net each time you look, and where the fish go in and out.
+## What falls from the sky, over everything: thick and only light up by you, thinner all the way down, and the burst where it strikes.
+static func sky(ci: Node2D, p: Vector2, t: float, k := 1.15, bursts := true) -> void:
+	var f := int((t + .1) * 22)
+	if t < .19:
+		var from := p + Vector2(.6, -2.7) * S
+		var P := PackedVector2Array()
+		for q: Vector2 in OrbFX.broken(from, p, f * 5 + 1, 12.0):
+			var u := clampf((q - from).dot(p - from) / (p - from).length_squared(), 0, 1)
+			P.append(from.lerp(p, u).lerp(q, .5 + .25 * u))
+		var wide := func(u: float) -> float: return (.03 + .27 * pow(1 - u, 1.4)) * k * S * (.68 + .62 * rnd(f + int(u * 7)))
+		for i in P.size():
+			var u := i / float(P.size() - 1)
+			_halo(ci, P[i], (.16 + .75 * pow(1 - u, 1.2)) * k * S, Color(1, .91, .54, .13))
+		_fade(ci, P, func(u): return wide.call(u) + .9, func(u): return Color(Color("#5a3606"), seg(u, .26, .95)))
+		_fade(ci, P, wide, func(u): return Color(Color("#ffe14a"), seg(u, .2, .74)))
+		_fade(ci, P, func(u): return wide.call(u) * .62, func(u): return Color(Color("#fffbd6"), seg(u, .2, .68)))
+	if bursts and t > 0 and t < .34:
+		var u := t / .34
+		var r := .6 * (1.5 + .9 * CrossingArt.eo(u)) * S
+		_halo(ci, p, r, Color(1, .9, .47, .55 * (1 - u)))
+		_halo(ci, p, r * .45, Color(1, .98, .86, .95 * (1 - u)))
+
+
+## Lightning: from where it fell the current runs along the water or the lava, up and down, broken by chance, and goes out from the middle.
 static func _net(ci: Node2D, x: Transform2D, t: float, W: float, fish: bool) -> void:
 	var f := int(t * 17)
-	var a := 1 - seg(t, .7, .95)
-	if a > 0:
-		for q in [[2.6, .1], [1.7, .12], [.9, .14]]: _clump(ci, x * Vector2(-W * .1, 0), q[0] * S, f + q[0], Color(1, .95, .6, q[1] * a * (.35 if f % 3 == 2 else 1.0)))
-		var far := CrossingArt.eo(seg(t, 0, .16))
-		for i in 5:
-			if (f + i) % 4 == 3: continue
-			var A := Vector2(-W / 2 + .1, (i - 2) * .16 + .2 * (rnd(f * 3 + i) - .5))
-			var B := Vector2(lerpf(A.x, W / 2 if i > 0 and i < 4 else W * .12 + rnd(f + i) * .8, far), ((i - 2) * 1.15 + .8 * (rnd(f * 5 + i) - .5)) * far)
-			var P := _jag(x * A, x * B, f * 7 + i * 13, 8)
-			_bolt(ci, P, (1.6 + rnd(f + i)) * (.5 + .5 * a))
-			for b in range(1, P.size() - 1, 2):
-				if rnd(f * 11 + i * 5 + b) > .45: _bolt(ci, _jag(P[b], P[b] + Vector2.from_angle(rnd(f + b * 3 + i) * TAU) * (.3 + .4 * rnd(f * 2 + b)) * S, f + b, 4), .8)
+	var long := clampf(W / 4.5, 1, 1.4)
+	var a := 1 - seg(t, .65, 1.38)
+	if a > 0: _halo(ci, x.origin, lerpf(.6, 3.6 * long, CrossingArt.eo(seg(t, 0, .5))) * S, Color(1, .95, .65, .4 * a * (.5 if f % 3 == 2 else 1.0)), Transform2D(x.x / S * minf(.75, W / 7), x.y / S, Vector2.ZERO))
+	var far := CrossingArt.eo(seg(t, .16, .85))
+	var gone := CrossingArt.eio(seg(t, .62, 1.38))
+	var all := []
+	for i in ARMS.size():
+		if (f + i * 2) % 7 == 3: continue
+		var l: float = ARMS[i][2] * long * (.9 + .2 * rnd(f + i))
+		var a0 := gone * l * .96
+		var a1 := far * l
+		if a1 - a0 < .12: continue
+		var sd := i * 17 + f / 2 * 3
+		# its way: it parts at once from the others and never crosses them
+		var R := PackedVector2Array()
+		var last := Vector2.ZERO
+		var n := 0
+		while true:
+			var v := minf([0.0, .3, .8, 1.5, 2.3, 3.2, 4.4, 9.0][n], l)
+			if l - v < .2: v = l
+			var g := .5 if v == 0 else clampf(lerpf(.5, ARMS[i][1], CrossingArt.eo(clampf(v / 1.7, 0, 1))) + .06 * sin(v * 1.5 + ARMS[i][0] * 2 + t * 1.3) * minf(v, 1) + .05 * (rnd(sd + v * 9) - .5) * minf(v * 2, 1), .14, .86)
+			var p: Vector2 = x * Vector2((g - .5) * W, ARMS[i][0] * v)
+			if n == 0: R.append(p)
+			else:
+				var more := _jag(last, p, sd + n * 7)
+				more.remove_at(0)
+				R.append_array(more)
+			last = p
+			n += 1
+			if v >= l: break
+		# only what has run so far, and has not gone out yet
+		var P := PackedVector2Array()
+		var total := 0.0
+		for j in R.size() - 1: total += R[j].distance_to(R[j + 1])
+		var run := 0.0
+		for j in R.size() - 1:
+			var d := R[j].distance_to(R[j + 1])
+			var u0 := clampf((a0 / l * total - run) / maxf(d, .01), 0, 1)
+			var u1 := clampf((a1 / l * total - run) / maxf(d, .01), 0, 1)
+			if u1 > u0:
+				if P.is_empty(): P.append(R[j].lerp(R[j + 1], u0))
+				P.append(R[j].lerp(R[j + 1], u1))
+			run += d
+		if P.size() < 3: continue
+		var thick: float = ARMS[i][3] * S * (1 - .45 * gone)
+		var w := func(p: float) -> float: return thick * (.16 + .84 * pow(1 - lerpf(a0, a1, p) / l, .8)) * minf(1, (1 - p) * 5 + .05) * (minf(1, p * 6 + .15) if a0 > 0 else 1.0)
+		_ribbon(ci, P, func(p): return w.call(p) * 3.4, Color(1, .91, .54, .2))
+		all.append([P, func(p): return w.call(p) * .8])
+		# twigs that lean the way it runs
+		for m in 4:
+			var j := int((P.size() - 1) * (.16 + .2 * m + .1 * rnd(f + m + i * 3)))
+			if rnd(f * 3 + m * 7 + i) < .35 or j >= P.size() - 1: continue
+			var d := (P[mini(P.size() - 1, j + 2)] - P[j]).normalized().rotated((-1 if rnd(f + m * 5 + i) < .5 else 1) * (.45 + .4 * rnd(m + f)))
+			var w2: float = w.call(j / float(P.size() - 1)) * .46
+			all.append([_jag(P[j], P[j] + d * (.25 + .4 * rnd(f * 2 + m + i)) * (1 - .5 * j / P.size()) * (1 - .5 * gone) * S, f + m * 3 + i), func(p): return w2 * (1.25 - .95 * p)])
+	for q in BOLT: for o in all: _ribbon(ci, o[0], func(p): return o[1].call(p) * q[1], q[0])
+	if t < .62:
+		var r := .07 * (1 - seg(t, .5, .62)) * (1 + .3 * rnd(f)) * S
+		ci.draw_circle(x.origin, r * 1.5, BOLT[2][0])
+		ci.draw_circle(x.origin, r, BOLT[3][0])
 	if not fish: return
+	_splash(ci, x.origin, (t - .03) / .55, 26, 3)
 	for i in FISH.size():
 		var q: Array = FISH[i]
 		var p: Vector2 = x * Vector2(q[1] * W, q[0])
@@ -214,34 +297,31 @@ static func _melting(art: CrossingArt, x: Transform2D, t: float, W: float) -> vo
 	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-## For an instant you see the bottom: the walls down to a thread of river, very far, and then the dark again.
+## For an instant you see the bottom: the light is born where the bolt goes by, runs along the walls to both sides, down to a thread of river, very far, and goes out.
 static func _depths(ci: Node2D, x: Transform2D, t: float, W: float) -> void:
-	var a := 0.0 if t < .12 else 1.0 if t < .2 else .35 if t < .27 else 1.0 if t < .42 else pow(1 - seg(t, .42, 1.25), 1.6)
-	if a > 0:
-		var tones := ["#8d93b8", "#6f76a0", "#565d88", "#424970", "#31375a", "#252a49"]
-		for i in tones.size():
-			var w := W / 2 * (.86 - .125 * i)
-			for q in [[.02, Color("#12142a", a)], [0.0, Color(Color(tones[i]), a)]]:
-				var P := PackedVector2Array()
-				for m in 34:
-					var y := lerpf(-8, 8, m / 33.0)
-					P.append(x * Vector2(-w - q[0] - .18 * CrossingArt.no(y * (.7 + .12 * (i % 4)) + i * 5), y))
-				for m in 34:
-					var y := lerpf(8, -8, m / 33.0)
-					P.append(x * Vector2(w + q[0] + .18 * CrossingArt.no(y * (.8 + .1 * (i % 3)) + i * 5 + 9), y))
-				ci.draw_colored_polygon(P, q[1])
-		var R := PackedVector2Array()
-		for m in 60:
-			var y := lerpf(-8, 8, m / 59.0)
-			R.append(x * Vector2(W * .05 * sin(y * 2.1), y))
-			if m % 2: _clump(ci, x * Vector2(W * (.05 * sin(y * 2.1) + (.05 + .07 * rnd(m)) * (1 if rnd(m * 5) < .5 else -1)), y), 1.2 + rnd(m), m, Color("#4d6a5c" if m % 3 else "#7a80a6", a))
-		_line(ci, R, 1.3, Color("#1b2040", a))
-		_line(ci, R, .7, Color("#56699a", a))
-	if t < .42:
-		var f := int(t * 20)
-		var P := _jag(x * Vector2(-W / 2 + .1, 0), x * Vector2(0, .2), f * 7, 10)
-		P = P.slice(0, maxi(2, ceili(P.size() * minf(1, t / .12))))
-		for q in [[4.0, .8, Color("#5a3606")], [3.0, .5, Color("#ffe14a")], [1.4, .3, Color("#fffbd6")]]: _ribbon(ci, P, func(p): return q[0] * (1 - .86 * p) + q[1], q[2])
+	var R := .5 + 6 * pow(seg(t, .06, .55), .8) if t < .55 else lerpf(6.5, .3, CrossingArt.eo(seg(t, .55, 1.75)))
+	var a := (0.0 if t < .06 else 1.0 if t < .2 else .55 if t < .26 else 1.0) * (1 - .9 * pow(seg(t, .9, 1.8), 1.3))
+	if a <= .01: return
+	var rows := 48
+	# (round, and it gets farther along some ledges than others)
+	var lit := func(at: float, y: float, i: int) -> float: return a * (1 - seg(Vector2(at * 1.15, y).length() / (R * (.78 + .34 * rnd(i * 7 + (1 if at > 0 else 0) + (2 if y > 0 else 0)) + .08 * CrossingArt.no(y * 1.3 + i))), .12, 1))
+	var strip := func(left: Callable, right: Callable, col: Color, i: int) -> void:
+		for m in rows - 1:
+			var y0 := lerpf(-7, 7, m / float(rows - 1))
+			var y1 := lerpf(-7, 7, (m + 1) / float(rows - 1))
+			var at := [left.call(y0), right.call(y0), right.call(y1), left.call(y1)]
+			var P := [x * Vector2(at[0], y0), x * Vector2(at[1], y0), x * Vector2(at[2], y1), x * Vector2(at[3], y1)]
+			var C := [Color(col, lit.call(at[0], y0, i)), Color(col, lit.call(at[1], y0, i)), Color(col, lit.call(at[2], y1, i)), Color(col, lit.call(at[3], y1, i))]
+			if C[0].a + C[1].a + C[2].a + C[3].a <= .01: continue
+			ci.draw_primitive(PackedVector2Array([P[0], P[1], P[2]]), PackedColorArray([C[0], C[1], C[2]]), PackedVector2Array())
+			ci.draw_primitive(PackedVector2Array([P[0], P[2], P[3]]), PackedColorArray([C[0], C[2], C[3]]), PackedVector2Array())
+	var tones := ["#8d93b8", "#6f76a0", "#565d88", "#424970", "#31375a", "#252a49"]
+	for i in tones.size():
+		var w := W / 2 * (.86 - .125 * i)
+		for q in [[.02, Color("#12142a")], [0.0, Color(tones[i])]]:
+			strip.call(func(y): return -w - q[0] - .18 * CrossingArt.no(y * (.7 + .12 * (i % 4)) + i * 5), func(y): return w + q[0] + .18 * CrossingArt.no(y * (.8 + .1 * (i % 3)) + i * 5 + 9), q[1], i)
+	for q in [[1.3, "#1b2040"], [.7, "#56699a"]]: strip.call(func(y): return W * .05 * sin(y * 2.1) - q[0] / S, func(y): return W * .05 * sin(y * 2.1) + q[0] / S, Color(q[1]), 9)
+	_halo(ci, x.origin, minf(R, 2.2) * S, Color(.88, .91, 1, .4 * a))
 
 
 ## What falls in and is lost: small and dark the deeper.
@@ -404,11 +484,17 @@ static func over(ci: Node2D, by: Crossing) -> void:
 		match f.do:
 			"foam": _gale(ci, x, t, W)
 			"spit": _gale(ci, x, t, W * .5)
-			"zap": _fish(ci, x, t, W)
+			"zap":
+				sky(ci, f.p, t)
+				_fish(ci, x, t, W)
 			"sparks":
-				if by.site.kind == "chasm": continue
+				if by.site.kind == "chasm":
+					sky(ci, f.p, t, .9, false)
+					continue
+				sky(ci, f.p, t)
 				for i in 54:
-					var u := (t - .05 - .75 * rnd(i * 3)) / (.35 + .4 * rnd(i * 5))
+					var out := absf(rnd(i * 9) - .5) * 3.6
+					var u := (t - .14 - .2 * out - .2 * rnd(i * 3)) / (.35 + .4 * rnd(i * 5))
 					if u <= 0 or u >= 1: continue
 					var p := Vector2(W * (rnd(i * 7) - .5) * .8, (rnd(i * 9) - .5) * 3.6)
 					var d := Vector2.from_angle(rnd(i * 11) * TAU) * (.25 + .9 * rnd(i * 13))

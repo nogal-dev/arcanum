@@ -378,10 +378,10 @@ static func _storm(fx: OrbFX, w: Dictionary, t: float) -> void:
 				var tick := int(t * 24) + sd
 				_dot(fx, p, 33 * (1 - .3 * k), Color(ink[1], .22 * k))
 				var sky := p + Vector2(62 + 26 * _rnd(sd), -118 - 30 * _rnd(sd + 2))
-				fx.zap(sky, p, 6.0 * k + .8, tick, [ink[1], ink[2]], rim, false)
-				fx.zap(sky, p, 3.6 * k + .4, tick, [Color.WHITE, ink[0]], ink[1], false)
+				fx.bolt(sky, p, 6.0 * k + .8, tick, [ink[1], ink[2]], rim, false)
+				fx.bolt(sky, p, 3.6 * k + .4, tick, [Color.WHITE, ink[0]], ink[1], false)
 				var at := sky.lerp(p, .5)
-				fx.zap(at, at + Vector2(-26 + 52 * _rnd(tick), 20), 2.2 * k, tick + 3, [ink[0], ink[1]], rim)
+				fx.bolt(at, at + Vector2(-26 + 52 * _rnd(tick), 20), 2.2 * k, tick + 3, [ink[0], ink[1]], rim)
 				OrbitFX._spiky(fx, p, 21 * k + 5, 9, sd, sd, .3, ink[2], 1.4)
 				OrbitFX._spiky(fx, p, 21 * k + 5, 9, sd, sd, .3, Color.WHITE)
 			# clods, and a little smoke

@@ -371,14 +371,13 @@ static func _sparks(fx: OrbFX, w: Dictionary, ink: Array, t: float) -> void:
 	var since := _since(w)
 	var left := 1 - smoothstep(.05, .32, since)
 	if left > 0:
-		# the bolt itself, a straight run of sharp elbows
-		var pts := []
-		var n := maxi(2, int((w.d - 20) / 24))
-		for i in n + 1: pts.append(_at(w, lerpf(20, w.d, float(i) / n), 0.0 if i == n else (7 + 5 * OrbFX.rnd(tick / 3 + i)) * (1 if i % 2 else -1)))
+		# the bolt itself, broken by chance, and the twigs it sheds
+		var pts := OrbFX.broken(_at(w, 20), _at(w, w.d), tick / 3, 13.0)
+		var n := pts.size() - 1
 		var fat := 1.4 + 3.4 * left
-		for q: Array in [[1.7, edge], [0.0, ink[1]]]: for i in n: _limb(fx, pts[i], pts[i + 1], fat + q[0], q[1])
-		for i in n: _limb(fx, pts[i], pts[i + 1], fat * .4, ink[0])
-		for i in range(1, n, 2): fx.zap(pts[i], pts[i] + (pts[i + 1] - pts[i - 1] as Vector2).normalized().rotated((.9 if i % 4 == 1 else -.9)) * (22 + 16 * OrbFX.rnd(tick + i)), 1.9 * left, tick * 3 + i, ink, edge)
+		var wide := range(n + 1).map(func(i): return fat * (.72 + .56 * OrbFX.rnd(tick / 3 + i * 3)))
+		fx.run(pts, wide, ink, edge)
+		for i in range(2, n - 1, maxi(3, n / 6)): fx.bolt(pts[i], pts[i] + (pts[i + 1] - pts[i - 1] as Vector2).normalized().rotated((.45 + .5 * OrbFX.rnd(tick / 3 + i)) * (1 if OrbFX.rnd(i * 5 + w.seed) > .5 else -1)) * (22 + 20 * OrbFX.rnd(tick + i)), fat * .5, tick * 3 + i, ink, edge)
 		if since < 0:
 			for i in 8: fx.ribbon([_at(w, w.d), _at(w, w.d) + Vector2.from_angle(i * TAU / 8 + t * 9) * (18 if i % 2 else 11)], [3.6, 0.0], ink[0])
 	# the signs over them, until they crash
@@ -388,7 +387,7 @@ static func _sparks(fx: OrbFX, w: Dictionary, ink: Array, t: float) -> void:
 			var plus: bool = w.s.signs[e] > 0
 			var c := PLUS if plus else MINUS
 			TrapFX.dashes(fx, e.position, e.r + 9, 7, 1.5, c)
-			for i in 2: fx.zap(e.position + Vector2.from_angle(tick * 1.7 + i * 3) * (e.r + 3), e.position + Vector2.from_angle(tick * 1.7 + i * 3 + 1.2) * (e.r + 5), 1.3, tick * 13 + i, ink, edge)
+			for i in 2: fx.bolt(e.position + Vector2.from_angle(tick * 1.7 + i * 3) * (e.r + 3), e.position + Vector2.from_angle(tick * 1.7 + i * 3 + 1.2) * (e.r + 5), 1.3, tick * 13 + i, ink, edge)
 			var p: Vector2 = e.position + Vector2(e.r * .7 + 5, -e.r - 9)
 			fx.disc(p, 7.4, OUT)
 			fx.disc(p, 6.2, c)
@@ -397,14 +396,14 @@ static func _sparks(fx: OrbFX, w: Dictionary, ink: Array, t: float) -> void:
 	if w.s.pairs != null and not w.s.has("met"):
 		for q in w.s.pairs:
 			if not Lances._here(q[0]) or not Lances._here(q[1]): continue
-			for i in 3: fx.zap(q[0].position + w.side * (i - 1) * 6, q[1].position + w.side * (i - 1) * 6, 1.5, tick * 7 + i, ink, edge, false)
-	if w.s.odd != null and Lances._borne_by(w.s.odd[0], w): for i in 2: fx.zap(w.s.odd[0].position, w.s.odd[1], 1.8, tick * 7 + i, ink, edge, false)
+			for i in 3: fx.bolt(q[0].position + w.side * (i - 1) * 6, q[1].position + w.side * (i - 1) * 6, 1.5, tick * 7 + i, ink, edge, false)
+	if w.s.odd != null and Lances._borne_by(w.s.odd[0], w): for i in 2: fx.bolt(w.s.odd[0].position, w.s.odd[1], 1.8, tick * 7 + i, ink, edge, false)
 	for b in w.s.burst:
 		var s: float = (w.t - b[1]) / .34
 		if s >= 1: continue
 		for i in 12: fx.ribbon([b[0], b[0] + Vector2.from_angle(i * TAU / 12 + b[0].y) * (32 if i % 2 else 17) * (.6 + .4 * s)], [5.5 * (1 - s), 0.0], edge if i % 2 else ink[1])
 		fx.disc(b[0], 13 * (1 - s), ink[0])
-		for i in 5: fx.zap(b[0], b[0] + Vector2.from_angle(i * TAU / 5 + OrbFX.rnd(tick + i)) * 44, 2.0 * (1 - s), tick * 5 + i, ink, edge)
+		for i in 5: fx.bolt(b[0], b[0] + Vector2.from_angle(i * TAU / 5 + OrbFX.rnd(tick + i)) * 44, 2.0 * (1 - s), tick * 5 + i, ink, edge)
 
 
 static func _limb(fx: OrbFX, a: Vector2, b: Vector2, r: float, c: Color) -> void:

@@ -104,11 +104,11 @@ static func _turn_top(fx: OrbFX, w: Dictionary) -> void:
 			if n == 0: return
 			var a: float = from + w.turn.d * [0.0, .36, .7, 1.0][n - 1]
 			var ink := I("bolt", ShieldFX.BOLT)
-			fx.zap(ShieldFX.sp(a, .86), ShieldFX.sp(w.ang - signf(w.turn.d) * .75, .86), 2.6, f * 3, [ink[0], ink[1]], _edge(w), false)
+			fx.bolt(ShieldFX.sp(a, .86), ShieldFX.sp(w.ang - signf(w.turn.d) * .75, .86), 2.6, f * 3, [ink[0], ink[1]], _edge(w), false)
 			for i in 6:
 				var p := ShieldFX.sp(a + (_rnd(i + f) - .5) * 1.4, .7 + .3 * _rnd(i * 3 + f))
 				var v := _dir(_rnd(i + f * 3) * TAU) * 4.5
-				fx.zap(p - v, p + v, 1.2, f + i, [ink[0], ink[1]], _edge(w))
+				fx.bolt(p - v, p + v, 1.2, f + i, [ink[0], ink[1]], _edge(w))
 		"steel":
 			var L := .95 * sin(q * PI)
 			var s := -signf(w.turn.d)

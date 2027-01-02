@@ -434,7 +434,7 @@ static func _current(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var hand := _hand(w)
 	if on.is_empty():
 		# (nobody: it feels about, and goes out)
-		for i in 2: fx.zap(hand, w.o + w.way.rotated((_rnd(st + i) - .5) * .3) * maxf(w.end * (.6 + .3 * _rnd(st * 3 + i)), 24), 2.0, st * 7 + i, ink, edge)
+		for i in 2: fx.bolt(hand, w.o + w.way.rotated((_rnd(st + i) - .5) * .3) * maxf(w.end * (.6 + .3 * _rnd(st * 3 + i)), 24), 2.0, st * 7 + i, ink, edge)
 		return
 	var n := on.size()
 	var k: float = [1.0, .74, .58, .46][n - 1]
@@ -445,11 +445,11 @@ static func _current(fx: OrbFX, w: Dictionary, t: float) -> void:
 		if i > 0: a += a.direction_to(e.position) * on[w.s.from[i]].r * .8
 		var b: Vector2 = e.position - a.direction_to(e.position) * e.r * .5
 		var wide: float = 4.6 * k + .8 if i == 0 else 2.5 * k + .7
-		fx.zap(a, b, wide, st * 3 + i * 40, ink, edge, false)
+		fx.bolt(a, b, wide, st * 3 + i * 40, ink, edge, false)
 		var L := a.distance_to(b)
 		for j in (3 if i == 0 else 1):
 			var m := a.lerp(b, .2 + .25 * j + .15 * _rnd(st + j))
-			fx.zap(m, m + a.direction_to(b).rotated((.8 if _rnd(st + j + i) > .5 else -.8) + .3 * _rnd(st * 5 + j)) * minf(12 + 14 * _rnd(st + j * 3), L * .4), wide * .4, st * 5 + j, ink, edge)
+			fx.bolt(m, m + a.direction_to(b).rotated((.8 if _rnd(st + j + i) > .5 else -.8) + .3 * _rnd(st * 5 + j)) * minf(12 + 14 * _rnd(st + j * 3), L * .4), wide * .4, st * 5 + j, ink, edge)
 		_cage(fx, e, i, k, st, ink, edge)
 	_dot(fx, hand, 4.6 + _rnd(st), edge)
 	_dot(fx, hand, 3.6 + _rnd(st), ink[0])

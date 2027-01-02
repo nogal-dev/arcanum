@@ -8,6 +8,7 @@ extends TroubleScene
 ##   clear, clear_out            {element: ending} that help, thrown or created, and absorbed; worse, worse_out: those that harm
 ##   plain                       those that do neither, but are seen
 ##   mild                        {ending: the one shown in its place until it is lost}
+##   strikes                     in those bad ones, the stretches that are seen whole, and once
 ##   waits, sinks                where each can be left halfway; from where to where the bad ones go with the bar
 ##   begun                       {element: the second it waits at} when another conjuring may go on from it (PairData.begun)
 ##   levels, turn, fade, stir; film: how high the film lies (3)
@@ -137,7 +138,11 @@ func _process(dt: float) -> void:
 func _goal(w: Array) -> float:
 	if w[2]: return INF
 	if w.size() > 3: return w[3]
-	if q.sinks.has(w[0]): return lerpf(q.sinks[w[0]][0], q.sinks[w[0]][1], w[1])
+	if q.sinks.has(w[0]):
+		var to := lerpf(q.sinks[w[0]][0], q.sinks[w[0]][1], w[1])
+		# (what falls in an instant is never left halfway: a bolt would hang there)
+		for s in q.get("strikes", {}).get(w[0], []): if to > s[0] and to < s[1]: return s[1]
+		return to
 	if w[0] in q.plain.values() and w[1] >= 1: return INF
 	var at: Array = q.waits.get(w[0], [])
 	var i := int(w[1] * (at.size() + 1)) - 1
@@ -204,7 +209,9 @@ func _run(dt: float, w: Array) -> void:
 	elif _t < _film.secs:
 		# halfway: a little back and a little on
 		_stir += dt * q.stir / _film.fps
-		_film.show(_t - pingpong(_stir, _film.back()))
+		var back: float = _film.back()
+		for x in q.get("strikes", {}).get(_look, []): if _t >= x[1]: back = minf(back, _t - x[1])
+		_film.show(_t - (pingpong(_stir, back) if back > .01 else 0.0))
 	else:
 		_drop_top()
 		_film.close()

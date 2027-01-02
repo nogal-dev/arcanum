@@ -122,11 +122,11 @@ static func _circuit(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var from := ChannelFX.HAND if i == 0 else 4.0
 		var to := minf(l.r, l.len - (ChannelFX.HAND if back else 4.0))
 		if to < from + 8: continue
-		fx.zap(o + Vector2(from, 0), o + Vector2(to, 0), wide, st * 3 + i * 40, ink, edge, false)
+		fx.bolt(o + Vector2(from, 0), o + Vector2(to, 0), wide, st * 3 + i * 40, ink, edge, false)
 		for j in 2:
 			var x := lerpf(from, to, .2 + .3 * j + .2 * OrbFX.rnd(st + j + i))
 			var way := Vector2.RIGHT.rotated((.8 if OrbFX.rnd(st + j + i) > .5 else -.8))
-			fx.zap(o + Vector2(x, 0), o + Vector2(x, 0) + way * (9 + 12 * OrbFX.rnd(st + j * 3)), wide * .42, st * 5 + j, ink, edge)
+			fx.bolt(o + Vector2(x, 0), o + Vector2(x, 0) + way * (9 + 12 * OrbFX.rnd(st + j * 3)), wide * .42, st * 5 + j, ink, edge)
 		# a spark that runs along it, so that it is seen which way it goes
 		var q := fposmod(t * 1.7 + i * .37, 1.0)
 		if l.r >= l.len - 2: LateFX._star(fx, o + Vector2(lerpf(from, to, q), 0), 7.5 * (.75 if back else 1.0), t * 9, Color("#fffdf0"))
@@ -135,7 +135,7 @@ static func _circuit(fx: OrbFX, w: Dictionary, t: float) -> void:
 		if is_instance_valid(on[i]) and w.rows.any(func(q): return is_same(q[0], on[i])): ChannelFX._cage(fx, on[i], i, k, st, ink, edge)
 	for m in w.marks: if m.k == "arc":
 		var q: float = (Run.time - m.t) / m.life
-		for j in 5: fx.zap(m.p, m.p + Vector2.from_angle(j * TAU / 5 + m.t) * (m.r + 16) * (.6 + .4 * q), 2.4 * (1 - q), st + j, ink, edge)
+		for j in 5: fx.bolt(m.p, m.p + Vector2.from_angle(j * TAU / 5 + m.t) * (m.r + 16) * (.6 + .4 * q), 2.4 * (1 - q), st + j, ink, edge)
 	var hand := ChannelFX._hand(w)
 	ChannelFX._dot(fx, hand, 4.6 + OrbFX.rnd(st), edge)
 	ChannelFX._dot(fx, hand, 3.6 + OrbFX.rnd(st), ink[0])

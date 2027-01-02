@@ -505,21 +505,21 @@ static func _bolts(fx: OrbFX, w: Dictionary, t: float) -> void:
 		if ChainSeeker.bent(l):
 			# (off the ground, and back)
 			var spot: Vector2 = l.mids[0] if l.has("mids") else l.b + _dir(l.petal) * l.R
-			fx.zap(a, spot, 4.4 * k, tick + 9, [ink[1], ink[2]], rim, false)
-			fx.zap(a, spot, 2.6 * k, tick + 9, [Color.WHITE, ink[1]], ink[1], false)
-			for i in 4: fx.zap(spot, spot + _dir(i * 1.7 + tick) * (9 + 7 * _rnd(tick + i)), 1.6 * k, tick + i * 7, [ink[0], ink[1]], rim)
+			fx.bolt(a, spot, 4.4 * k, tick + 9, [ink[1], ink[2]], rim, false)
+			fx.bolt(a, spot, 2.6 * k, tick + 9, [Color.WHITE, ink[1]], ink[1], false)
+			for i in 4: fx.bolt(spot, spot + _dir(i * 1.7 + tick) * (9 + 7 * _rnd(tick + i)), 1.6 * k, tick + i * 7, [ink[0], ink[1]], rim)
 			a = spot
 			way = a.direction_to(b)
 		for i in 3:      # (what forks off it)
 			var u := .2 + .25 * i + .1 * _rnd(tick + i)
 			var from := a.lerp(b, u)
-			fx.zap(from, from + way.rotated((.7 + .4 * _rnd(tick * 3 + i)) * (1 if i % 2 else -1)) * (20 + 16 * _rnd(i + tick)), 1.7 * k, tick * 5 + i, [ink[0], ink[1]], rim)
-		fx.zap(a, b, 5.0 * k, tick, [ink[1], ink[2]], rim, false)
-		fx.zap(a, b, 3.0 * k, tick, [Color.WHITE, ink[1]], ink[1], false)
+			fx.bolt(from, from + way.rotated((.7 + .4 * _rnd(tick * 3 + i)) * (1 if i % 2 else -1)) * (20 + 16 * _rnd(i + tick)), 1.7 * k, tick * 5 + i, [ink[0], ink[1]], rim)
+		fx.bolt(a, b, 5.0 * k, tick, [ink[1], ink[2]], rim, false)
+		fx.bolt(a, b, 3.0 * k, tick, [Color.WHITE, ink[1]], ink[1], false)
 		# round whoever has just been struck
 		for i in 5 if last else 3:
 			var g := i * 2.3 + tick
-			fx.zap(b + _dir(g) * 9, b + _dir(g + 1.0) * (24 + 6 * _rnd(tick + i)), 2.0 * k, tick + i * 11, [ink[0], ink[1]], rim)
+			fx.bolt(b + _dir(g) * 9, b + _dir(g + 1.0) * (24 + 6 * _rnd(tick + i)), 2.0 * k, tick + i * 11, [ink[0], ink[1]], rim)
 		if z < .07: _dot(fx, b, 17, Color(1, 1, 1, .85))
 
 

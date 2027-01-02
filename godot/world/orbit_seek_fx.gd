@@ -144,7 +144,7 @@ static func gusts(fx: OrbFX, w: Dictionary) -> void:
 static func bolts(fx: OrbFX, b: Dictionary, ink: Array, rim: Color) -> void:
 	for q in b.get("bolts", []):
 		var e: float = (Run.time - q[2]) / .24
-		if e < 1: fx.zap(q[0], q[1], 2.8 * (1 - e), q[3], ink, rim, false)
+		if e < 1: fx.bolt(q[0], q[1], 2.8 * (1 - e), q[3], ink, rim, false)
 	if b.has("bolts"): b.bolts = b.bolts.filter(func(q): return Run.time - q[2] < .24)
 
 

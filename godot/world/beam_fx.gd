@@ -365,7 +365,7 @@ static func _wet(fx: OrbFX, w: Dictionary, t: float) -> void:
 	for q in w.s.pools:
 		for i in 9:
 			var a = _dir(_rnd(tick * 3 + i) * TAU) * q[1] * .8 * _rnd(tick * 7 + i)
-			fx.zap(q[0] + a, q[0] + a + _dir(_rnd(tick + i * 5) * TAU) * 20, 1.3, tick * 9 + i, ink, ink[2])
+			fx.bolt(q[0] + a, q[0] + a + _dir(_rnd(tick + i * 5) * TAU) * 20, 1.3, tick * 9 + i, ink, ink[2])
 
 
 static func _bolt(fx: OrbFX, w: Dictionary, t: float) -> void:
@@ -381,27 +381,23 @@ static func _bolt(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var L := a.distance_to(b)
 		if L < 2: continue
 		var side := a.direction_to(b).orthogonal()
-		var n := clampi(int(L / 13), 2, 52)
-		var pts := []
-		var ws := []
-		for j in n + 1:
-			var mid := 1.0 if j > 0 and j < n else 0.0
-			pts.append(a.lerp(b, (j + mid * (_rnd(tick * 7 + j * 3 + i) - .5) * .7) / n) + side * mid * (_rnd(tick * 13 + j * 5 + i * 31) - .5) * 15)
-			ws.append((.75 + .5 * _rnd(tick + j * 7)) * sqrt(w.wide) * k)
+		var pts := OrbFX.broken(a, b, tick * 7 + i * 31, 10.0)
+		var n := pts.size() - 1
+		var ws := range(n + 1).map(func(j): return (.68 + .62 * _rnd(tick + j * 7)) * sqrt(w.wide) * k)
 		for z: Array in [[4.6, rim], [3.5, ink[2]], [2.5, ink[1]], [1.2, Color.WHITE]]: fx.ribbon(pts, ws.map(func(x): return x * z[0]), z[1])
 		for j in int(L / 42):      # (twigs at its sides)
 			var m := clampi(1 + int(_rnd(tick * 3 + j * 11 + i) * (n - 1)), 1, n)
-			fx.zap(pts[m], pts[m] + (a.direction_to(b) * .8 + side * (1 if j % 2 else -1)) * (12 + 16 * _rnd(tick + j)), 1.5 * k, tick * 5 + j, ink, rim)
+			fx.bolt(pts[m], pts[m] + (a.direction_to(b) * .8 + side * (.5 + .7 * _rnd(tick + j * 3)) * (1 if _rnd(tick * 5 + j) > .5 else -1)) * (12 + 20 * _rnd(tick + j)), 1.5 * k, tick * 5 + j, ink, rim)
 	if w.ended >= 0: return
 	for i in w.s.nodes.size():
 		var c: Vector2 = w.s.nodes[i]
-		for j in 7: fx.zap(c, c + _dir(j * TAU / 7 + _rnd(tick + j) * .8) * (13 + 15 * _rnd(tick * 3 + j + i)), 1.8, tick * 9 + j + i, ink, rim)
+		for j in 7: fx.bolt(c, c + _dir(j * TAU / 7 + _rnd(tick + j) * .8) * (13 + 15 * _rnd(tick * 3 + j + i)), 1.8, tick * 9 + j + i, ink, rim)
 		_dot(fx, c, 7.5, ink[1])
 		_dot(fx, c, 5, Color.WHITE)
 	for q in w.s.pools:
-		for r in w.rows: if r[0].position.distance_to(q[0]) < q[1] + r[0].r: fx.zap(q[0], r[0].position, 2.0, tick * 3 + int(r[0].r), ink, rim, false)
+		for r in w.rows: if r[0].position.distance_to(q[0]) < q[1] + r[0].r: fx.bolt(q[0], r[0].position, 2.0, tick * 3 + int(r[0].r), ink, rim, false)
 	var h := _hand(w)
-	for j in 5: fx.zap(h, h + _dir(j * 1.26 + _rnd(tick + j)) * 12, 1.2, tick + j, ink, rim)
+	for j in 5: fx.bolt(h, h + _dir(j * 1.26 + _rnd(tick + j)) * 12, 1.2, tick + j, ink, rim)
 	_dot(fx, h, 5, ink[1])
 	_dot(fx, h, 3.2, Color.WHITE)
 

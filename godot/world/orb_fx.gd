@@ -296,9 +296,9 @@ func _spark_ball(at: Vector2, k: float, turn: float, t: float, tier: int, gone: 
 	disc(at, 13 * k, Color(ink[1], .16))
 	for i in 7:
 		var a := i * TAU / 7 + rnd(tick + i * 5) * 1.3
-		zap(at + Vector2.from_angle(a) * 5 * k, at + Vector2.from_angle(a + (rnd(tick * 3 + i) - .5) * .8) * (13 + 13 * rnd(tick * 7 + i)) * k, 1.25 * k, tick * 11 + i, ink, edge)
+		bolt(at + Vector2.from_angle(a) * 5 * k, at + Vector2.from_angle(a + (rnd(tick * 3 + i) - .5) * .8) * (13 + 13 * rnd(tick * 7 + i)) * k, 1.25 * k, tick * 11 + i, ink, edge)
 	if gone > 34 * k:
-		for i in 2: zap(at - Vector2.from_angle(turn) * 5 * k, at - Vector2.from_angle(turn + (rnd(tick + i * 9) - .5) * .5) * (30 + 12 * i) * k, 1.4 * k, tick * 5 + i, ink, edge)
+		for i in 2: bolt(at - Vector2.from_angle(turn) * 5 * k, at - Vector2.from_angle(turn + (rnd(tick + i * 9) - .5) * .5) * (30 + 12 * i) * k, 1.4 * k, tick * 5 + i, ink, edge)
 	disc(at, 7.4 * k, edge)
 	disc(at, 6.2 * k, ink[1])
 	disc(at + Vector2(-1, -1) * k, 3.9 * k, ink[0])
@@ -424,7 +424,7 @@ func _top(f: Dictionary, c: Vector2, x: float, t: float) -> void:
 			var edge: Color = Effects.rim("lightning") if f.tier > 0 else ink[2]
 			for i in 8:
 				var a := i * TAU / 8 + rnd(tick + i) * .7
-				zap(c + Vector2.from_angle(a) * 5 * k, c + Vector2.from_angle(a + (rnd(tick * 3 + i) - .5) * .9) * (24 + 20 * rnd(tick * 7 + i)) * k, 1.5 * k * (1 - p * .7), tick * 9 + i, ink, edge)
+				bolt(c + Vector2.from_angle(a) * 5 * k, c + Vector2.from_angle(a + (rnd(tick * 3 + i) - .5) * .9) * (24 + 20 * rnd(tick * 7 + i)) * k, 1.5 * k * (1 - p * .7), tick * 9 + i, ink, edge)
 			if x < .04: disc(c, 11 * k, ink[0])
 			bits(c, p, int(9 * more), 50 * k, 2.2, ink, f, PI, 1.6, false)
 		"steel":
@@ -483,11 +483,11 @@ func _leap(f: Dictionary, x: float, t: float) -> void:
 	var b := Vector2(f.x2, f.y2)
 	var tick := int(t * 26) + int(f.seed)
 	var left: float = 1 - x / f.life
-	zap(a, b, 1.7 * left + .5, tick, ink, edge, false)
+	bolt(a, b, 1.7 * left + .5, tick, ink, edge, false)
 	# side branches, thinner
 	for i in 3:
 		var m := a.lerp(b, .2 + .25 * i + .1 * rnd(tick + i))
-		zap(m, m + (b - a).normalized().rotated((.9 if i % 2 else -.9) + rnd(tick * 3 + i) * .4) * (16 + 12 * rnd(tick + i * 7)), 1.1 * left + .3, tick * 5 + i, ink, edge)
+		bolt(m, m + (b - a).normalized().rotated((.9 if i % 2 else -.9) + rnd(tick * 3 + i) * .4) * (16 + 12 * rnd(tick + i * 7)), 1.1 * left + .3, tick * 5 + i, ink, edge)
 
 
 # ---- the tools
@@ -581,32 +581,46 @@ func zap(a: Vector2, b: Vector2, w: float, s: int, ink: Array, edge: Color, tape
 	_band(pts, sides, wide, .5, 0.0, ink[0])
 
 
-## Lightning as the owner likes it since v0.215: broken by chance, never an even zigzag. Each stretch is broken again about its middle, half as far each time; now and then a branch leaves it.
-func bolt(a: Vector2, b: Vector2, w: float, s: int, ink: Array, edge: Color, tapers := true, branches := true) -> void:
-	var L := a.distance_to(b)
-	if L < 2: return
+## Lightning as the owner likes it since v0.216: broken by chance, never an even zigzag. (zap, above, is still that of barriers, traps and artifacts.)
+## The way from one place to another, broken again and again about its middle until no stretch is much longer than "fine".
+static func broken(a: Vector2, b: Vector2, s: int, fine := 11.0) -> Array:
 	var pts := [a, b]
-	var far := L * .2
-	for k in (2 if L < 24 else 3 if L < 60 else 4):
+	var n := clampi(roundi(log(maxf(a.distance_to(b), 1) / fine) / log(2.0)), 1, 6)
+	for k in n:
 		var more := [pts[0]]
 		for i in pts.size() - 1:
 			var p: Vector2 = pts[i]
 			var q: Vector2 = pts[i + 1]
-			more.append(p.lerp(q, .5 + .24 * (rnd(s * 17 + k * 101 + i * 7) - .5)) + (q - p).normalized().orthogonal() * (rnd(s * 31 + k * 53 + i * 13) - .5) * 2 * far)
+			var e := (rnd(s * 31 + k * 53 + i * 13) - .5) * 2
+			var off := signf(e) * (.45 + .55 * absf(e)) * minf(p.distance_to(q) * .31, 9.6)
+			more.append(p.lerp(q, .5 + .34 * (rnd(s * 17 + k * 101 + i * 7) - .5)) + (q - p).normalized().orthogonal() * off)
 			more.append(q)
 		pts = more
-		far *= .52
-	var wide := []
-	for i in pts.size(): wide.append(w * ((1 - .75 * float(i) / (pts.size() - 1)) if tapers else 1.0) * (.72 + .56 * rnd(s + i * 3)))
-	if branches and L > 46:
-		for j in (1 if L < 110 else 2):
-			var i := 2 + int(rnd(s * 7 + j * 19) * (pts.size() - 5))
-			var turn := (.45 + .6 * rnd(s + j * 5)) * (1 if rnd(s * 3 + j) > .5 else -1)
-			bolt(pts[i], pts[i] + (b - a).rotated(turn) * (.16 + .16 * rnd(s * 11 + j)), w * .6, s * 5 + j + 1, ink, edge, true, false)
+	return pts
+
+
+## One stroke along those points: its edge, its body and its heart.
+func run(pts: Array, wide: Array, ink: Array, edge: Color) -> void:
 	var sides := _sides(pts)
 	_band(pts, sides, wide, 1.35, .55, edge)
 	_band(pts, sides, wide, 1.0, 0.0, ink[1])
 	_band(pts, sides, wide, .5, 0.0, ink[0])
+
+
+## A whole bolt: it swells and thins along the way, and now and then a branch leaves it.
+func bolt(a: Vector2, b: Vector2, w: float, s: int, ink: Array, edge: Color, tapers := true, branches := true) -> void:
+	var L := a.distance_to(b)
+	if L < 2: return
+	var pts := broken(a, b, s)
+	var n := pts.size()
+	var wide := []
+	for i in n: wide.append(w * ((1 - .75 * float(i) / (n - 1)) if tapers else 1.0) * (.68 + .62 * rnd(s + i * 3)))
+	if branches and L > 46:
+		for j in (1 if L < 110 else 2):
+			var i := 1 + int(rnd(s * 7 + j * 19) * (n - 3))
+			var turn := (.45 + .6 * rnd(s + j * 5)) * (1 if rnd(s * 3 + j) > .5 else -1)
+			bolt(pts[i], pts[i] + (b - a).limit_length(150).rotated(turn) * (.16 + .16 * rnd(s * 11 + j)), w * .6, s * 5 + j + 1, ink, edge, true, false)
+	run(pts, wide, ink, edge)
 
 
 ## A crack in the ground from its middle: widest there, bent, down to a thread.

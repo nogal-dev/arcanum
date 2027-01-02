@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.216: el rayo se rompe al azar
+
+**Qué trae:** el trazo nuevo del rayo en todos los hechizos, también con Búsqueda, y en los problemas; el icono nuevo de la nova. En el río, la lava, la sima y el derrumbe de Dunstan cae un rayo del cielo en medio. Las barreras, las trampas y los artefactos siguen con el de antes, como estaba acordado.
+
+**Lo que decidí yo:** el orbe normal también lleva el trazo nuevo, para que no desentone con el de Búsqueda. En los cruces no sale ningún hilo de tu mano, porque baja solo del cielo. Tiempos, golpes y alcances no cambian. De paso, en la granja el rayo caía una y otra vez en el mismo sitio mientras ardía: ahora cae una.
+
 ## v0.215: las doce auras
 
 **Qué trae:** lo aprobado en `auras.md`, con sus nombres, iconos, maestrías y las siete runas. Con esto las doce formas que había en el juego tienen ya los doce elementos hechos uno a uno.

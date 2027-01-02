@@ -6,7 +6,7 @@ const LOOK := "res://../test/look"
 const PLACE := {"river": ["marsh", Vector2(1820, 3590)], "lava": ["cinder", Vector2(8335, 3060)], "chasm": ["crag", Vector2(3400, 7170)], "cut": ["quarry", Vector2(3705.6, 3744)],
 	"goats": ["cinder", Vector2(8760, 4340)], "mine": ["deep1", Vector2(4368, 3264)]}
 const SECS := {"river-frost-end": 9.0, "river-sand-end": 9.0, "lava-earth-end": 9.0, "lava-frost-end": 7.6, "chasm-frost-end": 8.6, "chasm-wind-end": 8.0, "river-steam": 9.0, "lava-steam": 9.0, "chasm-steam": 8.6, "river-water": 5.0,
-	"river-absorb-water": 5.0, "lava-fire": 5.0, "lava-wind": 6.0, "lava-plant": 5.0, "river-plant-fire": 4.2, "chasm-plant-fire": 4.2, "river-lightning": 2.0, "lava-lightning": 2.0, "chasm-lightning": 2.0}
+	"river-absorb-water": 5.0, "lava-fire": 5.0, "lava-wind": 6.0, "lava-plant": 5.0, "river-plant-fire": 4.2, "chasm-plant-fire": 4.2, "river-lightning": 2.4, "lava-lightning": 2.4, "chasm-lightning": 2.4}
 
 
 func run(runner) -> void:

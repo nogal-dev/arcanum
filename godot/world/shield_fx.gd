@@ -650,7 +650,7 @@ static func _blow(fx: OrbFX, w: Dictionary, b: Dictionary, t: float) -> void:
 				var f := int(z * 15)
 				var k := 1 - seg(z, .2, .4)
 				var ink := I("bolt", BOLT)
-				for j in (3 if b.pf and q[0] == null else 2): fx.zap(from, to, ((3.4 if b.pf else 2.6) if j == 0 else 1.3) * k, f * 5 + j * 11 + b.seed, [ink[0], ink[1]], Color(OUT.lightning, k), false)
+				for j in (3 if b.pf and q[0] == null else 2): fx.bolt(from, to, ((3.4 if b.pf else 2.6) if j == 0 else 1.3) * k, f * 5 + j * 11 + b.seed, [ink[0], ink[1]], Color(OUT.lightning, k), false)
 				if z < .22: fx.bits(to, z / .22, 8, 26, 3.0, ink, {"ang": 0.0, "seed": b.seed})
 		"steel":
 			if e < .3: fx.bits(c, e / .3, 9 + 7 * i, 34 + 18 * i, 3.4, [Color.WHITE, Color("#ffe9a8"), Color("#f1bf4b")], {"ang": b.a, "seed": b.seed}, 1.3, 2.2)

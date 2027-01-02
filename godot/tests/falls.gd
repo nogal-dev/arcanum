@@ -68,6 +68,9 @@ func _bank(site: String) -> void:
 			await t.step(1)
 			n += 1
 		if Run.cfx.get("stream", {}).is_empty(): continue
+		if Crossing.from_sky(a, el):
+			t.check(Run.cfx.stream.none, "%s, %s: nothing leaves your hand, it falls from the sky" % [site, el])
+			continue
 		var d: float = (Run.cfx.stream.to - a.p).dot(a.n) / a.by.reach()
 		t.check(absf(d + .85) < .1 if a.does.has("as") or not CrossData.MIDDLE[a.by.site.kind].has(el) else absf(d) < .1, "%s, %s: where it begins (%.2f)" % [site, el, d])
 		while not Run.cfx.stream.is_empty() and Run.cfx.stream.t < ConjureFX.STREAM.create * .8: await t.step(1)

@@ -148,7 +148,7 @@ static func _mark(fx: OrbFX, w: Dictionary, m: Dictionary) -> void:
 			_dot(fx, m.p, m.r * 1.35, Color(BOLT[0], .42 * k))
 			for i in 4:
 				var a: float = i * TAU / 4 + _rnd(int(Run.time * 24) + i) * 1.4
-				fx.zap(m.p + _dir(a) * m.r * .7, m.p + _dir(a + .3) * (m.r + 12), 1.4 * k, int(Run.time * 24) + i, I("bolt", BOLT), Color(BOLT[3]))
+				fx.bolt(m.p + _dir(a) * m.r * .7, m.p + _dir(a + .3) * (m.r + 12), 1.4 * k, int(Run.time * 24) + i, I("bolt", BOLT), Color(BOLT[3]))
 		"steel":
 			for z: Array in [[1.5, Color(IRON[4])], [0.0, Color.WHITE]]: _spiky(fx, m.p, 17 * lens(.3 + e * .7), 6, m.seed, m.seed, .2, z[1], z[0] * k)
 			fx.bits(m.p, e, 6, 30, 2.2, [Color(IRON[0]), Color(GOLD[1]), Color(IRON[1])], f, PI, 2.6, false)
@@ -493,7 +493,7 @@ static func _swarm(fx: OrbFX, w: Dictionary, t: float) -> void:
 		OrbitSeekFX.bolts(fx, b, ink, rim)
 		if b.is in ["out", "stays"] or b.is == "back" and b.t < .06:
 			var a: Vector2 = b.get("start", b.from)
-			fx.zap(a, b.p, 3.6 if b.is != "back" else 1.6, int(t * 26) * 7 + b.i, ink, rim, false)
+			fx.bolt(a, b.p, 3.6 if b.is != "back" else 1.6, int(t * 26) * 7 + b.i, ink, rim, false)
 			_spiky(fx, a, 8, 7, tick + b.i, t * 5, .4, Color(ink[0], .9))
 	for b in w.s.sparks:
 		var p: Vector2 = w.o.lerp(b.p, born)
@@ -507,14 +507,14 @@ static func _swarm(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var sd: int = tick + b.i * 7
 		for i in 2:
 			var a := _rnd(sd * 5 + i) * TAU
-			fx.zap(p + _dir(a) * 6 * size, p + _dir(a + .3) * 19 * size, 1.4 * size, sd + i, ink, rim)
+			fx.bolt(p + _dir(a) * 6 * size, p + _dir(a + .3) * 19 * size, 1.4 * size, sd + i, ink, rim)
 		for z: Array in [[1.0, 1.7, rim], [1.0, 0.0, ink[2]], [.76, 0.0, ink[1]], [.5, 0.0, Color.WHITE]]: _spiky(fx, p, 16.5 * size * z[0], 9, sd, t * 5, .34, z[2], z[1] * size)
 	# a thread leaps now and then between two that pass close
 	var f := int(t * 9)
 	if w.ended < 0 and w.t > .3 and _rnd(f) < .5:
 		var a: Dictionary = w.s.sparks[int(_rnd(f + 3) * w.s.sparks.size())]
 		var b: Dictionary = w.s.sparks[(a.i + 1) % w.s.sparks.size()]
-		if a.is == "home" and b.is == "home": fx.zap(a.p, b.p, 1.5, int(t * 26), ink, rim, false)
+		if a.is == "home" and b.is == "home": fx.bolt(a.p, b.p, 1.5, int(t * 26), ink, rim, false)
 
 
 # ---- steel: a sword every half second
