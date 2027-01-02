@@ -19,6 +19,7 @@ Programa: `tools/planos/zonas/molinos.py`.
 - **Los bandidos del último molino** muelen ese trigo de noche y lo venden barato. La posada ya lo sirve, y va camino de la capital.
 - **Donde la hierba no se mueve** hay un escudo levantado desde la batalla, y dentro dos soldados, uno de cada torre, que huyeron juntos. Si comes el pan y duermes, lo sueñas con los ojos de uno de ellos, y así sabes dónde buscar.
 - **El sueño nunca enseña qué había en medio.**
+- **Llega a La carretera vieja** (aprobado por el dueño, 2 de enero): la caminera cambia queso de sus cabras por harina en la aldea, y el escultor, que come de su pan, también lo sueña.
 
 ## Lo que toca
 
