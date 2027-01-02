@@ -1,6 +1,6 @@
 # Los llanos altos
 
-La llanura alta y fría entre la ciudad del hielo y el campo de batalla. 272 × 385 casillas (abierta, unas 180 de ancho). **La manada, y que dé la vuelta a la llanura, aprobadas** (dueño, 2 de enero de 2027). **El plano y los sitios, propuesta de Claude, pendiente de su sí.** Nada construido.
+La llanura alta y fría entre la ciudad del hielo y el campo de batalla. 272 × 385 casillas (abierta, unas 180 de ancho). **La manada, y que dé la vuelta a la llanura, aprobadas** (dueño, 2 de enero de 2027). **El plano y los sitios, de Claude, aprobados** (mismo día). Nada construido.
 
 ![El plano](zonas/llanos-altos.jpg)
 
