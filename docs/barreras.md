@@ -4,7 +4,7 @@
 
 ![Boceto](barreras.png)
 
-**La de arena cambió** (dueño, 2 de enero de 2027): la duna del boceto no paraba nada, te escondía, así que pasa a ser la esquiva de arena (`esquivas.md`). La barrera es ahora un castillo, abajo en `esquivas.png`. Su nombre, «Emboscada de arena», se queda con la esquiva; **el del castillo, por poner.**
+**La de arena cambió** (dueño, 2 de enero de 2027): la duna del boceto no paraba nada, te escondía, así que pasa a ser la esquiva de arena (`esquivas.md`). La barrera es ahora un castillo, abajo en `esquivas.png`. Su nombre, «Emboscada de arena», se queda con la esquiva; **el castillo se llama «Alcázar de arena»** (Alcazar of Sand).
 
 ## La idea
 

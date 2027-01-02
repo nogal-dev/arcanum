@@ -1,6 +1,6 @@
 # Las esquivas, elemento por elemento
 
-**Las doce, aprobadas por el dueño el 2 de enero de 2027.** La idea es suya: «como las invocaciones, un solo tipo de magia, que no combine con el resto, pero que haya una de cada elemento». **Sin montar.** Los daños, sobre un golpe normal de 100, por ajustar jugando. Los nombres, por elegir.
+**Las doce, aprobadas por el dueño el 2 de enero de 2027.** La idea es suya: «como las invocaciones, un solo tipo de magia, que no combine con el resto, pero que haya una de cada elemento». **Sin montar.** Los daños, sobre un golpe normal de 100, por ajustar jugando. Los nombres, abajo, elegidos por él; falta el de agua.
 
 ![Boceto](esquivas.png)
 
@@ -30,6 +30,25 @@ Programa: `tools/planos/esquivas.py`.
 | **Luz** | Recto y al instante | Lo ciegas segundo y medio y dejas una llama |
 | **Oscuridad** | Te metes en tu sombra y sales más allá | Sales de la suya, a su espalda, y se la oscureces |
 
+## Los nombres
+
+Los españoles, del dueño (2 de enero de 2027); los ingleses, propuesta. Al montarlas pasan a `nombres-hechizos.md`.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Estallido fugaz | Fleeting Blast |
+| Agua | (por elegir) |  |
+| Tierra | Catapulta rocosa | Rock Catapult |
+| Viento | Hojarasca | Fallen Leaves |
+| Rayo | Zigzag fulminante | Thunderous Zigzag |
+| Acero | Tajo rezagado | Belated Slash |
+| Planta | Liana salvadora | Saving Vine |
+| Hielo | Reflejo congelado | Frozen Reflection |
+| Arena | Emboscada de arena | Sand Ambush |
+| Vapor | Silueta vaporosa | Vaporous Silhouette |
+| Luz | Destello cegador | Blinding Flash |
+| Oscuridad | Sombra prestada | Borrowed Shadow |
+
 ## De dónde salen algunas
 
 - **Arena** era la barrera de arena, la duna (`barreras.md`): escondía y no paraba nada. Más corta, y sin el daño por casilla.
@@ -45,4 +64,4 @@ Programa: `tools/planos/esquivas.py`.
 
 ## Por decidir
 
-Quién las enseña y dónde; los nombres.
+Quién las enseña y dónde; el nombre de la de agua.
