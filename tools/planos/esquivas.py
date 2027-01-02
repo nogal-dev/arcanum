@@ -13,7 +13,9 @@ def a1(c): c.line(c.curve(A,(84,142),(122,92)),(74,146,224),20); c.line(c.curve(
 def a2(c): c.poly([(176,104),(266,92),(290,122),(266,154),(176,142),(196,123)],(74,146,224),(190,224,255)); [c.line([(186,y),(246,y-2)],(170,212,252),2) for y in(114,132)]; c.me(238,123); c.foe(278,123); c.poly([(308,66),(332,66),(332,180),(308,180)],(98,100,112),(150,152,162)); c.pow(298,123,10,HIT,7,8)
 def t1(c): rocks(c,44,138,1); c.line([(14,178),(24,166)],SHOT,2.5); c.circ(27,162,5,SHOT,HIT,1.5); c.arrow([(66,126),(102,104)],(230,230,236)); c.me(*B)
 def t2(c): rocks(c,212,160,.9); c.me(326,150); c.arrow([(240,156),(300,151)],(230,230,236)); c.oval(212,182,20,5,(20,20,24,150)); c.foe(212,84); c.arrow([(212,124),(212,104)],HIT); c.pow(212,84,17,(214,184,140),6,6)
-def v1(c): c.me(*A,True); c.arrow([(50,138),(92,148),(84,148)][:2]+[(112,108)],COL['Viento'],3); leaf(c,80,128,.3); leaf(c,62,160,-.5,(206,176,90),.8); c.me(122,88)
+def v1(c):                                                                  # a stick beside each stretch says how you steer it
+    c.me(28,150,True); c.arrow(c.curve((44,150),(104,154),(106,92)),COL['Viento'],3); c.me(108,72); leaf(c,62,172,-.3,(206,176,90),.8); leaf(c,84,108,-.9)
+    for x,y,a,b in((62,126,6,0),(136,124,0,-6)): c.circ(x,y,11,(70,74,88),(150,154,168),1.6); c.circ(x+a,y+b,6.5,(226,230,240))
 def v2(c):
     c.foe(186,84); c.foe(190,172); c.arrow([(202,92),(246,112)],SHOT); c.arrow([(206,166),(268,146)],SHOT); c.me(236,122,True); c.me(280,138,True) ; c.line(c.curve((238,120),(262,96),(284,134)),COL['Viento'],2); c.arrow(c.curve((288,128),(300,92),(318,90)),COL['Viento'],2.5); c.me(332,84); leaf(c,262,90,.4); leaf(c,310,118,-.7,(206,176,90)); leaf(c,300,170,.9,COL['Planta'],.8)
 def r1(c): c.me(*A,True); q=[(36,140),(70,150),(62,112),(98,122),(92,86),(122,90)]; c.line(q,(255,246,190),6); c.line(q,COL['Rayo'],3); c.me(126,86)
@@ -56,7 +58,7 @@ def sand():
     d.arrow([(179,126),(179,92)],COL['Arena']); d.said(208,'La arena los barre a todos, y cada torre aplasta al que la levantó.'); return [a,b,d]
 E=[element(*q) for q in(
  ('Fuego','Un estallido en los pies','Te lanza por los aires.','Revienta donde estabas.',f1,f2),('Agua','Te haces charco','Te cuelas entre ellos.','Te lo llevas y lo estampas.',a1,a2),('Tierra','La roca te empuja','Se queda, y para un disparo.','Otra sale debajo de él.',t1,t2),
- ('Viento','Como una hoja','Puedes torcer a mitad.','Los dos siguientes te apartan.',v1,v2),('Rayo','En zigzag','Llegas una casilla más lejos.','Cae un rayo donde estabas.',r1,r2),('Acero','Dos círculos de alquimia','Entras por uno y sales por otro.','Su golpe le sale por detrás.',s1,s2),
- ('Planta','Una liana','Tira de ti y te saca.','Otra lo deja atado.',p1,p2),('Hielo','Patinas','Llegas mucho más lejos.','Rompe tu estatua, y se congela.',h1,h2),('Arena','Te hundes','Asomas más allá.','Buceas, y sales entre pinchos.',e1,e2),
+ ('Viento','Como una hoja','Giras mientras vas.','Los dos siguientes te apartan.',v1,v2),('Rayo','En zigzag','Llegas una casilla más lejos.','Cae un rayo donde estabas.',r1,r2),('Acero','Dos círculos de alquimia','Entras por uno y sales por otro.','Su golpe le sale por detrás.',s1,s2),
+ ('Planta','Una liana','Tira de ti y te saca.','Otra lo deja atado.',p1,p2),('Hielo','Patinas','Llegas mucho más lejos.','Dejas una estatua que congela.',h1,h2),('Arena','Te hundes','Asomas más allá.','Buceas, y sales entre pinchos.',e1,e2),
  ('Vapor','Te haces nube','Los atraviesas.','Dura más, y los escalda.',w1,w2),('Luz','Recto y al instante','Estás allí antes que el golpe.','Lo ciegas, y dejas una llama.',l1,l2),('Oscuridad','Por tu sombra','Entras, y sales más allá.','Sales de la suya, detrás de él.',o1,o2))]
-sheet(['Las esquivas: una por elemento',top(),'A la izquierda, la normal. A la derecha, la perfecta']+[E[i:i+3] for i in range(0,12,3)]+['La barrera de arena nueva: un castillo',sand()],sys.argv[1])
+if __name__=='__main__': sheet(['Las esquivas: una por elemento',top(),'A la izquierda, la normal. A la derecha, la perfecta']+[E[i:i+3] for i in range(0,12,3)]+['La barrera de arena nueva: un castillo',sand()],sys.argv[1])
