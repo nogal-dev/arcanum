@@ -2,7 +2,11 @@
 
 **Idea del dueño, 28 de diciembre:** aprovechar por dentro la montaña que une el Risco, Rimewater, Las cuestas y el valle del río (`costuras.md`, «La sierra»). Por fuera no se sube por ningún lado. Por dentro, unas cuevas con entradas en dos, tres o las cuatro zonas; un atajo que primero hay que limpiar; quizá alguna misión pequeña; y arriba del todo una salida, con alguna criatura de hielo y difícil. **Al dueño le gusta todo (28 de diciembre).** El detalle es de Claude, sin construir, y los nombres, provisionales.
 
-![El plano](zonas/sierra-cuevas.jpg)
+**Dibujado de nuevo el 2 de enero de 2027,** a la medida del mapa agrandado (propuesta, pendiente del sí del dueño): `python tools/planos/zonas/monte.py rock`, y luego `out` e `in`. De lado, como en el plano viejo: `zonas/sierra-cuevas.jpg`.
+
+![Por fuera](zonas/monte-fuera.jpg)
+
+![Por dentro](zonas/monte-dentro.jpg)
 
 ## Qué es este sitio
 
@@ -17,7 +21,8 @@
 5. **La sala grande.** A oscuras, con columnas de piedra y una charca del deshielo de arriba. Se juntan todas las galerías. El techo está lleno de murciélagos: huyen de la luz y salen volando hacia el cielo, así que siguiéndolos se encuentran la grieta y la chimenea.
 6. **El redil.** Una pared con las marcas de los rebaños, en rojo, una por familia y una raya por año. Todas se acaban en el mismo.
 7. **El almacén de los bandidos.** Han clavado tablas al fondo, porque algo respira al otro lado. Es el aire: una cueva con una boca abajo y otra arriba respira de verdad.
-8. **La chimenea.** Un pozo con repisas y luz de día al final. Es la única manera de subir a la cima.
+8. **La chimenea.** Un pozo con repisas y luz de día al final, pegado a la sala. Es la única manera de subir a la cima, y sale justo encima.
+9. **El descansillo** (propuesta de Claude, 2 de enero): a media galería de Las cuestas, bancos de piedra donde los pastores esperaban a que escampara, y un cencerro colgado de un palo. Si lo tocas, los murciélagos salen en dos chorros, uno por la grieta y otro por la chimenea: enseña las salidas sin gastar luz.
 
 ## Limpiarlo y abrirlo
 
@@ -71,6 +76,8 @@ No habla: es una criatura de un elemento, y con esas no se habla (`saberes.md`).
 
 ## Tamaño y dudas
 
-- Dos mapas: las cuevas, unas 130 × 90 casillas, y la cima, unas 50 × 45.
+- Dos mapas: las cuevas, 151 × 130 casillas, con cada boca justo debajo de donde está fuera, y la cima, unas 50 × 45 con sus picos (el suelo, 42 × 32).
+- **Alturas:** la sala, 0; el fondo de la grieta, 1 (dos por debajo del prado); las bocas, 3, como lo de fuera. Las galerías bajan en cuesta.
+- **Del Risco al valle,** unas 130 casillas por dentro; por Las cuestas, unas 400.
 - **Niveles:** el Risco es de las primeras zonas y Rimewater no. El camino del Risco a la sala, fácil; hacia Rimewater, más duro; la cima, lo que más.
 - **Falta:** las criaturas de la sala y las piezas para el Cartógrafo.

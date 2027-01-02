@@ -54,3 +54,7 @@ Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`).
 - **La boca helada,** en (205, 33), con una senda desde el camino. Se ajusta con el monte de la cueva.
 - **Las salidas:** al Risco por arriba (x 133), al valle del río por la derecha (camino y 60, río y 100).
 - **Por retocar en el juego:** las dos manadas de la esquina de arriba a la derecha de hoy, (151, 22) y (177, 22): la segunda queda al pie del monte.
+
+## El monte de la cueva
+
+Láminas: `zonas/monte-fuera.jpg` y `zonas/monte-dentro.jpg`; lo de dentro, en `sierra.md`. **Propuesta, pendiente del sí del dueño.** Una sola montaña de unas 187 × 90 casillas entre el Risco, Rimewater, Las cuestas y el valle del río. Se dibuja una vez (`base/monte.png`) y `grande.py` la pone encima de las cuatro, así que no queda costura. Ya no hay hueco sin dibujar entre ellas. Al construir cada zona, su trozo de pared sale de este dibujo.

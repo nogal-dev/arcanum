@@ -71,7 +71,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 
 **Queda por ajustar al dibujarlas:** los tonos de hierba, y las paredes altas, que en los planos son una mancha gris. 
 
-**La sierra** (idea del dueño, 28 de diciembre; aprobada). Dibujo: `zonas/sierra-risco.jpg`. La pared del sur del Risco subía y en Rimewater no había nada al otro lado. Es una sola montaña repartida entre cuatro mapas: la pared del Risco, la esquina de arriba a la derecha de Rimewater, la roca de Las cuestas y la del valle. El hueco de 52 × 51 casillas que no era de ninguna es su centro.
+**La sierra** (idea del dueño, 28 de diciembre; aprobada). **Dibujada de nuevo el 2 de enero, de una pieza, para el mapa agrandado** (`sierra.md`, `zonas/monte-fuera.jpg`; pendiente de su sí): su pie manda sobre las esquinas de las cuatro zonas, y las casillas de abajo son las de antes. Dibujo de antes: `zonas/sierra-risco.jpg`. La pared del sur del Risco subía y en Rimewater no había nada al otro lado. Es una sola montaña repartida entre cuatro mapas: la pared del Risco, la esquina de arriba a la derecha de Rimewater, la roca de Las cuestas y la del valle. El hueco de 52 × 51 casillas que no era de ninguna es su centro.
 
 - **En Rimewater:** al pie, de (149, 0) a (156, 14), (170, 24), (184, 34), (193, 45) y (200, 54). Cae hacia el sur con la cara alta y oscura de los límites. No toca el camino ni el campo de los viajeros. De las dos manadas de esa esquina, la de (177, 22) queda dentro y hay que moverla.
 - **En el Risco:** queda el primer escalón, y detrás la pared sube como límite (hoy son tres escalones claros, que parece que se suban).

@@ -92,6 +92,7 @@ def leaning(m):                                                            # the
     q=G.DONE['El puerto'][1]; t=b.crop([int(v*U) for v in q]); m.paste(t,(int((q[0]-X0)*U),int((q[1]-Y0)*U))); d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(255,246,214),width=5)
     t=Image.open('tools/planos/base/risco-nuevo.jpg').convert('RGB').resize((int((RISCO[2]-RISCO[0])*U),int((RISCO[3]-RISCO[1])*U)),Image.LANCZOS); m.paste(t,(int((RISCO[0]-X0)*U),int((RISCO[1]-Y0)*U)))
     t=Image.open('tools/planos/base/rimewater-nueva.jpg').convert('RGB').resize((int((RIME[2]-RIME[0])*U),int((RIME[3]-RIME[1])*U)),Image.LANCZOS); m.paste(t,(int((RIME[0]-X0)*U),int((RIME[1]-Y0)*U)))
+    t=Image.open('tools/planos/base/monte.png').resize((int(156*U),int(88*U)),Image.LANCZOS); m.paste(t,(int((196-X0)*U),int((1258-Y0)*U)),t)
     return m
 WALK=[(182,1338),(156,1332),(142,1322),(138,1306),(132,1297),(120,1293),(106,1299),(92,1309),(78,1317),(64,1318),(52,1300),(54,1270),(62,1230),(72,1180),(78,1130),(88,1080),(112,1016),(144,956),(172,896),(188,842),(186,806)]   # the way that is walked, from Rimewater up to the glacier
 WALK2=[(76,1142),(96,1134),(118,1130),(142,1132),(158,1122)]                 # from the Galecrag's last crag, through the cave
