@@ -68,9 +68,9 @@ Cinco rastros de pisadas llegan de todas partes y acaban en el mismo sitio. El l
 
 El perno vuelve a la ciudad en los tres. Si no viste la maqueta, el primer final no sale, pero Hulda te dice que en la casa de los planos hay algo que no ha querido mirar: se puede ir a por ello antes de decidir.
 
-**Premios (propuesta).** Otro trabajo: **la válvula,** un artefacto con pega. Cada segundo sin lanzar sube la presión y tu siguiente hechizo pega más; si la dejas llegar arriba, te revienta encima. Fin de turno: **el silbato,** un tesoro. Dejarla ir: una casa a bordo de la segunda ciudad, con cama, a la que te puedes subir cuando pasa.
+**Premios (aprobados).** Otro trabajo: **la válvula,** un artefacto con pega. Cada segundo sin lanzar sube la presión y tu siguiente hechizo pega más; si la dejas llegar arriba, te revienta encima. Fin de turno: **el silbato,** un tesoro. Dejarla ir: una casa a bordo de la segunda ciudad, con cama, a la que te puedes subir cuando pasa.
 
-## La mazmorra (las salas, propuesta de Claude)
+## La mazmorra (las salas, aprobadas por el dueño, 2 de enero)
 
 ![Por dentro](zonas/cuna-dentro.jpg)
 
@@ -85,7 +85,7 @@ Programa: `tools/planos/zonas/cuna_dentro.py`. Pequeña: seis salas. **Cada cosa
 7. **El montacargas.** El atajo, al foso.
 8. **La chimenea.** Por aquí sales volando.
 
-## El jefe: la mazmorra entera (aprobado en general)
+## El jefe: la mazmorra entera (aprobado)
 
 1. **La huida, por dentro.** De vuelta por las ruedas, el horno y la calle, que ahora están en marcha: las casas se ponen de pie a tu paso, el horno escupe y las válvulas sueltan chorros. Solo cosas que ya has visto. **Puedes deshacer algo de lo que hiciste por el camino:** si le das un golpe al engranaje, un brazo irá más lento; si cierras la válvula, soplará menos. Acabas saliendo por la chimenea.
 2. **De pie en su foso.** Las dos grúas son los brazos, el campanario es la cabeza. Un brazo da un manotazo; si te aguantas en la hierba blanda de la rampa hasta el final, **la garra se queda clavada** y le puedes dar en la muñeca. La campana manda una onda alrededor. Los autómatas corren con piezas a repararla: se las quitas o los apartas.
@@ -114,4 +114,4 @@ En la casa de los planos te llevas los papeles; la maqueta se queda. Es una rece
 
 ## Lo que falta
 
-El visto bueno a las salas y a los premios, un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.
+Cómo casa cada final con los de la ciudad (dueño: pensarlo en los dos órdenes), un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.

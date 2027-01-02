@@ -41,7 +41,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
    - **Si cambia según dónde estés, el juego lo avisa antes de conjurar.** Desde arriba las dos caras pueden parecer iguales. Primero, que se vea (piedrecitas que caen, polvo, la piedra que se mueve). Si no basta, lo dice alguien que esté al lado, o tu mago: «Si quito las de abajo, se me vienen encima las de arriba».
 7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
 8. **Secretos con verbos distintos:** conjurar, saltar, mover, seguir un rastro. El premio no se alcanza sin resolverlos.
-9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas.
+9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas. Si algo depende de la ciudad que anda (o de otra cosa que puede acabarse), se piensa qué pasa cuando se acabe, **en los dos órdenes:** ningún final de una misión deshace lo que ya arreglaste en otra (dueño).
 10. **Al menos una vista de frente** donde tenga sentido, de una pantalla, dos o media vuelta (`docs/vista-de-frente.md`), y un campo para los viajeros junto al camino: una franja larga para unos cinco carros, no un círculo.
 
 **En cada mazmorra, una o dos cosas que se resuelvan conjurando,** sobre todo si es pequeña (dueño, 2 de enero de 2027):
