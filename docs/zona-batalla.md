@@ -27,6 +27,8 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 | Las tumbas mezcladas, blancas y negras | Los enterró quien vino luego |
 | Desde el último molino, de noche: todo apunta al redondel | Nadie ha subido a mirar |
 
+**Fue hace cincuenta años.** El escudo de Alrik y Thyra, que huyeron hacia el sur, es de la misión de Los molinos (`zona-molinos.md`), y el golpe que paraba salió del redondel.
+
 ## Lo que se hace
 
 - **Donde un hechizo sigue vivo, los tuyos cambian** (`entorno.md`): pelear es llevar a cada enemigo a la mancha que te conviene.
@@ -35,4 +37,4 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 
 ## Por decidir
 
-Cuándo fue; qué hacía Maren aquí (su arcón, `zona-hollowmere.md`); quién lleva la granja; qué criaturas hay; qué pasa cuando le cuentas a alguien lo del medio.
+Qué hacía Maren aquí (su arcón, `zona-hollowmere.md`); quién lleva la granja; qué criaturas hay; qué pasa cuando le cuentas a alguien lo del medio.

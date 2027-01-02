@@ -60,6 +60,7 @@ El árbol de la ciudad de la planta (`ciudades.md`) se ve desde todo el continen
 | **La colina de Halla,** en la marisma. Ya era un mirador al que la gente dejó de subir | Con la marea baja, la calzada vieja dibujada bajo el agua, que sigue hacia donde ya no va nadie. Y el ermitaño pasando por el mar, si lo mudaste |
 | **Lo alto del camino de ceniza** | Los dos cauces secos, enteros: se entiende por dónde bajará la lava antes de la gran noche |
 | **El último molino,** en los llanos | El campo de batalla. De noche se ve que todos los hechizos van al mismo sitio, en medio (`zona-batalla.md`) |
+| **El sueño del pan,** en Los molinos (2 de enero) | La batalla con los ojos de un soldado: solo se puede mirar a los lados, y eso dice dónde estaba (`zona-molinos.md`) |
 | **Lo alto de la torre del Cénit** | La capital entera. Sus calles y canales dibujan un círculo: ya estaba decidido que se descubriera desde un sitio así (`capital.md`). Tras la misión final, la misma vista con la ciudad cambiada |
 | **El hueco del centro de la isla del viento** | El suelo pasando por debajo: la zona que toque ese día |
 | **La loma de la campana,** en el valle del río (28 de diciembre; `zona-valle.md`) | La raya roja de Kettil en las tres casas, y detrás, en la roca, la marca de otra riada a la misma altura |

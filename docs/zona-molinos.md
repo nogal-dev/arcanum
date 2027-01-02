@@ -1,6 +1,6 @@
 # Los molinos
 
-La mitad sur de los llanos del oeste, al acabar La bajada del Risco. 200 × 190 casillas. **La idea, el plano y el pan que sueña, aprobados** (dueño, 1 y 2 de enero de 2027). Nada construido.
+La mitad sur de los llanos del oeste, al acabar La bajada del Risco. 200 × 190 casillas. **La idea, el plano, el pan que sueña y la misión, aprobados** (dueño, 1 y 2 de enero de 2027). Nada construido.
 
 ![El plano](zonas/molinos-plano.jpg)
 
@@ -21,6 +21,44 @@ Programa: `tools/planos/zonas/molinos.py`.
 - **El sueño nunca enseña qué había en medio.**
 - **Llega a La carretera vieja** (aprobado por el dueño, 2 de enero): la caminera cambia queso de sus cabras por harina en la aldea, y el escultor, que come de su pan, también lo sueña.
 
+## La misión principal: «Las botas en la puerta» (aprobada por el dueño, 2 de enero de 2027)
+
+![El sueño y el relevo](zonas/molinos-sueno.jpg)
+
+Programa: `python tools/planos/molinos_sueno.py docs/zonas/molinos-sueno.jpg`.
+
+**En una frase:** la gente que come ese pan se levanta dormida y camina hacia la batalla, y para pararlo hay que relevar a dos soldados muertos que siguen sujetando un escudo.
+
+**Cuándo fue la batalla:** hace cincuenta años. Maren pudo estar de joven, y quedan viejos que la recuerdan.
+
+**La gente:** **Gisla,** la posadera; no come pan, cena gachas. **Asmund,** el molinero del tercer molino, y su hija **Signy,** que tenía veinte años. **Svala,** la que manda en el último molino. **Alrik,** de la Orden, y **Thyra,** del Círculo, los dos soldados. Y dos viajeros, uno de cada torre, que fingen no conocerse y compran todo el pan: las dos quieren que nadie sueñe.
+
+1. **Las botas.** A Gisla se le van los huéspedes de noche sin pagar, pero dejan las botas. Unos vuelven al amanecer, avergonzados; dos no han vuelto.
+2. **La noche.** Once personas descalzas y dormidas salen hacia el campo de batalla. Si las despiertas, echan a correr a ciegas. Se las desvía con muros, viento suave o de la mano, antes de los hechizos que aún arden. Al llegar al borde del redondel se paran todas y miran.
+3. **La harina** viene del último molino, al que se sube por las aspas. Svala y los suyos siegan el trigo que crece solo en la batalla. También lo comen, y duermen atados.
+4. **El molino parado.** Asmund molió ese trigo hace ocho años, un año malo. Signy se levantó dormida y se quemó en el fuego de la batalla. Él dijo que se había ido a la capital. En la aldea recuerdan «el año de los sueños» y lo achacan al centeno.
+5. **El sueño,** de frente. Comes el pan, duermes y ves con los ojos de Alrik. Solo se mira a los lados: el primer molino, justo a tu izquierda; la charca, delante; Thyra, a tu derecha. Con eso encuentras el sitio. Si miras al medio, todo se pone blanco y te despiertas.
+6. **El escudo.** No se ve nada, solo hierba quieta. Si levantas el tuyo ahí, se enciende el suyo. Quien lo pruebe sin haber soñado también lo encuentra.
+7. **El relevo.** Aguantas tú, y ellos sueltan. Llega el último golpe de aquella batalla, que lleva cincuenta años empujando: se para con el escudo, en tres embestidas, con cualquier elemento. Si fallas, ellos lo vuelven a levantar y se intenta otra vez. Alguien pregunta «¿Ha terminado?», y se deshacen.
+
+El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
+
+| Qué haces | Qué queda |
+|---|---|
+| **Los relevas, y antes el escultor talla lo que ha soñado** (bueno para todos, el difícil) | La prueba, en piedra: cientos de soldados de los dos bandos mirando al mismo sitio. Svala y los suyos pasan a segadores, el tercer molino gira y Asmund entierra a su hija |
+| **Los relevas sin más** | Nadie vuelve a levantarse dormido, pero se pierde lo que el sueño enseñaba. Solo queda tu palabra |
+| **Echas a los bandidos y quemas la harina** | Se acaba el pan, y el barato también. El escudo y el trigo siguen: meses después lo siega otro |
+| **Vendes la harina a los dos viajeros** | Mucho dinero. Esa noche quitan el escudo a su manera, y nadie volverá a saber nada |
+| **Dejas que llegue a la capital** | Una calle entera sale en camisón, y mueren algunos. Son muchos los que han soñado lo mismo, y empiezan a preguntar a las torres |
+
+**Cómo se descubre el final bueno.** Una noche el escultor de La carretera vieja está descalzo junto al escalón: en veinte años no había pasado de las tumbas. Si hablas con él, dice que necesita tallarlo.
+
+**Según el ave.** Vendida, no hay viento: toda la hierba está quieta, el sitio solo lo da el sueño, y Svala mueve la muela a mano. Libre, sopla seguido y la hierba quieta se ve siempre.
+
+**Lo que se lleva uno** (propuesta de Claude): experiencia grande; **las dos insignias** (tesoro), una de cada torre, halladas juntas. Maren sabe quiénes eran.
+
+**Lo que hay que vigilar:** Agda también sale de noche (`aventureros-encargos-nuevos.md`), pero ella te habla; aquí son once a la vez y dormidos. La granja de la batalla siembra donde se apagan los hechizos: su trigo también sueña hasta el relevo.
+
 ## Lo que toca
 
 | Lado | Qué hay |
@@ -34,4 +72,4 @@ Programa: `tools/planos/zonas/molinos.py`.
 
 ## Por decidir
 
-La misión entera y sus finales; quién lleva la posada; las criaturas.
+Las criaturas, además del hámster de grano; una misión secundaria; qué hacen los dos viajeros si los sigues.
