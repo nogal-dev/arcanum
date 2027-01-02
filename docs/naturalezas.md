@@ -2,6 +2,26 @@
 
 Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregida por el dueño. Los números son bases para probar: están en `godot/data/nature_data.gd`, las reglas en `godot/world/natures.gd` y las pruebas en `node tools/godot/test.mjs natures`.
 
+## La regla que manda ahora (dueño, 2 de enero de 2027; sin montar en el juego)
+
+**Cómo reacciona una criatura depende de su cuerpo, no de su elemento.** Que sea de fuego no quiere decir que el agua la apague: si tiene piel y no lleva fuego encima, no hay nada que apagar.
+
+- **Las que están hechas de su elemento** (una gota de escoria, una piedra que anda, un elemental) siguen con la tabla de abajo.
+- **Los animales y monstruos de piel, pelo, pluma o concha** solo tienen las reacciones que les pegan, casi siempre una o dos, pensadas con cada uno. También la de avivarse con su propio elemento: solo si tiene sentido.
+- **Pueden compartir** las de un cuerpo parecido: a varios de pelo les puede pasar lo mismo.
+- **Resistencias, aparte:** que un elemento haga algo más o algo menos de daño según lo que son podría estar bien en el futuro. Por pensar.
+
+**A quién le toca revisión** (propuesta de Claude; hoy todas usan la tabla entera):
+
+| Cuerpo | Criaturas |
+|---|---|
+| Hechas de su elemento: se quedan | Gota de escoria, las cinco de piedra, gotita, escarchillo, mole glacial, remolino de polvo, fuego fatuo de niebla, céfiro, centinela de hierro, centinela de la tormenta, gólem de yunque, acechador del pantano |
+| Objeto con algo dentro: por su objeto | Olla a presión (ya tiene la suya), rana de papel y serpiente de pergamino (papel: arden), ermitaños de tintero y del depósito (tinta) |
+| Animal: una o dos propias | Salamandra, mantis, anguila, medusa, pulpo, pez pluma, halcón, comadreja, chotacabras, gusano de hielo, araña de carámbano |
+| Persona o con forma de persona | Arquera de hielo, lancero del cielo, llamavientos |
+
+La salamandra sí lleva brasa en la garganta cuando va a escupir, así que el agua se la apaga: ahí la regla y la tabla dicen lo mismo. Los guardianes se miran uno a uno.
+
 ## La idea
 
 Hoy ninguna criatura común reacciona distinto a un elemento que a otro. Con esto, cada una está hecha de algo, y tu magia lo nota: el agua le corta el hechizo a una de brasa, el fuego se contagia entre las de planta.

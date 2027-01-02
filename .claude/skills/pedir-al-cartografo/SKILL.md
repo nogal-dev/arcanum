@@ -40,9 +40,10 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 2. **Dónde más sale.** Un bicho corriente se ve muchas veces: vive en dos o más zonas, varios en cada una, y ningún final lo quita del juego, solo lo cambia de sitio. Lo pesado, igual, aunque vaya solo. Si algo sale una vez en toda la partida, es un jefe o una cacería.
 3. **El ataque,** uno y claro (dos, si es pesado), que salga de su cuerpo o de su vida. No usa tus hechizos: tiene lo suyo, que se puede parecer.
 4. **Cómo se le gana:** el momento en que queda vendida (se queda sin munición, no ve, tiene que beber).
-5. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
-6. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
-7. **Qué la distingue** de las que ya hay, por silueta y por ataque.
+5. **Qué le hacen los elementos,** por su cuerpo y no por su elemento: una o dos reacciones que le peguen (mojada, la liebre no se carga). Solo lo que está hecho de su elemento, como una gota de escoria, usa la tabla entera de `docs/naturalezas.md`.
+6. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
+7. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
+8. **Qué la distingue** de las que ya hay, por silueta y por ataque.
 8. **Si vuela,** cuándo está arriba y cuándo baja (`docs/voladores.md`). Lleva una postura de derribada.
 
 **Qué se escribe:**
