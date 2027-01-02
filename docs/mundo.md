@@ -45,7 +45,7 @@
 | El camino de la piedra | Con tu pueblo de la luz (`zona-camino.md`) |
 | La carretera vieja | El trozo cerrado entre la cantera y el camino de la piedra: la cabeza del rey y una mina de la ciudad de acero (`zona-carretera.md`) |
 | El Colegio y su orilla | La mitad oeste de la costa del norte: la torre de los magos, al otro lado del río (dueño, 30 de diciembre; `zona-colegio.md`) |
-| La costa del norte | La mitad este: acantilados y mar, hasta el bosque. Más combates y misiones sueltas |
+| La costa del norte | La mitad este: acantilados y mar, hasta el bosque. Los barcos la cruzan por tierra hasta el golfo, y la costa se cae (`zona-costa-norte.md`) |
 | La costa de los pozos | La única tierra con agua al otro lado del desierto, con los desterrados |
 | El bosque de la horca | Gallows Crag y tu pueblo oscuro. Neutral en elementos, pero siniestro. Son dos mapas: al norte el bosque, con tu pueblo, y al sur, tras la montaña, el castillo (`zona-horca-misiones.md`) |
 
