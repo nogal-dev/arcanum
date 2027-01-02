@@ -3,9 +3,9 @@
 Entre el camino de la piedra y las tierras del acero, con el paso a la ciudad de la tierra al sur. 292 × 425 casillas, pero casi la mitad es montaña que no se sube. **La idea, aprobada por el dueño** (2 de enero de 2027): la cala que se vacía, los baños y el mar del camino de la piedra alargado son cosas suyas o que le gustaron mucho. **El plano, los nombres y los detalles, propuesta de Claude.** La cala más honda y los sitios 20 a 22, con el sí del dueño (mismo día).
 
 ![El plano](zonas/golfo.jpg)
-![Los tres estados](zonas/golfo-estados.jpg)
+![Los cuatro estados](zonas/golfo-estados.jpg)
 
-Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que queda hasta La carretera vieja, con `rock`.
+Programa: `tools/planos/zonas/golfo.py <full | dry | pools | baths>`. La montaña que queda hasta La carretera vieja, con `rock`.
 
 ## Qué es este sitio
 
@@ -20,7 +20,7 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que qu
 5. **Las bocas.** Cinco tomas de hierro. De ahí bajan las mangueras.
 6. **El desagüe.** Devuelve el agua hirviendo por una zanja pelada.
 7. **La cría.** El rincón de agua tranquila donde nacían los peces, ahora blanco y muerto.
-8. **La cueva del fondo.** En una pared de roca, casi abajo del todo. Su boca queda bajo el agua. Se entra con la cala seca, o buceando con la burbuja de la ciudad del agua (dueño): así el secreto no se pierde aunque la ciudad no vuelva.
+8. **La cueva del fondo.** En la pared de roca más baja. Su boca queda bajo el agua. Se entra con la cala seca, o buceando con la burbuja de la ciudad del agua (dueño): así el secreto no se pierde aunque la ciudad no vuelva.
 9. **El túnel nuevo,** con su puerta de hierro.
 10. **El cruce.** El camino pasa por encima de los surcos. Con la ciudad en marcha no se pasa.
 11. **El cobertizo de las barcas.** Donde se esconde el goliat joven.
@@ -49,11 +49,21 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que qu
 
 | Cómo acabó ella | Aquí |
 |---|---|
-| Se queda junto al volcán | Si hiciste las pozas, les deja una caldera vieja y la bomba, y Bajamar pasa a vivir de **unos baños termales** (dueño): casa de baños, taberna más grande, gente de paso. Si no, se va sin más. En los dos casos los peces vuelven y en los surcos crece hierba |
+| Se queda junto al volcán | Si hiciste las pozas, les deja una caldera vieja y la bomba, y Bajamar pasa a vivir de **unos baños termales** (dueño; abajo): casa de baños, taberna más grande, gente de paso. Si no, se va sin más. En los dos casos los peces vuelven y en los surcos crece hierba |
 | Cambia de ruta a medias | Sigue viniendo. Enfría ella el agua si llevaste a alguien de Bajamar a la reunión |
 | Se hunde con el túnel | Un día no viene. La gente espera en la orilla con las cestas. Luego sale gente por el túnel, y Bajamar la acoge |
 
 La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
+
+### Los baños, en los escalones de la cala
+
+**Idea del dueño** (2 de enero de 2027): cada escalón con su muro y su agua, separada de las otras. Los detalles, de Claude, con su sí.
+
+- **La compuerta se queda cerrada** y el mar, fuera.
+- **Cada escalón, un agua.** La caldera calienta solo el de arriba. Rebosa por el muro en cascadas y se templa: arriba quema, en el segundo está caliente y en el tercero, tibia. Cada uno está partido por muretes en varias piscinas.
+- **El centro, hondo y frío,** con los dos barcos debajo. La cueva del secreto da ahí, y se sigue llegando buceando.
+- **La casa de baños** está al borde, junto a la escalera. El muro queda de paseo, con la piscina a un lado y el mar al otro.
+- **Las pozas de la zanja van antes.** Las haces en la misión, con la ciudad aún viniendo, para enfriar el agua. La gente descubre que dentro se está muy bien, y por eso luego sabe qué hacer con la cala.
 
 ## Los bordes
 
