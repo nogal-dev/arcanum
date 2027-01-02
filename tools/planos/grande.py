@@ -45,17 +45,17 @@ NEW=[
  ('La bajada del Risco', 'Del Risco a Los molinos', (262, 773, 210, 314)),
  ('La carretera vieja', 'De la cantera al pueblo de la luz', (583, 681, 180, 264)),
  ('La costa del norte', 'Con el puerto y las afueras de la capital', (879, 131, 231, 241)),
- ('El camino de los elfos', 'Campo abierto hasta los leñadores', (1110, 160, 90, 187)),
+ ('El camino de los elfos', 'El bosque que ya no está, hasta los leñadores', (1110, 96, 96, 275.6)),
  ('La orilla del golfo', 'El camino largo al este, con su pueblo', (971, 700, 270, 93)),
  ('La salida del fuego', 'De la ciudad del fuego a La travesía', (1327, 1192, 194, 137)),
  ('Las dunas', 'De La travesía a la ciudad de la arena', (1674, 1176, 163, 135)),
  ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169)),
  ('El puerto', 'El paso de montaña, junto al Risco', (306, 1040, 147, 156))]   # the new land, shared out: name, where, and its box
-DONE={'La costa del norte':('tools/planos/base/costa.jpg',(878.8,131,1110,371.6),(1036,250)),'El tendido':('tools/planos/base/tendido.jpg',(340,131,600.8,312),(470,296)),'El paso del río':('tools/planos/base/paso.jpg',(214,262,426.8,472),(330,455)),'La ciudad de Hielo':('tools/planos/base/hielo.jpg',(20,676,214,807),(117,798)),'Los llanos altos':('tools/planos/base/llanos.jpg',(214,472,426.8,773),(330,640)),'Las rodadas':('tools/planos/base/rodadas-nueva.jpg',(593.5,955,805.8,1219.8),(716,1130)),'Rimewater':('tools/planos/base/rimewater-nueva.jpg',(69,1288,265,1402),(196,1392)),'La bajada del Risco':('tools/planos/base/bajada.jpg',(262,773,472,1087),(360,1030)),'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-nuevo.jpg',(142,1087,306,1288),(250,1266)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196)),'El valle escondido':('tools/planos/base/valle-escondido.jpg',(472,773,558,956)),
+DONE={'El camino de los elfos':('tools/planos/base/elfos.jpg',(1110,96,1206,371.6),(1158,300)),'La costa del norte':('tools/planos/base/costa.jpg',(878.8,131,1110,371.6),(1036,250)),'El tendido':('tools/planos/base/tendido.jpg',(340,131,600.8,312),(470,296)),'El paso del río':('tools/planos/base/paso.jpg',(214,262,426.8,472),(330,455)),'La ciudad de Hielo':('tools/planos/base/hielo.jpg',(20,676,214,807),(117,798)),'Los llanos altos':('tools/planos/base/llanos.jpg',(214,472,426.8,773),(330,640)),'Las rodadas':('tools/planos/base/rodadas-nueva.jpg',(593.5,955,805.8,1219.8),(716,1130)),'Rimewater':('tools/planos/base/rimewater-nueva.jpg',(69,1288,265,1402),(196,1392)),'La bajada del Risco':('tools/planos/base/bajada.jpg',(262,773,472,1087),(360,1030)),'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-nuevo.jpg',(142,1087,306,1288),(250,1266)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196)),'El valle escondido':('tools/planos/base/valle-escondido.jpg',(472,773,558,956)),
  'Los molinos':('tools/planos/base/molinos.jpg',(415.8,626,570.8,773)),'El campo de batalla':('tools/planos/base/batalla.jpg',(426.8,312,621.8,625),(513,612)),'El camino de la piedra':('tools/planos/base/camino.jpg',(621.8,459,831.8,669)),'':('tools/planos/base/hueco.jpg',(570.8,625,621.8,669))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
 COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
 ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
- [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)]]   # the last three branch off
+ [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)],[(1326,170),(1286,126),(1250,128),(1200,121.5)]]   # the last three branch off
 def smooth(P,shut=False,n=3):
     for _ in range(n):
         Q=[] if shut else [P[0]]
@@ -71,14 +71,14 @@ def woods(m,u):                                                            # the
     for px,col in((27,(138,175,193)),(12,(154,188,198))): m.paste(col,box,grown(px).crop(box))
     m.paste((166,193,138),box,land.crop(box)); d=ImageDraw.Draw(m); rnd=random.Random(5)
     old=smooth([(1206,40),(1214,104),(1240,150),(1270,190),(1300,372),(1461,372),(1461,480),(1760,480),(1760,0),(1196,0)],True,2); mo=Image.new('L',land.size,0); ImageDraw.Draw(mo).polygon(S(old),fill=255); mo=Image.fromarray(np.minimum(np.asarray(mo),np.asarray(land)))
-    m.paste((74,110,66),box,mo.crop(box)); L=mo.load()
+    d.polygon(S([(1204,106),(1224,82),(1262,74),(1262,166),(1204,166)]),fill=(176,160,114)); m.paste((74,110,66),box,mo.crop(box)); L=mo.load()
     d.line(S(smooth([(1000,258),(1060,250),(1130,266),(1207,269)])),fill=(206,182,134),width=int(4*u))
     d.line(S(c),fill=(120,102,76),width=int(3*u),joint='curve'); d.line(S([(1118,354),(1207,354)]),fill=(135,119,93),width=int(3*u))
     under=Image.new('L',(W,land.size[1]),0); du=ImageDraw.Draw(under)
     for ri,R in enumerate(ROOTS):                                          # the great tree's roots come out through the wood and go into the sea
         P=smooth(R); n=len(P); Q=[]
         for i in range(n-1):
-            for t in range(10): f=(i+t/10)/(n-1); x=P[i][0]+(P[i+1][0]-P[i][0])*t/10; y=P[i][1]+(P[i+1][1]-P[i][1])*t/10; Q.append((x+math.sin(f*23+ri)*2.2,y+math.cos(f*19+ri)*2.2,((7.2-5.9*f) if ri<5 else (3.6-2.7*f))+math.sin(f*41+ri)*.35))
+            for t in range(10): f=(i+t/10)/(n-1); x=P[i][0]+(P[i+1][0]-P[i][0])*t/10; y=P[i][1]+(P[i+1][1]-P[i][1])*t/10; Q.append((x+math.sin(f*23+ri)*2.2,y+math.cos(f*19+ri)*2.2,((7.2-5.9*f) if ri<5 else 2.7 if ri==8 else (3.6-2.7*f))+math.sin(f*41+ri)*.35))
         for off,sh,col in((1.3,0,(54,42,32)),(0,0,(112,88,62)),(-1.4,-1,(140,113,80))):
             for x,y,z in Q:
                 z=z*(1 if sh==0 else .5)+(off if sh==0 else 0); d.ellipse([(x-z+sh)*u,(y-z+sh)*u,(x+z+sh)*u,(y+z+sh)*u],fill=col)
@@ -88,7 +88,7 @@ def woods(m,u):                                                            # the
         x,y=rnd.uniform(1125,1715),rnd.uniform(20,440); q=(int(x*u),int(y*u))
         if q[1]>=land.size[1] or not land.getpixel(q): continue
         deep=min(1,max(0,(math.hypot((x-1334)/1.25,y-240)-110)/190)); o=L[q]>0
-        if not o and rnd.random()>.16: continue
+        if not o: continue                                                 # all the open side has been cut
         z=rnd.uniform(3,5)+deep*rnd.uniform(1,5) if o else rnd.uniform(2.4,3.8); g=int(112-deep*52+rnd.uniform(-9,9)) if o else int(138+rnd.uniform(-9,9)); col=(int(g*.56),g,int(g*.55)) if o else (int(g*.72),g,int(g*.56))
         edge=all(land.getpixel((min(W-1,int((x+dx*z*1.1)*u)),max(0,min(land.size[1]-1,int((y+dy*z*1.1)*u))))) for dx,dy in((1,0),(-1,0),(0,1),(0,-1)))
         if edge and not under.getpixel(q): d.ellipse([(x-z+1)*u,(y-z+1.4)*u,(x+z+1)*u,(y+z+1.4)*u],fill=(int(col[0]*.6),int(col[1]*.62),int(col[2]*.62))); d.ellipse([(x-z)*u,(y-z)*u,(x+z)*u,(y+z)*u],fill=col); d.ellipse([(x-z*.6)*u,(y-z*.7)*u,(x+z*.25)*u,(y+z*.1)*u],fill=tuple(min(255,v+13) for v in col))
@@ -101,7 +101,7 @@ def draw(out,u=1.6,names=True):
     for i,(n,_,(x,y,ww,hh)) in enumerate(NEW if u==1.6 else []):
         if n in DONE or n=='Hielo': continue
         o=m.crop([int(v*u) for v in(x,y,x+ww,y+hh)]); m.paste(Image.blend(o,Image.new('RGB',o.size,(120,232,150)),.55),(int(x*u),int(y*u))); d.rectangle([x*u,y*u,(x+ww)*u,(y+hh)*u],outline=(20,110,60),width=5); d.text(((x+ww/2)*u,(y+hh*(.7 if i==9 else .3))*u),chr(65+i),font=F(46),fill=(14,80,44),anchor='mm')
-    for n,(f_,q,*at) in DONE.items(): t=Image.open(f_).convert('RGB').resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); n and d.rectangle([v*u for v in q],outline=(255,246,214),width=3); d.text((at[0][0]*u,at[0][1]*u) if at else ((q[0]+q[2])/2*u,(q[3]-9)*u),n,font=F(int(14*u)),fill=(255,222,120),stroke_width=int(3*u),stroke_fill=(40,28,20),anchor='ms')
+    for n,(f_,q,*at) in DONE.items(): t=Image.open(f_).convert('RGB').resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); n and d.rectangle([v*u for v in q],outline=(255,246,214),width=3); d.text((at[0][0]*u,at[0][1]*u) if at else ((q[0]+q[2])/2*u,(q[3]-9)*u),n,font=F(int(min(14,(q[2]-q[0])/max(1,len(n))/.56)*u)),fill=(255,222,120),stroke_width=int(2.4*u),stroke_fill=(40,28,20),anchor='ms')
     for n in list(Z):
         if n in DONE or n=='Hielo': continue
         a,b,c,e,k=Z[n]; q=put(n); t=src.crop([int(v*3.072) for v in(a,b,c,e)]).resize((round((q[2]-q[0])*u),round((q[3]-q[1])*u)),Image.LANCZOS); m.paste(t,(round(q[0]*u),round(q[1]*u))); d.rectangle([v*u for v in q],outline=(255,246,214) if k!='stretch' else (255,206,84),width=4)

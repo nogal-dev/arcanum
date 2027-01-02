@@ -151,7 +151,7 @@ def things(LV):
     def leafy(x,y,z): c=g.choice(((108,146,76),(122,156,82),(94,134,70))); i.shade(ring(x,y,z*.8,9),z*1.5); q=ring(x,y,z,9); i.poly(rough(q,g.randrange(999),z*.16,2),mix(c,(30,46,24),.35)); i.poly(rough([(x+(u-x)*.78-z*.1,y+(v-y)*.78-z*.12) for u,v in q],g.randrange(999),z*.14,2),c)
     def bent(x,y,z): c=g.choice(((116,142,78),(132,148,88))); i.shade(ring(x,y+z*.4,z*.7,9),z*1.3); q=[(x+(u-x)*.8,y+(v-y)*1.25+z*.3) for u,v in ring(x,y,z,9)]; i.poly(rough(q,g.randrange(999),z*.16,2),mix(c,(30,46,24),.35)); i.poly(rough([(x+(u-x)*.74,y+(v-y)*.7+.1) for u,v in q],g.randrange(999),z*.14,2),c)      # the sea wind has combed them
     R1=lambda x,y,z:i.stone(x,y,z,g,(176,168,150)); al_=(0,0,W,H)
-    grow(40,bent,1,2,(0,20,W,70)); grow(120,leafy,1.4,3,(206,110,W,H),lambda x,y:math.sin(x*.09)+math.sin(y*.1+1)>-.2+(260-x)*.012); grow(46,leafy,1.3,2.6,(154,160,206,270)); grow(44,leafy,1.3,2.6,(0,60,150,162)); grow(10,R1,1.6,2.8,al_); grow(90,R1,.35,1.1,al_)
+    grow(40,bent,1,2,(0,20,W,70)); grow(120,leafy,1.4,3,(206,110,W,H),lambda x,y:x<258 and math.sin(x*.09)+math.sin(y*.1+1)>-.2+(260-x)*.012); grow(46,leafy,1.3,2.6,(154,160,206,270)); grow(44,leafy,1.3,2.6,(0,60,150,162)); grow(10,R1,1.6,2.8,al_); grow(90,R1,.35,1.1,al_)
     k=0
     for _ in range(9000):
         x,y=g.uniform(0,W),g.uniform(0,H)

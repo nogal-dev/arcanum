@@ -162,5 +162,5 @@ Descritas enteras en `zonas/pedido-costa-norte-criaturas.md`; faltan los bocetos
 | Este | El camino a los leñadores (166,7), el acantilado del norte (33) y el del golfo (279) |
 
 - **Alturas:** el prado está en 3 junto al mar del norte y baja sin escalones hasta 0 en la playa. Por eso el barco cargado baja casi solo y el carro vacío sube con dos yuntas.
-- **El camino de los elfos** se queda con 115 casillas de ancho: esta zona le ha cogido el resto para llegar al golfo.
+- **El camino de los elfos,** al este, no tiene árboles (`zona-camino-elfos.md`): los nuestros se acaban antes de llegar a la linde.
 - **Falta en el plano de la capital:** que la barca de la aldea llegue a los muelles.

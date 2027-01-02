@@ -494,10 +494,10 @@ Programas: `tools/planos/zonas/planta.py` y `planta_perfil.py`. 330 × 260 casil
 - **A lo alto se entra por un solo sitio,** en el tronco. Al principio no te dejan pasar: ganarte su confianza es poder subir.
 - **El gnomo que hace de enlace** es alguien con nombre: el único que sabe lo que se dice arriba y abajo.
 - **En la linde, el pueblo de los leñadores,** humanos la mayoría. Delante del bosque hay un campo de tocones: los de más lejos, grises y viejos; los de junto a los árboles, recién cortados.
-- **La unión con la ciudad del fuego:** lleva sesenta años cociendo con leña, desde que se atascó la Forja, y esa leña sale de aquí. Por eso el bosque ha retrocedido tanto.
+- **La unión con la ciudad del fuego:** lleva sesenta años cociendo con leña, desde que se atascó la Forja, y esa leña sale de aquí. Por eso el bosque ha retrocedido tanto: llegaba hasta La costa del norte (`zona-camino-elfos.md`, con las fechas).
 - **Lo que hiciste en la Forja decide lo que encuentras:**
   - **La desatascaste:** el fuego ya no compra leña. El bosque respira, pero los leñadores se han quedado sin trabajo por tu culpa, y los elfos quieren echarlos. Unos cuantos se han ido a la ciudad del fuego a levantar una posada con la leña que sobró.
-  - **Sigue atascada:** cada mes se corta más, y ya van por los primeros hijos del árbol gigante. Hasta ahora cortaban bosque corriente, y los elfos protestaban y nada más. Esto no lo van a consentir.
+  - **Sigue atascada:** cada mes les piden más leña, y ya van por los primeros hijos del árbol gigante, donde cada tronco cuesta una pelea. Hasta ahora cortaban bosque corriente, y los elfos protestaban y nada más. Esto no lo van a consentir.
 - **Objetivo final: que se acabe la pelea por la linde** (el cómo, sin definir):
   - **Un acuerdo:** los elfos enseñan a los de fuera a hacer crecer árboles, algo que nunca han querido enseñar a nadie. Los tocones vuelven a ser bosque, y los leñadores viven de cuidarlo. **La madera** te la mandan ellos, sin que los elfos se enfaden.
   - **Los elfos los echan,** con tu ayuda: el bosque se cierra. **La madera** la cultivas tú: es lo que te enseñan los elfos, solo a ti.
