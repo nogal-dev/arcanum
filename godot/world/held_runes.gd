@@ -33,7 +33,7 @@ static func held(w: Dictionary, dt: float, at, per := 0.0) -> void:
 
 ## Three of each spell at most: the fourth takes the first one's place.
 static func patch(w: Dictionary, p: Vector2) -> void:
-	var L: Array = left.get_or_add("%s:%s" % [w.el, "orbit" if Run.ORBITS.any(func(o): return is_same(o, w)) else "beam" if Beams.live(w) else "channel"], [])
+	var L: Array = left.get_or_add("%s:%s" % [w.el, "orbit" if Run.ORBITS.any(func(o): return is_same(o, w)) else "beam" if Beams.live(w) else "aura" if Auras.live(w) else "channel"], [])
 	var lists := [Run.ZN, Run.SU, Run.FLAMES]
 	var was := lists.map(func(q): return q.size())
 	Spells.trail(w.el, w.mods, p.x, p.y)
@@ -72,13 +72,15 @@ static func update(dt: float) -> void:
 		var to: Vector2 = q.o + q.track[i][1]
 		Run.fx_ctx = {"tier": q.tier, "el": q.el}
 		if q.w.is_empty():
-			q.w = Channels._open(q.el, to, q.o) if q.form == "channel" else Beams._open(q.el, to, q.o) if q.form == "beam" else Orbits._open(q.el, q.mods, q.o)
+			q.w = Channels._open(q.el, to, q.o) if q.form == "channel" else Beams._open(q.el, to, q.o) if q.form == "beam" else Auras._open(q.el, q.mods, q.o) if q.form == "aura" else Orbits._open(q.el, q.mods, q.o)
 			q.w.merge({"echo": true, "at": q.o}, true)
 			Sound.play("cast", q.o, -4, .85)
 		q.w.merge({"fresh": true, "base": q.base, "mods": q.mods, "tier": q.tier, "aim": to, "per": q.per * 2}, true)
 		if q.form == "channel": Channels._go(q.w, dt)
 		elif q.form == "beam":
 			if q.w.ended < 0: Beams._go(q.w, dt)
+		elif q.form == "aura":
+			if q.w.ended < 0: Auras._go(q.w, dt)
 		else: Orbits._go(q.w, dt)
 		Run.fx_ctx = {}
 	echoes = echoes.filter(func(q): return not q.has("over"))

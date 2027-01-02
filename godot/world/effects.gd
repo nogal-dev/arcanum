@@ -31,6 +31,7 @@ func _draw() -> void:
 			if not Artifacts.acts.is_empty(): ArtifactFX.over(OrbFX.on(self))
 			if not Run.BARRIERS.is_empty(): BarrierFX.over(OrbFX.on(self), Run.time)
 			elif has_meta("orbs"): BarrierFX.bare(get_meta("orbs"))
+			if not Run.AURAS.is_empty(): AuraFX.over(OrbFX.on(self), Run.time)
 			RimeFoes.bound(self)
 		Layer.TEXT: _text()
 
@@ -85,6 +86,7 @@ func _ground() -> void:
 	for w in Run.CHANS: ChannelFX.ground(fx, w, t_now)
 	BeamFX.ground(fx, t_now)
 	if not Run.BARRIERS.is_empty(): BarrierFX.ground(fx, t_now)
+	AuraFX.ground(fx, t_now)
 	ShieldFX.ground(fx, t_now)
 	ChainFX.ground(fx, t_now)
 	OrbitFX.ground(fx, t_now)
@@ -178,6 +180,7 @@ func _air() -> void:
 	if not Run.BARRIERS.is_empty():
 		BarrierFX.top(fx, Run.time)
 		BarrierFX.back(fx)
+	AuraFX.top(fx, Run.time)
 	ShieldFX.top(fx, Run.time)
 	ChainFX.top(fx, Run.time)
 	OrbitFX.top(fx, Run.time)
@@ -252,17 +255,6 @@ func _air() -> void:
 			if ft >= 2: _motes_on(PackedVector2Array([p1, p2]), f.el, ft, Run.time, a)
 	var P := Run.P
 	if P == null: return
-	if Run.aura.r > 0:
-		var c := C(Run.aura.el)
-		var ac: Vector2 = Run.aura.at if Run.aura.get("at") != null else P.position
-		draw_circle(ac, Run.aura.r, Color(c, .12 + .05 * sin(Run.time * 8)))
-		var at_: int = int(Run.aura.get("tier", 0))
-		if at_ > 0: _ring_line(ac, Run.aura.r, Color(rim(Run.aura.el), .8), 5)
-		_ring_line(ac, Run.aura.r, Color(c, .6), 2)
-		if at_ >= 2:
-			var pts := PackedVector2Array()
-			for i in 17: pts.append(ac + Vector2(cos(i * TAU / 16 + Run.time), sin(i * TAU / 16 + Run.time)) * Run.aura.r)
-			_motes_on(pts, Run.aura.el, at_, Run.time)
 	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01, "")
 
 

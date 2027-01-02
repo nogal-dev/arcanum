@@ -48,9 +48,9 @@ var chan: Array = []
 var counters := {}
 var pulse_t := 0.0
 var orbs: Array = []
-var aura := {"r": 0.0, "el": "fire"}
 var BEAMS := []      # (your beams: Beams)
 var BARRIERS := []      # (your barriers, shut and as they burst: Barriers)
+var AURAS := []         # (your auras, and what is left of them: Auras)
 ## Seconds left in which hits carry an extra element (Convergence).
 var converge := 0.0
 var second_wind := 0.0
@@ -164,14 +164,13 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); Beams.wipe(BEAMS); BEAMS = []; Barriers.wipe(); BARRIERS = []; ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); Beams.wipe(BEAMS); BEAMS = []; Barriers.wipe(); BARRIERS = []; Auras.wipe(); AURAS = []; ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
 	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,
 		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "upwelling": 0, "novas": 0}
 	orbs = []
-	aura = {"r": 0.0, "el": "fire"}
 	shield = {"t": 0.0, "total": 0.0, "age": 0.0, "ang": 0.0, "half": 0.0, "R": 44.0, "el": "fire", "mods": null, "dmg": 0.0, "touched": {}}
 
 

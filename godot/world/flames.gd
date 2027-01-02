@@ -56,6 +56,8 @@ static func stand(p: Vector2, way: Vector2, _base: float, _mods: Dictionary) -> 
 
 ## (Spells.cast_slot) You cast light: all those already burning fire with you.
 static func fire(base: float, mods: Dictionary) -> void:
+	# (while your aura of light beats they beat with it, and nothing else)
+	if Run.AURAS.any(func(w): return w.el == "light" and w.ended < 0): return
 	for f in Run.FLAMES:
 		if f.t >= f.life or f.storey != _storey(): continue
 		var from := heart(f)
@@ -120,6 +122,7 @@ static func update(dt: float) -> void:
 ## (Hearth.lights) They light the dark, and give you away in it.
 static func lights() -> Array:
 	var out := Orbits.lights()
+	out.append_array(Auras.lights())
 	for f in Run.FLAMES:
 		if f.p.distance_to(Run.P.position) > 1300: continue
 		var s: Array = LateData.SHINES_BIG if f.big else LateData.SHINES

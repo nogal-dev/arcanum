@@ -291,6 +291,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if not Run.SHADES.is_empty() and e.after == null: Q = Umbra.bait(e, Q)
 		if not Shields.decoy.is_empty() and e.after == null: Q = Shields.bait(e, Q)
 		if e.has_meta("mirage"): Q = Chains.bait(e, Q)
+		if not Run.AURAS.is_empty() and e.after == null: Q = Auras.bait(e, Q)
 		if not Run.WAVES.is_empty(): Q = Waves.bait(e, Q)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
@@ -385,6 +386,7 @@ static func update(dt: float, zone: Zone) -> void:
 				var had := lists.map(func(l): return l.size())
 				attack(e, a, Q)
 				Shields.fooled(Q, e.position)
+				if Q != P and not Run.AURAS.is_empty() and Run.PR.size() == had[1]: Auras.fooled(e, Q, Run.TE[-1].t if Run.TE.size() > had[0] else .35)
 				# what they cast remembers who cast it (the bestiary) and, for its bolts and marks, how high they stood
 				# (higher ground hits harder, v0.68)
 				var lv := Storeys.height(e)

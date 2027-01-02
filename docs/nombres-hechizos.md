@@ -207,7 +207,7 @@ Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre,
 
 ### Aura: un campo a tu alrededor que mantienes
 
-Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28 de diciembre, sin montar. «Alma de hogar» es del dueño, por *hearth*, el fuego del hogar; «Jaula ionizada» también es suyo.
+Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28 de diciembre, en el juego desde la v0.215. «Alma de hogar» es del dueño, por *hearth*, el fuego del hogar; «Jaula ionizada» también es suyo.
 
 | Elemento | Español | Inglés |
 |---|---|---|

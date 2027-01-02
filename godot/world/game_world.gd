@@ -271,7 +271,7 @@ func _physics_process(dt: float) -> void:
 	var unbroken := 1.0
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
-	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
+	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken * (AuraData.KINDS.steam.quick if Auras.rhythm > 0 else 1.0))
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)

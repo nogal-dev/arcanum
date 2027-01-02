@@ -1,10 +1,21 @@
 # Las auras, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin montar.** Aprobadas fuego, agua, tierra, viento, rayo, acero, planta y hielo, con los cambios del dueño. Arena y vapor, también. Luz y oscuridad gustan, con los cambios que pidió. Los nombres vienen después de los efectos.
+**Montadas en la v0.215** (`world/auras.gd`, `aura_fx.gd`, `data/aura_data.gd`), con sus maestrías y las siete runas. Aprobadas fuego, agua, tierra, viento, rayo, acero, planta y hielo, con los cambios del dueño. Arena y vapor, también. Luz y oscuridad gustan, con los cambios que pidió. Los nombres vienen después de los efectos.
 
 ![Boceto](auras.png)
 
-## Cómo es hoy
+## Lo que se decidió al montarlas (v0.215, por confirmar jugando)
+
+- **Agua:** les frena al 60 %, a los fuertes al 80 %, a los jefes nada. El pez deja a los que vuelan dos segundos en el agua.
+- **Tierra:** son 17 trozos, del suelo que haya. Cada proyectil gasta uno. Soltada enseguida, hace 40; el total, a los tres segundos.
+- **Rayo:** como mucho 130 por segundo a cada uno.
+- **Hielo:** a los fuertes los engaña la mitad de las veces; a los jefes, nunca.
+- **Arena:** no sacan maná la piedra, el hierro ni las ascuas.
+- **Luz:** deja una llama nueva a los pies de cada uno cada dos segundos.
+- **Maestrías:** nivel 3, un 25 % más ancha o más fuerte; 8, lo suyo tarda un 20 % menos o 1 de maná por segundo por enemigo, hasta 5; 14, empuja o atrae; 21, las de antes; 30, cura un 1 % por segundo o da un golpe de 150 al soltarla.
+- Lo de que dentro del lago no pueden cargar ni saltar no hace falta: ninguna criatura común salta.
+
+## Cómo era antes
 
 Mientras mantienes el botón, un campo de unas dos casillas a tu alrededor late cada medio segundo y da a todos los de dentro. Gasta 17 de maná por segundo. Todos los elementos hacen lo mismo con otro color.
 

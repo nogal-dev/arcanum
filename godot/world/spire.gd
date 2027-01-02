@@ -72,7 +72,7 @@ static func at_edge(zone: Zone, p: Vector2, dir: Vector2, r: float) -> bool:
 	return not ground(zone, p + dir.normalized() * (r + 6))
 
 
-static func flyer(e: Enemy) -> bool: return SpireData.FLYERS.has(e.def.id)
+static func flyer(e: Enemy) -> bool: return SpireData.FLYERS.has(e.def.id) and not Auras.down(e)
 
 
 # ---------------------------------------------------------------- building a floor

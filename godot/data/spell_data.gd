@@ -27,6 +27,8 @@ const NAMES := {
 		"sand": "Alcazar of Sand", "steam": "Maddened Balloon", "light": "Iridescent Prism", "dark": "Cloak of Bats"},
 	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
 		"light": "False Dawn", "dark": "Wolf's Maw"},
+	"aura": {"fire": "Soul of the Hearth", "water": "Leviathan", "earth": "Weight of the World", "wind": "Eye of the Typhoon", "lightning": "Ionized Cage", "steel": "Iron Urchin", "plant": "Poison Garden", "frost": "Frost Retinue", "sand": "Drought", "steam": "Overpressure",
+		"light": "Heartbeat of Dawn", "dark": "Dark Feast"},
 }
 const MAX := 24          # letters in a name of yours
 

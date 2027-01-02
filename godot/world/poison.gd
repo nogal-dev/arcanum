@@ -28,7 +28,7 @@ static func update(dt: float) -> void:
 		if e.hp <= 0: e.remove_meta("poison")
 		elif p.t >= 1:
 			p.t -= 1
-			if e.yielded == "": Combat.deal(e, p.per * p.n, COLOUR, true)
+			if e.yielded == "": Combat.deal(e, p.per * p.n, Color("#9ad63c") if p.get("spores", false) else COLOUR, true)
 			if Run.time - p.last > 1.05: p.n -= 1
 			if p.n <= 0: e.remove_meta("poison")
 
@@ -38,6 +38,9 @@ static func draw(fx: OrbFX) -> void:
 	for e: Enemy in Run.E:
 		if not e.has_meta("poison") or e.hp <= 0 or e.sunk: continue
 		var n: int = e.get_meta("poison").n
+		if e.get_meta("poison").get("spores", false):
+			AuraFX.stains(fx, e, n)
+			continue
 		for i in n:
 			var at := e.position + Vector2((i - (n - 1) / 2.0) * 9, -e.r - 24 + 1.5 * sin(Run.time * 4 + i))
 			for q: Array in [[4.2, Color("#2a1038")], [3.0, COLOUR]]:

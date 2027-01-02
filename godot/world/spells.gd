@@ -121,6 +121,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if el == "lightning" or mods.get("inf") == "lightning": Run.counters.lightningCasts += 1
 	if not free and not gift: P.mana -= cost
 	Run.cds[i] = 0.0 if free else cooldown_of(el, form)
+	if Auras.rhythm > 0: AuraFX.jet()
 	Sound.play("cast", P.position)
 	# Casting teaches only in a fight, and never in the safe village (troubles teach on their own).
 	if Run.fight > 0 and not Run.safe():
@@ -565,6 +566,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim) + HeightData.RANGE * Waves.up(Run.P)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
 	var drain: float = MagicData.FORM_BASE[form].mana * maxf(.2, 1 + mods.mana) * (.7 if M("channel", "Efficient") else 1.0) * dt
 	# (light calls its flames at a cost, and has to be started)
+	if form == "aura" and el == "dark": drain *= AuraData.KINDS.dark.costs
 	if form == "orbit" and el == "light" and not ch.on:
 		drain += OrbitData.KINDS.light.costs * maxf(.2, 1 + mods.mana)
 	if P.mana < drain:
@@ -594,53 +596,25 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
 	var base: float = MagicData.FORM_BASE[form].dmg
-	var c := C(el)
 	match form:
 		"channel": Channels.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001))
 		"beam": if not Beams.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001)): P.mana += drain
 		"orbit": Orbits.hold(ch, el, base, mods, Vector2(tx, ty), dt)
-		_: _aura(ch, el, base, mods, c)
+		_:
+			Auras.hold(ch, el, base, mods, Vector2(tx, ty), dt)
+			if Auras.refuses(ch):      # (darkness has shut by itself: the key is to be pressed again)
+				ch.erase("aura")
+				release(i)
+				Run.eat_slots[i] = true
 	Run.fx_ctx = {}
 	Sight.noise(P.position, el)
 
 
-static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color) -> void:
-	var P := Run.P
-	var R: float = 100 * (1 + mods.area) * (1.25 if M("aura", "Wider aura") else 1.0)
-	var cen: Vector2 = ch.at if ch.get("at") != null else P.position  # planted where you aimed, with Distance (v0.69)
-	Run.aura = {"r": R, "el": el, "at": ch.get("at"), "tier": int(mods.get("tier", 0))}
-	if ch.t <= 0:
-		ch.t = .5 * (.7 if M("aura", "Fast pulse") else 1.0) / (1 + mods.cdr)
-		# Repel pushes out, Gravity well pulls in; with both, pulses alternate.
-		Run.counters.pulses += 1
-		var pulse_n: int = Run.counters.pulses
-		var out: bool = M("aura", "Repel") and (not M("aura", "Gravity well") or pulse_n % 2 == 0)
-		var pull: bool = M("aura", "Gravity well") and not out
-		# each pulse spreads out from you, faster with spell speed
-		spread(cen.x, cen.y, R, MagicData.TRAVEL.aura * (1 + mods.speed), c, .3, func(e: Enemy):
-			Combat.hit_enemy(e, base * (1.25 if M("aura", "Potent") else 1.0), el, mods, {"form": "aura", "no_proc": Run.rand() > .3})
-			var v := Vector2(e.x - cen.x, e.y - cen.y)
-			var d := v.length() if v.length() > 0 else 1.0
-			if out: Combat.shove(e, v.x / d * 180, v.y / d * 180)
-			if pull: Combat.shove(e, -v.x / d * 160, -v.y / d * 160)
-			if M("aura", "Mana well"): Run.P.mana = minf(Run.P.max_mana, Run.P.mana + 1))
-		if M("aura", "Sanctum"): P.hp = minf(P.max, P.hp + P.max * .01)
-
-
-## Letting go of a held spell. (Channels and orbits see by themselves that nobody holds them.)
+## Letting go of a held spell. (Each sees by itself that nobody holds it.)
 static func release(i: int) -> void:
 	var ch: Dictionary = Run.chan[i]
-	var slot: Dictionary = Save.d.slots[i]
 	if not ch.on: return
 	ch.on = false
-	var P := Run.P
-	if slot.form == "aura" and slot.el != null and M("aura", "Release") and Run.aura.r > 0:
-		var R: float = Run.aura.r * 1.3
-		var el: String = slot.el
-		var m := Rules.mods_for(el, "aura")
-		Run.ring(P.x, P.y, R, C(el), .5)
-		for e in Run.enemies_near(P.x, P.y, R): Combat.hit_enemy(e, MagicData.FORM_BASE.aura.dmg * 3.0, el, m, {"form": "aura"})
-	if slot.form == "aura": Run.aura = {"r": 0.0, "el": "fire"}
 
 
 static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.0) -> void:
@@ -759,6 +733,7 @@ static func update_spells(dt: float) -> void:
 		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
 		p.life -= dt * slow
 		if p.team == "enemy" and (not Run.BARRIERS.is_empty() or p.has("dud")) and Barriers.meets(p, dt): continue
+		if p.team == "enemy" and not Run.AURAS.is_empty() and Auras.meets(p, dt): continue
 		if p.team == "enemy" and Rest.meets(p):
 			p.life = 0.0
 			p.hit.append(P)
@@ -950,6 +925,7 @@ static func update_spells(dt: float) -> void:
 	Orbits.update(dt)
 	Waves.update(dt)
 	Barriers.update(dt)
+	Auras.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:

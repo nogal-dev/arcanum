@@ -581,6 +581,34 @@ func zap(a: Vector2, b: Vector2, w: float, s: int, ink: Array, edge: Color, tape
 	_band(pts, sides, wide, .5, 0.0, ink[0])
 
 
+## Lightning as the owner likes it since v0.215: broken by chance, never an even zigzag. Each stretch is broken again about its middle, half as far each time; now and then a branch leaves it.
+func bolt(a: Vector2, b: Vector2, w: float, s: int, ink: Array, edge: Color, tapers := true, branches := true) -> void:
+	var L := a.distance_to(b)
+	if L < 2: return
+	var pts := [a, b]
+	var far := L * .2
+	for k in (2 if L < 24 else 3 if L < 60 else 4):
+		var more := [pts[0]]
+		for i in pts.size() - 1:
+			var p: Vector2 = pts[i]
+			var q: Vector2 = pts[i + 1]
+			more.append(p.lerp(q, .5 + .24 * (rnd(s * 17 + k * 101 + i * 7) - .5)) + (q - p).normalized().orthogonal() * (rnd(s * 31 + k * 53 + i * 13) - .5) * 2 * far)
+			more.append(q)
+		pts = more
+		far *= .52
+	var wide := []
+	for i in pts.size(): wide.append(w * ((1 - .75 * float(i) / (pts.size() - 1)) if tapers else 1.0) * (.72 + .56 * rnd(s + i * 3)))
+	if branches and L > 46:
+		for j in (1 if L < 110 else 2):
+			var i := 2 + int(rnd(s * 7 + j * 19) * (pts.size() - 5))
+			var turn := (.45 + .6 * rnd(s + j * 5)) * (1 if rnd(s * 3 + j) > .5 else -1)
+			bolt(pts[i], pts[i] + (b - a).rotated(turn) * (.16 + .16 * rnd(s * 11 + j)), w * .6, s * 5 + j + 1, ink, edge, true, false)
+	var sides := _sides(pts)
+	_band(pts, sides, wide, 1.35, .55, edge)
+	_band(pts, sides, wide, 1.0, 0.0, ink[1])
+	_band(pts, sides, wide, .5, 0.0, ink[0])
+
+
 ## A crack in the ground from its middle: widest there, bent, down to a thread.
 func crack(c: Vector2, a: float, L: float, w: float, col: Color, s: int) -> void:
 	if L < 3: return

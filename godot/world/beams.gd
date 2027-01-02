@@ -425,6 +425,7 @@ static func _metal() -> Array:
 static func puddles() -> Array:
 	var out := []
 	for w in Run.BEAMS: if w.el == "water": for q in w.s.pools: if q.off < 0 or w.t - q.off < .8: out.append([q.p, pool_r(w, q)])
+	for w in Run.AURAS: if w.el == "water" and w.ended < 0: out.append([w.o, w.R])      # (the lake of your aura too)
 	for z in Run.ZN: if z.kind == "whirl": out.append([Vector2(z.x, z.y), z.r])
 	for q in Run.SPRUNG: if q.el == "water": out.append([Vector2(q.x, q.y), q.R])
 	return out

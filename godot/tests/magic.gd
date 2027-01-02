@@ -55,7 +55,7 @@ func run(runner) -> void:
 	t.check(Run.chan[0].on and Run.chan[3].on, "channel and aura are held")
 	world.test_input = {"slots": [false, false, false, false], "aim": aim}
 	await t.step(2)
-	t.check(not Run.chan[0].on and Run.aura.r == 0, "letting go releases them")
+	t.check(not Run.chan[0].on and not Auras.on(), "letting go releases them")
 
 	# the controller's aim assist: a stick pointed 6 degrees off a creature aims at it; 15 degrees off does not
 	# (one creature alone, so the cone has a single answer)

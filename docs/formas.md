@@ -36,7 +36,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | Sí (v0.186) |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | Sí (v0.211) |
 | Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | Sí (v0.213) |
-| Aura | Nova + canalización | Sí (`auras.md`) | Sí | No |
+| Aura | Nova + canalización | Sí (`auras.md`) | Sí | Sí (v0.215) |
 
 ## De mezclar con el escudo
 

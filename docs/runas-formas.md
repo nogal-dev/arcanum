@@ -52,6 +52,6 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 
 - **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.
 - **Barrera** (v0.214): **Inversión** cambia lo rápido que se levanta y lo que tarda en hacer lo suyo al abrirse. **Búsqueda:** al abrirse llega la mitad más lejos a por quien haya, y la tortuga gira hacia ellos. **Lejanía:** se levanta donde apuntas, hasta a ocho casillas, y echa fuera a quien hubiera. **Resonancia:** un segundo después de abrirse se levanta sola otra vez, dos segundos y a la mitad. **Estela:** su elemento donde estaba y de donde vinieron los dos primeros golpes. **Paso:** si la abres desde fuera, apareces donde estaba, una vez cada tres segundos. **Géminis:** otra al lado, cada una al 60 %.
-- **Haz:** montado con sus cruces (v0.213). La Búsqueda lo curva hacia quien esté más cerca de donde apuntas; no tiene una manera propia por elemento. **Aura:** diseñada y sin montar; sus cruces van con ella.
+- **Haz:** montado con sus cruces (v0.213). La Búsqueda lo curva hacia quien esté más cerca de donde apuntas; no tiene una manera propia por elemento. **Aura:** montada con sus cruces (v0.215). Con Lejanía se queda donde apuntas.
 - **Los versos** (`versos-runicos.md`) decían que una runa que no le va a un hechizo cuenta solo como palabra. Si esto se aprueba, ya no pasa nunca.
 - **«Retorno», la maestría de la cadena, y la runa «Regreso»** suenan a lo mismo. Mejor cambiarle el nombre a la maestría cuando se repasen.

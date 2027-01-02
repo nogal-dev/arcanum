@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.215: las doce auras
+
+**Qué trae:** lo aprobado en `auras.md`, con sus nombres, iconos, maestrías y las siete runas. Con esto las doce formas que había en el juego tienen ya los doce elementos hechos uno a uno.
+
+**Lo que decidí yo:** está en `auras.md` (lo que frena el lago, los 17 trozos de tierra, los topes, qué hace cada maestría).
+
+**Por mirar jugando:** si la hoguera, a cuatro casillas, tapa demasiado; si se entiende que el pez va a por quien apuntas; si el huracán marea; si la sombra avisa a tiempo antes de morderte a ti; y si la arena con cinco enemigos da demasiado maná.
+
 ## v0.214: las doce barreras
 
 **Qué trae:** lo aprobado en `barreras.md`, con sus nombres, iconos, maestrías y las siete runas. El escudo y la barrera van juntos, aparte del círculo, en la página de las formas.
