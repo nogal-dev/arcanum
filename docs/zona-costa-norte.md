@@ -52,17 +52,74 @@ Idea del dueño (2 de enero de 2027): volver con la burbuja de la ciudad del agu
 
 - **Si sigue allí,** la receta es otro camino al final bueno, sin juntar a los tres alumnos. La misión se puede acabar sin bucear.
 - **Si ya murió,** te enteras tarde de por qué lo hizo, y puedes dejar el retrato en su tumba.
-- **Si vendiste su secreto,** el diario cuenta lo que vendiste. Lo que pase entonces se piensa con la misión.
+- **En los otros tres finales,** con la receta se puede arreglar después: arriba, en la misión.
 - **Siempre** aprendes una poción de hoguera que solo está aquí. Su efecto, con las demás (`maestros.md`).
+
+## La misión principal: «La costa que se cae»
+
+**La idea y los cuatro finales, aprobados por el dueño** (2 de enero de 2027); el de las almejas y los nobles sale de una corrección suya. **Los pasos, los nombres y los detalles son de Claude, pendientes de su sí.**
+
+**La gente.** **Wilma,** que manda en las grúas y no piensa mudarse otra vez. **Gerrit,** el de los bueyes, que quiere irse ya. **Rikke,** capitana del barco que se atasca. **Birgit,** de las casas colgadas: dice que tiene ciento cuatro años, baja por la cuerda a por huevos y nadie la cree. **Ambros,** el alquimista. Sus tres alumnos de hace treinta años: **Sefa** (ya está en el mercado de la capital), **Theobald,** el monje del licor, en las viñas del Alto, e **Isolde,** la envenenadora de Ninguna Parte. **Casimir,** secretario de **lady Ottoline,** del barrio noble. **Agnete,** la del retrato del fondo.
+
+**Los pasos**
+
+1. **La rueda.** Empieza sola al acercarte al camino de los barcos. El suelo cede bajo el carro de Rikke, el barco queda torcido con la gente arriba y del hoyo salen criaturas. Después hay que sacarlo:
+   - El agua llena el hoyo y el barco sale **flotando**. La tierra y el acero levantan la rueda, las raíces tiran, el hielo la sube al hincharse y el viento empuja la vela.
+   - El fuego y el rayo espantan a los bueyes, y el barco se vuelca un poco más.
+   - Sin nada de eso, a mano: se descarga y empujan todos.
+2. **Las dos mitades.** Wilma y Gerrit discuten delante de las tres filas de cimientos. Te piden que bajes a ver qué se come la tierra.
+3. **Los túneles.** Bajas por la boca grande. Las almejas son mayores cuanto más cerca del castillo. Cada concha tiene una raya por año, como un árbol, y las rayas son de colores: los mismos del agua de ahí fuera. Te llevas una.
+4. **El desagüe.** El último túnel sube por una tubería, y sales en la sala de los retratos sin saber dónde estás. De frente, vas de uno a otro y te das cuenta tú: siempre es la misma cara.
+5. **Ambros.** Te ofrece algo caliente, porque vienes mojado. Le enseñas la concha, cuenta las rayas y se sienta. Lleva siglos tirando los restos de la poción de no morir, así que **las almejas tampoco se mueren.** Te pide la receta que lo mata. Por eso se fueron sus alumnos: se lo pidió a los tres, uno detrás de otro. Cada uno se llevó un tercio de sus notas, para que nadie volviera a hacerla.
+6. **Birgit y Casimir.** Birgit come almeja los domingos, porque es lo que había cuando era pobre. A los demás les sabe amarga. Casimir anda por el puerto preguntando por qué esa mujer sube cuerdas. Si se lo cuentas, paga muy bien.
+7. **Tú decides,** y ningún camino se cierra hasta que lo terminas.
+
+**Curarlo, paso a paso**
+
+- **Sefa** cree que vas a matarlo y no te da nada hasta que le dices que es para que viva y envejezca. Entonces te da su tercio, y le tiembla la voz.
+- **Theobald** gastó el suyo: lo echó en una cepa que lleva treinta años sin secarse. El tercio está en su raíz. O la arranca él, si lo convences, o lo haces tú y deja de hablarte.
+- **Isolde** tiene preparado desde hace años el veneno que él le pidió, y nunca se atrevió a llevárselo. **Aquí te puedes llevar una cosa o la otra:** el veneno o su tercio.
+- **En la torre,** los tres juntos por primera vez en treinta años. Calientas y enfrías el caldero con tu magia, o con fuelle y cubos de nieve, en el orden que dicen **las rayas de tu concha.** Si te equivocas se corta y se empieza otra vez.
+- **Bebe él, y el resto va por el desagüe.** Las almejas se mueren de viejas, primero las más grandes.
+- **Con la receta original** (el castillo hundido) no hacen falta los alumnos ni la concha.
+
+**La última travesía.** Hagas lo que hagas, el suelo se hunde una vez más con el barco de Rikke a medio cruzar. Vas delante del carro y aguantas cada trozo que cede: la tierra, el acero y las raíces duran; el hielo, un rato; a mano, con tablones, si Gerrit y Wilma vienen los dos. Lo que no aguantes se queda hundido. Si cae el barco, se puede salvar a la gente, no el barco.
+
+**Los finales**
+
+| Qué haces | Qué queda |
+|---|---|
+| **Curarlo** (bueno para todos) | La costa deja de caerse y rellenan los túneles con conchas. El pueblo se queda. Ambros tiene canas y está encantado; vende su poción. Theobald e Isolde van a verlo. Birgit empieza a cansarse: «Ya iba siendo hora». Un día ya no baja por la cuerda, y te invita a sentarte con ella |
+| **Matarlo** | Se despide y se bebe el veneno mirando al mar. Tumba junto al castillo. Las almejas siguen, más despacio; cae una de las casas colgadas, vacía, y el pueblo se muda junto al cambio. Nadie vende ya esa poción |
+| **Negarte** | Guarda los restos en tarros y no tira nada más, pero ya es tarde. Tres días después se cae el castillo con él dentro. El pueblo se muda. **Si buceas, está en la bodega, despierto** |
+| **Contárselo a los nobles** | Cobras más que en ninguna otra. Guardias en el castillo, y a Ambros le obligan a seguir tirando. Carros de almejas a la capital; la costa se cae más deprisa y echan al pueblo. Los barcos vuelven a rodear la punta, y alguno se rompe en las raíces. En el barrio noble hay viejos que de pronto están estupendos |
+
+**Lo que se puede arreglar después, con la receta del fondo:**
+
+- **Si te negaste,** lo curas allí abajo. Sale a la playa contigo y ve lo que queda del castillo.
+- **Si lo mataste,** Isolde hace la mezcla contigo para las almejas: la costa se para, tarde.
+- **Si se lo contaste a los nobles,** entras por el desagüe, como la primera vez, y lo curas delante de los guardias, que se quedan sin nada que guardar. En la capital envejecen de golpe los que comían almeja. Ottoline sabe quién ha sido, y el barrio noble te cobra el doble durante días.
+
+**El premio.** Dinero, más en el final malo. De Ambros, si lo curas, **la poción más fuerte** a la venta y una lección de alquimia. **Un tesoro: la concha de rayas,** que puedes quedarte.
+
+**Apuntes** (arriba, lo que te cuentan; abajo, lo que descubres): hay que escribirlos con la misión. **El rumor:** en la capital dicen que hay una mujer de ciento cuatro años que baja por una cuerda a por huevos.
+
+**Repaso de sentido común**
+
+- **Por qué nadie lo ha visto antes:** el agua de ahí siempre ha tenido colores, y a los túneles solo baja quien busca a alguien que se ha caído. Las rayas solo dicen algo si las pones junto al castillo.
+- **Por qué no lo saben los del pueblo:** creen que en el castillo vive una familia de señores que se parecen mucho. Él sale poco, y cada cuarenta años dice que es su hijo.
+- **Si vas antes al castillo,** te abre una ventana, es amable y no recibe. Si bajas a los túneles antes de lo de la rueda, la rueda cae cuando vuelves a cruzar.
+- **Si ya has liberado Ninguna Parte,** Isolde sigue allí: su veneno que duerme es lo que Vesna da a los heridos antes de coserlos, y por eso no la echa nadie.
+- **Theobald no es inmortal:** echó su tercio en la cepa y bebe el licor de las otras.
+- **Comer almeja no te hace inmortal:** quita achaques mientras la comas. Lo de Ambros fue la poción entera.
 
 ## Lo que se hace aquí
 
 - **Defender un barco mientras cruza.** No lo llevas tú, para que no repita los carros de La bajada ni las torres de El tendido.
 - **Bajar a los túneles,** la parte de pelea de la zona.
 - **Seguir el agua de colores** hasta el castillo y darte cuenta tú de por qué se cae la costa.
-- **Qué haces con el alquimista.** Te pide la receta que lo mata (`maestros.md`): se la das, se la niegas o vendes su secreto. **El bueno para todos:** juntas a sus tres antiguos alumnos, y entre todos consiguen que vuelva a envejecer. Vive los años que le quedan y ayuda a arreglar la costa.
 
-Las misiones, paso a paso, y las criaturas están por pensar.
+Las misiones sueltas y las criaturas están por pensar.
 
 ## Cómo casa con las vecinas
 

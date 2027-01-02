@@ -134,7 +134,7 @@ Comprar pociones sigue sirviendo al principio; lo tuyo llega después, con el vi
 
 - **Los nombres y los sitios** de los siete maestros nuevos.
 - **Qué cambia cada elemento en la criatura:** diez distintas, o una que cambia.
-- **La envenenadora, si liberas el pueblo de los forajidos:** tiene que poder encontrarse en otra parte, o la cadena se cierra.
+- **La envenenadora, si liberas el pueblo de los forajidos:** propuesta (2 de enero de 2027): se llama Isolde y se queda, porque su veneno que duerme es lo que Vesna da a los heridos antes de coserlos (`zona-costa-norte.md`).
 - **Qué comparten las dos cadenas y qué no.** Una acaba en pelea y la otra en una decisión, a propósito.
 - **Que no se use para todo.** Solo para saberes raros; más adelante podría servir para la luz y la oscuridad.
 - **Ghast,** el invocador del Círculo, ya lo es hoy en el juego: hay que cambiarle el título hasta el robo.
