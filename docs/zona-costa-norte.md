@@ -33,6 +33,23 @@ Un cuello de tierra entre dos mares. Por agua, para ir de uno a otro hay que rod
 17. **El campo de los viajeros.**
 18. **El castillo hundido.** La otra mitad, en el fondo. Abajo, su apartado.
 
+## Los secretos (de Claude, aprobados por el dueño, 2 de enero de 2027)
+
+Cada uno se resuelve de una manera. El cuarto, al que se llega mucho después, es el castillo hundido.
+
+**A. La casa de la roca (11): llegar.** El camino viejo se corta en el borde y sigue en la roca. Se cruza conjurando un paso.
+- **Era la casa de los pintores del castillo:** abuelo, padre e hijo. En la pared están los bocetos, tres manos distintas y siempre la misma cara. Otra manera de descubrir lo de Ambros antes de los túneles.
+- **Por qué siguen ahí:** el último se fue la noche que cayó el camino, y nadie ha podido volver.
+- **Un tesoro: el boceto a medias de una mujer,** sin nombre. Es Agnete, y lo pintó el abuelo copiando el retrato que ahora está en el fondo. Si se lo enseñas a Ambros se queda callado y te pide quedárselo. No dice quién es: eso lo cuenta el diario.
+
+**B. El templo (13): mojar la pared.** A las caras les dieron una capa de cal, y la cal mojada se transparenta. Con agua, vapor o lluvia se ven un momento, hasta que se seca.
+- **Lo que se ve:** todos los dioses duermen menos uno, que mira a una piedra del suelo. Debajo está la ofrenda: dinero y un cuenco con un resto de cal seca.
+- **Nadie lo explica.** La Vela dice que alguien tiene que estar despierto por si los dioses vuelven (`religion.md`); esto insinúa que no se fueron. Quién los tapó, por pensar con la religión.
+
+**C. El barco del revés (12): escuchar.** La familia lleva ochenta años oyendo rodar algo cuando sopla el viento, y cree que es un fantasma.
+- **El barco era de contrabandistas y tenía un doble fondo.** Del revés, el fondo es el techo. Con viento haces rodar lo que hay, oyes dónde se para y ahí está la tabla suelta. Sin viento tuyo, vale esperar a que sople.
+- **Dinero,** y decides: lo repartes con ellos o te callas. Si te callas, otro día han visto la tabla movida y ya no te abren. Si repartes, echan de menos al fantasma.
+
 ## El castillo hundido
 
 Idea del dueño (2 de enero de 2027): volver con la burbuja de la ciudad del agua (`ciudades.md`) y explorar los restos. **Lo que hay abajo, de Claude, aprobado** (mismo día).
