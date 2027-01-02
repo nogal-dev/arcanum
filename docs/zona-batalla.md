@@ -1,6 +1,6 @@
 # El campo de batalla
 
-La mitad norte de los llanos del oeste. 250 × 400 casillas, aunque El Alto tapa la esquina noreste (223 × 188 desde arriba). **La idea, aprobada** (dueño, 1 de enero): dos zonas, y que parezca de verdad un campo de batalla, con ruinas y tiendas a cada lado. **Estirada hasta el río de El Alto, con la Orden al norte y el Círculo al sur, idea del dueño; que lo del medio fuera una mano, de Claude, aprobada** (2 de enero de 2027). **El plano rehecho, por aprobar.** Nada construido.
+La mitad norte de los llanos del oeste. 250 × 400 casillas, aunque El Alto tapa la esquina noreste (223 × 188 desde arriba). **La idea, aprobada** (dueño, 1 de enero): dos zonas, y que parezca de verdad un campo de batalla, con ruinas y tiendas a cada lado. **Estirada hasta el río de El Alto, con la Orden al norte y el Círculo al sur, idea del dueño; que lo del medio fuera una mano, de Claude, aprobada** (2 de enero de 2027). **El plano rehecho, aprobado** (2 de enero). Nada construido.
 
 ![El plano](zonas/batalla-plano.jpg)
 
