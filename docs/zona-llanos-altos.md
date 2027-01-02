@@ -42,7 +42,7 @@ Cientos de bueyes lanudos que eran de los gigantes del hielo (los goliats). Pasa
 
 ## La misión principal: «La puerta de los bueyes»
 
-**La idea, el cambio de que sea la pastora quien no abre, y los finales en general, aprobados** (dueño, 2 de enero de 2027). **El detalle de cada paso, los nombres y el premio, propuesta de Claude.**
+**Aprobada por el dueño** (2 de enero de 2027), con sus pasos, finales, nombres y premio.
 
 **En una frase:** el pueblo del trigo quiere acabar con la manada, y la única que podría meterla en casa lleva treinta años sin abrirle la puerta.
 
@@ -109,4 +109,4 @@ La nieve se acaba hacia el este, y la hierba pálida se vuelve dorada hacia el t
 
 ## Por decidir
 
-El sí a los pasos, a los nombres y al cuerno como premio. Una secundaria pequeña, si hace falta.
+Una secundaria pequeña, si hace falta. Por el norte, el trozo de llano hasta el río no tiene plano.
