@@ -18,7 +18,7 @@ Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redo
 
 **Era una mano** (solo lo decimos aquí: en el juego nadie usa esa palabra hasta el final) del ser que duerme bajo la capital (`final.md`). Buscó salida por debajo de la tierra, lejos de la ciudad, y las dos torres la hicieron volver abajo. En la capital nadie notó nada, y ellos callan porque puede volver a intentarlo.
 
-- **El redondel es su huella:** un hueco redondo y cuatro zanjas gruesas, unas 100 casillas de punta a punta. Son cuatro dedos enfrentados, como una garra que se cierra: nada que ver con una mano nuestra. Una zanja es más corta y otra más larga, porque la arrastró al volver abajo. El brazo baja por debajo de la granja.
+- **El redondel es su huella:** un hueco redondo y cuatro zanjas gruesas, unas 100 casillas de punta a punta. Son cuatro dedos enfrentados, como una garra que se cierra: nada que ver con una mano nuestra. Una zanja es más corta y otra más larga, porque la arrastró al volver abajo.
 - **Puede parecer varias cosas:** la boca de un gusano gigante, el foso de un fuerte, una estrella. Nadie acierta. Cuando se vea a la criatura, se entiende que lo que parecía un gusano entero era solo una de sus manos.
 - **Andando solo se ven zanjas.** La forma se ve desde el último molino, y nadie dice nada. Cuando haya mapa, puede salir tal cual: no descubre nada.
 - **Fue cosa de tres** (dueño, 2 de enero). Los magos la empujaron, y **la magia sagrada la selló.** Quien mandaba en la Vela fue en persona, puso una llama en el centro y murió haciéndolo. Están los doce: los diez elementos alrededor, la luz en medio y la oscuridad debajo.
@@ -50,10 +50,10 @@ Programa: `python tools/planos/batalla_capilla.py docs/zonas/batalla-capilla.jpg
 
 - **En el centro justo del redondel,** pequeña, baja, de piedra clara. Tejado, y paredes con arcos muy estrechos para que no entre el viento. Se entra andando desde el principio, y allí no hay criaturas.
 - **Dentro, un altar con una vela de la Vela.** Arde sola desde hace cincuenta años. La regla es que siempre haya alguien despierto al lado, así que cualquier cura te dirá que es imposible. La vela gemela de la catedral (`religion.md`).
-- **En la pared, diez piedras de colores en arco;** en medio, la llama; debajo del altar, una losa negra. Nadie lo explica.
+- **En la pared, diez piedras de colores en arco, encendidas.** Cada una es un hechizo: si lo apagas fuera, se apaga aquí, y la llama baja un poco. Debajo del altar, una losa negra. Nadie lo explica: se ve.
 - **De noche, desde el último molino,** un punto de luz en mitad de lo oscuro.
 - **Los dormidos de Los molinos** se paran en el borde y miran: miran la llama.
-- **Si apagas los diez,** el agujero se abre bajo la granja y no aquí, porque aquí sigue la vela.
+- **La vela sola aguanta la mano,** así que no vuelve a salir aunque apagues los diez. Lo que no para es la oscuridad que se escapa.
 - **Con el agua,** queda en un islote en medio del lago. Jorunn y Halvard, sin encargo, deciden quedarse a velarla, y la Vela lo acepta.
 
 ## La misión principal: «Lo que no se apaga» (aprobada por el dueño, 2 de enero de 2027)
@@ -62,7 +62,13 @@ Programa: `python tools/planos/batalla_capilla.py docs/zonas/batalla-capilla.jpg
 
 Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg`.
 
-**En una frase:** una granjera quiere recuperar su tierra apagando hechizos, alguien los vuelve a encender de noche, y esos hechizos son la tapa.
+**En una frase:** una granjera quiere recuperar su tierra apagando hechizos, alguien los vuelve a encender de noche, y esos hechizos son parte de un sello.
+
+**El sello** (dueño y Claude, 2 de enero). Los diez hechizos y la vela van juntos. La vela aguanta la mano; **cada hechizo tapa su trozo del redondel,** y por el hueco del que apagas sale oscuridad de noche. Nada de suelos que se hunden: no había quien se lo creyera.
+
+![La oscuridad y el agua](zonas/batalla-sello.jpg)
+
+Programa: `python tools/planos/batalla_sello.py docs/zonas/batalla-sello.jpg`.
 
 **Por qué siguen vivos.** Al acabar la batalla, los dos que mandaban dejaron una orden con los dos sellos: que no se apaguen nunca. Cada torre manda desde entonces a una persona. No se les ha dicho por qué. A Noctis también le conviene: no quiere que el ser salga suelto, lo quiere con riendas.
 
@@ -76,21 +82,25 @@ Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg
 
 1. **Apagas tres,** cada uno a su manera. Torunn siembra.
 2. **Vigilas de noche.** Tres de golpe se ven desde lejos, así que esta vez vienen enseguida. Encienden, el fuego se lleva la siembra, y cenan en la mesa de las dos sillas. Puedes escucharlos, seguirlos o salirles al paso.
-3. **El suelo se hunde.** La granja está encima de donde salía el brazo. Cerca de la grieta se te va el maná. La pared, de frente, tiene surcos gruesos y seguidos, como los anillos de una lombriz. Torunn cree que son del agua; tú pensarás en un gusano. Son las arrugas del brazo, y nadie lo dice.
-4. **La pista:** se ha hundido todo menos la tierra junto a su acequia. El agua que corre también la mantiene cerrada, como los canales de la capital (`final.md`).
-5. **La noche grande.** Si Torunn acepta perder su mejor campo, lo abrís entre todos hasta el redondel. Abres la compuerta del río, corres delante del agua y la metes en el hueco y en las cuatro zanjas, en el orden que elijas, casi sin maná.
+3. **Sale la oscuridad.** La primera noche, una niebla negra a ras de suelo, por las zanjas. Con tres apagados llega a la granja: el trigo amanece negro, los faroles alumbran menos y se te va el maná. Después, **las sombras se despegan de sus dueños:** la de Torunn se levanta sola y echa a andar hacia el redondel.
+4. **El agua la corta, y se ve.** La masa llega a la acequia, no cruza y se extiende por la orilla, buscando. Encuentra la punta, la rodea y va a por la casa. La frenas con fuego, luz o rayo mientras Eirik cava lo que falta para cerrar el agua en anillo. Se queda fuera, dando vueltas. **Nadie lo explica ni nombra la capital:** se entiende mirando. Quien vea luego los canales de allí lo unirá solo.
+5. **La noche grande.** Si funciona con una casa, funciona con el redondel. Torunn pierde su mejor campo, lo abrís entre todos, y otra zanja al sur, para que el agua salga al arroyo y no deje de correr. Abres la compuerta del río, corres delante del agua y la metes en el hueco y en las cuatro zanjas, en el orden que elijas, casi sin maná.
+
+**La pared de una zanja, de frente:** surcos gruesos y seguidos, como los anillos de una lombriz. Dicen que la cavaron así. Son las arrugas de un dedo, y nadie lo dice.
+
+**Jorunn y Halvard encubren a Torunn.** Saben desde hace años quién apaga los hechizos. Les da pena, los encienden y no lo cuentan.
 
 | Qué haces | Qué queda |
 |---|---|
-| **Llevas el agua** (bueno para todos, el difícil) | Un lago en medio con la capilla en su islote, todo sembrado, y Jorunn y Halvard velando la llama porque quieren |
+| **Llevas el agua** (bueno para todos, el difícil) | Un lago en medio con la capilla en su islote y las diez piedras encendidas de azul, todo sembrado, y Jorunn y Halvard velando la llama porque quieren |
 | **Los dejas encendidos y le cuentas por qué** | Torunn se queda con lo poco que tiene, sabiendo la verdad |
 | **Los dejas encendidos y le mientes** | Cree que la tierra está maldita y se va |
-| **Los apagas todos y ya** | Una cosecha enorme. Semanas después, donde estaba la granja hay un agujero |
-| **La denuncias a las torres** | Te pagan bien. Esa misma semana los echan, queman la casa y ponen las dos banderas |
+| **Los apagas todos y ya** | Una cosecha enorme. Semanas después, la casa está vacía y la mesa puesta. De noche, las sombras de Torunn y Eirik siguen segando |
+| **La denuncias a las torres** | Te pagan bien. Echan a Torunn y a Eirik y queman la casa. Jorunn y Halvard caen por encubrirlos, y mandan en su lugar a gente peor |
 
 **Lo que te llevas:** experiencia grande y **la orden con los dos sellos** (tesoro), que más adelante se le puede enseñar a Solenne.
 
-**No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, la tapa. El lago se queda con esa forma, y el mapa puede enseñarla.
+**No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, el sello. El lago se queda con esa forma, y el mapa puede enseñarla.
 
 ## Lo que se hace
 

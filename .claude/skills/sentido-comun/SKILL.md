@@ -59,6 +59,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - Un secreto, ¿**te da algo que llevarte**? Una pista sola que nadie va a asociar parece un secreto sin premio.
 - ¿El premio se puede coger sin hacerla? ¿Hay una salida fácil y evidente que no se ha contemplado?
 - El final malo, ¿**quién gana con él, y quién te lo propone**? Que se pueda descubrir solo está bien, pero nadie prueba a quemar un campo porque sí.
+- ¿**Se entiende con lo que se ve ahí,** sin haber pasado por otra zona y sin que nadie lo explique? La causa y el efecto tienen que pegar: unos hechizos no sujetan el suelo, pero una masa negra que llega al agua y se extiende por la orilla se entiende con mirarla.
 - Cada final, ¿es consecuencia de lo que haces? ¿Qué cambia en las zonas vecinas?
 
 ## Al terminar
