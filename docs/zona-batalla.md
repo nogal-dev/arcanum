@@ -1,6 +1,6 @@
 # El campo de batalla
 
-La mitad norte de los llanos del oeste. 250 × 400 casillas, aunque El Alto tapa la esquina noreste (223 × 188 desde arriba). **La idea, aprobada** (dueño, 1 de enero): dos zonas, y que parezca de verdad un campo de batalla, con ruinas y tiendas a cada lado. **Estirada hasta el río de El Alto, con la Orden al norte y el Círculo al sur, idea del dueño; que lo del medio fuera una mano, de Claude, aprobada** (2 de enero de 2027). **El plano rehecho, aprobado** (2 de enero). Nada construido.
+La mitad norte de los llanos del oeste. 250 × 400 casillas, aunque El Alto tapa la esquina noreste (223 × 188 desde arriba). **La idea, aprobada** (dueño, 1 de enero): dos zonas, y que parezca de verdad un campo de batalla, con ruinas y tiendas a cada lado. **Estirada hasta el río de El Alto, con la Orden al norte y el Círculo al sur, idea del dueño; que lo del medio fuera una mano, de Claude, aprobada** (2 de enero de 2027); **que no sea humana, sino de cuatro dedos enfrentados, del dueño** (mismo día). **El plano rehecho, aprobado** (2 de enero). Nada construido.
 
 ![El plano](zonas/batalla-plano.jpg)
 
@@ -16,10 +16,11 @@ Aquí pelearon las dos torres hace muchos años, y los hechizos no se han acabad
 
 Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redondel.** Aquí no se explica qué era; Quienes lo saben se callan (abajo).
 
-**Era una mano** del ser que duerme bajo la capital (`final.md`). Buscó salida por debajo de la tierra, lejos de la ciudad, y las dos torres la hicieron volver abajo. En la capital nadie notó nada, y ellos callan porque puede volver a intentarlo.
+**Era una mano** (solo lo decimos aquí: en el juego nadie usa esa palabra hasta el final) del ser que duerme bajo la capital (`final.md`). Buscó salida por debajo de la tierra, lejos de la ciudad, y las dos torres la hicieron volver abajo. En la capital nadie notó nada, y ellos callan porque puede volver a intentarlo.
 
-- **El redondel es su huella:** la palma hundida y cinco zanjas, unas 85 casillas de punta a punta. Los dedos apuntan al suroeste, porque venía de la capital.
-- **Andando solo se ven zanjas.** La forma se ve desde el último molino, y nadie dice nada. Cuando haya mapa, en él sale una mancha gris.
+- **El redondel es su huella:** un hueco redondo y cuatro zanjas gruesas, unas 100 casillas de punta a punta. Son cuatro dedos enfrentados, como una garra que se cierra: nada que ver con una mano nuestra. Una zanja es más corta y otra más larga, porque la arrastró al volver abajo. El brazo baja por debajo de la granja.
+- **Puede parecer varias cosas:** la boca de un gusano gigante, el foso de un fuerte, una estrella. Nadie acierta. Cuando se vea a la criatura, se entiende que lo que parecía un gusano entero era solo una de sus manos.
+- **Andando solo se ven zanjas.** La forma se ve desde el último molino, y nadie dice nada. Cuando haya mapa, puede salir tal cual: no descubre nada.
 - **El último manotazo** es el golpe que paran Alrik y Thyra (`zona-molinos.md`).
 - **Al final se entiende el tamaño:** dos ejércitos, y era solo una mano.
 - **Quién estaba** (aprobado, 2 de enero; `final.md`): mandaban Solenne y el antiguo Archimago del Círculo, el que hoy está preso; las dos sillas eran suyas. **Noctis, de alumno, con los blancos,** y Barnaby con él. En una tienda blanca, dos camas con sus dos nombres rascados. Quien lo ve se pregunta qué hacía Noctis en ese lado.
@@ -29,7 +30,7 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 | Pista | Lo que dice la gente |
 |---|---|
 | Las máquinas y las trincheras de los dos miran al medio | Ahí se encontraron |
-| Cinco zanjas largas que salen del redondel | Trincheras |
+| Cuatro zanjas gruesas que salen del redondel | El foso de un fuerte que no se acabó |
 | Un camino de un campamento al otro | Se hizo después |
 | Un hospital con camas de los dos | Los médicos no eligen bando |
 | Una mesa y dos sillas | La tregua |
@@ -58,9 +59,9 @@ Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg
 
 1. **Apagas tres,** cada uno a su manera. Torunn siembra.
 2. **Vigilas de noche.** Tres de golpe se ven desde lejos, así que esta vez vienen enseguida. Encienden, el fuego se lleva la siembra, y cenan en la mesa de las dos sillas. Puedes escucharlos, seguirlos o salirles al paso.
-3. **El suelo se hunde.** La granja está encima de donde salía el brazo. Cerca de la grieta se te va el maná. La pared, de frente, tiene rayas curvas: Torunn cree que son del agua, y es la huella de un dedo. Nadie lo dice.
+3. **El suelo se hunde.** La granja está encima de donde salía el brazo. Cerca de la grieta se te va el maná. La pared, de frente, tiene surcos gruesos y seguidos, como los anillos de una lombriz. Torunn cree que son del agua; tú pensarás en un gusano. Son las arrugas del brazo, y nadie lo dice.
 4. **La pista:** se ha hundido todo menos la tierra junto a su acequia. El agua que corre también la mantiene cerrada, como los canales de la capital (`final.md`).
-5. **La noche grande.** Si Torunn acepta perder su mejor campo, lo abrís entre todos hasta el redondel. Abres la compuerta del río, corres delante del agua y la metes en la palma y en los cinco dedos, uno a uno, casi sin maná.
+5. **La noche grande.** Si Torunn acepta perder su mejor campo, lo abrís entre todos hasta el redondel. Abres la compuerta del río, corres delante del agua y la metes en el hueco y en las cuatro zanjas, en el orden que elijas, casi sin maná.
 
 | Qué haces | Qué queda |
 |---|---|
@@ -72,7 +73,7 @@ Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg
 
 **Lo que te llevas:** experiencia grande y **la orden con los dos sellos** (tesoro), que más adelante se le puede enseñar a Solenne.
 
-**No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, la tapa. El lago tiene forma de mano, así que el mapa del juego lo enseñará como una mancha de agua.
+**No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, la tapa. El lago se queda con esa forma, y el mapa puede enseñarla.
 
 ## Lo que se hace
 

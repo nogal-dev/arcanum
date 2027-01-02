@@ -1,6 +1,6 @@
 """The battlefield of the western plains: python tools/planos/zonas/batalla.py <plan.jpg> [from the last mill.jpg]   (CLEAN=1: no numbers, labels or frame)
 Two camps that seem to face each other, each on its own side of the continent and with a river behind it. Every spell that is still going
-points at AIM, in the middle, and none goes past it. What came out there was one hand: its print is the hollow with five furrows. El Alto covers its north-east corner (x over 223, y under 188)."""
+points at AIM, in the middle, and none goes past it. What came out there was one hand, but not one like ours: a round hollow with four thick fingers that face one another. It may be taken for a worm's mouth or the ditch of a fort. El Alto covers its north-east corner (x over 223, y under 188)."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from trazos import *
 import carretera as C
@@ -11,14 +11,14 @@ ROAD=[(77,406),(92,393),(124,387),(160,383),(188,371),(202,349),(216,312),(226,2
 RIVER=[(-6,31),(40,33),(90,28),(140,25),(190,18),(228,15),(256,14)]; TRACK=[(84,80),(48,100),(26,126),(21,172),(20,224),(36,268),(66,298),(98,316)]
 TENTS=[(132+i*7.2,62+j*6,0,i,j) for i in range(4) for j in range(3)]+[(50+i*7.2,62+j*6,0,i,j) for i in range(3) for j in range(3)]+[(143+i*7,312+j*6,1,i,j) for i in range(4) for j in range(3)]+[(66+i*7,318+j*6,1,i,j) for i in range(3) for j in range(3)]
 FLAGS=[(88,96,0),(122,97,0),(104,46,0),(96,296,1),(138,298,1),(116,343,1)]; ENGINES=[(226,106,0),(241,105,0),(299,105,0),(314,106,0),(46,106,1),(61,105,1),(119,105,1),(134,106,1)]
-FINGERS=[(99,50,3.6),(122,56,4.1),(145,57,4.2),(168,51,3.7),(228,40,4.4)]                       # where each points, how far it gets and how thick
+FINGERS=[(45,51,6.4),(135,58,6.6),(226,53,7),(314,48,6.2)]                       # four, facing one another like a claw that shuts: where each points, how far it gets and half its width. One was dragged, one is shorter
 STREAM=[(9,336),(30,345),(56,359),(92,367),(132,364),(170,350),(203,348),(228,352),(254,354)]
 def to(a,r):                                                               # a point r squares from the middle, at angle a (degrees)
     t=math.radians(a); return AIM[0]+r*math.cos(t),AIM[1]+r*.9*math.sin(t)
 SPELLS=[('fire',220,60,96),('ice',246,62,98),('bolt',270,58,98),('wind',294,60,98),('water',318,62,96),('blades',40,62,96),('thorns',64,62,96),('fire2',90,64,96),('earth',115,66,100),('steam',141,66,98)]
 def ground(u,v):
     t=max(0,(v*400-186)/214); a=mix((160,162,94),(150,163,92),u); b=mix((172,160,92),(138,142,84),u); return mix(a,b,t)
-DITCH=[(196,17),(199,50),(201,84),(198,118),(201,150),(207,178),(209,206),(200,214)]; CUT=[(207,180),(190,186),(166,194),(136,196)]   # Torunn's ditch, and what has to be dug to take the river to the hollow
+DITCH=[(196,17),(199,50),(201,84),(198,118),(201,150),(207,178),(209,206),(200,214)]; CUT=[(207,180),(190,186),(166,194),(140,196)]   # Torunn's ditch, and what has to be dug to take the river to the hollow
 def draw(quiet=False,end=None):                                            # end: lake, hole, lied, told, and the night of the water (the quest's endings: tools/planos/batalla_finales.py)
     quiet=quiet or end in('lake','hole')
     p=Plano(W,H,ground,((134,142,80),(186,176,108),(150,134,90),(124,146,80)),5); g=random.Random(4)
@@ -31,7 +31,7 @@ def draw(quiet=False,end=None):                                            # end
     p.way(TRACK,1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
     C.W,C.H=W,H; C.rock(p,[(-8,66),(2,70),(9,86),(6,112),(12,140),(6,168),(10,196),(9,226),(5,256),(11,286),(6,312),(13,332),(7,356),(12,382),(4,402)],[(-8,402)],(112,108,98),3)
     C.rock(p,[(184,406),(192,393),(206,389),(222,391),(238,387),(256,390)],[(256,406)],(112,108,98),8)
-    p.free(*AIM,34); [p.k.line([AIM,to(a,r+3)],fill=255,width=14) for a,r,_ in FINGERS]
+    p.free(*AIM,34); [p.k.line([AIM,to(a,r+3)],fill=255,width=22) for a,r,_ in FINGERS]
     # ---- what each spell left, from its caster to just short of the middle
     for n,a,r0,r1 in SPELLS:
         q=[to(a-3.2,r0),to(a+3.2,r0),to(a+8,r1),to(a-8,r1)]; pts=[to(a+g.uniform(-7,7)*(.4+.6*t),r0+(r1-r0)*t) for t in [g.random() for _ in range(92)]]; p.k.polygon([to(a-7,r0-3),to(a+7,r0-3),to(a+11,r1+3),to(a-11,r1+3)],fill=255); al=.35 if quiet else 1; z=sorted(pts,key=lambda c:c[1]); up=math.radians(a)+math.pi
@@ -61,15 +61,16 @@ def draw(quiet=False,end=None):                                            # end
             for x,y in z: u=g.uniform(.5,1.7); p.dot(x,y,u,(110,178,204),(54,112,146),3,2.6); p.dot(x-u*.3,y-u*.3,u*.3,(228,246,250),None)
         else: p.soft(q,(228,230,224),26,.95); p.soft([to(a-4,r0+6),to(a+4,r0+6),to(a+6,r1-8),to(a-6,r1-8)],(244,244,238),18,.9)
     # ---- the middle: nothing grows, and nothing that was thrown goes in
-    p.soft([to(a,38) for a in range(0,360,15)],(176,168,150),16,.9); palm=C.oval(AIM[0]+3,AIM[1]-1,24,19.5,-.55,34); f=[]
-    for a,r,wd in FINGERS:                                                 # one furrow for each, deepest at the end, with two places where it bent
-        n=9; x0,y0=to(a,12); m=[]
-        for i in range(n+1): t=i/n; x,y=to(a+4*math.sin(t*2.4)*(1 if a<200 else -1),12+(r-12)*t); m.append((x,y,wd*(1.08-.34*t+.16*(abs(t-.45)<.06)+.14*(abs(t-.75)<.06))))
-        tx,ty=m[-1][0]-m[-2][0],m[-1][1]-m[-2][1]; u=math.hypot(tx,ty); L_=[(x-ty/u*k,y+tx/u*k) for x,y,k in m]; R_=[(x+ty/u*k,y-tx/u*k) for x,y,k in m]; f.append(rough(L_+[(m[-1][0]+tx/u*wd*.9,m[-1][1]+ty/u*wd*.9)]+R_[::-1],int(a),.25,3))
-    hole=p.L(); e=ImageDraw.Draw(hole); [e.polygon(P(q),fill=255) for q in f+[rough(palm,5,.5,3)]]; hole=hole.filter(ImageFilter.GaussianBlur(5)).point(lambda v:255 if v>127 else 0)
+    p.soft([to(a,44) for a in range(0,360,15)],(176,168,150),16,.9); palm=ring(AIM[0],AIM[1],33,40); f=[]; bend=[]
+    for a,r,wd in FINGERS:                                                 # blunt at the end; the one that was dragged thins out
+        k0=math.radians(a); c,z=math.cos(k0),math.sin(k0)*.95; u=math.hypot(c,z); c,z=c/u,z/u; drag=r>52; at=lambda l,v:(AIM[0]+c*l-z*v,AIM[1]+z*l+c*v)
+        tip=[(.95,-1),(1.06,-.86),(1.1,-.5),(1.1,.5),(1.06,.86),(.95,1)] if not drag else [(.8,-1),(.93,-.74),(1.1,-.42),(1.15,.1),(1.05,.6),(.85,1)]
+        q=[at(8,-wd)]+[at(r*.72,-wd*1.04)]+[at(r*l,v*wd) for l,v in tip]+[at(r*.72,wd*1.02),at(8,wd)]; f.append(rough(q,int(a),.45,3)); bend.append([at(r*.74+1.1*(1-(v/wd)**2),v) for v in (-wd*.8,-wd*.4,0,wd*.4,wd*.8)])
+    hole=p.L(); e=ImageDraw.Draw(hole); [e.polygon(P(q),fill=255) for q in f+[rough(palm,5,.3,3)]]; hole=hole.filter(ImageFilter.GaussianBlur(5)).point(lambda v:255 if v>127 else 0)
     deep=Image.new('RGB',p.sz,(150,141,124)); dd=ImageDraw.Draw(deep); [dd.ellipse(P([(x-u,y-u*.7),(x+u,y+u*.7)]),fill=mix((150,141,124),c,.25)) for x,y,u,c in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(1,4),g.choice(((110,100,88),(196,188,170)))) for _ in range(260)]]
     if wet: deep=Image.new('RGB',p.sz,(74,134,166)); dd=ImageDraw.Draw(deep); [dd.line(P([(x,y),(x+u,y)]),fill=(126,178,200),width=3) for x,y,u in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(2,6)) for _ in range(130)]]
     wall=ImageChops.subtract(hole,ImageChops.offset(hole,int(1.5*S),int(2.1*S))); p.m.paste(deep,(0,0),hole); p.m.paste((92,82,70),(0,0),wall); p.m.paste((112,102,88),(0,0),ImageChops.multiply(hole,wall.filter(ImageFilter.GaussianBlur(14)).point(lambda v:min(255,int(v*.9)))))
+    dd=ImageDraw.Draw(p.m); [dd.line(P(b),fill=(112,102,88) if not(end in('lake','night')) else (58,112,144),width=7,joint='curve') for b in bend]
     rim=ImageChops.subtract(hole,hole.filter(ImageFilter.MinFilter(7))); p.m.paste((206,198,178),(0,0),rim); p.d=ImageDraw.Draw(p.m)
     # ---- the camp of the sun: a small fort of pale stone, half of it on the ground
     x0,y0=SUN; p.free(x0,y0,27); p.soft(ring(x0,y0,24,14),(170,152,112),16,.8)
@@ -147,7 +148,7 @@ def lookout(size=(1900,900)):                                              # the
     w,h=size; m=draw(); hor=int(h*.2); FAR=3.5; Y1=352; HALF=62; r=random.Random(3); dk=ImageChops.multiply(m,Image.new('RGB',m.size,(66,80,136))); gl=Image.new('RGB',m.size); e=ImageDraw.Draw(gl)
     C=dict(fire=(255,120,30),fire2=(255,120,30),ice=(120,200,255),bolt=(255,224,90),wind=(170,235,200),earth=(200,136,74),blades=(190,205,235),thorns=(130,200,70),water=(60,150,230),steam=(210,214,220))
     for n,a,r0,r1 in SPELLS: e.polygon(P([to(a-2,r0),to(a+2,r0),to(a+7,r1+2),to(a-7,r1+2)]),fill=C[n])
-    e.polygon([to(a,24) for a in range(0,360,12)],fill=(70,76,104)); [e.line(P([AIM,to(a,r)]),fill=(70,76,104),width=int(k*2*S)) for a,r,k in FINGERS]
+    e.polygon(P([to(a,33) for a in range(0,360,12)]),fill=(70,76,104)); [e.line(P([AIM,to(a,r)]),fill=(70,76,104),width=int(k*2*S)) for a,r,k in FINGERS]
     dk=ImageChops.screen(dk,gl.filter(ImageFilter.GaussianBlur(30)).point(lambda v:int(v*.9)))
     zz=lambda y:1+(1-y/Y1)*(FAR-1)
     def at(x,y,up=0): z=zz(y); k=w/2/(HALF*z); return w/2+(x-AIM[0])*k,hor+(h-hor)/z-up*k*1.25
@@ -206,7 +207,7 @@ if __name__=='__main__':
     m=draw(); v=m.crop((223*S,0,W*S,188*S)); m.paste(Image.blend(v,Image.new('RGB',v.size,(252,244,228)),.62),(223*S,0)); ImageDraw.Draw(m).line(P([(223,0),(223,188),(250,188)]),fill=(66,48,38),width=5)
     im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(50,136),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70)),
       ((236.5,90,'El Alto','mm'),(82,395,'A los molinos','lm'),(247,345,'Al camino de la piedra','rm'),(4,56,'Al paso del río','lm')),
-      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cinco zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
+      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cuatro zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
       ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=140)
     d=ImageDraw.Draw(im); X=X0+W*S+70; Y=Y0+2260; q=draw(True).resize((int(W*3),int(H*2.1)),Image.LANCZOS) if 0 else None
     for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y a un lado, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Andando solo ves zanjas. La forma del medio','se ve desde lo alto.')): d.text((X,Y+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66))
@@ -215,5 +216,5 @@ if __name__=='__main__':
     im.save(sys.argv[1],quality=88); print(im.size)
     if len(sys.argv)>2:
         a,b=lookout(); w,h=a.size; o=Image.new('RGB',(w+80,2*h+330),(252,244,228)); d=ImageDraw.Draw(o); d.text((40,16),'Desde el último molino',font=F(50),fill=INK)
-        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todo apunta al medio, y el medio tiene forma'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
+        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todo apunta al medio, y el medio tiene una forma rara'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
         o.save(sys.argv[2],quality=88); print(o.size)
