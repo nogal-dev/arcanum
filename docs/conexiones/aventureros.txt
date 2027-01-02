@@ -45,3 +45,10 @@ que: En uno de tres barriles, cerca de la parada de coches de la cantera, el Cam
 estado: hecha
 que: Cada vez en un sitio: la isla de juncos de la marisma, la grieta del prado del Risco y la roca del corte inundado de la cantera. Se le hace un camino conjurando. Si los monjes se fueron (mision:knell), a la isla lo llevó otra persona.
 > zona:marsh | mientras está en la isla | se puede conjurar un paso hasta la isla de los monjes | data/cross_data.gd ~ "id": "reedgap"
+
+[sitio:caza-escorpion] La caza del escorpión de incendio
+estado: aprobada
+que: Cacería de rango B en los campos negros. La colada le pasó por encima y se le enfrió en el lomo. Solo rompe sus placas el estallido de su propio haz.
+sitio: zona:cinder
+doc: docs/gremios-historias.md
+> zona:cinder | cuando se haga, pasada la colada (mision:flow) y vencido un escorpión corriente | sale de noche en los campos negros, y deja dos rayas de arena hecha cristal | docs/gremios-historias.md
