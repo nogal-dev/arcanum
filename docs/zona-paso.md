@@ -76,6 +76,18 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 
 **Lo que hay que vigilar:** los muelles de la capital no están hechos; hasta entonces la barcaza deja en la puerta del oeste. Nadie en el pueblo es tonto: saben que fue de gigantes, pero creen que se marcharon todos hace mucho, que es casi verdad.
 
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Descritas enteras en `zonas/pedido-paso-criaturas.md`; faltan los bocetos del Cartógrafo.
+
+| | Qué hace | Cómo se le gana | Enseña | Dónde más |
+|---|---|---|---|---|
+| **Nutria de témpano** | Se lanza en trineo sobre una placa de hielo, que para lo que le tires de frente | Te apartas: 2 s girando panza arriba. O le rompes la placa | Hielo, escudo | Rimewater, los canales de la ciudad del hielo, El valle del río |
+| **Flamenco de sal** | En fila y a compás, barren la sal y te echan una ola | Das a uno y tropiezan todos | Arena, ola | El salar del rayo, las salinas de la marisma, la costa de los pozos |
+| **Alce de costra** (pesado) | Se sacude, y la costra de sal sale disparada | Sin costra recibe mucho más. Con agua se la quitas antes | Arena, nova | El tendido, la sierra del rayo |
+
+Vuelven los gansos de fuelle en el río y, de noche, el gusano de hielo en la nieve. Al pueblo no se acerca ninguna: el humo y la campana.
+
 ## Los bordes
 
 | Borde | Qué sigue |
@@ -87,4 +99,4 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 
 ## Lo que falta
 
-Las criaturas, sin pensar. En el río ya había gansos de fuelle (`zona-batalla.md`), y en la nieve puede salir el gusano de escarcha.
+Los bocetos de las tres criaturas.
