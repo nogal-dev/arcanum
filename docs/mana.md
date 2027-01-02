@@ -36,3 +36,23 @@ El nivel y la maestría de cada fila son supuestos, con las seis mejoras del ár
 ## Para ese repaso (aprobado por el dueño)
 
 - **Perspicacia:** +2 % de regeneración en vez de +8 %. Con todo al máximo volverían unos 28 por segundo en vez de 60.
+- **Mirar lo que cuesta cada forma** (dueño, 2 de enero de 2027): no todo tiene que ser recuperar menos maná; también se puede subir un poco lo que cuestan. Está por ver, forma a forma.
+
+| Forma | Maná | Recarga | Por segundo, lanzándola sin parar |
+|---|---|---|---|
+| Haz | 20 por segundo | | 20 |
+| Aura | 17 por segundo | | 17 |
+| Canalización | 15 por segundo | | 15 |
+| Órbita | 12 por segundo | | 12 |
+| Orbe | 9 | 0,8 s | 11,3 |
+| Lanza | 16 | 1,6 s | 10 |
+| Cadena | 12 | 1,2 s | 10 |
+| Ola | 16 | 2,2 s | 7,3 |
+| Trampa | 24 | 4 s | 6 |
+| Nova | 20 | 3,5 s | 5,7 |
+| Escudo | 10 | 2 s | 5 |
+| Escudos giratorios | 24 | 8 s, desde que se gastan | 3 o menos |
+| Barrera | 26 | 12 s | 2,2 |
+| Armadura | 6 % del total por segundo | | 3,6 al empezar |
+
+  Son los costes de partida, sin mejoras. **Ojo** (Claude): al empezar tienes 60 de maná y vuelven 5,4 por segundo, así que con el orbe sin parar te quedas seco en unos 10 segundos. Subirlos todos por igual aprieta sobre todo el principio, que ya va justo, y casi no se nota al final. Donde más margen hay es en las que salen baratas por segundo (barrera, escudos giratorios, nova, trampa) y en lo que las maestrías descuentan, que hoy llega al 63 %.
