@@ -40,7 +40,7 @@ Así queda gente que lo vio entero: quien tiene setenta años jugó aquí a la s
 
 ## Las misiones
 
-**La idea de las dos y del secreto, aprobada por el dueño** (2 de enero de 2027). **Los pasos, los nombres y los detalles, de Claude, pendientes de su sí.** Es una zona de paso: dos misiones pequeñas y un secreto, sin misión principal.
+**La idea de las dos y del secreto, aprobada por el dueño** (2 de enero de 2027). **Los pasos, los nombres y los detalles, de Claude, aprobados** (mismo día). Es una zona de paso: dos misiones pequeñas y un secreto, sin misión principal.
 
 **La gente.** **Dorte,** la posadera. **Otmar,** setenta y cuatro años, leñador retirado. **Taimwen,** una elfa de las copas bajas, la que arranca los brotes (*taimi*, brote en finés, y *wen*, blanca en galés). **Nils,** el de las cabras. **Joren,** patrón de un barco pequeño, y su hija **Mette. Hedy,** la de la casa de los restos. **Casimir,** secretario de lady Ottoline, de paso en la posada (`zona-costa-norte.md`).
 
