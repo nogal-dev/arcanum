@@ -94,7 +94,7 @@ Vuelven los gansos de fuelle en el río y, de noche, el gusano de hielo en la ni
 |---|---|
 | Norte | El camino a la ciudad del rayo (casilla 156); el salar hasta la 139 |
 | Sur | El camino de Los llanos altos (157), entre las mismas dos montañas |
-| Este | El río (97) y el camino al campo de batalla (112). Al norte de la 64, con El tendido, que no tiene plano |
+| Este | El río (97) y el camino al campo de batalla (112). Al norte de la 64, con El tendido (`zona-tendido.md`), solo campo |
 | Oeste | La garganta del río (158) y el paso cortado (167) |
 
 ## Lo que falta
