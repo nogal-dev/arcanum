@@ -89,6 +89,19 @@ La luz no llegaba a la capital porque casi todo el rayo se lo quedaban los dueñ
 
 **Repaso:** nadie siguió antes al carro porque sale en calma, de noche, y todos creen que va a la curandera. Cada campamento tiene sus propias varas: veintiocho en total. Hay más en los últimos porque Lutz cobra por torre y cada vez espera menos a que pase la tormenta. Nadie las cuenta todas, porque los obreros cambian: tú sí, si vienes andando desde la ciudad.
 
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Descritas enteras en `zonas/pedido-tendido-criaturas.md`; faltan los bocetos del Cartógrafo.
+
+| | Qué hace | Cómo se le gana | Enseña | Dónde más |
+|---|---|---|---|---|
+| **Longicornio de cobre** | Come cobre: es quien roe el cable. Una chispa sube entre sus antenas y sale hecha una bola | Si le das mientras sube, le revienta a él. Cerca de una torre, la bola se va a la torre | Rayo, orbe | La ciudad del rayo, la chatarra de Las rodadas y, cuando las torres lleguen a la capital, a lo largo del cable |
+| **Siluro de charca** | Enterrado en el agua: si la pisas, suelta la descarga a todo lo que haya dentro | Sécale la charca (fuego) o tápala (tierra, arena). O lleva a otros a pisarla | Rayo, trampa | El valle del río, la marisma |
+| **Liebre erizada** | Corre en zigzag, se carga con el roce y salta en línea recta | Si falla, 2 s agotada. Mojada no se carga | Rayo, lanza (corrección del dueño) | La orilla del salar, los campos del Colegio |
+| **Alce de costra** (pesado) | Ya pedido con El paso del río | | Arena, nova | |
+
+**Al campamento no se acercan:** hay fuego y gente toda la noche, y a los longicornios los espantan a escobazos, pero los tramos viejos del cable ya no los vigila nadie. **Por decidir:** la naturaleza de la liebre, porque ninguna de las siete es rayo; el longicornio es de hierro y el siluro, de agua.
+
 ## Los bordes
 
 | Borde | Qué sigue |
@@ -100,4 +113,4 @@ La luz no llegaba a la capital porque casi todo el rayo se lo quedaban los dueñ
 
 ## Lo que falta
 
-**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: **sitio reservado para una cacería de rango alto,** por pensar (dueño, 2 de enero; no tiene que ser una de las que ya hay). No se llena con otra cosa. Idea suelta de Claude: un alce de costra con un trozo del cable caído enredado en los cuernos, al que le caen todos los rayos. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
+**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: **sitio reservado para una cacería de rango alto,** por pensar (dueño, 2 de enero; no tiene que ser una de las que ya hay). No se llena con otra cosa. Idea suelta de Claude: un alce de costra con un trozo del cable caído enredado en los cuernos, al que le caen todos los rayos. Los bocetos de las criaturas.
