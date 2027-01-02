@@ -38,8 +38,8 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 - **Solo mientras carga el ataque a la vista:** la garganta hinchada, los atizadores al rojo, la página abierta. Nunca antes de que empiece ni mientras espera a que te acerques.
 - **El hueco es corto** (números de Claude, para probar): el último medio segundo de la carga. Si la carga pasa de 1,5 segundos, hasta 0,8. Ese rato se tiene que ver: brilla más, o tiembla.
 - **Antes de tiempo no pasa nada especial:** tu hechizo hace su daño y el ataque sale.
-- **Después de cortarle uno, el siguiente sale siempre** (propuesta de Claude). Así nunca se queda sin atacar, aunque aciertes todas.
-- **Tiene que ser un golpe suelto.** Lo que se mantiene (canalización, haz, aura, órbita) o se queda en el suelo caería siempre dentro del hueco: no corta.
+- **Nunca dos seguidos** (idea de Claude, aprobada por el dueño): después de cortarle uno, tiene que hacerte al menos un ataque antes de que se le pueda cortar otro. Aunque aciertes todas, nunca se queda sin atacar.
+- **Vale con cualquier forma** (dueño, 2 de enero): un elemento hace lo mismo en una bola, en un haz o en el suelo. Con lo que se mantiene es algo más fácil acertar, y no importa, porque lo de arriba ya lo limita.
 
 **Lo que hay hoy en el juego no cumple esto:** el hueco son los 0,6 segundos antes de que empiece la carga, cuando todavía no se ve nada; una criatura lista que espera a tenerte cerca se puede cortar siempre; y a la olla se la apaga en cualquier momento de su carga, todas las veces.
 
