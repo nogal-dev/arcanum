@@ -134,6 +134,25 @@ En la casa de los planos te llevas los papeles; la maqueta se queda. Es una rece
 
 **La maqueta explica la ciudad torcida:** a la mesa se le rompió una pata y las casitas se cayeron. Los autómatas la copian tal cual.
 
+## El secreto: «Volvemos el lunes» (aprobado, 2 de enero)
+
+En la fila de los que esperan turno, **a uno solo le falta la lámpara.** La buscas en los montones y se la pones con las manos. Se levanta y vuelve a su puesto: lo sigues hasta la pared del foso, bajo el balcón del capataz, llama tres veces y se abre una puerta.
+
+Es el vestuario de quienes construyeron la ciudad: veintiséis taquillas con sus nombres, sus tarteras y su última paga sin cobrar. En la pared, un cartel: **«Volvemos el lunes. Seguid hasta entonces.»** Creían que aquel viaje era solo una prueba, y la ciudad no sabía dar la vuelta.
+
+- **Las pagas:** te las quedas (dinero), o se las das a Hulda para los que siguen vivos a bordo.
+- **El cartel:** si se lo enseñas a Hulda, descubre que no fue todo culpa suya: los autómatas siguen porque se lo mandaron. En los tres finales tiene entonces otra frase.
+
+## Las criaturas (aprobadas, 2 de enero; `zonas/pedido-cuna-criaturas.md`)
+
+- **Paraguas** (acero, nova): se abre de golpe con cuchillas alrededor. Con viento se le da la vuelta.
+- **Bañera** (vapor, ola): frena y sale el agua hirviendo. Vacía, corre a llenarse. Helada, patina.
+- **Remachador** (acero, canalización): chorro de remaches, girando despacio. Sin ellos, los recoge.
+- **Mono de los baños** (vapor, escudos giratorios): tres ollas en una cuerda, que paran un golpe cada una o te las lanza. En las pozas.
+- **Mudanza** (acero, barrera; la pesada): una casa con patas que te cae encima y te encierra dentro. Sales rompiendo la puerta y vuelca.
+
+También salen las de Las rodadas (urraca, tejón, hormiga león, caracol) y la rata de imán. **Los autómatas de fuera** son los que se fueron lejos a buscar piezas: siguen por ahí acabe como acabe la misión. En La Cuna, con los carros dejan de atacarte; con el fin de turno están en la mesa; si la dejas ir, se van con ella.
+
 ## Lo que falta
 
-Un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.
+Los apuntes, los rumores, el pedido de piezas y la ficha en las conexiones.
