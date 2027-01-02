@@ -121,7 +121,7 @@ La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
 
 **Idea del dueño** (2 de enero de 2027): cada escalón con su muro y su agua, separada de las otras. Los detalles, de Claude, con su sí.
 
-- **La compuerta se queda cerrada** y el mar, fuera.
+- **La compuerta se queda cerrada** y el mar, fuera. El agua nueva entra por la bomba, sin parar, y la usada sale filtrada: por debajo del mar eso es una corriente permanente hacia aquí (dueño; `zona-fondo-golfo.md`).
 - **Cada escalón, un agua.** La caldera calienta solo el de arriba. Rebosa por el muro en cascadas y se templa: arriba quema, en el segundo está caliente y en el tercero, tibia. Cada uno está partido por muretes en varias piscinas.
 - **El centro, hondo y frío,** con los dos barcos debajo. La cueva del secreto da ahí, y se sigue llegando buceando.
 - **La casa de baños** está al borde, junto a la escalera. El muro queda de paseo, con la piscina a un lado y el mar al otro.

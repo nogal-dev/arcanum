@@ -388,6 +388,7 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 
 **La burbuja (idea del dueño; cuándo y quién la enseña, sin definir).** Una versión pequeña del conjuro, para ti solo: andas por el fondo dentro de tu propia burbuja, con aire.
 
+- **Es una cúpula, no una burbuja cerrada** (dueño, 2 de enero de 2027): el agua se aparta de ti y pisas el suelo del mar, así que no flotas, igual que no flota la ciudad. Te deja respirar y andar, sin piedras de lastre ni nada más que aprender. Cómo se sube, en `zona-fondo-golfo.md`.
 - **Nunca se te corta el acceso a la ciudad.** Si la cúpula se apaga, los demás humanos ya no pueden bajar, pero tú sí, y sigues explorando los barrios.
 - **También sirve con la cúpula en pie,** para salir a los barrios que se han quedado fuera, incluso antes de terminar las misiones.
 - **Se aprende seguramente a mitad de las misiones de la ciudad.**
