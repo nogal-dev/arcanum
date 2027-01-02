@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.219: cada criatura reacciona por su cuerpo
+
+**Qué trae:** lo aprobado el 2 de enero en `naturalezas.md`: reacciones propias para los animales, y cortar un ataque solo en su último momento, cuando brilla.
+
+**Lo que decidí yo:** está allí, en «Al montarlo».
+
+**Por mirar jugando:** si el brillo se ve a tiempo en plena pelea; si medio segundo es justo, corto o fácil; y si de lejos da tiempo a que llegue un orbe.
+
 ## v0.218: comprender una criatura cuesta más
 
 **Qué trae:** tu encargo del 30 de diciembre: barras más largas, victorias según cuántas hay, una sin un rasguño, el dibujo que se gana y la nota de después de muchas.

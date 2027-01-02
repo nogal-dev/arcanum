@@ -102,6 +102,11 @@ static func which(e: Enemy, d: float) -> int: return e.atk_idx if e.def.id != "i
 static func still(e: Enemy) -> bool: return doing(e) != "" or stranded(e)
 
 
+## About to throw what it has gathered (which has no mark on the ground).
+static func flicks(e: Enemy) -> bool:
+	return is_it(e) and WaterFoeData.BLOW.get(e.def.id + ":" + doing(e), {}).has("speed") and not e.act.shot and e.act.t < e.cast_len
+
+
 static func _move(e: Enemy, a: Dictionary) -> String:
 	match e.def.id:
 		"inkling": return "pinch"
@@ -233,6 +238,7 @@ static func _lands(e: Enemy) -> void:
 		return
 	if not b.has("speed") or e.act.shot: return
 	e.act.shot = true
+	e.owes = false
 	var a: Dictionary = e.act.a
 	var ang := e.cast_ang
 	var n: int = int(_clip(e, clip).at) + int(_clip(e, clip).strike)

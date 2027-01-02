@@ -131,15 +131,10 @@ static func rest(e: Enemy) -> void:
 		"forgegolem": e.cd = ForgeGolem.lasts(e) + .35
 
 
-## Water or frost on the pot while it is heating: it puts it out.
-static func cool(e: Enemy, el: String) -> bool:
-	if not is_it(e) or e.def.id != "flarecaller" or not ForgeFoeData.COOLS.has(el) or e.act.get("do", "") != "boil": return false
-	Run.TE.erase(e.act.tele)
-	e.act.merge({"do": "cool", "t": 0.0}, true)
-	e.cd = ForgeFoeData.COOL_REST
-	e.nat.cut = Run.time + .5
-	Run.txt(e.x, e.y - e.r - 48, NatureData.WORDS.cut, Magic.color(el))
-	return true
+## Cut short (Natures): the pot goes off the boil; the others just lose what they had gathered.
+static func cut(e: Enemy) -> void:
+	if e.def.id == "flarecaller": e.act.merge({"do": "cool", "t": 0.0}, true)
+	else: e.act.do = ""
 
 
 ## A frame of it.

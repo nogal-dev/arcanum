@@ -154,12 +154,20 @@ static func open(trap: Dictionary) -> void:
 		"wet": Tide.wades(Run.zone, Vector2(trap.x, trap.y))})
 
 
+## The lurker, cut short: what had opened draws in again, the way it came.
+static func shut(trap: Dictionary) -> void:
+	for f in Run.FX:
+		if f.type != "maw" or not is_same(f.tr, trap): continue
+		f.t = (f.life - f.t) / 1.8
+		f.back = true
+
+
 static func _cell(age: float) -> int: return clampi(int(age / .05), 0, 30) if age < 1.5 else clampi(30 + int((age - 1.5) / .1), 30, 58)
 
 
 ## Its teeth and lips go over you as they come out, and while it has hold of you; the rest of the time you are on top of it.
 static func maw(ci: CanvasItem, f: Dictionary, over: bool) -> void:
-	var age: float = f.life - f.t
+	var age: float = f.t * 1.8 if f.has("back") else f.life - f.t
 	var bitten := age >= BITE - .02 and age < 1.5
 	var on_top: bool = age < .42 or (bitten and f.tr.get("got", false))
 	var k: float = f.tr.r / MAW_R * T / 96.0

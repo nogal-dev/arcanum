@@ -44,7 +44,7 @@ static func _to(e: Enemy, what: String) -> void: e.act.merge({"do": what, "t": 0
 
 ## A mark on the ground of its own (the drawing does the rest).
 static func mark(e: Enemy, t: Dictionary) -> Dictionary:
-	t.merge({"x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": 0.0, "w": 0.0, "who": e.def.id, "lv": Storeys.height(e), "body": true})
+	t.merge({"x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": 0.0, "w": 0.0, "who": e.def.id, "by": e, "lv": Storeys.height(e), "body": true})
 	t.total = t.t
 	if Storeys.on(): t.storey = e.storey
 	Natures.shorten(e, t)

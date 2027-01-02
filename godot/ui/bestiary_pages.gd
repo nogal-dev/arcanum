@@ -262,12 +262,12 @@ static func _beast_page(b: Book, id: String) -> Control:
 		v.add_child(BookPages.h3(T("What you have found out")))
 		v.add_child(_fact(T(NatureData.NATURES[nature].name), ""))
 		var row: Dictionary = NatureData.TABLE[nature]
-		var known: Array = row.keys().filter(func(el): return Natures.known(nature, el))
-		for el in known: v.add_child(_fact("%s · %s" % [T(MagicData.ELEMENTS[el].name), T(NatureData.WORDS[row[el][0]])], T(row[el][1])))
+		var known: Array = row.keys().filter(func(key): return Natures.known(id, key))
+		for el: String in known: v.add_child(_fact("%s · %s" % [T(MagicData.ELEMENTS[el.get_slice("/", 0)].name), T(NatureData.WORDS[row[el][0]])], T(row[el][1])))
 		# one question, about magic you have
-		for el in row:
-			if not known.has(el) and Rules.unlocked(el):
-				v.add_child(_unknown(T("And with {el}?").format({"el": T(MagicData.ELEMENTS[el].name).to_lower()})))
+		for el: String in row:
+			if not known.has(el) and Rules.unlocked(el.get_slice("/", 0)):
+				v.add_child(_unknown(T("And with {el}?").format({"el": T(MagicData.ELEMENTS[el.get_slice("/", 0)].name).to_lower()})))
 				break
 
 	v.add_child(BookPages.h3(T("What it is like")))

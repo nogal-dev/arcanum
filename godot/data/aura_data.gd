@@ -49,4 +49,4 @@ const KINDS := {
 		"desc": "Your shadow spills out, and mouths open in it. It bites whoever treads on it and heals you 2% a second. With nobody inside it bites you, 4%. It costs half the mana, and shuts by itself when you are about to fall."},
 }
 ## Those with no water in them, by what they are made of.
-const PARCHED := ["stone", "iron", "ember"]
+const PARCHED := ["stone", "iron", "ember", "salamander", "mantis", "pot"]

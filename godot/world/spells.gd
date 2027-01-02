@@ -676,7 +676,9 @@ static func _shield_goes(s: Dictionary, dt: float) -> void:
 		if e.hp > 0 and not s.touched.has(e) and Shields.over(s, e.position, e.r):
 			s.touched[e] = true
 			if M("shield", "Thorns"): Combat.hit_enemy(e, MagicData.FORM_BASE.shield.dmg, s.el, s.mods, {"form": "shield", "no_proc": true})
-			else: Combat.apply_status(e, s.el, s.dmg, s.mods, true, P.x, P.y)
+			else:
+				Natures.cut(e, s.el)
+				Combat.apply_status(e, s.el, s.dmg, s.mods, true, P.x, P.y)
 	if s.t > 0: return
 	# The shield drops.
 	var cx: float = P.x + cos(s.ang) * s.R
@@ -946,7 +948,9 @@ static func update_spells(dt: float) -> void:
 			continue
 		r.t -= dt
 		Run.fx_ctx = ctx_of(r)
-		if r.t <= 0: erupt(r)
+		if r.t <= 0:
+			Natures.out(r)
+			erupt(r)
 		Run.fx_ctx = {}
 	Storeys.acting = -1
 	Run.TR = Run.TR.filter(func(r): return r.trap or r.t > 0)

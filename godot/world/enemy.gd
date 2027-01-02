@@ -78,6 +78,11 @@ var cast_at := -9.0:
 var _at_you := false
 var _went := false
 var touched := false
+## (cut short: that one didn't go for you)
+func missed() -> void: _at_you = false
+## One of its attacks was cut short, and none has gone out since (Natures.cut); and whether it was in its last moment, shining, a frame ago.
+var owes := false
+var ripe := false
 func tried() -> bool: return _went or cast_at > 0 and _at_you and Run.time > cast_at + cast_len
 var cast_len := 0.0
 var cast_ang := 0.0

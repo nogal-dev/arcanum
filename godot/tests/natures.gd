@@ -1,8 +1,8 @@
 extends RefCounted
 ## What creatures are made of (docs/naturalezas.md): each reaction, its waits, what your bestiary writes, Maren's story.
-## Run one part alone: node tools/godot/test.mjs natures <part>
+## Run one part alone: node tools/godot/test.mjs natures <part>; film-<creature>: cut once, and then its next one, from close, for a video.
 
-const PARTS := ["table", "good", "stir", "strong", "pages", "maren", "look"]
+const PARTS := ["table", "good", "cuts", "cuts2", "early", "forms", "own", "stir", "strong", "pages", "maren", "look"]
 var t
 var main
 
@@ -11,6 +11,10 @@ func run(runner) -> void:
 	t = runner
 	main = t.main
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in PARTS)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("film-"):
+			await _film(a.trim_prefix("film-"))
+			return
 	for part in PARTS:
 		if only.is_empty() or only.has(part):
 			print("   -- %s" % part)
@@ -53,12 +57,12 @@ func _table() -> void:
 	var seen := []
 	for n in NatureData.NATURES:
 		for who in NatureData.NATURES[n].who:
-			t.check((WorldData.ENEMIES.has(who) or DeepData.FOES.has(who)) and not seen.has(who), "%s exists and is made of one thing" % who)
+			t.check((WorldData.ENEMIES.has(who) or DeepData.FOES.has(who) or Bestiary.has(who) or who == "sickles") and not seen.has(who), "%s exists and is made of one thing" % who)
 			seen.append(who)
 		var row: Dictionary = NatureData.TABLE[n]
-		t.check(row.keys().filter(func(el): return row[el][0] == "stir") == [own[n]], "%s is stirred up by its own element, and by no other" % n)
+		if own.has(n): t.check(row.keys().filter(func(el): return row[el][0] == "stir") == [own[n]], "%s is stirred up by its own element, and by no other" % n)
 		t.check(row.values().all(func(v): return NatureData.WORDS.has(v[0])), "every reaction of %s has its word" % n)
-	var none := Bestiary.has("tide") and Natures.of("tide") == "" and Natures.of("bandit") == "" and Natures.of("forgemother") == ""
+	var none := Bestiary.has("tide") and Natures.of("tide") == "" and Natures.of("bandit") == "" and Natures.of("forgemother") == "" and ["witch", "tempest", "galecaller", "skylancer", "icespider"].all(func(id): return Natures.of(id) == "")
 	t.check(none, "people and the dungeon masters are made of nothing in particular")
 	TranslationServer.set_locale("es")
 	var same := []
@@ -73,24 +77,10 @@ func _table() -> void:
 
 func _good() -> void:
 	await _start()
-	# cut: only just before it attacks
-	var e := _add("imp")
-	_hit(e, "water")
-	t.check(not _said("cut") and is_equal_approx(e.cd, 2.0), "water does nothing special to an imp that isn't about to attack")
-	e.cd = .3
-	e.st.water = 0
-	var idx := e.atk_idx
-	_hit(e, "water")
-	t.check(_said("cut") and e.cd > .6 and e.atk_idx == idx + 1, "just before, it loses that attack (%.2f to the next)" % e.cd)
-	e.cd = .3
-	_hit(e, "water")
-	t.check(e.cd < .4, "and not again for a while")
-	Run.time += NatureData.AGAIN + .1
-	_hit(e, "water")
-	t.check(e.cd > .6, "until it has passed")
+	var e: Enemy
 	# shrink
 	_clear()
-	e = _add("imp")
+	e = _add("cinderling")
 	var a: Dictionary = Foretell.next(e)
 	Creatures.attack(e, a)
 	var whole: Dictionary = Run.PR[-1].duplicate()
@@ -155,7 +145,7 @@ func _good() -> void:
 	t.check(_said("spread") and near.filter(func(o): return o.st.fire > 0).size() == 2 and far.st.fire <= 0, "fire jumps from a plant to the two nearest")
 	# sweep
 	var went := []
-	for id in ["imp", "tide"]:
+	for id in ["cinderling", "tide"]:
 		_clear()
 		e = _add(id)
 		var x0 := e.x
@@ -167,9 +157,183 @@ func _good() -> void:
 	t.check(went[0] > went[1] * 1.6, "wind carries an imp about twice as far (%.0f and %.0f)" % went)
 
 
+const ALL := [["imp", "water", 200], ["cinderling", "water", 200], ["flarecaller", "frost", 70], ["emberlancer", "water", 200], ["archer", "fire", 200], ["rimeling", "fire", 200], ["glacier", "fire", 90],
+	["lurker", "steel", 200], ["octoreader", "fire", 110], ["inkcrab", "frost", 200], ["frostworm", "fire", 110]]
+
+## It charges by itself until the last moment, and that is where it is struck. Seconds left, or -1.
+func _until(e: Enemy, el := "", most := 420) -> float:
+	for i in most:
+		await t.step(1)
+		t.player().hp = t.player().max
+		if Natures.ripe(e, el): return Natures.charge(e).left
+	return -1.0
+
+
+func _off(e: Enemy) -> int: return Run.PR.filter(func(p): return p.team == "enemy").size() + Run.TE.size() + Run.TR.size()
+
+
+## Every one that can be cut short: in its last moment, and not twice running.
+func _cuts() -> void: await _each(ALL.slice(0, 6))
+func _cuts2() -> void: await _each(ALL.slice(6))
+
+
+func _each(list: Array) -> void:
+	for q in list:
+		await _start()
+		var e := _add(q[0], Vector2(q[2], 0))
+		e.cd = .9
+		var left: float = await _until(e, q[1])
+		t.check(left > .4 and left <= (.8 if q[0] == "octoreader" else .5), "%s: its last moment begins (%.2f left)" % [q[0], left])
+		if left < 0: continue
+		await t.step(6)
+		t.check(e.self_modulate.r > 1.1, "%s shines" % q[0])
+		if q[0] in ["octoreader", "lurker", "rimeling"]: await t.shot("natures-ripe-%s.png" % q[0])
+		var hp: float = t.player().hp
+		_hit(e, q[1], {"no_status": true})
+		t.check(_said("cut") and _off(e) == 0, "%s: cut, and nothing is left of it" % q[0])
+		t.check(not e.tried(), "%s: it doesn't count as having gone for you" % q[0])
+		await t.step(36)
+		t.check(t.player().hp >= hp and e.self_modulate == Color.WHITE, "%s: nothing lands" % q[0])
+		Run.TX.clear()
+		# the next one always comes out, whatever you throw
+		var cut := false
+		var out := false
+		for i in 560:
+			await t.step(1)
+			t.player().hp = t.player().max
+			if i % 4 == 0 and e.owes: for el in ["water", "frost", "fire", "steel"]: Natures.cut(e, el)
+			cut = cut or _said("cut")
+			if not e.owes:
+				out = true
+				break
+		t.check(out and not cut, "%s: the next one can't be cut, and goes out" % q[0])
+		t.check(await _until(e, q[1], 560) > 0, "%s: and the one after that can" % q[0])
+
+
+## Too soon, nothing special happens: before it begins, while it waits for you, or early in its charge.
+func _early() -> void:
+	await _start()
+	var e := _add("archer", Vector2(900, 0))
+	e.cd = 0.0
+	await t.step(20)
+	_hit(e, "fire")
+	t.check(not _said("cut"), "ready and waiting for you to come near, it can't be cut")
+	_clear()
+	e = _add("archer", Vector2(200, 0))
+	e.cd = .3
+	await t.step(4)
+	_hit(e, "fire")
+	t.check(not _said("cut"), "nor before it begins to draw")
+	while Run.TE.is_empty(): await t.step(1)
+	await t.step(3)
+	_hit(e, "fire")
+	t.check(not _said("cut") and Run.TE.size() == 1, "nor as it has just begun")
+	_clear()
+	e = _add("flarecaller", Vector2(70, 0))
+	e.cd = .05
+	while Run.TE.is_empty(): await t.step(1)
+	await t.step(40)
+	_hit(e, "water")
+	t.check(not _said("cut") and e.act.do == "boil", "the pot, in the middle of its boil, goes on")
+	e = null
+	_clear()
+	e = _add("inkcrab", Vector2(60, 0))
+	e.cd = .05
+	while Run.TE.is_empty(): await t.step(1)
+	while Run.TE.size() and Run.TE[0].t > .2: await t.step(1)
+	_hit(e, "frost")
+	t.check(not _said("cut"), "frost doesn't stop the great hermit's claw")
+	# a guardian: also in its moment, and not for a while after
+	_clear()
+	e = _add("warden", Vector2(200, 0), "boss")
+	e.cd = .1
+	t.check(await _until(e, "water") > 0, "a guardian has its moment as well")
+	_hit(e, "water")
+	t.check(_said("cut"), "and is cut")
+	e.owes = false
+	t.check(not Natures.ripe(e), "but not again so soon")
+
+
+## Any form does: an orb in the air, a beam held, what lies burning on the ground.
+func _forms() -> void:
+	for form in ["orb", "beam", "aura", "channel"]:
+		await _start()
+		Save.d.xp.fire = 90000
+		Save.d.xp[form] = 90000
+		Rules.invalidate()
+		var e := _add("octoreader", Vector2(100, 0))
+		e.cd = .9
+		var P: Player = t.player()
+		Run.P.mana = 9999
+		var done := false
+		for i in 500:
+			P.hp = P.max
+			P.iframes = .2
+			Run.P.mana = 9999
+			if Natures.ripe(e):
+				if form == "orb": Run.PR.append(Spells.proj({"team": "player", "x": e.x - 40, "y": e.y, "vx": 400.0, "vy": 0.0, "life": .5, "el": "fire", "form": "orb", "dmg": 5.0, "r": 7.0, "mods": Rules.mods_for("fire", "orb")}))
+				elif i % 9 == 0: Combat.hit_enemy(e, 1, "fire", Rules.mods_for("fire", form), {"form": form, "no_status": true, "no_proc": true})
+			await t.step(1)
+			if _said("cut"):
+				done = true
+				break
+		t.check(done, "%s of fire cuts the octopus short" % form)
+	await _start()
+	var e := _add("octoreader", Vector2(100, 0))
+	Run.ZN.append({"kind": "embers", "x": e.x, "y": e.y, "r": 60.0, "t": 0.0, "cd": 0.0, "life": 9.0, "el": "fire", "dmg": 10.0, "mods": Rules.mods_for("fire", "orb")})
+	e.cd = .6
+	for i in 200:
+		t.player().iframes = .2
+		await t.step(1)
+		if _said("cut"): break
+	t.check(_said("cut"), "and so do embers on the ground")
+
+
+## What animals, paper and glass do of their own.
+func _own() -> void:
+	await _start()
+	var e := _add("imp")
+	for el in ["earth", "wind", "frost", "sand"]: _hit(e, el)
+	t.check(NatureData.WORDS.keys().all(func(w): return not _said(w)), "earth, wind, frost and sand do nothing special to a salamander")
+	for id in ["windweasel", "nightjar", "hawk"]:
+		_clear()
+		_hit(_add(id), "water")
+		t.check(_said("slow"), "water soaks %s" % id)
+	_clear()
+	e = _add("paperfrog")
+	var by := _add("paperfrog", Vector2(190, 30))
+	_hit(e, "fire")
+	t.check(not _said("spread"), "the frog of wet paper has to dry first")
+	for i in 3: _hit(e, "fire")
+	t.check(_said("spread") and by.st.fire > 0, "and then it catches, and passes it on")
+	_clear()
+	e = _add("scrollsnake")
+	by = _add("scrollsnake", Vector2(190, 30))
+	_hit(e, "fire")
+	t.check(_said("spread"), "parchment burns at once")
+	for id in ["inkling", "inkcrab"]:
+		_clear()
+		e = _add(id)
+		e.act.hid = true
+		_hit(e, "frost")
+		t.check(not _said("crack"), "%s: cold glass does nothing" % id)
+		e.st.fire = 3.0
+		_hit(e, "frost")
+		t.check(_said("crack"), "%s: hot glass cracks" % id)
+	Save.d.natures = {}
+	_clear()
+	e = _add("jelly")
+	by = _add("jelly", Vector2(190, 30))
+	_hit(e, "lightning")
+	t.check(_said("spread") and Natures.known("jelly", "lightning") and not Natures.known("eelstrike", "lightning"), "what you find out of one that swims is only of that one")
+	_clear()
+	_hit(_add("nightjar"), "water")
+	t.check(Natures.known("windweasel", "water"), "and of one with feathers, of those with fur as well")
+
+
 ## Its own element.
 func _stir() -> void:
-	for q in [["imp", "fire"], ["brute", "earth"], ["droplet", "water"], ["archer", "frost"], ["hawk", "wind"], ["sentinel", "steel"], ["lurker", "plant"]]:
+	for q in [["imp", "fire"], ["brute", "earth"], ["droplet", "water"], ["archer", "frost"], ["devil", "wind"], ["flarecaller", "fire"], ["sentinel", "steel"], ["lurker", "plant"]]:
 		await _start()
 		var e := _add(q[0])
 		var hp := e.hp
@@ -215,8 +379,7 @@ func _pages() -> void:
 	var e := _add("imp")
 	Bestiary.faced("imp", "fire", "orb", 1)
 	_hit(e, "fire")
-	t.check(Natures.known("ember", "fire") and Save.d.beasts.imp.new, "the first time, it is written down")
-	_hit(e, "earth")
+	t.check(Natures.known("imp", "fire") and not Natures.known("cinderling", "fire") and Save.d.beasts.imp.new, "the first time, it is written down")
 	_clear()
 	await t.step(2)
 	Save.d.beasts.imp.n = 3
@@ -227,8 +390,8 @@ func _pages() -> void:
 	await t.step(20)
 	var words := ""
 	for l in main.book.find_children("*", "RichTextLabel", true, false): words += l.get_parsed_text() + "\n"
-	for s in [NatureData.TABLE.ember.fire[1], NatureData.TABLE.ember.earth[1]]: t.check(words.contains(Bestiary.T(s)), "its page says: %s" % Bestiary.T(s))
-	t.check(not words.contains(Bestiary.T(NatureData.TABLE.ember.water[1])), "and not what you haven't seen")
+	for s in [NatureData.TABLE.salamander.fire[1]]: t.check(words.contains(Bestiary.T(s)), "its page says: %s" % Bestiary.T(s))
+	t.check(not words.contains(Bestiary.T(NatureData.TABLE.salamander.water[1])), "and not what you haven't seen")
 	await t.shot("natures-page.png")
 
 
@@ -252,7 +415,7 @@ func _look() -> void:
 	await t.step(260)
 	_clear()
 	var i := 0
-	for q in [["imp", "cut"], ["imp", "shrink"], ["brute", "slow"], ["glacier", "crack"], ["hawk", "sweep"], ["imp", "stir"], ["lurker", "stir"], ["archer", "stir"]]:
+	for q in [["imp", "cut"], ["cinderling", "shrink"], ["brute", "slow"], ["glacier", "crack"], ["devil", "sweep"], ["imp", "stir"], ["lurker", "stir"], ["archer", "stir"]]:
 		var e := _add(q[0], Vector2(150 + (i % 4) * 210, -230 + (i / 4) * 190))
 		e.aggro = false
 		e.hx = e.x
@@ -264,3 +427,34 @@ func _look() -> void:
 	await t.step(3)
 	await t.shot("natures-look.png")
 	t.check(true, "seen")
+
+
+func _film(id: String) -> void:
+	var q: Array = ALL.filter(func(x): return x[0] == id)[0]
+	await _start()
+	await t.step(260)
+	_clear()
+	var e := _add(id, Vector2(q[2], 0))
+	e.cd = 1.3
+	var P: Player = t.player()
+	var n := 0
+	var thrown := false
+	var cam := Camera2D.new()
+	main.world.add_child(cam)
+	cam.zoom = Vector2.ONE * 2.6
+	cam.make_current()
+	cam.global_position = (P.position + e.position) / 2
+	main.hud.visible = false
+	for i in 560:
+		P.hp = P.max
+		P.iframes = .2
+		var c := Natures.charge(e)
+		if not thrown and not c.is_empty() and c.left < .5:
+			thrown = true
+			var d := (e.position - P.position).normalized()
+			Run.PR.append(Spells.proj({"team": "player", "x": P.x + d.x * 24, "y": P.y + d.y * 24, "vx": d.x * 620, "vy": d.y * 620, "life": .8, "el": q[1], "form": "orb", "dmg": 5.0, "r": 7.0, "mods": Rules.mods_for(q[1], "orb")}))
+		await t.step(1)
+		if i % 2: continue
+		await RenderingServer.frame_post_draw
+		main.get_viewport().get_texture().get_image().save_jpg(ProjectSettings.globalize_path("res://../test/look/nat-%s-%03d.jpg" % [id, n]), .9)
+		n += 1

@@ -111,7 +111,7 @@ func _cool() -> void:
 	for el in ["water", "frost", "fire"]:
 		var e := await _alone("flarecaller", Vector2(80, 0))
 		for i in 30: if not ForgeFoes.still(e): await t.step(1)
-		await t.step(50)
+		while Natures.charge(e).get("left", 0.0) > .3: await t.step(1)
 		var hp: float = t.player().hp
 		Natures.react(e, el, 5, {})
 		await t.step(12)

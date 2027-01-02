@@ -15,9 +15,8 @@ const ELITE_GOLEM := 1.12
 ## How far they reach, for what is written round them, at the size they were drawn.
 const OUT := {"imp": 20.0, "cinderling": 14.0, "flarecaller": 20.0, "emberlancer": 22.0, "forgegolem": 28.0}
 
-## The pressure pot: it puts its lid on and turns red (you see the ring), and it blows; water or frost before that, and it only cools.
+## The pressure pot: it puts its lid on and turns red (you see the ring), and it blows; water or frost in the last moment, and it only cools.
 const BOIL := 1.46
-const COOLS := ["water", "frost"]
 const COOL_REST := 2.6      # until it tries again
 
 ## The poker mantis: she aims, turning with you until FIXED before they land; her two spikes do the lance's damage once, not each; and they

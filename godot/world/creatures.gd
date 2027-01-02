@@ -136,6 +136,7 @@ static func resolve_tele() -> void:
 	var P := Run.P
 	for t in Run.TE:
 		if t.t > 0: continue
+		Natures.out(t)
 		var c := C(t.el)
 		if t.has("colossus"):
 			Colossus.land(t)
@@ -400,6 +401,7 @@ static func update(dt: float, zone: Zone) -> void:
 						Natures.shorten(e, lists[i][k])
 				if e.has_meta("mirage"): Chains.misled(e, lists, had)
 				OrbWays.astray(e, lists, had)
+				if Run.PR.size() > had[1] or Run.WV.size() > had[2] or Run.EO.size() > had[4]: e.owes = false
 				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1

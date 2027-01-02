@@ -35,7 +35,7 @@ static func edge(e: Enemy) -> float: return Hunts.edge(e) if Hunts.is_it(e) else
 
 
 ## How long it gathers what it throws before it leaves (0: it doesn't). Creatures keeps it back until you are within reach.
-static func lead(e: Enemy) -> float: return Hunts.lead(e) if Hunts.is_it(e) else ForgeFoeData.LEAD.get(e.def.id, 0.0) if ForgeFoes.is_it(e) else (WIND if e.def.id in ["pebble", "wisp"] else 0.0)
+static func lead(e: Enemy) -> float: return Hunts.lead(e) if Hunts.is_it(e) else ForgeFoeData.LEAD.get(e.def.id, 0.0) if ForgeFoes.is_it(e) else (WIND if e.def.id in ["pebble", "wisp"] else NatureData.GATHERS.get(e.def.id, 0.0) if Natures.on else 0.0)
 
 
 static func dazed(e: Enemy) -> bool: return e.frozen > 0 or e.stun > 0

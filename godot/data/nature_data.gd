@@ -1,9 +1,17 @@
 class_name NatureData
 ## What creatures are made of, and how each of your elements shows on them (docs/naturalezas.md). A reaction is something
-## that happens, never more or less damage. The rules are in world/natures.gd.
+## that happens, never more or less damage. The rules are in world/natures.gd. Since v0.219 (the owner's) it goes by the body and not by the
+## element: what is made of its element has the whole table; animals, and those of paper or glass, only what would really happen to them.
 
 const LEARN_COLOR := Color("#ffd76a")
 const STIR_COLOR := Color("#ff6a4a")
+## Cutting an attack short is a matter of timing, as a perfect block is: only at the end of a charge that is seen, for CUT seconds, or
+## CUT_LONG when it takes longer than LONG. And never two in a row: after one, it has to get an attack out first.
+const CUT := .5
+const CUT_LONG := .8
+const LONG := 1.5
+## How long those with no picture of their own yet gather what they throw, so that it is seen.
+const GATHERS := {"rimeling": .6}
 ## Seconds before the same element can do it again to the same creature; for a guardian, any of them.
 const AGAIN := 6.0
 const AGAIN_STIR := 10.0
@@ -35,22 +43,34 @@ const WORDS := {
 	"stir": "Stirred up",
 }
 
-## Each nature: its name and who is made of it (people and the dungeon masters are of none).
+## Each nature: its name and who is made of it (people and the dungeon masters are of none). What you find out is known of all of them; with
+## "each", only of that one.
 const NATURES := {
-	"ember": {"name": "Made of embers", "who": ["imp", "cinderling", "flarecaller", "emberlancer", "warden"]},
+	"ember": {"name": "Made of embers", "who": ["cinderling", "warden"]},
 	"stone": {"name": "Made of stone", "who": ["brute", "pebble", "spiker", "quaker", "minegolem", "colossus"]},
-	"water": {"name": "Made of water", "who": ["droplet", "eelstrike", "jelly", "warden2", "inkling", "paperfrog", "penfish", "scrollsnake", "octoreader", "inkcrab"]},
-	"frost": {"name": "Made of frost", "who": ["archer", "rimeling", "glacier", "witch", "rimeheart", "frostworm", "icespider"]},
-	"air": {"name": "Made of air", "who": ["devil", "wisp", "hawk", "zephyr", "galecaller", "skylancer", "tempest", "windweasel", "nightjar", "sickles"]},
+	"water": {"name": "Made of water", "who": ["droplet", "warden2"]},
+	"frost": {"name": "Made of frost", "who": ["archer", "rimeling", "glacier", "rimeheart"]},
+	"air": {"name": "Made of air", "who": ["devil", "wisp", "zephyr"]},
 	"iron": {"name": "Made of iron", "who": ["sentinel", "forgegolem", "stormsentry"]},
 	"plant": {"name": "Made of plants", "who": ["lurker"]},
+	"coat": {"name": "Fur or feathers", "who": ["windweasel", "nightjar", "sickles", "hawk"]},
+	"salamander": {"name": "An animal, with an ember in its throat", "who": ["imp"]},
+	"mantis": {"name": "An insect, with iron pokers", "who": ["emberlancer"]},
+	"pot": {"name": "An iron pot, with a fire inside", "who": ["flarecaller"]},
+	"swims": {"name": "An animal of the water", "who": ["eelstrike", "jelly", "penfish"], "each": true},
+	"reader": {"name": "An animal, with a book of paper", "who": ["octoreader"]},
+	"paper": {"name": "Made of wet paper", "who": ["paperfrog"]},
+	"parchment": {"name": "Made of parchment", "who": ["scrollsnake"]},
+	"inkwell": {"name": "An animal, in a glass inkwell", "who": ["inkling"]},
+	"tank": {"name": "An animal, in a glass tank", "who": ["inkcrab"]},
+	"worm": {"name": "An animal that lives under the ice", "who": ["frostworm"]},
 }
 
-## What each element does to each nature: the reaction and the line in your bestiary.
+## What each element does to each nature: the reaction and the line in your bestiary. ("frost/cut": a second one of the same element.)
 const TABLE := {
 	"ember": {
 		"fire": ["stir", "It feeds on it, and its next attack comes sooner."],
-		"water": ["cut", "Just before it attacks, it puts out what it was preparing."],
+		"water": ["cut", "At the very end of its charge, when it shines, it puts out what it was preparing."],
 		"earth": ["shrink", "It covers the flame: its next attack reaches half as far."],
 		"wind": ["sweep", "It carries it off like a spark, twice as far."],
 		"frost": ["slow", "It numbs it, and it moves slowly."],
@@ -75,7 +95,7 @@ const TABLE := {
 	},
 	"frost": {
 		"frost": ["stir", "It is its own cold, and its next attack comes sooner."],
-		"fire": ["cut", "Just before it attacks, it melts what it was preparing."],
+		"fire": ["cut", "At the very end of its charge, when it shines, it melts what it was preparing."],
 		"earth": ["crack", "The ice splits with the blow: the next hit stuns it."],
 		"wind": ["sweep", "It slides on its own ice, twice as far."],
 		"steel": ["crack", "The edge splits the ice: the next hit stuns it."],
@@ -101,9 +121,40 @@ const TABLE := {
 		"plant": ["stir", "It takes root in it, and its next attack comes sooner."],
 		"fire": ["spread", "It burns, and passes it on to those nearby."],
 		"wind": ["shrink", "It strips its leaves: its next attack reaches half as far."],
-		"steel": ["cut", "Just before it attacks, it prunes what it was preparing."],
+		"steel": ["cut", "At the very end of its charge, when it shines, it prunes what it was preparing."],
 		"frost": ["slow", "It puts it to sleep for the winter."],
 	},
+	"coat": {"water": ["slow", "Soaked, it goes more slowly."]},
+	"salamander": {
+		"fire": ["stir", "It eats it, and its next attack comes sooner."],
+		"water": ["cut", "With its throat swollen, at the last moment, it puts out the ember."],
+	},
+	"mantis": {
+		"water": ["cut", "At the last moment before it throws them, its pokers go cold."],
+		"frost": ["cut", "At the last moment before it throws them, its pokers go cold."],
+	},
+	"pot": {
+		"fire": ["stir", "It comes to the boil sooner."],
+		"water": ["cut", "At the last moment before it blows, it goes off the boil."],
+		"frost": ["cut", "At the last moment before it blows, it goes off the boil."],
+	},
+	"swims": {"lightning": ["spread", "In the water, it goes on to those nearby."]},
+	"reader": {"fire": ["cut", "At the last moment of its reading, it burns the page."]},
+	"paper": {"fire": ["spread", "First it dries it; with three stacks of burning it catches, and passes it on to those nearby."]},
+	"parchment": {
+		"fire": ["spread", "It burns, and passes it on to those nearby."],
+		"water": ["slow", "It goes soft, and moves slowly."],
+	},
+	"inkwell": {
+		"water": ["crack", "On hot glass, it cracks it: the next hit stuns it."],
+		"frost": ["crack", "On hot glass, it cracks it: the next hit stuns it."],
+	},
+	"tank": {
+		"water": ["crack", "On hot glass, it cracks it: the next hit stuns it."],
+		"frost": ["crack", "On hot glass, it cracks it: the next hit stuns it."],
+		"frost/cut": ["cut", "As it is about to flick it at you, the ink freezes."],
+	},
+	"worm": {"fire": ["cut", "At the last moment before it bites, it makes it hide."]},
 }
 
 ## Old Maren on her first spell: the same element as yours, on the wrong creature.

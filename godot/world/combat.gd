@@ -553,7 +553,8 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		e.st[extra] = maxf(e.st[extra], .1)
 	# what it is made of (a hit that leaves no status only finds the cracks of another)
 	Natures.found_crack(e)
-	if not no_status: Natures.react(e, el, done, mods)
+	if no_status: Natures.cut(e, el)
+	else: Natures.react(e, el, done, mods)
 	# Combo: two base elements' statuses meeting on one enemy. A hit that leaves no status (an orb's splash, a cone)
 	# sets none off.
 	var reacted := false

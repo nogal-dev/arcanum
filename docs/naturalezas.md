@@ -2,7 +2,7 @@
 
 Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregida por el dueño. Los números son bases para probar: están en `godot/data/nature_data.gd`, las reglas en `godot/world/natures.gd` y las pruebas en `node tools/godot/test.mjs natures`.
 
-## La regla que manda ahora (dueño, 2 de enero de 2027; sin montar en el juego)
+## La regla que manda ahora (dueño, 2 de enero de 2027; montada en la v0.219)
 
 **Cómo reacciona una criatura depende de su cuerpo, no de su elemento.** Que sea de fuego no quiere decir que el agua la apague: si tiene piel y no lleva fuego encima, no hay nada que apagar.
 
@@ -41,7 +41,9 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 - **Nunca dos seguidos** (idea de Claude, aprobada por el dueño): después de cortarle uno, tiene que hacerte al menos un ataque antes de que se le pueda cortar otro. Aunque aciertes todas, nunca se queda sin atacar.
 - **Vale con cualquier forma** (dueño, 2 de enero): un elemento hace lo mismo en una bola, en un haz o en el suelo. Con lo que se mantiene es algo más fácil acertar, y no importa, porque lo de arriba ya lo limita.
 
-**Lo que hay hoy en el juego no cumple esto:** el hueco son los 0,6 segundos antes de que empiece la carga, cuando todavía no se ve nada; una criatura lista que espera a tenerte cerca se puede cortar siempre; y a la olla se la apaga en cualquier momento de su carga, todas las veces.
+**Al montarlo (v0.219, decidido por Claude):** en su último momento la criatura entera brilla a golpes rápidos. Cortar ya no espera los 6 segundos de las demás reacciones, porque lo limita el no poder dos seguidas; en los guardianes sigue siendo una vez cada 12. El escarchillo no tenía carga a la vista: ahora junta su esquirla durante 0,6 segundos. La salpicadura también corta. Un ataque cortado no cuenta como que te atacó, para lo de «sin un rasguño». El guardián ahogado, que no está en el juego, sigue siendo de agua.
+
+**Hasta la v0.218 no se cumplía:** el hueco eran los 0,6 segundos antes de que empiece la carga, cuando todavía no se ve nada; una criatura lista que espera a tenerte cerca se puede cortar siempre; y a la olla se la apaga en cualquier momento de su carga, todas las veces.
 
 **Guardianes.** El Guardián de Ceniza, el Coloso y el Corazón de Escarcha se quedan: son de brasa, de piedra y de hielo. **Halla e Ivo son personas: nada.** Los jefes de mazmorra, como estaban.
 
