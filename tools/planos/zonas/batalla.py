@@ -18,11 +18,15 @@ def to(a,r):                                                               # a p
 SPELLS=[('fire',220,60,96),('ice',246,62,98),('bolt',270,58,98),('wind',294,60,98),('water',318,62,96),('blades',40,62,96),('thorns',64,62,96),('fire2',90,64,96),('earth',115,66,100),('steam',141,66,98)]
 def ground(u,v):
     t=max(0,(v*400-186)/214); a=mix((160,162,94),(150,163,92),u); b=mix((172,160,92),(138,142,84),u); return mix(a,b,t)
-def draw(quiet=False):
+DITCH=[(196,17),(199,50),(201,84),(198,118),(201,150),(207,178),(209,206),(200,214)]; CUT=[(207,180),(190,186),(166,194),(136,196)]   # Torunn's ditch, and what has to be dug to take the river to the hollow
+def draw(quiet=False,end=None):                                            # end: lake, hole, lied, told, and the night of the water (the quest's endings: tools/planos/batalla_finales.py)
+    quiet=quiet or end in('lake','hole')
     p=Plano(W,H,ground,((134,142,80),(186,176,108),(150,134,90),(124,146,80)),5); g=random.Random(4)
     if quiet: p.soft([to(a,106) for a in range(0,360,20)],(142,164,86),70,.8)
     else: p.soft([to(a,104+8*math.sin(a)) for a in range(0,360,20)],(132,118,88),70,.9)
     p.way(STREAM,4.6,(70,110,132)); p.way(STREAM,3.2,(96,146,168)); p.way(RIVER,15,(72,112,138)); p.way(RIVER,12.6,(88,140,176)); p.way(ROAD,2.4,(190,162,116)); p.way(SPUR,1.8,(184,160,116)); p.way(WEST,1.8,(184,160,116))
+    wet=end in('lake','night'); dw=3.4 if wet else 1.5; p.way(DITCH,dw+1.1,(112,98,72)); p.way(DITCH,dw,(96,150,180)); p.box(196.5,26.5,4.6,1.6,0,(128,98,70),.8); p.box(198,118,3.6,dw+2,0,(150,118,82),.6)
+    if wet: p.way(CUT,6,(112,98,72)); p.way(CUT,4.4,(96,150,180))
     for x,y,ww in((158,14,7),(157,21,3.4),(160,33,6)): p.box(x,y,4.4,ww,-.1,(168,152,122),.8); p.free(x,y,5)              # the bridge the Order came by, and cut behind it
     p.way(TRACK,1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
     C.W,C.H=W,H; C.rock(p,[(-8,66),(2,70),(9,86),(6,112),(12,140),(6,168),(10,196),(9,226),(5,256),(11,286),(6,312),(13,332),(7,356),(12,382),(4,402)],[(-8,402)],(112,108,98),3)
@@ -64,6 +68,7 @@ def draw(quiet=False):
         tx,ty=m[-1][0]-m[-2][0],m[-1][1]-m[-2][1]; u=math.hypot(tx,ty); L_=[(x-ty/u*k,y+tx/u*k) for x,y,k in m]; R_=[(x+ty/u*k,y-tx/u*k) for x,y,k in m]; f.append(rough(L_+[(m[-1][0]+tx/u*wd*.9,m[-1][1]+ty/u*wd*.9)]+R_[::-1],int(a),.25,3))
     hole=p.L(); e=ImageDraw.Draw(hole); [e.polygon(P(q),fill=255) for q in f+[rough(palm,5,.5,3)]]; hole=hole.filter(ImageFilter.GaussianBlur(5)).point(lambda v:255 if v>127 else 0)
     deep=Image.new('RGB',p.sz,(150,141,124)); dd=ImageDraw.Draw(deep); [dd.ellipse(P([(x-u,y-u*.7),(x+u,y+u*.7)]),fill=mix((150,141,124),c,.25)) for x,y,u,c in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(1,4),g.choice(((110,100,88),(196,188,170)))) for _ in range(260)]]
+    if wet: deep=Image.new('RGB',p.sz,(74,134,166)); dd=ImageDraw.Draw(deep); [dd.line(P([(x,y),(x+u,y)]),fill=(126,178,200),width=3) for x,y,u in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(2,6)) for _ in range(130)]]
     wall=ImageChops.subtract(hole,ImageChops.offset(hole,int(1.5*S),int(2.1*S))); p.m.paste(deep,(0,0),hole); p.m.paste((92,82,70),(0,0),wall); p.m.paste((112,102,88),(0,0),ImageChops.multiply(hole,wall.filter(ImageFilter.GaussianBlur(14)).point(lambda v:min(255,int(v*.9)))))
     rim=ImageChops.subtract(hole,hole.filter(ImageFilter.MinFilter(7))); p.m.paste((206,198,178),(0,0),rim); p.d=ImageDraw.Draw(p.m)
     # ---- the camp of the sun: a small fort of pale stone, half of it on the ground
@@ -109,10 +114,24 @@ def draw(quiet=False):
         else: p.then(lambda d:d.ellipse(P([(x-1.1,y-1.1),(x+1.1,y+1.1)]),outline=(92,70,52),width=4)); p.line([(x-1.1,y),(x+1.1,y)],(92,70,52),3)
     p.scatter(950,7,junk)
     # ---- the farm that gains ground, its fields, the bridge and the field of the travellers
+    gone=end in('hole','lied','told'); wild=end in('lied','told')
     FI=[(198,186,20,13,.06,1),(200,203,18,12,.1,1),(178,196,15,11,-.08,quiet)]+([(*to(a,80),24,15,.1*math.sin(a),1) for a in(220,246,270,294,318,40,64,90,115,141)] if quiet else [])
+    if wet: FI=[f for f in FI if f[0] not in(178,198)]
+    if end=='lake': FI=FI+[(178,210,18,11,.1,1),(236,200,16,16,.05,1),(176,226,20,13,.1,1)]
     for x,y,w,h,t,ok in FI:
+        if wild: p.soft(rect(x,y,w,h,t),(150,146,88),9,.8); [p.dot(x+g.uniform(-w/2,w/2),y+g.uniform(-h/2,h/2),g.uniform(.3,.7),(122,134,70),(90,100,54),2) for _ in range(16)]; continue
+        if end=='hole' and math.dist((x,y),(212,192))<36: continue
         p.free(x,y,w*.62); q=rect(x,y,w,h,t); p.poly(q,(214,182,92) if ok else (132,108,74),(122,104,58),4); [p.line([(x+u*math.cos(t)-(-h/2+.8)*math.sin(t),y+u*math.sin(t)+(-h/2+.8)*math.cos(t)),(x+u*math.cos(t)-(h/2-.8)*math.sin(t),y+u*math.sin(t)+(h/2-.8)*math.cos(t))],(184,150,68) if ok else (106,84,58),3) for u in [-w/2+1+i*1.8 for i in range(int((w-1)/1.8))]]
-    p.house(216,186,8,5.4,.1); p.house(217,194,5,4,.1,(124,96,70)); p.box(202.5,349,4,7.4,.5,(150,118,82),1); [p.line([(200.4+i*.9,352.6-i*1.6),(203.6+i*.9,354.2-i*1.6)],(106,80,56),3) for i in range(5)]
+    if not gone: p.house(216,186,8,5.4,.1); p.house(217,194,5,4,.1,(124,96,70))
+    if end=='lied': p.poly(rect(216,186,8,5.4,.1),(146,126,98),EDGE,4,1); p.box(214,185,3.4,2.4,.1,(150,74,56),.6); p.line([(213,188),(219,185)],(96,70,50),7); p.poly(rect(217,194,5,4,.1),(124,110,86),EDGE,3,.6)
+    if end=='told':
+        p.poly(rect(216,188,11,13,.1),(74,64,56),None,0); [p.line([(212+i*2.2,184+i),(214+i*2.2,190+i*.6)],(44,36,34),8) for i in range(4)]
+        for i in range(30): a=i*12; p.dot(212+17*math.cos(math.radians(a)),190+13*math.sin(math.radians(a)),.55,(104,82,62),EDGE,2,1)
+        for x,c in((200,GOLD),(224,BLACK)): p.line([(x,181),(x,175)],(70,54,44),6); p.poly([(x,175),(x+3.6,175.6),(x+2.2,176.8),(x+3.2,178),(x,178)],c,EDGE,2)
+    if end=='hole':
+        q=rough(C.oval(211,191,19,15,.2,30),9,.9,3); p.free(211,191,22); p.soft(ring(211,191,23),(118,98,74),12,.8); p.poly(q,(66,54,48),(206,190,160),5); p.poly([(211+(x-211)*.84,193+(y-191)*.8) for x,y in q],(38,30,30),None,0); p.poly([(211+(x-211)*.55,195+(y-191)*.5) for x,y in q],(20,15,18),None,0)
+        p.poly(rect(197,181,4,3,.7),(150,74,56),EDGE,3); p.line([(199,203),(203,199)],(120,92,66),8); p.line([(220,203),(224,199)],(120,92,66),7)
+    p.box(202.5,349,4,7.4,.5,(150,118,82),1); [p.line([(200.4+i*.9,352.6-i*1.6),(203.6+i*.9,354.2-i*1.6)],(106,80,56),3) for i in range(5)]
     p.soft(rect(226,372,42,9,-.05),(188,170,124),7); p.k.rectangle([200,364,250,380],fill=255); [p.box(210+i*8,372.8-i*.4,5,2.6,-.05,(WHITE,RUST,(70,118,120),GOLD,WHITE)[i],1) for i in(0,1,4)]; p.dot(228,377.6,.9,(96,86,78),EDGE,4)
     p.way([(206,352),(214,362),(220,370)],1.6,(190,162,116))
     # woods: toward El Alto, and thin everywhere but where they fought
@@ -185,10 +204,10 @@ def lookout(size=(1900,900)):                                              # the
 if __name__=='__main__':
     if CLEAN: draw().save(sys.argv[1]); sys.exit()
     m=draw(); v=m.crop((223*S,0,W*S,188*S)); m.paste(Image.blend(v,Image.new('RGB',v.size,(252,244,228)),.62),(223*S,0)); ImageDraw.Draw(m).line(P([(223,0),(223,188),(250,188)]),fill=(66,48,38),width=5)
-    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(50,136),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20)),
+    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(50,136),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70)),
       ((236.5,90,'El Alto','mm'),(82,395,'A los molinos','lm'),(247,345,'Al camino de la piedra','rm'),(4,56,'Al paso del río','lm')),
-      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cinco zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma')),
-      ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=150)
+      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cinco zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
+      ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=140)
     d=ImageDraw.Draw(im); X=X0+W*S+70; Y=Y0+2260; q=draw(True).resize((int(W*3),int(H*2.1)),Image.LANCZOS) if 0 else None
     for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y a un lado, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Andando solo ves zanjas. La forma del medio','se ve desde lo alto.')): d.text((X,Y+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66))
     Y=Y0+H*S+50; q=draw(True); q=q.resize((int(W*3.6),int(H*2.25)),Image.LANCZOS) if 0 else q.resize((560,896),Image.LANCZOS); im.paste(q,(X0,Y+56)); d.rectangle([X0,Y+56,X0+q.width,Y+56+q.height],outline=(66,48,38),width=5); d.text((X0,Y),'Cuando los has apagado todos',font=F(36),fill=INK)

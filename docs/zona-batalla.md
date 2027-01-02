@@ -38,10 +38,46 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 
 **Fue hace cincuenta años.** El escudo de Alrik y Thyra, que huyeron hacia el sur, es de la misión de Los molinos (`zona-molinos.md`), y el golpe que paraba salió del redondel.
 
+## La misión principal: «Lo que no se apaga» (aprobada por el dueño, 2 de enero de 2027)
+
+![Cómo queda en cada final](zonas/batalla-finales.jpg)
+
+Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg`.
+
+**En una frase:** una granjera quiere recuperar su tierra apagando hechizos, alguien los vuelve a encender de noche, y esos hechizos son la tapa.
+
+**Por qué siguen vivos.** Al acabar la batalla, los dos que mandaban dejaron una orden con los dos sellos: que no se apaguen nunca. Cada torre manda desde entonces a una persona. No se les ha dicho por qué. A Noctis también le conviene: no quiere que el ser salga suelto, lo quiere con riendas.
+
+**La gente**
+
+- **Torunn,** sesenta años. La tierra era de su padre antes de la batalla. Lleva media vida apagando alguno a cubos y al tiempo lo encuentra encendido; cree que la magia es así.
+- **Eirik,** su nieto, diecinueve. Duerme con el pie atado a la cama: su trigo también sueña hasta el relevo de Los molinos.
+- **Jorunn,** de la Orden, y **Halvard,** del Círculo: los dos viajeros de Los molinos. Llevan unos veinte años en esto y se han hecho amigos, aunque sus torres se odien. Lo del pan es un encargo de hace unos meses.
+
+**Cómo va**
+
+1. **Apagas tres,** cada uno a su manera. Torunn siembra.
+2. **Vigilas de noche.** Tres de golpe se ven desde lejos, así que esta vez vienen enseguida. Encienden, el fuego se lleva la siembra, y cenan en la mesa de las dos sillas. Puedes escucharlos, seguirlos o salirles al paso.
+3. **El suelo se hunde.** La granja está encima de donde salía el brazo. Cerca de la grieta se te va el maná. La pared, de frente, tiene rayas curvas: Torunn cree que son del agua, y es la huella de un dedo. Nadie lo dice.
+4. **La pista:** se ha hundido todo menos la tierra junto a su acequia. El agua que corre también la mantiene cerrada, como los canales de la capital (`final.md`).
+5. **La noche grande.** Si Torunn acepta perder su mejor campo, lo abrís entre todos hasta el redondel. Abres la compuerta del río, corres delante del agua y la metes en la palma y en los cinco dedos, uno a uno, casi sin maná.
+
+| Qué haces | Qué queda |
+|---|---|
+| **Llevas el agua** (bueno para todos, el difícil) | Un lago en medio, todo sembrado, y Jorunn y Halvard libres de su encargo |
+| **Los dejas encendidos y le cuentas por qué** | Torunn se queda con lo poco que tiene, sabiendo la verdad |
+| **Los dejas encendidos y le mientes** | Cree que la tierra está maldita y se va |
+| **Los apagas todos y ya** | Una cosecha enorme. Semanas después, donde estaba la granja hay un agujero |
+| **La denuncias a las torres** | Te pagan bien. Esa misma semana los echan, queman la casa y ponen las dos banderas |
+
+**Lo que te llevas:** experiencia grande y **la orden con los dos sellos** (tesoro), que más adelante se le puede enseñar a Solenne.
+
+**No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, la tapa. El lago tiene forma de mano, así que el mapa del juego lo enseñará como una mancha de agua.
+
 ## Lo que se hace
 
 - **Donde un hechizo sigue vivo, los tuyos cambian** (`entorno.md`): pelear es llevar a cada enemigo a la mancha que te conviene.
-- **Se apagan uno a uno,** cada uno a su manera, y cada uno es tierra que la granja siembra. El redondel no cambia.
+- **Se apagan uno a uno,** cada uno a su manera, y cada uno es tierra que la granja siembra. Al principio parece bueno sin más; la misión enseña el truco.
 - **Los soldados de hielo están muertos.** Quien venga de Rimewater creerá que no.
 
 ## Lo que toca
@@ -56,4 +92,4 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 
 ## Por decidir
 
-Qué hacía Maren aquí (su arcón, `zona-hollowmere.md`); quién lleva la granja; qué criaturas hay; qué pasa cuando le cuentas a alguien lo del medio.
+Qué hacía Maren aquí (su arcón, `zona-hollowmere.md`); qué criaturas hay; una misión secundaria.

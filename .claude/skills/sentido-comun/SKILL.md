@@ -42,6 +42,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - ¿**Reacciona como reaccionaría alguien?** Un enfado, del tamaño de lo que pasó. Si se entera del porqué, se le pasa **solo si tiene sentido que se le pase:** nadie te retira la palabra para siempre por salvarle la vida a otro, pero hay cosas que no se perdonan, o que tardan mucho.
 - Si alguien muere, ¿**de verdad se moriría de eso**, y no lo salvaría quien tiene al lado? Nadie se ahoga en un río pequeño rodeado de compañeros. Muchas veces basta con que salga herido y se enfade. La vara del dueño: un atraco a cuchillo que no paras, o una crecida que arrasa con todo, sí matan; un resbalón al río, no.
 - Si hay varios delante, ¿**piensan todos lo mismo**? En un grupo, uno te da las gracias y otro refunfuña, aunque hayas hecho lo correcto. Eso da vida al momento. Vale para todos los sitios (dueño): un barrio de la capital puede tirar más hacia un lado, y aun así tener a su excéntrico que opina lo contrario.
+- ¿Hace **algo más en su vida** que lo que te toca a ti? Dos que vienen a vigilar unos hechizos ven también otra cosa por el camino, y avisan. Así el mundo está vivo (dueño); eso sí, cada cosa con su fecha y su motivo, para que no se mezclen.
 - ¿Por qué te lo pide a ti, y por qué ahora?
 - ¿**Cómo sabe** lo que dice? Alguien se lo tiene que haber contado, o lo ha visto.
 - Lo que cree el pueblo, ¿aguanta con lo que el pueblo tiene delante?

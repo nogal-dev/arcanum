@@ -31,11 +31,11 @@ Programa: `python tools/planos/molinos_sueno.py docs/zonas/molinos-sueno.jpg`.
 
 **Cuándo fue la batalla:** hace cincuenta años. Maren pudo estar de joven, y quedan viejos que la recuerdan.
 
-**La gente:** **Gisla,** la posadera; no come pan, cena gachas. **Asmund,** el molinero del tercer molino, y su hija **Signy,** que tenía veinte años. **Svala,** la que manda en el último molino. **Alrik,** de la Orden, y **Thyra,** del Círculo, los dos soldados. Y dos viajeros, uno de cada torre, que fingen no conocerse y compran todo el pan: las dos quieren que nadie sueñe.
+**La gente:** **Gisla,** la posadera; no come pan, cena gachas. **Asmund,** el molinero del tercer molino, y su hija **Signy,** que tenía veinte años. **Svala,** la que manda en el último molino. **Alrik,** de la Orden, y **Thyra,** del Círculo, los dos soldados. Y dos viajeros, **Jorunn,** de la Orden, y **Halvard,** del Círculo, que fingen no conocerse y compran todo el pan. Llevan unos veinte años viniendo a encender los hechizos de la batalla (`zona-batalla.md`); allí vieron llegar a gente dormida, avisaron a sus torres, y les contestaron que compraran el pan. Son los vivos: los del escudo murieron hace cincuenta años.
 
 1. **Las botas.** A Gisla se le van los huéspedes de noche sin pagar, pero dejan las botas. Unos vuelven al amanecer, avergonzados; dos no han vuelto.
 2. **La noche.** Once personas descalzas y dormidas salen hacia el campo de batalla. Si las despiertas, echan a correr a ciegas. Se las desvía con muros, viento suave o de la mano, antes de los hechizos que aún arden. Al llegar al borde del redondel se paran todas y miran.
-3. **La harina** viene del último molino, al que se sube por las aspas. Svala y los suyos siegan el trigo que crece solo en la batalla. También lo comen, y duermen atados.
+3. **La harina** viene del último molino, al que se sube por las aspas. Svala y los suyos siegan el trigo que crece solo en la batalla; lo hacen desde hace unos meses. También lo comen, y duermen atados.
 4. **El molino parado.** Asmund molió ese trigo hace ocho años, un año malo. Signy se levantó dormida y se quemó en el fuego de la batalla. Él dijo que se había ido a la capital. En la aldea recuerdan «el año de los sueños» y lo achacan al centeno.
 5. **El sueño,** de frente. Comes el pan, duermes y ves con los ojos de Alrik. Solo se mira a los lados: el primer molino, justo a tu izquierda; la charca, delante; Thyra, a tu derecha. Con eso encuentras el sitio. Si miras al medio, todo se pone blanco y te despiertas.
 6. **El escudo.** No se ve nada, solo hierba quieta. Si levantas el tuyo ahí, se enciende el suyo. Quien lo pruebe sin haber soñado también lo encuentra.
@@ -72,4 +72,4 @@ El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
 
 ## Por decidir
 
-Las criaturas, además del hámster de grano; una misión secundaria; qué hacen los dos viajeros si los sigues.
+Las criaturas, además del hámster de grano; una misión secundaria.
