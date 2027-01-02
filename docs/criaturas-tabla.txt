@@ -43,7 +43,7 @@ Marmota de alud | frost orb | el puerto, el Risco y tierras del hielo
 Quebrantahuesos | earth chain | el puerto, lo alto del Risco y la sierra
 Hámster de grano | plant orb | la bajada, Los molinos y campos con grano
 
-[pedidas] aprobadas, a falta de elegir el diseño: igual que las pensadas. El escarabajo bebehechizos no está: su haz es del elemento que bebe
+[pedidas] aprobadas, a falta de elegir el diseño: igual que las pensadas. El mosquito bebehechizos no está: su haz es del elemento que bebe
 Nutria de témpano | frost shield | el paso, Rimewater, el valle del río
 Flamenco de sal | sand wave | el paso, el salar, las salinas
 Alce de costra | sand nova | el paso, El tendido

@@ -1,0 +1,31 @@
+# Qué animales hay ya, hechos o pedidos, para no repetirlos (regla en .claude/skills/pedir-al-cartografo/SKILL.md).
+# Se mira antes de pensar una criatura y se apunta la nueva al aprobarla. Entre paréntesis, jefes, cacerías y únicas.
+
+LLENOS (tres o más: no se hace otro)
+Escarabajos 4: pelotero, longicornio de cobre, ciervo volante, bombardero
+Gusanos y orugas 4: gusano de hielo, lombriz de aros, oruga de rocas, gusano de estuche
+Cangrejos y ermitaños 4: ermitaño de tintero, ermitaño del depósito, cangrejo de bolitas (y el ermitaño del medio barco)
+Peces 3: pez pluma, siluro de charca, lanzones
+Roedores 3: hámster de grano, rata de imán, marmota de alud (y el Montón, cien ratones de campo)
+Aves de tierra adentro 3: halcón del vendaval, quebrantahuesos, urraca de tuercas
+Aves de agua 4: garza nocturna, flamenco de sal, ganso de fuelle, fulmar
+Gente de piedra, hierro o hielo 6: duende de guijarro, bruto de piedra, gólem de la mina, gólem de yunque, centinela de hierro, mole glacial
+
+CON DOS (mejor otro)
+Serpientes: serpiente de pergamino, culebra de manguera
+Arañas: araña de carámbano, araña de campana
+Ranas y sapos: rana de papel, coro de sapos (y el montículo temblón, sapo de roca)
+Comadrejas, nutrias y tejones: comadreja de viento, nutria de témpano (y el tejón de plancha; cacería: las tres hoces)
+Babosas y caracoles: babosa de pedos de lobo, caracol de caldera
+Pulpos y calamares: pulpo lector, calamar luciérnaga
+Gotas y charcos vivos: gotita, gota de escoria (y los sorbos de la capital)
+Polillas: polilla de fuego (y la de la lana)
+Erizos y bichos de púas: erizo de roca, púa de aguja
+Salamandras: salamandra de ascuas (y la de hierro, la Sorda y la del glaciar)
+
+CON UNO
+Mosquito bebehechizos, avispa taladradora, mantis de atizadores, hormiga león, escorpión de rescoldo, ciempiés, camarón, almeja, medusa, anguila, tortuga de túmulo, murciélago de pizarra, chotacabras, liebre erizada, gato de espigas, jabalí, carnero, alce, enlosada, acechador (planta), olla a presión, quitapiedras (máquina), sombra sin dueño, fuego fatuo
+
+NINGUNO TODAVÍA (ideas, no una lista cerrada)
+oso, lobo, zorro, mono, caballo, cocodrilo, lagarto de gola, camaleón, pangolín, armadillo, oso hormiguero, topo, canguro, avestruz, búho, pingüino, colibrí, morsa, estrella de mar, caballito de mar, raya, libélula, grillo, mariposa, abejas, hormigas, cochinilla, sanguijuela, percebes
+Monstruos sin animal debajo: mímicos, máscaras, ropa o armaduras vacías, casas, pozos y farolas que andan, estatuas, libros, árboles, nubes, cosas hechas de muchas cosas

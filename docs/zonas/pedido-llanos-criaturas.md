@@ -44,23 +44,29 @@ Las cinco son criaturas corrientes: salen muchas veces y en más de una zona.
 
 El aire lo pone el juego.
 
-## 3. El escarabajo bebehechizos
+## 3. El mosquito bebehechizos
 
-**Aspecto.** Un escarabajo bombardero ancho y bajo, de cabeza y patas negras. Las alas duras son cortas y **dejan a la vista una panza transparente, como un farol de cristal ahumado,** con un líquido dentro. Vacía se ve gris y arrugada; llena, redonda y brillante, del color de lo que ha bebido. En la cabeza lleva una trompa corta para chupar; detrás, una boquilla por donde dispara.
+**Cambia de animal** (2 de enero): era un escarabajo. Lo de beber, el líquido de color y el haz siguen igual.
 
-**Tamaño:** 1,2 de largo. De ancho, 0,7 vacío y 0,95 lleno.
+**Aspecto.** Un mosquito del tamaño de un perro. Lleva generaciones chupando de los hechizos que siguen encendidos en el campo de batalla, y ha crecido. Tórax pequeño, jorobado y pardo, con pelusa gris; cabeza de ojos grandes; seis patas larguísimas con anillos claros; dos alas estrechas y transparentes con venas oscuras; y **una trompa recta y larga, por la que bebe y por la que dispara.** La panza es **transparente, con anillos finos,** y se ve el líquido dentro. **Vacío,** es un palillo flaco con la panza plana y gris. **Lleno,** la panza es una bola tirante y brillante, del color de lo que ha bebido. **Desde arriba tiene que verse de un vistazo si está lleno o vacío.**
+
+**Tamaño:** 1,2 de largo sin la trompa; la trompa, 0,6. La panza, 0,2 de ancho vacía y 0,8 llena. Con las patas abiertas, 1,6. De ala a ala, 1,7.
 
 | Qué hace | Aviso | Golpe | Después |
 |---|---|---|---|
-| **Bebe** de un hechizo vivo | | 3 s con la trompa clavada, hasta llenarse | |
-| **Dispara un haz** de ese elemento, recto y de 7 casillas, **de espaldas** | 1 s: se da la vuelta, levanta la panza y la boquilla se ilumina | 1,5 s. Gira despacio, siguiéndote a ojo, porque no te ve | 1 s, con la panza a medio vaciar |
-| **Vacío** (dos haces) corre a beber | | | No ataca hasta que bebe: vendido |
+| **Bebe** de un hechizo vivo | | 3 s posado, con la trompa clavada. La panza se llena del color | Clavado no puede irse: buen momento para darle |
+| **Lleno, no puede volar.** Anda despacio, con las patas abiertas y la panza arrastrando | | | |
+| **Dispara un haz** de ese elemento por la trompa, recto y de 7 casillas, **de frente** | 1 s: clava las patas, baja la cabeza, te apunta y el color sube por la trompa | 1,5 s. Gira despacio detrás de ti. La panza baja a la mitad | 1 s quieto |
+| **Vacío** (dos haces), levanta el vuelo y va muy rápido a beber | | | No ataca hasta que bebe |
+| **Derribado** en pleno vuelo | | | 2 s en el suelo, enredado en sus patas |
 
-**Posturas:** andando; bebiendo; dándose la vuelta; disparando, con la panza en alto; vacío, corriendo; panza arriba, pataleando; muerto.
+**Posturas:** andando lleno, en dos pasos; bebiendo; apuntando; disparando; volando vacío, alas arriba y abajo; derribado; muerto, patas arriba.
 
-**Piezas sueltas:** la panza aparte del cuerpo, en cuatro llenados (vacía, a un tercio, a dos tercios, llena). **El líquido, aparte y en gris, para que el juego lo tiña** con los diez colores; lo que brilla, señalado. La boquilla, abierta y cerrada.
+**Piezas sueltas:** la panza aparte del cuerpo, en cuatro llenados (vacía, a un tercio, a dos tercios, llena). **El líquido, aparte y en gris, para que el juego lo tiña** con los diez colores; lo que brilla, señalado. La trompa aparte, con el punto por el que gira, y dentro su hilo de líquido, también en gris. Cada ala, con el punto por el que gira.
 
 El haz lo pinta el juego.
+
+**Que no se confunda** con una avispa taladradora, negra y crema, que arrastra una aguja larga por detrás: este la lleva delante, y lo suyo es la panza.
 
 ## 4. El jabalí de hierro (el pesado)
 
@@ -104,6 +110,6 @@ Aquí la sombra es el dibujo: sin otra debajo. El juego pone el temblor del bord
 
 Vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. El juego pone la sombra en el suelo, el polvo, el aire y la luz. Con la zona de golpe de cada postura: el cuerpo, y aparte las alas del ganso, la panza del escarabajo y la cabeza del jabalí. Las armas clavadas del jabalí, la lona y las espigas sueltas no cuentan.
 
-**Vida y daño, para empezar:** gato y escarabajo, como la comadreja de viento; ganso, la mitad de vida; sombra, algo menos que la comadreja; jabalí, el doble que el bruto de piedra.
+**Vida y daño, para empezar:** gato y mosquito, como la comadreja de viento; ganso, la mitad de vida; sombra, algo menos que la comadreja; jabalí, el doble que el bruto de piedra.
 
 **Reutilizar, adaptar o hacer nuevo,** a vuestro criterio. De las cinco, primero los bocetos.

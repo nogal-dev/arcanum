@@ -140,7 +140,7 @@ Cada uno se mete en su insignia, porque quiere, y las dos se convierten en un ar
 
 Enteras en `zonas/pedido-llanos-criaturas.md`. También hay hámsteres de grano junto a la granja, y gansos de fuelle en el río.
 
-- **Escarabajo bebehechizos** (haz, del elemento que haya bebido): junto a cada hechizo vivo. Cuando apagas uno, se van al siguiente. Sin ninguno, se mudan a donde un elemento sea muy fuerte: los manantiales de la ceniza, la pared de Rimewater, la cima del Risco, que también son su sitio.
+- **Mosquito bebehechizos** (haz, del elemento que haya bebido; era un escarabajo, cambiado con el dueño el 2 de enero). Dejaron de chupar sangre y se pusieron a chupar magia. Lleno pesa tanto que no vuela, y dispara por la trompa; vacío, sale volando a beber. Junto a cada hechizo vivo. Cuando apagas uno, se van al siguiente. Sin ninguno, se mudan a donde un elemento sea muy fuerte: los manantiales de la ceniza, la pared de Rimewater, la cima del Risco, que también son su sitio.
 - **Jabalí de hierro** (acero, lanza: embiste recto), el pesado, de uno en uno: entre las trincheras. También en Las peñas, mayor que los de allí, en el bosque de la Horca y en las tierras del acero.
   - **Se estampa contra lo que le pongas delante** (dueño): piedra, parapeto, máquina, árbol o un muro tuyo. Se queda con los colmillos clavados y las patas de atrás escarbando, unos tres segundos.
   - **Una tienda se la lleva puesta** y corre a ciegas hasta que choca. **Esa tienda ya no vuelve:** la lona se queda rota donde cayó. Es un regalo cuando lo hay, no la manera normal de ganarle.

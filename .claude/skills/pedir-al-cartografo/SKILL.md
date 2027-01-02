@@ -36,6 +36,8 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 
 **Atrévete** (dueño, 2 de enero de 2027). No hace falta que exista algo así. Puede ser un animal de verdad en versión mágica, un autómata, un monstruo o un animal cambiado por la magia. **Las que más le gustan son aquellas a las que el mundo les ha hecho algo:** la rata que se ató el imán que se le cayó a la ciudad. Lo único que se pide es que se vea de dónde le viene. Para las casillas difíciles, empieza por ahí: qué hay en esa zona que pueda cambiar a un bicho.
 
+**Que no salga diez veces el mismo animal** (dueño, mismo día). En cuanto se te ocurra uno, mira `docs/criaturas-animales.txt`, que cuenta los que hay hechos o pedidos. Si ya hay tres, busca otro; con dos, solo si no hay nada mejor. Cuenta lo que se parece a la vista, no la especie. Hay animales de sobra, y monstruos que no salen de ninguno. Al aprobarse uno nuevo, se apunta ahí.
+
 **Se piensa en este orden:**
 
 1. **De qué vive y por qué está ahí.** Tiene que salir del sitio: una zona de chatarra da bichos que usan chatarra. En un campo de hierba no pinta nada un gólem de forja.
