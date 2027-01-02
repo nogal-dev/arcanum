@@ -56,6 +56,11 @@ def draw(after=False):
     p.poly(rough([(1,118),(8,118.5),(10,123),(8,128),(1,128.5)],3,.3,2),(34,34,38),EDGE,6); p.poly([(1,121.6),(10,121.8),(10,124.4),(1,124.6)],(86,134,158),None)
     path=[(85.5,240),(85.5,226),(86,214),(80,206),(74,196)]; p.way(path,1.2,(150,138,98),1)
     for x,y,r in((82,218,2),(88,210,1.6),(83,229,1.5),(88,221,1.4)): p.dot(x,y,r,(164,158,142),EDGE,3,1)
+    if not after:                                                           # the stone on the lip, that only opens from in here
+        q=rough(oval(85.4,221,4.4,3.7,.2,14),5,.5,3); p.shade(q,3); p.poly(q,(176,168,148),EDGE,6); p.line(sm([(82.6,219.4),(85,218.6),(87.6,220)],6),(206,198,176),4)
+    else:                                                                   # the shoulder, broken under her weight: a ramp you can walk
+        q=rough(sm([(118,13),(104,14),(94,17),(86,20),(87,31),(95,32),(104,33),(118,34),(118,13)],8),6,.6,3); p.soft(q,(150,140,104),6); p.poly(q,(158,148,112),(104,92,68),4); [p.line([(x,15.5+.4*(x%3)),(x-.8,31.5)],(182,172,136),4) for x in range(91,112,4)]; p.k.polygon(q,fill=255)
+        for i in range(26): a=i%2; x=g.uniform(88,110); p.dot(x,(33.5 if a else 14.5)+g.uniform(-1.4,1.4),g.uniform(.5,1.5),(172,164,146),EDGE,3,1)
     old(p,[(36,26),(33,40),(36,56),(31,72),(27,84)],9,g); p.k.polygon([(14,24),(56,24),(54,70),(40,88),(16,88)],fill=255)
     for a,b,c in(((24,186),(40,182),-5),((27,194),(44,191),-4.4),((33,203),(46,201),-3)): rib(p,a,b,c,2.3,g)
     p.free(36,192,12)
@@ -79,6 +84,6 @@ if __name__=='__main__':
     if CLEAN: m.save(CLEAN+'/valle-escondido.jpg',quality=92); sys.exit()
     b=draw(True); gap=60; t=Image.new('RGB',(m.width*2+gap,m.height),(252,244,228)); t.paste(m,(0,0)); t.paste(b,(m.width+gap,0)); d=ImageDraw.Draw(t); d.rectangle([m.width+gap,0,t.width-1,m.height-1],outline=(66,48,38),width=6); d.rectangle([m.width,0,m.width+6,m.height],fill=(66,48,38))
     for x,s in((0,'Cuando lo encuentras'),(m.width+gap,'Si la acompañas')): d.text((x+m.width/2,42),s,font=F(44),fill=(255,236,170),stroke_width=9,stroke_fill=(44,30,24),anchor='mm')
-    im=sheet(t,'El valle que no sale en ningún mapa',((18,123),(85,232),(33,48),(82,126),(55,112),(74,40),(107,23),(60,166),(92,201),(20,102)),((30,229,'A la cantera: por la grieta','mm'),(30,114,'De La bajada, por el agua','mm')),
-      (('La cueva del arroyo','Inundada: se abre con tierra o hielo'),('La grieta','Sale a la cantera, detrás de unas rocas'),('Los arcos','Piedra blanca con musgo. Son costillas'),('La cueva redonda','Dos agujeros por los que mirar. Una calavera'),('El prado vacío','Aquí no crece nada alto. Es su sitio'),('Los hoyos','Un rastro viejo: sus pisadas'),('El hombro gastado','Roca lisa: por aquí entraban ellas'),('La charca','Donde beben los ciervos, sin huir de ti'),('El sumidero','El agua se va bajo tierra, hacia la cantera'),('Los árboles raros','Los mismos de la islita de la cama')),(),0,900,150)
+    im=sheet(t,'El valle que no sale en ningún mapa',((18,123),(85,232),(33,48),(82,126),(55,112),(74,40),(107,23),(60,166),(92,201),(20,102)),((30,229,'A la cantera: se abre desde aquí','mm'),(30,114,'De La bajada, por el agua','mm')),
+      (('La cueva del arroyo','Inundada: se abre con tierra o hielo'),('La grieta','Una piedra la tapa: se empuja desde dentro'),('Los arcos','Piedra blanca con musgo. Son costillas'),('La cueva redonda','Dos agujeros por los que mirar. Una calavera'),('El prado vacío','Aquí no crece nada alto. Es su sitio'),('Los hoyos','Un rastro viejo: sus pisadas'),('El hombro gastado','Por aquí entraban. Ella lo deja hecho rampa'),('La charca','Donde beben los ciervos, sin huir de ti'),('El sumidero','El agua se va bajo tierra, hacia la cantera'),('Los árboles raros','Los mismos de la islita de la cama')),(),0,900,150)
     im.save(sys.argv[1],quality=88); print(im.size)

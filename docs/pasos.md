@@ -16,11 +16,15 @@ No son como los problemas, con diez respuestas mejores y peores: **aquí funcion
 
 Son modelos: cada sitio tiene el suyo, y no se repite el mismo en dos zonas seguidas.
 
+**El atajo se abre desde la zona a la que llegas más tarde** (dueño, 2 de enero de 2027). Desde la primera se ve, pero no se puede abrir. Si a las dos se llega más o menos a la vez, desde cualquiera. Una vez abierto, vale en los dos sentidos.
+
 ## Los que hay
 
 | Dónde | Une | Cómo se abre |
 |---|---|---|
-| La cueva del arroyo (`zona-valle-escondido.md`) | La bajada del Risco y el valle escondido, que sale a la cantera | Inundada: tierra o hielo |
+| La cueva del arroyo (`zona-valle-escondido.md`) | La bajada del Risco y el valle escondido | Inundada: tierra o hielo |
+| La grieta (`zona-valle-escondido.md`) | El valle escondido y la cantera | Empujando la piedra, solo desde el valle |
+| El hombro gastado (`zona-valle-escondido.md`) | El valle escondido y La carretera vieja | Lo abre la Andariega, si la acompañas |
 | El derrumbe del puerto | El puerto y el valle del Risco | `zona-puerto.md` |
 | La mina de La carretera vieja | Con el agujero ciego de Las rodadas | Al acabarla (`zona-carretera.md`) |
 | El túnel vacío (en el juego) | El lago y la granja, en la ceniza | Al apagarse el río |

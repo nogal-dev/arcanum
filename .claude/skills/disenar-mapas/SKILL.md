@@ -36,7 +36,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 4. **Si se puede llegar, hay algo,** también en las alturas. Si no hay nada, se dibuja como límite.
    - **Ninguna montaña grande está vacía** (dueño, 1 de enero de 2027). Si no se cruza, tiene algo arriba, cuevas dentro o un paso con sus cosas, aunque sea con una cueva pequeña al lado. Nunca 200 × 150 casillas de roca negra para tapar un hueco. Eso vale también para los huecos entre zonas: antes de diseñar una, se mira qué hay alrededor. **La excepción es la cordillera del oeste,** la que corta el continente: esa no se cruza nunca (`docs/mundo.md`).
 5. **El peligro tiene motivo:** por qué hay criaturas ahí y por qué no llegan al pueblo. Se ponen por manadas, lejos de donde vive o acampa gente.
-6. **Hay vuelta:** un atajo. **Y se abre desde los dos lados** (dueño, 1 de enero de 2027): en un mundo abierto cada uno llega por donde quiere. Un derrumbe, un puente caído o una boca tapada se resuelven desde cualquiera de los dos, aunque de distinta manera o con más trabajo desde uno. De un solo lado, solo si la razón se ve (una tranca por dentro) o si al otro no se puede llegar antes.
+6. **Hay vuelta:** un atajo. **Se abre desde la zona a la que se llega más tarde** (dueño, 2 de enero de 2027): desde la primera se ve, pero no se puede abrir, y se nota por qué (una piedra en lo alto, una tranca). Así nadie se planta en un secreto a las dos horas. **Entre dos sitios a los que se llega más o menos a la vez, desde los dos lados:** en un mundo abierto cada uno llega por donde quiere. Un derrumbe, un puente caído o una boca tapada se resuelven desde cualquiera de los dos, aunque de distinta manera o con más trabajo desde uno. Abierto, vale siempre en los dos sentidos.
    - **El mismo elemento vale lo mismo desde los dos lados.** Si la tierra es perfecta desde uno, lo es desde el otro. Lo que puede cambiar es que haya un paso de más, y hecho ese paso el resultado es igual de bueno.
    - **Si cambia según dónde estés, el juego lo avisa antes de conjurar.** Desde arriba las dos caras pueden parecer iguales. Primero, que se vea (piedrecitas que caen, polvo, la piedra que se mueve). Si no basta, lo dice alguien que esté al lado, o tu mago: «Si quito las de abajo, se me vienen encima las de arriba».
 7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
@@ -53,7 +53,7 @@ Para opinar puedes mirar documentos, pero no dibujas ni escribes nada todavía. 
 
 **Pasos entre zonas que abre tu magia,** como en los Metroidvania (dueño, 2 de enero de 2027; modelos y lista en `docs/pasos.md`). Uno o dos por zona, más en las montañas:
 
-- **Funciona o no funciona:** lo abren uno, dos o tres elementos, los que tengan sentido. Se queda abierto para siempre y desde los dos lados.
+- **Funciona o no funciona:** lo abren uno, dos o tres elementos, los que tengan sentido. Se queda abierto para siempre y en los dos sentidos. Desde qué lado se abre, en el punto 6 de arriba.
 - **Se ve antes de poder abrirlo,** y si se puede, lo que hay detrás.
 - **Nunca hace falta para una misión principal,** y siempre hay un camino largo.
 - **Ahorra de verdad** (dos minutos de vuelta se quedan en veinte segundos) y de camino hay algo pequeño.
