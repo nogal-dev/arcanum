@@ -32,11 +32,11 @@ Del dueño (2 de enero): una montaña no baja como una pared recta, baja en cues
 
 ## El Risco nuevo
 
-Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 257 casillas. **Propuesta, pendiente del sí del dueño.** Dibujado de cero, no estirado; sustituye al ancho de `zona-puerto.md`. Cuando se rehaga en el juego:
+Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 257 casillas. **Al dueño le gusta el plano** (2 de enero); falta que vea la cresta junto al trineo. Dibujado de cero, no estirado; sustituye al ancho de `zona-puerto.md`. Cuando se rehaga en el juego:
 
 - **Se sube en el mismo orden:** prado, dos escalones de pinar con la sima en el segundo, dos de roca dentro de la nube, la repisa, La Calma y la nieve alta. Cada escalón es más claro que el de abajo y se le ve la pared. La nube es blanca, nunca un hueco oscuro.
 - **El nido pasa a la izquierda** (dueño): en (76, 18), pegado a la montaña. La Aguja queda a su derecha, en (116, 16), porque le quitaba el sitio. Las dos siguen en la nieve alta, así que las misiones no cambian.
 - **La Calma entera** se corre 12 casillas a la izquierda respecto a lo demás, con las mismas peñas y los mismos puentes, para dejar sitio al monte del trineo.
-- **El monte del trineo** ocupa de x 138 a 170: el barranco baja por su ladera, del borde de la nieve al prado, y al otro lado está el valle del camino.
+- **El monte del trineo** ocupa de x 138 a 170: el barranco baja por su ladera, del borde de la nieve al prado, y al otro lado está el valle del camino. **A la izquierda del barranco, una cresta baja de roca,** más alta en unos sitios que en otros (del dueño, que el trineo pase entre montañas; baja, para que los escalones no parezcan hundidos). Cierra el lado que daba al vacío de la nube, y nadie se salta los escalones subiendo por ahí.
 - **Las salidas:** a Las cuestas por el este (y 196), a La bajada por arriba (x 169,6), al puerto por el derrumbe (y 24), a Rimewater por abajo (x 40).
 - **Los montes de los lados no se suben.**
