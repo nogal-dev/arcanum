@@ -4,13 +4,15 @@
 
 ![Boceto](barreras.png)
 
+**La de arena cambió** (dueño, 2 de enero de 2027): la duna del boceto no paraba nada, te escondía, así que pasa a ser la esquiva de arena (por aprobar). La barrera es ahora un castillo, abajo en `esquivas.png`. Su nombre, «Emboscada de arena», se queda con la esquiva; **el del castillo, por poner.**
+
 ## La idea
 
 Del escudo coge que para golpes; de la nova, que sale de ti hacia todos lados. **Te encierras, aguantas, y cuando la abres revienta.** La duda es cuándo abrirla: si esperas, pega más; si esperas demasiado, la abren ellos.
 
 - **Se queda donde la pones,** de dos casillas de radio, cinco segundos. Nadie puede entrar y tú puedes lanzar desde dentro.
 - **Aguanta tres golpes,** de cerca o de lejos, y cada uno la hace más fuerte.
-- **Cubre también por arriba** (aprobado por el dueño, 2 de enero). Lo que cae de arriba cuenta como un golpe más, y la barrera contesta donde le han dado: huevo, medusa, plasma, campana de acero, roble, iglú, globo y diamante. La tortuga también cubre, pero sin contarlo. En la de viento se puede entrar también por arriba: quien vuela cae al suelo y anda a la mitad, y los disparos de arriba caen. Arena y murciélagos, como estaban. Nadie se queda posado encima: golpea y sale despedido.
+- **Cubre también por arriba** (aprobado por el dueño, 2 de enero). Lo que cae de arriba cuenta como un golpe más, y la barrera contesta donde le han dado: huevo, medusa, plasma, campana de acero, roble, iglú, castillo, globo y diamante. La tortuga también cubre, pero sin contarlo. En la de viento se puede entrar también por arriba: quien vuela cae al suelo y anda a la mitad, y los disparos de arriba caen. Los murciélagos, como estaban. Nadie se queda posado encima: golpea y sale despedido.
 - **La abres pulsando otra vez.** Con el tercer golpe se abre sola, y con toda la fuerza. Si se acaba el tiempo, también se abre.
 - **Puedes salir:** se queda cerrada sin ti, y la abres desde donde estés.
 - **Al abrirla llega a cuatro casillas,** si no se dice otra cosa. Vuelve a los doce segundos.
@@ -26,9 +28,9 @@ Daños sobre un golpe normal de 100.
 | **Rayo** | Una bola de plasma | Los rayos van a quien la toca. | 30 por segundo a quien esté pegado; cada golpe que para enciende un rayo más dentro, y se ven | Estalla: un rayo por golpe. | 60 a todos en cuatro casillas, y además un rayo de 60 por golpe parado, cada uno a quien quede en pie más cerca |
 | **Acero** | Una campana enorme | Quien le pega, se aturde. | Medio segundo aturdido, él y los que tenga pegados | Tañe, y los aturde a todos. | 80, y 30 por golpe parado; un segundo aturdidos en cinco casillas |
 | **Planta** | Un roble hueco | Dentro te curas. | Te cura un 3 % por segundo | Despierta, y barre con las ramas. | 80, y 30 por golpe parado, de un barrido que los tira dos casillas. Se queda seis segundos plantado y pega a quien se le acerque: 40 por segundo |
-| **Hielo** | Un iglú | Devuelve un bloque por golpe. | 40 al que ha pegado, y un paso atrás | Salen todos los bloques. | Doce bloques, menos los que ya hayan salido, resbalando seis casillas: 60 cada uno, dos por enemigo como mucho; el suelo queda helado tres segundos |
-| **Arena** | Una duna | Te mueves por debajo. | Nadie sabe dónde estás ni puede darte. Dura tres segundos, no cinco | Sales de golpe, entre pinchos. | Una corona de pinchos de arena apretada, que se deshacen al momento: 90, y los tira al suelo un segundo; 20 más por casilla recorrida, hasta 190 |
-| **Vapor** | Un globo | Rebotan contra él. | Un paso atrás, y no pueden acercarse | Se desinfla y sale zumbando. | Sale el globo solo y tú te quedas donde estabas. 70 a cada uno que toque, y escalda; rebota ocho veces entre ellos y las paredes, cada vez más pequeño. Dos rebotes más por golpe parado |
+| **Hielo** | Un iglú, cerrado, sin puerta ni túnel | Devuelve un bloque por golpe. | 40 al que ha pegado, y un paso atrás | Salen todos los bloques. | Doce bloques, menos los que ya hayan salido, resbalando seis casillas: 60 cada uno, dos por enemigo como mucho; el suelo queda helado tres segundos |
+| **Arena** | Un castillo de arena mojada | Cada golpe le levanta una torre. | Sale por el lado del golpe; quien pega se hunde hasta las rodillas, un segundo sin andar. Un golpe de arriba levanta la del centro | Las torres caen sobre quien las levantó. | 70 a todos, y cada torre, 40 más y enterrado un segundo. La del centro cae alrededor |
+| **Vapor** | Un globo de tela cosida, atado con cuerda | Rebotan contra él. | Un paso atrás, y no pueden acercarse | Se desinfla y sale zumbando. | Sale el globo solo y tú te quedas donde estabas. 70 a cada uno que toque, y escalda; rebota ocho veces entre ellos y las paredes, cada vez más pequeño. Dos rebotes más por golpe parado |
 | **Luz** | Un diamante | Parte el golpe en colores. | Un golpe o un hechizo, da igual: entra por un lado y sale por el otro en tres rayos de colores, a los tres enemigos más cercanos. Entre los tres, la mitad de lo que te iban a dar | Siete rayos, uno por color. | Cada rayo va a un enemigo, hasta siete: 80, y 30 por golpe parado; una llama a los pies de cada uno |
 | **Oscuridad** | Mil murciélagos | Los golpes te atraviesan. | No te dan, y a quien pega se le oscurece la sombra | Van a morderles y te traen vida. | 60 en tres segundos a cada uno, hasta seis; cada mordisco te cura, un 2 % por enemigo, y 1 % más por golpe parado. Les oscurecen la sombra |
 
@@ -36,7 +38,6 @@ Daños sobre un golpe normal de 100.
 
 - **Tierra:** la única que para lo que le echen, sin contar golpes, y la única desde la que no puedes lanzar. La fuerza, hasta tres golpes.
 - **Viento:** no tiene pared. Se puede entrar, pero ahí dentro no hay aire. A ti y a los tuyos no os afecta. Las armas de cerca sí te dan si entran.
-- **Arena:** no se queda quieta: vas por debajo, a tu paso normal. No para golpes, no te encuentran.
 - **Rayo:** como las bolas de cristal con rayos dentro, que si pones el dedo se van todos a él, pero sin cristal: es rayo y nada más (dueño: el hierro es del acero).
 - **Planta:** al despertar te deja salir por el hueco. El roble no se mueve, y los enemigos no van a por él.
 - **Oscuridad:** los murciélagos vuelven a ti y se deshacen.
