@@ -61,7 +61,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | Los llanos altos | -457, -532 | 272 × 385; aprobada (2 de enero, `zona-llanos-altos.md`). Su camino sale por el norte (156) a El paso del río |
 | El paso del río | -457, -801 | 272 × 269; aprobada (2 de enero, `zona-paso.md`). Su camino entra por el sur (157) y sale por el norte (156) a la ciudad del rayo; el río (97) y otro camino (112) salen por el este al campo de batalla |
 | El tendido | -296, -969 | 334 × 232; aprobada (2 de enero, `zona-tendido.md`). El paso del río le tapa la esquina suroeste. Su camino entra por el oeste (75) desde la ciudad del rayo y sale por el este (74) al Colegio; otro baja por el sur (269) al puente cortado del campo de batalla |
-| La costa del norte | 394, -969 | 296 × 308; idea aprobada, plano por aprobar (2 de enero, `zona-costa-norte.md`). La capital le tapa la esquina suroeste. Su camino entra por el oeste (37) desde el Colegio y sale por el este (167) hacia los elfos |
+| La costa del norte | 394, -969 | 296 × 308; aprobada (2 de enero, `zona-costa-norte.md`). La capital le tapa la esquina suroeste. Su camino entra por el oeste (37) desde el Colegio y sale por el este (167) hacia los elfos |
 | La Punta Verde | 210, 520 | 140 × 230; la esquina de abajo a la izquierda la tapa el Risco |
 
 **Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.

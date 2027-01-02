@@ -1,6 +1,6 @@
 # La costa del norte
 
-Entre el Colegio y el bosque de los elfos, con el mar del norte encima y el golfo debajo. 296 × 308 casillas, menos la esquina de abajo a la izquierda (153 × 144), que es de la capital. **La idea, aprobada por el dueño** (2 de enero de 2027). **El plano, de Claude, pendiente de su sí.**
+Entre el Colegio y el bosque de los elfos, con el mar del norte encima y el golfo debajo. 296 × 308 casillas, menos la esquina de abajo a la izquierda (153 × 144), que es de la capital. **La idea, aprobada por el dueño** (2 de enero de 2027). **El plano, de Claude, aprobado** (mismo día).
 
 ![El plano](zonas/costa-norte.jpg)
 
