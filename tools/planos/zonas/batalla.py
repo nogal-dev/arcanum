@@ -15,7 +15,7 @@ FINGERS=[(45,51,6.4),(135,58,6.6),(226,53,7),(314,48,6.2)]                      
 STREAM=[(9,336),(30,345),(56,359),(92,367),(132,364),(170,350),(203,348),(228,352),(254,354)]
 def to(a,r):                                                               # a point r squares from the middle, at angle a (degrees)
     t=math.radians(a); return AIM[0]+r*math.cos(t),AIM[1]+r*.9*math.sin(t)
-SPELLS=[('fire',220,60,96),('ice',246,62,98),('bolt',270,58,98),('wind',294,60,98),('water',318,62,96),('blades',40,62,96),('thorns',64,62,96),('fire2',90,64,96),('earth',115,66,100),('steam',141,66,98)]
+SPELLS=[('steam',219,62,98),('ice',246,62,98),('bolt',270,58,98),('wind',294,60,98),('water',318,62,96),('blades',40,62,96),('thorns',64,62,96),('sand',90,60,97),('earth',115,66,100),('fire',141,66,97)]                       # the ten elements, once each
 def ground(u,v):
     t=max(0,(v*400-186)/214); a=mix((160,162,94),(150,163,92),u); b=mix((172,160,92),(138,142,84),u); return mix(a,b,t)
 DITCH=[(196,17),(199,50),(201,84),(198,118),(201,150),(207,178),(209,206),(200,214)]; CUT=[(207,180),(190,186),(166,194),(140,196)]   # Torunn's ditch, and what has to be dug to take the river to the hollow
@@ -36,9 +36,13 @@ def draw(quiet=False,end=None):                                            # end
     for n,a,r0,r1 in SPELLS:
         q=[to(a-3.2,r0),to(a+3.2,r0),to(a+8,r1),to(a-8,r1)]; pts=[to(a+g.uniform(-7,7)*(.4+.6*t),r0+(r1-r0)*t) for t in [g.random() for _ in range(92)]]; p.k.polygon([to(a-7,r0-3),to(a+7,r0-3),to(a+11,r1+3),to(a-11,r1+3)],fill=255); al=.35 if quiet else 1; z=sorted(pts,key=lambda c:c[1]); up=math.radians(a)+math.pi
         if quiet: p.soft(q,(150,146,84),9,.6); continue
-        if n in('fire','fire2'):
+        if n=='fire':
             p.soft(q,(58,44,38),9); p.soft([to(a-2.4,r0+1),to(a+2.4,r0+1),to(a+6,r1-3),to(a-6,r1-3)],(196,82,34),9,.8)
             for x,y in z: u=g.uniform(1.1,2.3); p.poly([(x-u*.6,y),(x-u*.35,y-u),(x,y-u*1.9),(x+u*.4,y-u*.9),(x+u*.6,y)],(238,140,46),(170,62,28),2); p.poly([(x-u*.25,y),(x,y-u),(x+u*.25,y)],(255,226,130),None,0)
+        elif n=='sand':                                                    # a storm of it, held still: low crests, and the grains on their way to the middle
+            p.soft(q,(216,186,120),9)
+            for r in range(r0+4,r1,6): l=[to(a+b*(.5+.75*(r-r0)/(r1-r0)),r+1.3*math.sin(b*.9+r)) for b in range(-5,6)]; p.line(l,(168,130,72),8); p.line([(x,y-.5) for x,y in l],(240,216,154),5)
+            for x,y in z: k=g.uniform(1,3); p.line([(x,y),(x+k*math.cos(up),y+k*math.sin(up))],g.choice(((250,232,180),(190,150,86))),5)
         elif n=='ice':
             p.soft(q,(214,232,240),9)
             for i in range(5):
@@ -146,7 +150,7 @@ def draw(quiet=False,end=None):                                            # end
 def lookout(size=(1900,900)):                                              # the same ground from the last mill, by day and by night: the marks light up
     import numpy as np
     w,h=size; m=draw(); hor=int(h*.2); FAR=3.5; Y1=352; HALF=62; r=random.Random(3); dk=ImageChops.multiply(m,Image.new('RGB',m.size,(66,80,136))); gl=Image.new('RGB',m.size); e=ImageDraw.Draw(gl)
-    C=dict(fire=(255,120,30),fire2=(255,120,30),ice=(120,200,255),bolt=(255,224,90),wind=(170,235,200),earth=(200,136,74),blades=(190,205,235),thorns=(130,200,70),water=(60,150,230),steam=(210,214,220))
+    C=dict(fire=(255,120,30),sand=(226,186,104),ice=(120,200,255),bolt=(255,224,90),wind=(170,235,200),earth=(200,136,74),blades=(190,205,235),thorns=(130,200,70),water=(60,150,230),steam=(210,214,220))
     for n,a,r0,r1 in SPELLS: e.polygon(P([to(a-2,r0),to(a+2,r0),to(a+7,r1+2),to(a-7,r1+2)]),fill=C[n])
     e.polygon(P([to(a,33) for a in range(0,360,12)]),fill=(70,76,104)); [e.line(P([AIM,to(a,r)]),fill=(70,76,104),width=int(k*2*S)) for a,r,k in FINGERS]
     dk=ImageChops.screen(dk,gl.filter(ImageFilter.GaussianBlur(30)).point(lambda v:int(v*.9)))
@@ -181,21 +185,24 @@ def lookout(size=(1900,900)):                                              # the
         add(176,lambda:(pol([at(33.5,176),at(35,176,4),at(44,176,5),at(53,176,4),at(54.5,176)],N((224,214,190))),))
         for n,a,r0,r1 in SPELLS:                                                                                     # the spells, standing, lit from within once it is dark
             c=C[n]; K=(lambda q:q) if night else N
-            for i in range(54 if n in('fire','fire2','blades','water') else 25 if n=='ice' else 0):
+            for i in range(54 if n in('fire','sand','blades','water') else 25 if n=='ice' else 0):
                 t=r.random(); x,y=to(a+r.uniform(-6.5,6.5)*(.4+.6*t),r0+(r1-r0)*t) if n!='ice' else to(a-5.4+(i%5)*2.7,r0+5+(i//5)*6.4)
                 if 'fire' in n: u=r.uniform(2,5); add(y,lambda x=x,y=y,u=u:(d.polygon([at(x-u*.35,y),at(x-u*.1,y,u),at(x+u*.05,y,u*.7),at(x+u*.2,y,u*.85),at(x+u*.35,y)],fill=(240,136,42)),d.polygon([at(x-u*.15,y),at(x,y,u*.55),at(x+u*.16,y)],fill=(255,228,130))))
+                elif n=='sand': u=r.uniform(.3,3.4); add(y,lambda x=x,y=y,u=u:d.line([at(x,y,u),at(x+(AIM[0]-x)*.05,y-2.6,u+.3)],fill=(250,226,160) if not night else (236,200,130),width=4))
                 elif n=='ice': add(y,lambda x=x,y=y:(pol([at(x-.9,y),at(x-.7,y,2.6),at(x,y,3.5),at(x+.7,y,2.6),at(x+.9,y)],(150,206,232) if night else (176,214,230),2),d.line([at(x+.4,y,1.8),at(x+3.4,y,2.6)],fill=(214,238,248),width=3)))
                 elif n=='blades': u=r.uniform(3,6); add(y,lambda x=x,y=y,u=u:pol([at(x-.5,y),at(x-u*.5,y,u),at(x+.5,y)],(150,162,186) if night else (196,204,212),2))
                 else: u=r.uniform(1,5.5); add(y,lambda x=x,y=y,u=u:d.ellipse([at(x,y,u)[0]-6,at(x,y,u)[1]-7,at(x,y,u)[0]+6,at(x,y,u)[1]+6],fill=(96,176,216),outline=(36,92,140),width=2))
             if n=='bolt': q=[to(a,r0),to(a,r0),to(a+4,70),to(a-3,80),to(a+4,90)]; z=[at(*q[0]),at(*q[1],5),at(*q[2],12),at(*q[3],13),at(*q[4],27)]; add(q[0][1],lambda z=z:(d.line(z,fill=(250,214,80),width=17,joint='curve'),d.line(z,fill=(255,253,228),width=7,joint='curve')))
             if n=='wind':
                 for rr in(r0+4,r0+17,r0+32): x,y=to(a,rr); add(y,lambda x=x,y=y:[d.arc([at(x-.8-i*.42,y)[0],at(x,y,i*1.7)[1]-8,at(x+.8+i*.42,y)[0],at(x,y,i*1.7)[1]+8],10,330,fill=(176,226,206) if night else (238,246,236),width=4) for i in range(7)])
+            if n=='sand':
+                for rr in range(r0+4,r1,6): l=[to(a+b*(.5+.75*(rr-r0)/(r1-r0)),rr) for b in range(-5,6)]; add(l[5][1],lambda l=l,rr=rr:pol([at(*q) for q in l]+[at(q[0],q[1],.25+1.5*max(0,math.cos((b-5)*.3))*(.75+.25*math.sin(b*2.1+rr))) for b,q in reversed(list(enumerate(l)))],(214,178,108) if not night else (168,134,84),2))
             if n=='earth':
                 for i in range(4): rr=r1-i*9; l=[to(a+b*1.3,rr) for b in range(-5,6)]; add(l[5][1],lambda l=l,i=i:(pol([at(*q) for q in l]+[at(q[0]+2.4,q[1],6.4-i*.8-abs(b-5)*.34) for b,q in reversed(list(enumerate(l)))],N((150,112,76)) if not night else (104,74,62))))
             if n=='thorns':
                 for b in(-6,-2.5,1,4.5): l=[to(a+b+2*math.sin(i*1.5+b),r1-(r1-r0)*i/12) for i in range(13)]; add(l[6][1],lambda l=l,b=b:(d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(40,50,32) if night else (62,70,40),width=10,joint='curve'),d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(106,150,66),width=5,joint='curve')))
         for _,f in sorted(T,key=lambda t:t[0]): f()
-        x,y=to(141,82); q=Image.new('L',(w,h)); e=ImageDraw.Draw(q); [e.ellipse([at(x+u,y,v)[0]-34,at(x+u,y,v)[1]-22,at(x+u,y,v)[0]+34,at(x+u,y,v)[1]+22],fill=215) for u,v in((-5,1),(0,3),(5,2),(2,6),(-3,5))]; o.paste((168,176,204) if night else (244,244,240),(0,0),q.filter(ImageFilter.GaussianBlur(13)))
+        x,y=to(219,82); q=Image.new('L',(w,h)); e=ImageDraw.Draw(q); [e.ellipse([at(x+u,y,v)[0]-34,at(x+u,y,v)[1]-22,at(x+u,y,v)[0]+34,at(x+u,y,v)[1]+22],fill=215) for u,v in((-5,1),(0,3),(5,2),(2,6),(-3,5))]; o.paste((168,176,204) if night else (244,244,240),(0,0),q.filter(ImageFilter.GaussianBlur(13)))
         if night:
             q=Image.new('RGB',(w,h)); e=ImageDraw.Draw(q)
             for n,a,r0,r1 in SPELLS: e.polygon([at(*to(a-3,r0)),at(*to(a-7,r1)),at(*to(a-7,r1),4),at(*to(a+7,r1),4),at(*to(a+7,r1)),at(*to(a+3,r0))],fill=C[n])
@@ -205,9 +212,9 @@ def lookout(size=(1900,900)):                                              # the
 if __name__=='__main__':
     if CLEAN: draw().save(sys.argv[1]); sys.exit()
     m=draw(); v=m.crop((223*S,0,W*S,188*S)); m.paste(Image.blend(v,Image.new('RGB',v.size,(252,244,228)),.62),(223*S,0)); ImageDraw.Draw(m).line(P([(223,0),(223,188),(250,188)]),fill=(66,48,38),width=5)
-    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(50,136),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70)),
+    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(37,236),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70)),
       ((236.5,90,'El Alto','mm'),(82,395,'A los molinos','lm'),(247,345,'Al camino de la piedra','rm'),(4,56,'Al paso del río','lm')),
-      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cuatro zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
+      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cuatro zanjas'),('El fuego que aún arde','Los diez elementos están, uno cada uno'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
       ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=140)
     d=ImageDraw.Draw(im); X=X0+W*S+70; Y=Y0+2260; q=draw(True).resize((int(W*3),int(H*2.1)),Image.LANCZOS) if 0 else None
     for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y a un lado, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Andando solo ves zanjas. La forma del medio','se ve desde lo alto.')): d.text((X,Y+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66))

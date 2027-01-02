@@ -79,6 +79,7 @@ Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg
 
 - **Donde un hechizo sigue vivo, los tuyos cambian** (`entorno.md`): pelear es llevar a cada enemigo a la mancha que te conviene.
 - **Se apagan uno a uno,** cada uno a su manera, y cada uno es tierra que la granja siembra. Al principio parece bueno sin más; la misión enseña el truco.
+- **Hay diez, uno de cada elemento** (dueño, 2 de enero). Al norte: vapor, hielo, rayo, viento y agua. Al sur: acero, planta, arena, tierra y fuego. La arena es una tormenta parada, con los granos aún en el aire.
 - **Los soldados de hielo están muertos.** Quien venga de Rimewater creerá que no.
 
 ## Lo que toca
