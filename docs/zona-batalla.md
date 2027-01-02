@@ -104,21 +104,37 @@ Programa: `python tools/planos/batalla_sello.py docs/zonas/batalla-sello.jpg`.
 
 ## La secundaria: «La misma tumba» (aprobada por el dueño, 2 de enero de 2027)
 
-**En una frase:** dos viejos llevan flores a la misma tumba sin nombre, cada uno seguro de que es la de su hermano, y no es de ninguno.
+**En una frase:** dos viejos se pelean por una tumba sin nombre, cada uno seguro de que es la de su hermano, y los dos tienen razón.
 
 **La gente.** **Dagmar** busca a su hermana **Thyra,** del Círculo; **Ketil,** a su hermano **Alrik,** de la Orden. Las torres les escribieron «desaparecido» y nada más. Vienen una vez al año, cada uno por su lado. Este año coinciden y discuten. No pueden entrar en el hospital, rodeado de hechizos y de bichos, y te lo piden a ti.
 
-1. **El hospital, de frente:** las camas de los dos bandos y lo que dejó cada uno. Dos están juntas, una blanca y otra negra, hechas, sin botas debajo. En la tablilla: **Alrik y Thyra, salieron de noche.**
-2. **Por dónde:** el rastro de lo que fueron soltando va hacia el sur, a Los molinos. Son los dos del escudo.
+**Qué pasó (del dueño: están enterrados aquí; el cómo, de Claude).** Alrik y Thyra huyeron juntos y murieron en Los molinos sujetando el escudo (`zona-molinos.md`). Quien vino luego a enterrar a los muertos encontró los cuerpos en la hierba, de la mano, los trajo y no quiso separarlos. El escudo no lo vio nadie, y las insignias se quedaron en él. Por eso la tumba no tiene nombre.
 
-| Qué haces | Qué queda |
-|---|---|
-| **Les cuentas toda la verdad y les das las dos insignias** (bueno para todos) | Las entierran juntas en esa tumba y le ponen los dos nombres. Vuelven cada año, ya juntos |
-| **Les mientes:** la tumba es del suyo, a cada uno por separado | Se van en paz, hasta que un año se lo digan el uno al otro |
-| **Dices solo que desertaron** | Ketil no vuelve. Dagmar sigue trayendo flores, pero a todas |
+1. **La tumba.** Es más ancha que las demás. Ketil dice que Alrik era muy grande.
+2. **El hospital, de frente.** Dos camas juntas, una blanca y otra negra, hechas, sin botas debajo. En la tablilla: **Alrik y Thyra, salieron de noche.**
+3. **El cuaderno de los que enterraron,** allí mismo: «Dos, en la hierba del sur, junto a los molinos. De la mano. Sin insignia. No los hemos separado.» Con las dos cosas se sabe de quién es la tumba, y dónde buscar las insignias.
+4. **Las insignias** salen del relevo del escudo. Si ya lo hiciste, las llevas encima; si no, los viejos esperan.
 
-- **Si aún no has relevado el escudo,** esto te lleva hasta él; los viejos esperan. Si ya lo hiciste, tienes las insignias encima.
-- **Las insignias solo se dan una vez:** aquí, o a Maren. Ella no se enfada si sabe dónde están.
+**La aparición (idea del dueño).** Al sacar las insignias delante de la tumba se aparecen los dos, los mismos a los que soltaste del escudo. Aquel día quedaron libres de verdad; ahora ven dónde descansan. Vienen a decir:
+
+- «Así que es aquí donde estamos.»
+- «Juntos, como queríamos.»
+- «Gracias por traernos a verlo. A partir de ahora te ayudamos nosotros a ti.»
+
+Cada uno se mete en su insignia, porque quiere, y las dos se convierten en un artefacto. **Dagmar y Ketil también los ven** (Claude), cincuenta años más viejos que ellos, y les da tiempo a decirse una cosa.
+
+**El artefacto, «El relevo»:** mientras tu escudo se recarga, el siguiente golpe lo paran ellos. Se ven un momento las dos siluetas, una a cada lado. Vuelven a poder a los treinta segundos. No hace daño.
+
+| Qué haces | Qué queda | Qué te llevas |
+|---|---|---|
+| **Se lo cuentas a los dos juntos, con las insignias** (bueno para todos) | La aparición. La piedra lleva los dos nombres, y vienen cada año juntos | El relevo y experiencia |
+| **A cada uno le dices solo que es la del suyo** | Se van contentos y siguen viniendo por separado, sin saber quién es el otro | Algo de dinero. Las insignias siguen siendo un tesoro corriente |
+| **Dices solo que desertaron** | Ketil no vuelve. Dagmar sigue trayendo flores, pero a todas | Nada |
+
+- **Se puede cambiar de idea:** en los dos últimos, mientras conserves las insignias, al año siguiente puedes contarles el resto.
+- **Si los dos viajeros quitaron el escudo** (les vendiste la harina), no hay insignias. Se puede contar la verdad y poner los nombres, pero no aparece nadie.
+- **Si vendiste las insignias,** quien te las compró las revende más caras.
+- **Maren** sabe quiénes eran y no se las queda. Si vuelves con El relevo, tiene algo más que decir.
 
 ## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
 

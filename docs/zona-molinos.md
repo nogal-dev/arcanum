@@ -55,7 +55,7 @@ El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
 
 **Según el ave.** Vendida, no hay viento: toda la hierba está quieta, el sitio solo lo da el sueño, y Svala mueve la muela a mano. Libre, sopla seguido y la hierba quieta se ve siempre.
 
-**Lo que se lleva uno** (propuesta de Claude): experiencia grande; **las dos insignias** (tesoro), una de cada torre, halladas juntas. Maren sabe quiénes eran.
+**Lo que se lleva uno** (propuesta de Claude): experiencia grande; **las dos insignias** (tesoro), una de cada torre, halladas juntas. Maren sabe quiénes eran. En el campo de batalla está su tumba, donde vuelven a aparecerse y las dos insignias se hacen un artefacto («La misma tumba», `zona-batalla.md`).
 
 **Lo que hay que vigilar:** Agda también sale de noche (`aventureros-encargos-nuevos.md`), pero ella te habla; aquí son once a la vez y dormidos. La granja de la batalla siembra donde se apagan los hechizos: su trigo también sueña hasta el relevo.
 
