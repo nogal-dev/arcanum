@@ -390,7 +390,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.224: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.224.1: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -496,6 +496,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.224
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.224.1 | Godot: an armour costs 6 % of all your mana a second instead of 8, so it lasts as long at any level. |
 | v0.224 | Godot: the twelve armours (shield and channel): you dress in your element, blows take mana instead of health, and after six seconds it is complete; the shadow of the spells of darkness is your own. |
 | v0.223 | Godot: orbs that meet in the air: a rock through fire goes on red hot, a blade cuts a rock in two, lightning in sand leaves a glass rod, and wind takes fire round and lets it go askew. The first four pairs. |
 | v0.221 | Godot: what a creature's trap leaves on the ground does what it looks like (embers burn, ice slides, roots hold...), and the slag's drops burn while they glow. |

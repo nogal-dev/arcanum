@@ -117,7 +117,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var cost: float = fb.mana * maxf(.2, 1 + mods.mana) * (.7 if em.call("plant", "Photosynthesis") else 1.0)
 	if form == "armour":
 		mods.brim = P.mana >= P.max_mana * .99
-		if el == "dark": cost = 0.0      # (it will cost you health)
+		cost = 0.0 if el == "dark" else Armours.costs(mods.mana)      # (it will cost you health)
 	# (on the heartbeat's beat it costs nothing: your cooldowns go on as ever)
 	var gift: bool = not free and Artifacts.free_cast()
 	if not free and not gift and P.mana < cost: return

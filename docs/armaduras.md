@@ -9,7 +9,7 @@
 Del escudo coge que te protege; de la canalización, que gasta mientras dura y crece cuanto más aguantas. **Te vistes de tu elemento.**
 
 - **La enciendes y la apagas** con el mismo botón. Va contigo: andas, corres, esquivas y lanzas lo demás.
-- **Gasta 8 de maná por segundo,** y con ella puesta el maná no se recupera solo.
+- **Gasta un 6 % de tu maná máximo por segundo** (dueño, 2 de enero de 2027; antes, 8 fijos), como mucho un tercio menos con mejoras, y con ella puesta el maná no se recupera solo.
 - **Los golpes te quitan maná en vez de vida:** lo que te iba a quitar una décima parte de la vida, te quita una décima parte del maná.
 - **A los seis segundos está completa,** y hace algo más. Al quitártela, vuelve a empezar.
 - **Si te quedas sin maná, se rompe,** y no puedes ponértela otra vez en diez segundos. Si te la quitas tú, en dos.
@@ -20,7 +20,7 @@ Daños sobre un golpe normal de 100.
 
 | Elemento | Cómo se te ve | Puesta | Detalle | Completa | Detalle |
 |---|---|---|---|---|---|
-| **Fuego** | Capa y melena en llamas | Arde quien te pega. | 40, y arde | Lo que arde te da maná. | Cada enemigo que arda a cinco casillas te da 3 de maná por segundo, hasta cuatro. Con tres, sale casi gratis |
+| **Fuego** | Capa y melena en llamas | Arde quien te pega. | 40, y arde | Lo que arde te da maná. | Cada enemigo que arda a cinco casillas te da un 2 % de tu maná por segundo, hasta cuatro. Con tres, sale gratis |
 | **Agua** | Una serpiente de agua | Se traga los disparos. | Los disparos no te gastan maná; los golpes de cerca, sí | Atrapa a uno y lo aprieta. | Cada tres segundos se enrosca en el que tengas más cerca, hasta tres casillas: 60, y un segundo sin moverse |
 | **Tierra** | Te vuelves un gólem | Nada te mueve del sitio. | No te empujan, ni te tiran, ni te aturden, y cada golpe gasta la mitad. Andas una quinta parte más lento | Embistes con el hombro. | Tu esquiva es una embestida: 100, los tira tres casillas, choque fuerte si topan con algo |
 | **Viento** | Vas sin tocar el suelo | Más rápido, y no pisas nada. | Una quinta parte más rápido. Ni charcos, ni zarzas, ni fuego de hechizos en el suelo. La lava y el agua del mapa, sí | Los disparos se desvían. | Uno de cada dos disparos se tuerce antes de llegar, y puede dar a otro |
@@ -51,7 +51,7 @@ Daños sobre un golpe normal de 100.
 
 Lo que decidió Claude al montarlas, por ajustar jugando:
 
-- **Ponértela cuesta 8 de maná,** el primer segundo por adelantado. Al cambiar de zona se pierde, sin espera.
+- **Ponértela cuesta un 6 % de tu maná,** el primer segundo por adelantado. Al cambiar de zona se pierde, sin espera.
 - **Un golpe que paga entero el maná** no te deja quemado, helado ni nada, aunque enseña igual y en el bestiario cuenta como que te han tocado. La lava y el suelo también los paga.
 - **Una placa de acero** para entero cualquier golpe, también el grande de un jefe.
 - **Viento:** desvía un disparo sí y uno no. No resbala en el hielo.

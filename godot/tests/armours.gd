@@ -85,7 +85,7 @@ func _acount() -> void:
 	var first: float = m - P.mana
 	m = P.mana
 	await t.step(60)
-	t.check(first < 2 and absf(m - P.mana - 8) < .6, "the first second is paid, then eight a second (%.1f, %.1f)" % [first, m - P.mana])
+	t.check(first < 2 and absf(m - P.mana - P.max_mana * .06) < .6, "the first second is paid, then six in a hundred (%.1f, %.1f)" % [first, m - P.mana])
 	t.check(w.full < 0, "not complete yet")
 	P.mana = P.max_mana
 	await t.step(250)
@@ -196,7 +196,7 @@ func _afire() -> void:
 	w.t = 2.0
 	var m: float = P.mana
 	await t.step(60)
-	t.check(absf(P.mana - m - 1) < 1.2, "three burning give back nine of the eight it costs (%.1f)" % (P.mana - m))
+	t.check(absf(P.mana - m) < 1.2, "three burning give back all it costs (%.1f)" % (P.mana - m))
 
 
 func _awater() -> void:
@@ -262,7 +262,7 @@ func _awind() -> void:
 	var m: float = P.mana
 	_bolt(P.position + Vector2(200, 0))
 	await t.step(50)
-	t.check(w.s.n == 2 and m - P.mana > 8, "the second gets there (%.1f)" % (m - P.mana))
+	t.check(w.s.n == 2 and m - P.mana > 7, "the second gets there (%.1f)" % (m - P.mana))
 
 
 func _alightning() -> void:
@@ -504,7 +504,7 @@ func _amiles() -> void:
 	pick.call(3, 1)
 	_clean()
 	var w := _arm("sand")
-	t.check(absf(Armours.drain(w) - 6) < .1, "Light load (%.1f)" % Armours.drain(w))
+	t.check(absf(Armours.drain(w) - t.player().max_mana * ArmourData.COST * (1 - ArmourData.THRIFT)) < .1, "Light load (%.1f)" % Armours.drain(w))
 	pick.call(14, 0)
 	_clean()
 	w = _arm("sand")

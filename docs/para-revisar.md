@@ -6,9 +6,9 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Qué trae:** las doce armaduras (escudo y canalización), con las piezas del Cartógrafo. Te la pones y te la quitas con la misma tecla, los golpes te quitan maná en vez de vida, y a los seis segundos está completa. Además, en los hechizos de oscuridad la sombra es la tuya: sale de tus pies y vuelve a ellos.
 
-**Lo que decidí yo:** ponértela cuesta 8 de maná de golpe (el primer segundo). La de oscuridad se quita sola si bajas de una quinta parte de la vida. Un golpe que paga entero el maná no te deja quemado ni helado, pero en el bestiario cuenta como que te han tocado. Una placa de acero para entero hasta el golpe grande de un jefe. El viento desvía un disparo sí y uno no, no a suerte. El rayo no cruza muros, bordes ni agua. El caballero de acero tiene tu misma vida, pega 30 cada medio segundo y vuelve a los 6 segundos si cae. Al cambiar de zona la pierdes, sin espera. Las cinco maestrías y cómo va cada runa también son mías (`docs/armaduras.md`, `docs/runas-formas.md`).
+**Lo que decidí yo:** ponértela cuesta un 6 % de tu maná de golpe (el primer segundo). La de oscuridad se quita sola si bajas de una quinta parte de la vida. Un golpe que paga entero el maná no te deja quemado ni helado, pero en el bestiario cuenta como que te han tocado. Una placa de acero para entero hasta el golpe grande de un jefe. El viento desvía un disparo sí y uno no, no a suerte. El rayo no cruza muros, bordes ni agua. El caballero de acero tiene tu misma vida, pega 30 cada medio segundo y vuelve a los 6 segundos si cae. Al cambiar de zona la pierdes, sin espera. Las cinco maestrías y cómo va cada runa también son mías (`docs/armaduras.md`, `docs/runas-formas.md`).
 
-**Lo que me deja dudas:** el dueño cree que 8 de maná por segundo se queda corto; los números y una propuesta están en `docs/mana.md`. Si la zarpa de arena o las alas tapan demasiado. Si la placa de acero debería parar entero el golpe de un jefe.
+**Lo que me deja dudas:** desde la v0.224.1 gasta un 6 % de tu maná por segundo (`docs/mana.md`), y dura unos 17 segundos sin golpes: por ver jugando. Si la zarpa de arena o las alas tapan demasiado. Si la placa de acero debería parar entero el golpe de un jefe.
 
 ## v0.221: lo que queda en el suelo hace lo que parece
 

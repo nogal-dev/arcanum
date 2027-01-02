@@ -198,6 +198,7 @@ static func _key(i: int) -> String:
 static func _mana_text(s: Dictionary) -> String:
 	if not s.form: return T("Choose an element and a form")
 	var mana: float = MagicData.FORM_BASE[s.form].mana * (maxf(.2, 1 + Rules.mods_for(s.el, s.form).mana) if s.el else 1.0)
+	if s.form == "armour" and s.el: mana = 0.0 if s.el == "dark" else Armours.costs(Rules.mods_for(s.el, s.form).mana)
 	return T("{n} mana/s").format({"n": "%.1f" % mana}) if MagicData.HELD.has(s.form) else T("{n} mana").format({"n": roundi(mana)})
 
 
@@ -411,7 +412,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		if sig.stop > 0: rows.insert(rows.size() - 1, [T(RingData.STOPS), T(RingData.WHOLE) if el == "dark" else str(roundi(worth * sig.stop))])
 	if form == "armour" and sig:      # (to whoever strikes you; what it does once complete; and what it costs)
 		rows.pop_front()
-		rows[0] = [T(ArmourData.LIFE), "%d%%" % roundi(sig.life * 100)] if el == "dark" else [T(ArmourData.COSTS), "%.1f" % (base.mana * maxf(.2, 1 + m.mana) * (1 - ArmourData.THRIFT if Rules.mile("armour", "Light load") else 1.0))]
+		rows[0] = [T(ArmourData.LIFE), "%d%%" % roundi(sig.life * 100)] if el == "dark" else [T(ArmourData.COSTS), "%.1f" % Armours.costs(m.mana)]
 		if sig.has("does"): rows.insert(0, [T(sig.says), str(roundi(worth * sig.does))])
 		if sig.has("stop"): rows.insert(0, [T(ArmourData.STOPS), str(roundi(worth * sig.stop))])
 		rows.append([T(ArmourData.FULL), "%.1f s" % (Armours.whole() / (Runes.pace(el, "armour") if Runes.has(el, form, "inversion") else 1.0))])

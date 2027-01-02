@@ -34,7 +34,9 @@ static func complete(el: String) -> Dictionary:
 static func dry() -> bool: return Run.ARMS.any(func(w): return w.off < 0 and not w.has("echo") and w.el != "dark")      # (your mana doesn't come back by itself)
 static func firm() -> bool: return not yours("earth").is_empty()
 static func floats() -> bool: return not yours("wind").is_empty()
-static func drain(w: Dictionary) -> float: return 0.0 if w.has("echo") or w.el == "dark" else MagicData.FORM_BASE.armour.mana * maxf(.2, 1 + w.mods.get("mana", 0.0)) * (1 - ArmourData.THRIFT if M("Light load") else 1.0)
+static func drain(w: Dictionary) -> float: return 0.0 if w.has("echo") or w.el == "dark" else costs(w.mods.get("mana", 0.0))
+## What a second in it costs, with this much off (mods.mana).
+static func costs(less: float) -> float: return Rules.max_mana() * ArmourData.COST * maxf(ArmourData.DEAR, (1 + less) * (1 - ArmourData.THRIFT if M("Light load") else 1.0))
 
 
 static func wipe() -> void:
@@ -566,12 +568,12 @@ static func _on(w: Dictionary, dt: float) -> void:
 	if w.el == "dark" and not w.has("echo"):
 		P.hp -= P.max * d.life * dt
 		if P.hp <= P.max * d.least: return off(w, "off")
-	var costs := drain(w) * dt
-	if costs > 0 and w.t > 1:      # (the first second is what it cost to put on)
-		if P.mana <= costs:
+	var asks := drain(w) * dt
+	if asks > 0 and w.t > 1:      # (the first second is what it cost to put on)
+		if P.mana <= asks:
 			P.mana = 0.0
 			return off(w, "broke")
-		P.mana -= costs
+		P.mana -= asks
 	if Run.fight > 0 and not Run.safe():
 		Rules.gain(w.el, ArmourData.TEACHES * dt)
 		Rules.gain("armour", ArmourData.TEACHES * dt)
@@ -586,7 +588,7 @@ static func _on(w: Dictionary, dt: float) -> void:
 			if w.full >= 0:
 				var n := mini(d.most, _near(w, w.c, d.near * wider(w)).filter(func(e): return e.st.fire > 0).size())
 				w.s.feeds = n
-				P.mana = minf(P.max_mana, P.mana + n * d.gives * w.k * dt)
+				P.mana = minf(P.max_mana, P.mana + n * d.gives * P.max_mana * w.k * dt)
 		"water": _coils(w, d)
 		"earth": _charge(w, d, dt)
 		"steel":

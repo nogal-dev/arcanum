@@ -21,8 +21,8 @@ func run(runner) -> void:
 		P.max_mana = Rules.max_mana()
 		var back: float = P.mana_back()
 		var less: float = Rules.mods_for("fire", "armour").mana
-		var drain: float = MagicData.FORM_BASE.armour.mana * maxf(.2, 1 + less)
-		print("MANA %s | level %d | mana %.0f | back %.1f/s (insight %d, +%.0f%%) | cost %+.0f%% | armour %.2f/s, %.0f s of it, %.0f s to fill | light %.0f s" % [c[0], c[1], P.max_mana, back, Rules.insight_level(), 100 * (Rules.char_stat("manaRegen") + Rules.insight_bonus("manaRegen")), less * 100, drain, P.max_mana / drain, P.max_mana / back, P.max_mana / (drain * .75)])
+		var drain: float = Armours.costs(less)
+		print("MANA %s | level %d | mana %.0f | back %.1f/s (insight %d, +%.0f%%) | cost %+.0f%% | armour %.2f/s, %.0f s of it, %.0f s to fill | light %.0f s" % [c[0], c[1], P.max_mana, back, Rules.insight_level(), 100 * (Rules.char_stat("manaRegen") + Rules.insight_bonus("manaRegen")), less * 100, drain, P.max_mana / drain, P.max_mana / back, P.max_mana / maxf(P.max_mana * .04, drain * .75)])
 		for f in ["orb", "channel", "beam"]:
 			var b: Dictionary = MagicData.FORM_BASE[f]
 			var m := Rules.mods_for("fire", f)

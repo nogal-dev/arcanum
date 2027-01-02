@@ -153,7 +153,7 @@ func _draw() -> void:
 			var held: bool = MagicData.HELD.has(s.form)
 			var on: bool = held and Run.chan[i].on
 			var cd := 0.0 if held else clampf(Run.cds[i] / maxf(Spells.cooldown_of(s.el, s.form), (ArmourData.BROKEN if Run.cds[i] > ArmourData.BREATH_CD else ArmourData.BREATH_CD) if s.form == "armour" and Run.cds[i] > ArmourData.OFF else 0.0), 0, 1)
-			var low: bool = P.mana < MagicData.FORM_BASE[s.form].mana * (.2 if held else 1.0)
+			var low: bool = P.mana < _asks(s) * (.2 if held else 1.0)
 			Icons.spell(self, s.el, s.form, box.get_center() - Vector2(0, 7 if held else 0), 40 if held else 48, (.35 if low else 1.0) * dim)
 			if cd > 0: _sweep(box, cd)
 			# (on you: how far it has come toward complete)
@@ -179,7 +179,7 @@ func _draw() -> void:
 				var hw := Look.BODY_BOLD.get_string_size(tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
 				draw_string(Look.BODY_BOLD, Vector2(x + SZ - 5 - hw, y0 + SZ - 5), tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, .67 * dim))
 			if box.has_point(mp) and Controls.device == Controls.Device.KEYBOARD:
-				var mana: int = MagicData.FORM_BASE[s.form].mana
+				var mana := roundi(_asks(s))
 				tip = Magic.spell_name(s.el, s.form)
 				if inf: tip += " · " + tr("infused with {el}").format({"el": tr(MagicData.ELEMENTS[inf.inf].name)})
 				tip += " · " + (tr("{n} mana/s") if held else tr("{n} mana")).format({"n": mana})
@@ -909,3 +909,9 @@ func _wrap(text: String, max_w: float, fs: int) -> Array:
 		else: cur = t
 	if cur != "": out.append(cur)
 	return out
+
+
+## The mana a spell of your bar asks for.
+static func _asks(s: Dictionary) -> float:
+	if s.form == "armour": return 0.0 if s.el == "dark" else Armours.costs(Rules.mods_for(s.el, s.form).mana)
+	return MagicData.FORM_BASE[s.form].mana

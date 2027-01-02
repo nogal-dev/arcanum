@@ -7,6 +7,8 @@ const HIT := 1.0            # (a normal hit, from this form's own base)
 const WHOLE := 6.0          # (this long on, it is complete)
 const OFF := 2.0            # (its cooldown when you take it off, and when it breaks)
 const BROKEN := 10.0
+const COST := .06           # (each second, of all your mana: it lasts as long at any level; the owner, 2 January 2027, docs/mana.md)
+const DEAR := 2.0 / 3       # (what makes it cheaper never takes off more than a third)
 const LEAST := .3           # (it can't be taken off sooner)
 const NEAR := 70.0          # (a blow from this near, past your shapes, is from close up)
 const FAR := 9 * SQ         # (Seeking: how far whoever throws is answered)
@@ -40,8 +42,8 @@ const TRAIL_EVERY := 2.0
 const STEP := 6 * SQ
 
 const KINDS := {
-	"fire": {"stop": .4, "near": 5 * SQ, "gives": 3.0, "most": 4,
-		"desc": "A mane and a cape of fire. Whoever strikes you burns. Complete, each enemy burning within five squares gives you 3 mana a second, up to four of them."},
+	"fire": {"stop": .4, "near": 5 * SQ, "gives": .02, "most": 4,
+		"desc": "A mane and a cape of fire. Whoever strikes you burns. Complete, each enemy burning within five squares gives you 2% of your mana a second, up to four of them."},
 	"water": {"does": .6, "says": "Its coils", "every": 3.0, "near": 3 * SQ, "holds": 1.0, "takes": .55,
 		"desc": "A water serpent swims round you and swallows what they throw: shots cost you no mana. Complete, every three seconds it coils round the nearest and squeezes for a second."},
 	"earth": {"does": 1.0, "says": "Your charge", "costs": .5, "pace": .8, "long": .36, "wide": 20.0, "push": 3 * SQ,
