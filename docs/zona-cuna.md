@@ -33,7 +33,7 @@ Desde la cubierta de la ciudad de verdad, que pasa por la esquina, parece un mon
 12. **Los martillos.** Cinco, y marcan el paso de todos.
 13. **El montón de las puertas,** y otros de ollas, chapas y sillas. Lo ordenan todo por clases.
 14. **El montón de las ruedas.**
-15. **La casa de los planos.** Con una maqueta de la ciudad sobre la mesa. Candidata a secreto.
+15. **La casa de los planos.** Con una maqueta de la ciudad sobre la mesa, caída (abajo, «La ciudad de bolsillo»).
 16. **Los que esperan turno.** Autómatas rotos, sentados en fila delante de un taller donde ya no queda nadie que arregle.
 17. **El montacargas.** El atajo, desde el fondo del foso.
 18. **El campo de los viajeros.** Junto al camino del norte, lejos del foso.
@@ -52,6 +52,25 @@ Pequeña por dentro, cinco o seis salas. Para abrirte paso enciendes una caldera
 Nunca sale a andar por el mapa durante la pelea.
 
 **Los finales, en su corazón:** darles otro trabajo, carros pequeños (bueno para todos: son los convoyes que dejan que la ciudad grande pueda parar un día); tocar el fin de turno (se sientan y no se levantan más); o dejarla ir (sale detrás de la otra, vacía y torcida, y vuelve a estropear el suelo).
+
+## La ciudad de bolsillo (artefacto; idea del dueño, 2 de enero, aprobada)
+
+En la casa de los planos te llevas los papeles; la maqueta se queda. Es una receta: solo se fabrica en el gremio de los artificieros (`gremios.md`).
+
+- **Fuera de combate:** cada cierto tiempo, si hay cerca un enemigo que ataca como una trampa (la planta de la marisma, los hilos de la araña de hielo, la enlosada), salta sola a por él y lo hace saltar antes de tiempo. Nada más. Cuando haya trampas de las otras (`trampas-sitios.md`), también.
+- **En combate, con su tecla:** unos ocho segundos dando vueltas a tu alrededor. Golpea a quien pilla y deja en el suelo un anillo de surcos. Luego se recarga con tus golpes.
+- **El elemento que le pongas al fabricarla cambia los surcos** (ejemplos de Claude; los diez, cuando toque): fuego, ardiendo, y los animales no los cruzan; agua, barro; hielo, resbalan; planta, zarzas; viento, desvía lo que los cruza.
+- **Descartado:** conducirla fuera de combate. Obligaba a poner desagües por el mundo para un solo artefacto, y un conjuro habría servido para lo mismo (dueño).
+
+**Las pistas,** según lo que sepas:
+
+| Qué sabes | Lo que apuntas o te dicen |
+|---|---|
+| No conoces el gremio | «Las cuentas de una ciudad que cabe en una mano. Entiendo la mitad. Alguien que trabaje el metal entenderá la otra.» |
+| Preguntas a un herrero | «Yo hierro caballos. Esto se me queda grande. En la capital hay una casa con una rueda en la puerta. Pregunta allí.» |
+| Eres del gremio | «Esto lo puedo hacer yo.» |
+
+**La maqueta explica la ciudad torcida:** a la mesa se le rompió una pata y las casitas se cayeron. Los autómatas la copian tal cual.
 
 ## Lo que falta
 
