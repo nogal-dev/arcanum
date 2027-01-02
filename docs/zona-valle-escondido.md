@@ -40,6 +40,8 @@ Programa: `tools/planos/zonas/valle_escondido.py`.
 | La cazas | Igual, con un sitio vacío que ya no llenará nadie |
 | La vendes viva | Los animales se van marchando |
 
-## Por decidir
+## La vista desde la calavera
 
-La vista de frente desde dentro de la calavera, por los dos agujeros (propuesta); qué dice quien ya había estado cuando llega con ella.
+**Aprobada** (dueño, 2 de enero de 2027). Entras por la boca y la cámara se pone de frente, a una pantalla: está oscuro, y por los dos agujeros se ve el valle a trozos, el prado vacío en uno y los arcos en el otro. Tu mago solo dice «Qué rocas más raras». Si vuelves tras acompañarla, por uno se la ve a ella, tumbada y con los árboles encima, y entiendes desde dónde miras. Nadie lo explica. Se dibuja dos veces, antes y después.
+
+**Al llegar con ella,** si ya habías estado, tu mago no dice nada (de Claude).

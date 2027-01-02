@@ -117,7 +117,7 @@ Iver lleva el timón y tú la vela. El carro va por su carril: no se gira ni se 
 - **Mucho después,** en una zona lejana, una anciana reconoce el pañuelo. Si se lo cuentas, vuelve, y las dos cosen juntas. Si Ranveig ya no cose, es ella quien la hace volver a empezar.
 - **Lo vendes o te lo callas:** Ranveig la sigue dando por muerta.
 
-Por decidir: en qué zona vive Sunna y cómo se llama él.
+**Dónde están** (de Claude): en el puerto del sur, al otro lado del mar. Él se llama **Sigvar.** Ella sigue cosiendo velas, pero de barco.
 
 ## El hámster de grano (aprobado por el dueño, 2 de enero de 2027)
 
@@ -142,6 +142,10 @@ Criatura corriente de los trigales de abajo, y también de Los molinos, el campo
 - **Que no te atropellen sin verlo:** la campana suena antes, y el carro lleva su sombra y su ruido por delante.
 - **Los dos carros que bajan en el plano** son solo del final con el ave libre.
 
-## Por decidir
+## Flecos cerrados (de Claude, 2 de enero de 2027)
 
-En qué otras zonas hay almacenes de lana; y cómo queda la misión si sueltas o vendes al ave a mitad. Al este, por donde se mete el arroyo, está el valle escondido (`zona-valle-escondido.md`).
+- **Almacenes de lana,** con sus gusanos: en Los molinos y en el puerto del norte, por donde sale la lana en barco.
+- **Si sueltas al ave a mitad de la misión,** cuenta el viento que haya el día que bajas con Iver. Después, el vuelco llega en la primera tormenta.
+- **Si la vendes a mitad,** se acaba el viento y ya no vuelca nadie: quien mintió se queda sin castigo y sin enterarse, pero el puerto se vacía igual.
+
+Al este, por donde se mete el arroyo, está el valle escondido (`zona-valle-escondido.md`).

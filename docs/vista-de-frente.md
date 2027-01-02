@@ -84,6 +84,7 @@ El árbol de la ciudad de la planta (`ciudades.md`) se ve desde todo el continen
 | **La vidriera** | La catedral de la Vela | Según la luz que le das, cuenta una cosa u otra |
 | **El libro de huéspedes** | La posada vieja | Los últimos nombres antes de que se cortara el camino. Alguno lo conoces |
 | **Las cartas de los gremios** | Tu casa, en tu pueblo | Idea del dueño (29 de diciembre): cómo llega cada una, el águila de viento, la hoja que se quema al revés y la clavada en la cabecera (`pueblos-primer-nivel.md`) |
+| **Por los ojos de la calavera** (2 de enero de 2027) | El valle escondido (`zona-valle-escondido.md`) | Miras el valle desde una cueva rara. Al volver con la Andariega entiendes que es una calavera |
 | **La mesa del centenario** | Los cartógrafos | Juntas los trozos, pones el de tu pueblo y ves los huecos de quienes no has encontrado |
 
 ### Cuánto se ve: tres anchuras (idea del dueño, 1 de enero de 2027; el reparto, de Claude, aprobado)
