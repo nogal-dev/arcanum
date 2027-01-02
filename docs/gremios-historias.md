@@ -172,7 +172,7 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 - **Lo nuevo:** la piedra es parte de una cerradura, y cierra. Marca un cerco del que no sale nadie ni nada, y tus hechizos rebotan dentro. Tiene cuatro marcas que se encienden de una en una, y solo se le hace daño en la que brilla.
 - **Cómo acaba:** la matas y tienes la piedra; o se la sueltas sin matarla, que es más difícil, y vuelve a ser una tortuga corriente. **Luego, la piedra:** devolverla a su hueco y el campo sana, o venderla a quien las compra. Cuenta como una más del anillo para el final.
 
-**El escorpión de incendio** (la idea es del dueño; la pelea, aprobada el 2 de enero de 2027, salvo las pinzas, que esperan su sí). Versión de caza del escorpión de rescoldo (`criaturas-noche.md`). **Rango B**, unas 200 coronas; espera a que ese rango esté montado.
+**El escorpión de incendio** (la idea es del dueño; la pelea, de Claude; todo aprobado el 2 de enero de 2027). Versión de caza del escorpión de rescoldo (`criaturas-noche.md`). **Rango B**, unas 200 coronas; espera a que ese rango esté montado. Pedido: `escorpion-incendio-pedido.md`.
 
 - **Qué le pasó:** la última colada le pasó por encima. Se le enfrió en el lomo, y son sus placas; el aguijón se le rajó en dos.
 - **Cómo es:** 2,7 casillas sin la cola (1,8 el corriente), negro de lava con grietas naranjas, dos puntas al rojo en un solo aguijón y el haz entre las dos. Pinzas enormes, también con costra: una gruesa, de aplastar, y otra más fina.
@@ -180,7 +180,7 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 - **El haz:** 6 cada 0,4 s, a 5,2 casillas por segundo. La raya estalla medio segundo después: 18.
 - **Las placas** paran casi todo. Son tres, y solo las rompe su propia raya al estallarle debajo: corres pegado a él y el haz te sigue. Con cada una, tres segundos aturdido.
 - **Sin placas,** cada punta dispara un haz y los dos se cierran como unas tijeras.
-- **Las pinzas** (propuesta de Claude). Por delante es peligroso y por los lados no, que es por donde hay que correr:
+- **Las pinzas.** Por delante es peligroso y por los lados no, que es por donde hay que correr:
   - **Dos golpes y la tenaza:** un pinzazo con cada una, 14 y 14, y luego cierra las dos delante. Si te coge, 10 y te sujeta un segundo mientras la cola te apunta. Te sueltas con una esquiva, y si apuras, el haz le cae a él debajo y le revienta una placa.
   - **El mazazo:** clava la gruesa en el suelo, 16, y sale hacia delante una grieta al rojo de cuatro casillas, que quema 3 cada medio segundo durante segundo y medio. La pinza se le queda clavada un segundo.
 
