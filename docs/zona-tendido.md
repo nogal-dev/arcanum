@@ -1,6 +1,6 @@
 # El tendido
 
-Entre la ciudad del rayo y el Colegio, con el mar encima y el campo de batalla debajo. 334 × 232 casillas, menos la esquina de abajo a la izquierda (111 × 64), que es de El paso del río. **La idea, los sitios principales y la regla de la zona, aprobados por el dueño** (2 de enero de 2027). **El plano, de Claude, pendiente de su sí.**
+Entre la ciudad del rayo y el Colegio, con el mar encima y el campo de batalla debajo. 334 × 232 casillas, menos la esquina de abajo a la izquierda (111 × 64), que es de El paso del río. **La idea, los sitios principales y la regla de la zona, aprobados por el dueño** (2 de enero de 2027). **El plano, de Claude, aprobado** (mismo día), con algo más en el hueco de abajo.
 
 ![El plano](zonas/tendido.jpg)
 
@@ -51,4 +51,4 @@ Dos pistas que nadie explica (`ciudades.md`): una noche sin tormenta, el cable t
 
 ## Lo que falta
 
-El sí al plano. La misión: alguien busca a un hermano que se llevaron en el carro. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
+**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: lo ve vacío y propone dejarlo para una cacería futura (dueño, 2 de enero). La misión: alguien busca a un hermano que se llevaron en el carro. Las criaturas; puede salir el alce de costra (`zona-paso.md`).

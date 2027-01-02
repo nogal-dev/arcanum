@@ -40,7 +40,7 @@
 | Zona | Por qué está |
 |---|---|
 | Hollowmere | Donde empieza todo |
-| Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Son dos zonas: Los molinos (`zona-molinos.md`) y El campo de batalla (`zona-batalla.md`). Al oeste de las dos, Los llanos altos (`zona-llanos-altos.md`), y encima, El paso del río (`zona-paso.md`). Entre la ciudad del rayo y el Colegio, El tendido (`zona-tendido.md`; plano por aprobar) |
+| Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Son dos zonas: Los molinos (`zona-molinos.md`) y El campo de batalla (`zona-batalla.md`). Al oeste de las dos, Los llanos altos (`zona-llanos-altos.md`), y encima, El paso del río (`zona-paso.md`). Entre la ciudad del rayo y el Colegio, El tendido (`zona-tendido.md`) |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
 | El camino de la piedra | Con tu pueblo de la luz (`zona-camino.md`) |
 | La carretera vieja | El trozo cerrado entre la cantera y el camino de la piedra: la cabeza del rey y una mina de la ciudad de acero (`zona-carretera.md`) |
