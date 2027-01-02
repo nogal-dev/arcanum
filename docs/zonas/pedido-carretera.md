@@ -6,6 +6,8 @@
 
 **Para todas:** vista recta desde arriba, mirando al norte, fondo transparente, sin sombra ni halos. Medidas en casillas. Lo que se mueve o brilla, en su propia imagen, con el punto por el que gira. El polvo, la luz, el vapor, las chispas y las piedras que saltan los hace el juego. Con la zona de golpe de cada postura.
 
+**Entregado entero** (2 de enero de 2027): la enlosada, el taladro, la Primera y el farolero. Sin montar en el juego.
+
 ## 1. La enlosada
 
 **Qué es:** una raya (el pez plano), pero de tierra. Tiene el lomo hecho de losas de carretera y vive tumbada entre las de verdad.
@@ -33,7 +35,7 @@
 
 **El anillo:** el suelo entero se ondula y se curva, con sus losas. No es una ola de tierra. Es una nova, pero no tiene que parecerse a la del mago: basta con que la recuerde.
 
-**Al dueño le valen los GIF del movimiento** (2 de enero). Faltan los retratos de frente; luego se entrega todo junto.
+**Entregado y aprobado por el dueño** (2 de enero), con retratos, zonas de golpe y el hoyo aparte: `Artifacts/DND/para-arcanum-carretera.md`. Los altos de los retratos son propuesta del Cartógrafo.
 
 Los tiempos y medidas del planchazo y del coletazo son una propuesta del Cartógrafo, por ajustar en el juego.
 
