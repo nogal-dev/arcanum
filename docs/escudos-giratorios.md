@@ -26,7 +26,7 @@ Daños sobre un golpe normal de 100.
 | **Planta** | Tres frutas | Si ya está madura, te cura. | Verde, nada más. Madura, te cura un 4 % | Tú eliges cuándo: maduran solas. | Verde, 60. Madura, 140. Podrida, 50 y tres dosis de veneno a los de alrededor |
 | **Hielo** | Tres copos | Se parte en esquirlas que giran. | 30, y lento dos segundos | Salen con él todas las esquirlas. | 70, y 25 por esquirla; con seis o más, congelado un segundo |
 | **Arena** | Tres manos | Le agarra el brazo y lo tumba. | 50, y un segundo en el suelo. El disparo, lo coge y lo deja caer | Lo coge y lo lanza donde apuntes. | 60, y choque fuerte donde lo tires, hasta seis casillas |
-| **Vapor** | Tres calderas | No se rompe: se hincha. | Cada caldera para tres golpes. Con el tercero se pone al rojo: dos segundos para lanzarla, o revienta sola, 100 alrededor y a ti nada | Revienta según lo hinchada. | 60, 110, 170 o 240, según los que lleve parados: ninguno, uno, dos o tres |
+| **Vapor** | Tres calderas | No se rompe: se hincha. | Tres golpes entre las tres calderas, siempre en la más hinchada. Con el tercero se pone al rojo: dos segundos para lanzarla, o revienta sola, 100 alrededor y a ti nada | Revienta según lo hinchada. | 60, 90, 130 o 200, según los que lleve parados: ninguno, uno, dos o tres |
 | **Luz** | Tres halos | El golpe te cura en vez de doler. | Te cura la mitad de lo que te iba a quitar; deja una llama | Se cierra y cae una columna de luz. | 100 a todos los que estén dentro del aro, casilla y media, y un segundo sin poder moverse; deja una llama a cada uno |
 | **Oscuridad** | Tres máscaras | El golpe sale por la sombra de otro. | El golpe entero, al enemigo más cercano que no sea él; si está solo, sale por su propia sombra. Le oscurece la sombra a quien le dé | Se la pone uno, y ataca a los suyos. | 60. Cuatro segundos atacando a los suyos; si está solo, se pega a sí mismo una vez. Le oscurece la sombra |
 
@@ -38,11 +38,13 @@ Daños sobre un golpe normal de 100.
 - **Acero:** son escudos de verdad (dueño), redondos, con el borde remachado y el bollón en el centro. Cada uno va y vuelve en segundo y medio, y se lanza dos veces: seis lanzamientos en los doce segundos. No hay que esperar a que vuelvan todos; se lanza el que tengas. Si para un golpe, también se gasta. Si te pegan mientras los tres están fuera, te dan.
 - **Planta:** no es al azar, es el tiempo. Las tres salen verdes, a los tres segundos están maduras y a los nueve, podridas. Tú decides cuándo usarlas.
 - **Hielo:** al parar, cada copo se parte en tres esquirlas que siguen girando y cortan: 25 a quien toquen.
+- **Vapor** (cambiado por el dueño, 2 de enero de 2027: antes eran tres golpes cada una, nueve en total, y hasta 720 de daño): con la caldera al rojo, las otras dos ya no paran, solo se lanzan. Si lanzas una antes de tiempo, se lleva uno de los golpes que quedaban por parar. Como mucho, 320 entre las tres.
 - **Luz:** cuanto más fuerte es el golpe que te iban a dar, más te cura; la fruta madura cura siempre lo mismo. Al lanzarlo no cura (dueño: que no sea todo curar): el halo se abre encima de ellos, baja y se cierra. Si alguien lucha contigo, un halo tuyo también le para un golpe a él.
 - **Oscuridad:** la máscara abre la boca y se traga el golpe, y de la sombra de otro enemigo sale lo mismo que te iba a dar, en negro: el brazo, la espada o la flecha (de la idea del dueño). A élites la máscara les dura la mitad. A jefes no se les queda puesta: solo el daño.
 
 ## Lo que hay que vigilar
 
+- **Se lanzan los tres, de uno en uno y cuando quieras,** no solo el último. Que el último pegue más es solo del fuego (dueño, 2 de enero de 2027). En las animaciones, que se vea lanzar el primero con los otros dos aún girando.
 - **No es la órbita** (`orbitas.md`): aquella se mantiene, gasta maná y pega a quien se acerca. Esta se pone y se olvida, y solo hace algo cuando te atacan o la lanzas.
 - **No sustituye a tu escudo:** lo que paran solos no cuenta como bloqueo, ni perfecto, ni enseña escudo. Si bloqueas tú, no se gastan.
 - **El golpe grande de un jefe** gasta uno y te quita la mitad.
