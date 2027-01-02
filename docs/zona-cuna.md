@@ -41,17 +41,57 @@ Desde la cubierta de la ciudad de verdad, que pasa por la esquina, parece un mon
 
 Cinco rastros de pisadas llegan de todas partes y acaban en el mismo sitio. El límite del oeste es montaña que no se sube.
 
-## La mazmorra, y su jefe (aprobado en general)
+## La misión: «Fin de turno» (aprobada por el dueño, 2 de enero; los detalles, de Claude)
 
-Pequeña por dentro, cinco o seis salas. Para abrirte paso enciendes una caldera, abres una válvula o encajas un engranaje, y **cada cosa que arreglas es una de las que les faltaban.** En la última sala está todo encendido, tocan la campana y se levanta.
+**Quién.** **Hulda,** una enana muy vieja, en el campo de los viajeros. Tiene un brazo de acero que le hicieron aquí de joven. Era la encargada del silbato de fin de turno. El día que la ciudad salió, con las prisas, subió a bordo sin tocarlo. Al principio solo dice que trabajó aquí.
 
-1. **Dentro.** Las salas que ya conoces se vuelven contra ti, solo con cosas que has visto. Sales despedido por una chimenea.
-2. **Fuera,** en la rampa. Está de pie en su foso, metida hasta la cintura: dos grúas son los brazos, el campanario se levanta y es la cabeza, con dos faroles por ojos y la campana por boca. Los autómatas corren a arreglarla.
-3. **Encima.** Subes por un brazo que se ha quedado clavado y tapas las chimeneas. La presión le revienta el pecho: ese es su momento de quedar vendida.
+**Por qué ahora.** A la ciudad le faltan cosas cada vez que pasa: una puerta, una chimenea y, esta última vez, un perno de las orugas. A bordo creen que son ladrones. Desde la cubierta, Hulda vio que al montón de chatarra le había salido un campanario, y se bajó.
 
-Nunca sale a andar por el mapa durante la pelea.
+**Por qué tú.** Ella no puede acercarse: le quitarían el brazo.
 
-**Los finales, en su corazón:** darles otro trabajo, carros pequeños (bueno para todos: son los convoyes que dejan que la ciudad grande pueda parar un día); tocar el fin de turno (se sientan y no se levantan más); o dejarla ir (sale detrás de la otra, vacía y torcida, y vuelve a estropear el suelo).
+**Si la ciudad ya no viaja** (su misión grande, hecha antes): Hulda está igual, y los autómatas van andando a desmontarla adonde se haya parado.
+
+1. **El rastro.** Un autómata con una puerta a cuestas pasa por delante de ti. Lo sigues. Se puede empezar por aquí sin conocer a Hulda. En Las rodadas, el chatarrero se queja de que alguien llega a los surcos antes que él.
+2. **La torre de control.** Desde arriba se entiende: es una ciudad. Si se lo cuentas a Hulda, se queda callada y te pide el perno.
+3. **Entrar.** A quien trae material lo dejan pasar. Coges algo de un montón y te pones en la fila de la rampa. Delante de ti, a uno lo mandan de vuelta porque lleva una silla y toca puerta: así sabes qué hay que llevar. También se entra peleando.
+4. **La mazmorra** (abajo). Buscas el perno.
+5. **Se levanta,** y peleas.
+6. **En su corazón, decides.** Hulda baja por la rampa y te cuenta lo del silbato.
+
+**Los finales:**
+
+| | Qué pasa | Después |
+|---|---|---|
+| **Otro trabajo** (bueno para todos) | Hace falta haber visto la maqueta: le enseñas a Hulda que se puede hacer en pequeño. Ella da la orden, y construyen carros | Hulda vive en el barrio y cena en la mesa larga: es la primera vez que alguien se sienta. La ciudad toca la bocina al pasar y ellos saludan. Los convoyes ya tienen quien los haga |
+| **Fin de turno** | Hulda toca el silbato. Dejan las herramientas, van a la mesa, se sientan y se apagan | Silencio, y los hornos fríos. Ella vuelve a bordo y no habla de ello. Nadie le quita nada más a la ciudad |
+| **Dejarla ir** | La han terminado. Sale vacía detrás de la otra | Pasan dos. Lo que la primera estropeaba, lo sufren el doble, y en la cala de Bajamar no hay agua para las dos. Cuando la de verdad se pare, la segunda se para detrás y espera |
+
+El perno vuelve a la ciudad en los tres. Si no viste la maqueta, el primer final no sale, pero Hulda te dice que en la casa de los planos hay algo que no ha querido mirar: se puede ir a por ello antes de decidir.
+
+**Premios (propuesta).** Otro trabajo: **la válvula,** un artefacto con pega. Cada segundo sin lanzar sube la presión y tu siguiente hechizo pega más; si la dejas llegar arriba, te revienta encima. Fin de turno: **el silbato,** un tesoro. Dejarla ir: una casa a bordo de la segunda ciudad, con cama, a la que te puedes subir cuando pasa.
+
+## La mazmorra (las salas, propuesta de Claude)
+
+![Por dentro](zonas/cuna-dentro.jpg)
+
+Programa: `tools/planos/zonas/cuna_dentro.py`. Pequeña: seis salas. **Cada cosa que enciendes para llegar al corazón es una de las que le faltaban,** y los autómatas lo celebran golpeando chapas. Al lado de la reja hay un dibujo de la ciudad con tres lámparas; se encienden contigo. Quien se fije puede sospecharlo.
+
+1. **El campanario tumbado.** La entrada. Andas por la pared, las ventanas están en el suelo y las escaleras van de lado. Al fondo, la campana.
+2. **La calle boca arriba.** Las casas están echadas de espaldas: cada puerta es un agujero. Unas llevan a las salas de los lados y otras a nada, y se ve asomándose. Al fondo, **la reja,** y detrás el corazón apagado: desde el principio sabes adónde vas. Aquí está la piedra de descanso y acaba el montacargas.
+3. **Las válvulas** (vapor). Tres ruedas rojas que se giran a mano reparten el vapor. Un pozo se cruza sobre dos pistones, que solo suben con presión. Una tubería está rota: la cierras con acero, hielo, tierra o planta, o poniendo encima una chapa a mano. Al acabar, toda la ciudad respira. **Le has dado el aliento.**
+4. **El horno frío** (acero). Falta un engranaje. Enciendes el horno (fuego o rayo, o una brasa que llevas a mano desde los hornos de fuera), el metal corre hasta el molde, lo enfrías (agua, hielo, o la pila de agua) y lo llevas en brazos a su sitio. Fuera se oyen moverse las grúas. **Le has dado las manos.** La 3 y la 4, en el orden que quieras.
+5. **Las ruedas.** Ya giran, y cruzas sobre los tablones que pasan. Hay que soltar el freno para llegar al otro lado. **Le has dado los pies.** La reja se abre.
+6. **El corazón.** El perno de la ciudad está metido en la caldera, haciendo de tapón. Lo sacas. Sube la presión, toca la campana y el suelo se inclina.
+7. **El montacargas.** El atajo, al foso.
+8. **La chimenea.** Por aquí sales volando.
+
+## El jefe: la mazmorra entera (aprobado en general)
+
+1. **La huida, por dentro.** De vuelta por las ruedas, el horno y la calle, que ahora están en marcha: las casas se ponen de pie a tu paso, el horno escupe y las válvulas sueltan chorros. Solo cosas que ya has visto. **Puedes deshacer algo de lo que hiciste por el camino:** si le das un golpe al engranaje, un brazo irá más lento; si cierras la válvula, soplará menos. Acabas saliendo por la chimenea.
+2. **De pie en su foso.** Las dos grúas son los brazos, el campanario es la cabeza. Un brazo da un manotazo; si te aguantas en la hierba blanda de la rampa hasta el final, **la garra se queda clavada** y le puedes dar en la muñeca. La campana manda una onda alrededor. Los autómatas corren con piezas a repararla: se las quitas o los apartas.
+3. **Encima.** Subes por un brazo clavado. Hay cuatro chimeneas y las tapas: con tierra, acero, hielo, arena o planta, o empujando a mano las casas sueltas de la cubierta. Cada una que tapas hace soplar más a las otras. Con las cuatro, **la presión le revienta el pecho: ese es su momento de quedar vendida.** Dos veces, y se sienta en su foso.
+
+Es enorme: no se la empuja, ni se la congela. Nunca sale a andar por el mapa durante la pelea.
 
 ## La ciudad de bolsillo (artefacto; idea del dueño, 2 de enero, aprobada)
 
@@ -74,4 +114,4 @@ En la casa de los planos te llevas los papeles; la maqueta se queda. Es una rece
 
 ## Lo que falta
 
-La misión paso a paso, las salas, el secreto, las criaturas, los apuntes, los rumores y el pedido de piezas.
+El visto bueno a las salas y a los premios, un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.
