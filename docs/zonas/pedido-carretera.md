@@ -33,13 +33,15 @@
 
 **El anillo:** el suelo entero se ondula y se curva, con sus losas. No es una ola de tierra. Es una nova, pero no tiene que parecerse a la del mago: basta con que la recuerde.
 
+**Al dueño le valen los GIF del movimiento** (2 de enero). Faltan los retratos de frente; luego se entrega todo junto.
+
 Los tiempos y medidas del planchazo y del coletazo son una propuesta del Cartógrafo, por ajustar en el juego.
 
 **Variantes:** tres, elegidas: losas de caliza clara, adoquines pequeños y grises, y lajas de arenisca naranja con un sol grabado.
 
 **Para saber cómo se pelea:** si la ves antes, le lanzas algo desde lejos y se levanta sin nadie encima. Vida 110 y daño 16 (un bruto de piedra tiene 70 y 14). Ese golpe desde lejos gasta la emboscada igual. Enseña tierra, trampa (la emboscada) y nova (el planchazo); el coletazo, de momento, nada.
 
-**Por decidir:** si te sales de la calle, tiene que seguirte, o se la mata desde la hierba sin riesgo. Entonces el anillo ha de servir también sobre tierra sin losas. Propuesta de Claude.
+**Por decidir:** si te sales de la calle, tiene que seguirte, o se la mata desde la hierba sin riesgo. Propuesta de Claude; los dibujos ya lo permiten, porque el anillo deforma el suelo que haya debajo, sea cual sea (sin probar aún sobre hierba).
 
 ## 2. El taladro
 
