@@ -801,6 +801,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Solo pasa en este final.** En la catástrofe la ciudad queda rota en el túnel, y con la ruta a medias sigue moviéndose. En los dos, esta zona se queda como estaba.
 - **Sigue comerciando con todos** (dueño), aunque tenga algo de mineral cerca: son relaciones de siempre y quiere mantenerlas.
 - **Los convoyes** (dueño): de vez en cuando te encuentras uno donde solía parar la ciudad, en el túnel y en los demás sitios, comerciando con la misma gente de antes. Son carros de esta ciudad y te puedes subir: te llevan a ella, que queda bastante lejos, o a cualquiera de esos sitios. La feria con la isla del viento la hacen ellos.
+- **Puede haber una segunda ciudad** siguiéndola, la de los autómatas: qué hace en cada final, en `zona-cuna.md`. Si construyen carros, los convoyes ya tienen quien los haga.
 - **Con cuidado:** que la cúpula del agua encoja no es culpa de esta ciudad, eso ya tiene su causa.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)

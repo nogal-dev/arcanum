@@ -70,6 +70,28 @@ El perno vuelve a la ciudad en los tres. Si no viste la maqueta, el primer final
 
 **Premios (aprobados).** Otro trabajo: **la válvula,** un artefacto con pega. Cada segundo sin lanzar sube la presión y tu siguiente hechizo pega más; si la dejas llegar arriba, te revienta encima. Fin de turno: **el silbato,** un tesoro. Dejarla ir: una casa a bordo de la segunda ciudad, con cama, a la que te puedes subir cuando pasa.
 
+### Con los finales de la ciudad (aprobado por el dueño, 2 de enero)
+
+**La regla: la segunda ciudad nunca da vueltas porque sí. Siempre busca a la primera.** Ningún orden deshace lo que ya arreglaste.
+
+**Si la sueltas antes** de la misión grande (`ciudades.md`), van las dos en fila y el daño es doble hasta que la primera acabe:
+
+| La ciudad | La segunda |
+|---|---|
+| Se instala | La sigue, se para detrás y abre las puertas, llena de casas vacías. Es la primera que se desmonta para construir la ciudad nueva |
+| Cambia la ruta a medias | Hace la ruta nueva detrás de ella |
+| Se queda atrapada en el túnel | Llega a la boca hundida y sus autómatas cavan una salida. Muere gente, pero menos |
+
+**Si la sueltas después:**
+
+- **Ya instalada:** un solo viaje, por los surcos del último de la primera, con Hulda al timón para que frene. No pasa por los sitios que ya se han recuperado (los baños de Bajamar siguen).
+- **Ruta a medias:** sale detrás de ella.
+- **Atrapada:** va derecha al túnel y abre la salida. Los que se quedaron sin ciudad se mudan a la segunda.
+
+La casa a bordo va con ella; si la desmontan, la bajan al suelo en la ciudad nueva.
+
+**Los otros dos finales.** Los carros: si la ciudad viaja, cuentan para convencerla de parar; si está instalada, se unen a sus convoyes; si está atrapada, llevan comida y sacan gente. El fin de turno no cambia nada de fuera. Cuando la primera se para, los surcos de La Cuna se cubren de hierba en todos los casos.
+
 ## La mazmorra (las salas, aprobadas por el dueño, 2 de enero)
 
 ![Por dentro](zonas/cuna-dentro.jpg)
@@ -114,4 +136,4 @@ En la casa de los planos te llevas los papeles; la maqueta se queda. Es una rece
 
 ## Lo que falta
 
-Cómo casa cada final con los de la ciudad (dueño: pensarlo en los dos órdenes), un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.
+Un secreto (la maqueta ya no lo es: hace falta para un final), las criaturas, los apuntes, los rumores y el pedido de piezas.
