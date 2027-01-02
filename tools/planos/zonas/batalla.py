@@ -72,10 +72,15 @@ def draw(quiet=False,end=None):                                            # end
         q=[at(8,-wd)]+[at(r*.72,-wd*1.04)]+[at(r*l,v*wd) for l,v in tip]+[at(r*.72,wd*1.02),at(8,wd)]; f.append(rough(q,int(a),.45,3)); bend.append([at(r*.74+1.1*(1-(v/wd)**2),v) for v in (-wd*.8,-wd*.4,0,wd*.4,wd*.8)])
     hole=p.L(); e=ImageDraw.Draw(hole); [e.polygon(P(q),fill=255) for q in f+[rough(palm,5,.3,3)]]; hole=hole.filter(ImageFilter.GaussianBlur(5)).point(lambda v:255 if v>127 else 0)
     deep=Image.new('RGB',p.sz,(150,141,124)); dd=ImageDraw.Draw(deep); [dd.ellipse(P([(x-u,y-u*.7),(x+u,y+u*.7)]),fill=mix((150,141,124),c,.25)) for x,y,u,c in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(1,4),g.choice(((110,100,88),(196,188,170)))) for _ in range(260)]]
+    if wet: ImageDraw.Draw(hole).polygon(P(rough(ring(*AIM,9.5,22),4,.7,3)),fill=0)                 # what stays dry round the chapel
     if wet: deep=Image.new('RGB',p.sz,(74,134,166)); dd=ImageDraw.Draw(deep); [dd.line(P([(x,y),(x+u,y)]),fill=(126,178,200),width=3) for x,y,u in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(2,6)) for _ in range(130)]]
     wall=ImageChops.subtract(hole,ImageChops.offset(hole,int(1.5*S),int(2.1*S))); p.m.paste(deep,(0,0),hole); p.m.paste((92,82,70),(0,0),wall); p.m.paste((112,102,88),(0,0),ImageChops.multiply(hole,wall.filter(ImageFilter.GaussianBlur(14)).point(lambda v:min(255,int(v*.9)))))
     dd=ImageDraw.Draw(p.m); [dd.line(P(b),fill=(112,102,88) if not(end in('lake','night')) else (58,112,144),width=7,joint='curve') for b in bend]
     rim=ImageChops.subtract(hole,hole.filter(ImageFilter.MinFilter(7))); p.m.paste((206,198,178),(0,0),rim); p.d=ImageDraw.Draw(p.m)
+    # ---- the chapel of the Vigil, in the very middle: low, pale, shut against the wind, and lit
+    x,y=AIM; p.soft(ring(x,y,11),(232,196,120),16,.55); p.box(x,y,11.4,10.4,0,(188,180,160),.7); p.box(x,y,9,8,0,(222,214,194),2.6,EDGE,4); q=rect(x,y,9,8); [p.line([q[i],(x+(-1.2 if i in(0,3) else 1.2),y)],(150,140,122),5) for i in range(4)]; p.line([(x-1.2,y),(x+1.2,y)],(150,140,122),6)
+    for u,v,w_,h_ in((-4.9,0,.8,1.6),(4.9,0,.8,1.6),(0,4.5,2.2,1)): p.box(x+u,y+v,w_,h_,0,(255,214,120),0,(150,110,60),2)
+    p.dot(x,y,1.15,(255,224,140),(150,110,60),3,.8); p.dot(x,y,.5,(255,250,226),None)
     # ---- the camp of the sun: a small fort of pale stone, half of it on the ground
     x0,y0=SUN; p.free(x0,y0,27); p.soft(ring(x0,y0,24,14),(170,152,112),16,.8)
     for a,b in WHITE_WALL:      # what still stands of the wall
@@ -105,9 +110,10 @@ def draw(quiet=False,end=None):                                            # end
     for a0,a1,r in((214,233,101),(236,258,101),(282,304,101),(307,330,101),(30,52,100),(55,78,100),(102,127,103),(130,152,101)): l=[to(a+(a1-a0)*0,r+1.1*(i%2)) for i,a in enumerate(range(a0,a1+1,3))]; p.d.line(P(l),fill=(150,128,92),width=30,joint='curve'); p.d.line(P(l),fill=(82,66,52),width=15,joint='curve'); p.k.line(l,fill=255,width=5)
     # between the two, on the track: one hospital, with the beds of both, and one table with two chairs
     x,y=44,172; p.free(x,y,13); p.box(x,y,21,9.5,0,(216,206,182),2); [p.box(x-8+i*4,y-2,2,3.4,0,(WHITE,BLACK)[i%2],0,EDGE,2) for i in range(5)]; [p.box(x-8+i*4,y+2.3,2,3.4,0,(BLACK,WHITE)[i%2],0,EDGE,2) for i in range(5)]; p.poly([(x-10.5,y-4.8),(x-3,y-4.8),(x-6,y-1),(x-10.5,y+1)],(180,166,140),EDGE,3); p.poly([(x+10.5,y+4.8),(x+4,y+4.8),(x+8,y),(x+10.5,y-1)],(180,166,140),EDGE,3)
-    x,y=46,195; p.free(x,y,6); p.poly([(x-4.4,y-3),(x+4,y-3.6),(x+4.6,y+3),(x-4,y+3.4)],(150,120,84),EDGE,3,1.4); p.box(x,y,3.8,2,0,(176,134,88),0); p.box(x-2.9,y,1,1.2,0,GOLD,0); p.box(x+2.9,y,1,1.2,0,BLACK,0)
+    x,y=46,195; p.free(x,y,6); p.poly([(x-4.4,y-3),(x+4,y-3.6),(x+4.6,y+3),(x-4,y+3.4)],(150,120,84),EDGE,3,1.4); p.box(x,y,3.8,2,0,(176,134,88),0); p.box(x-2.9,y,1,1.2,0,GOLD,0); p.box(x+2.9,y,1,1.2,0,BLACK,0); p.box(x,y+2.1,1.5,.8,0,(222,214,194),0)                      # and a plain stool, for a third
     for i in range(9):                                                     # the graves, white and black by turns
         for j in range(4): x,y=31+i*3.1,211+j*3.8; p.box(x,y,1.2,.9,0,(224,218,202) if (i+j)%2 else (74,68,72),.9,EDGE,2)
+    p.box(31+4*3.1,211+1*3.8,1.9,1.5,0,(232,206,142),1.1,EDGE,3); p.poly([(43,215.3),(43.4,213.7),(43.9,215.3)],(200,96,40),None,0)          # one with a flame cut in it
     p.k.rectangle([28,207,60,228],fill=255)
     # craters, shields, wheels
     def junk(x,y,r):
@@ -183,6 +189,11 @@ def lookout(size=(1900,900)):                                              # the
         for x,y,c in [(x,y,BLACK if b else GOLD) for x,y,b in FLAGS]: add(y,lambda x=x,y=y,c=c:(d.line([at(x,y),at(x,y,11)],fill=N((80,60,46)),width=5),pol([at(x,y,11),at(x+4.4,y,10.2),at(x+2.8,y,9),at(x+4.2,y,7.4),at(x,y,7.8)],N(c),2)))
         for a,rr,_ in ENGINES: x,y=to(a,rr); s_=1 if x<AIM[0] else -1; add(y,lambda x=x,y=y,s_=s_:(pol([at(x-3,y,.8),at(x-3,y,2),at(x+3,y,2),at(x+3,y,.8)],N((116,88,66))),d.line([at(x-2.4*s_,y,1.6),at(x+3.4*s_,y,6.2)],fill=N((92,68,52)),width=8),[d.ellipse([at(x+u,y)[0]-9,at(x+u,y)[1]-14,at(x+u,y)[0]+9,at(x+u,y)[1]+4],fill=N((84,62,50)),outline=O,width=3) for u in(-2,2)]))
         add(176,lambda:(pol([at(33.5,176),at(35,176,4),at(44,176,5),at(53,176,4),at(54.5,176)],N((224,214,190))),))
+        def chapel():
+            x,y=AIM; y+=4; Z=(lambda c:mix(N(c),(226,190,130),.35)) if night else N
+            pol([at(x-5,y),at(x-5,y,3),at(x+5,y,3),at(x+5,y)],Z((222,214,194)),4); pol([at(x-5.8,y,2.9),at(x-2,y-3,4.3),at(x+2,y-3,4.3),at(x+5.8,y,2.9)],Z((168,158,140)),4)
+            a,b=at(x-1.1,y),at(x+1.1,y,2.5); d.polygon([(a[0],a[1]),(a[0],(a[1]+b[1])/2),((a[0]+b[0])/2,b[1]),(b[0],(a[1]+b[1])/2),(b[0],a[1])],fill=(255,222,130),outline=O,width=3); [d.line([at(x+u,y,.9),at(x+u,y,2.2)],fill=(255,214,120),width=5) for u in(-3.2,3.2)]
+        add(AIM[1]+4,chapel)
         for n,a,r0,r1 in SPELLS:                                                                                     # the spells, standing, lit from within once it is dark
             c=C[n]; K=(lambda q:q) if night else N
             for i in range(54 if n in('fire','sand','blades','water') else 25 if n=='ice' else 0):
@@ -206,16 +217,16 @@ def lookout(size=(1900,900)):                                              # the
         if night:
             q=Image.new('RGB',(w,h)); e=ImageDraw.Draw(q)
             for n,a,r0,r1 in SPELLS: e.polygon([at(*to(a-3,r0)),at(*to(a-7,r1)),at(*to(a-7,r1),4),at(*to(a+7,r1),4),at(*to(a+7,r1)),at(*to(a+3,r0))],fill=C[n])
-            o=ImageChops.screen(o,q.filter(ImageFilter.GaussianBlur(26)).point(lambda v:int(v*.62)))
+            a_=at(AIM[0],AIM[1]+4,3); e.ellipse([a_[0]-90,a_[1]-60,a_[0]+90,a_[1]+60],fill=(255,186,84)); o=ImageChops.screen(o,q.filter(ImageFilter.GaussianBlur(26)).point(lambda v:int(v*.62)))
         d=ImageDraw.Draw(o); c,c2=((24,18,24),(60,58,80)) if night else ((122,86,58),(226,212,180)); a=(w-210,h+40); b=(w-20,40); t=math.atan2(b[1]-a[1],b[0]-a[0]); u=(math.sin(t),-math.cos(t)); pt=lambda k,j:(a[0]+(b[0]-a[0])*k-u[0]*j,a[1]+(b[1]-a[1])*k-u[1]*j); d.line([a,b],fill=c,width=22); q=[pt(.2,0),pt(.97,0),pt(.97,120),pt(.2,120)]; d.polygon(q,fill=c2); [d.line([pt(.2+.11*i,0),pt(.2+.11*i,120)],fill=c,width=8) for i in range(8)]; d.line(q+q[:1],fill=c,width=9); res.append(o)
     return res
 if __name__=='__main__':
     if CLEAN: draw().save(sys.argv[1]); sys.exit()
     m=draw(); v=m.crop((223*S,0,W*S,188*S)); m.paste(Image.blend(v,Image.new('RGB',v.size,(252,244,228)),.62),(223*S,0)); ImageDraw.Draw(m).line(P([(223,0),(223,188),(250,188)]),fill=(66,48,38),width=5)
-    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(37,236),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70)),
+    im=sheet(m,'El campo de batalla',((104,104),(116,290),(131,214),(37,236),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20),(207,70),(127,190)),
       ((236.5,90,'El Alto','mm'),(82,395,'A los molinos','lm'),(247,345,'Al camino de la piedra','rm'),(4,56,'Al paso del río','lm')),
-      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cuatro zanjas'),('El fuego que aún arde','Los diez elementos están, uno cada uno'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja')),
-      ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=140)
+      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cuatro zanjas'),('El fuego que aún arde','Los diez elementos están, uno cada uno'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa, dos sillas y un banco','Aquí se sentaban los que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras. Una lleva una llama'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma'),('La acequia de Torunn','Trae agua del río a la granja'),('La capilla de la Vela','Dentro, una vela que arde sola')),
+      ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=131)
     d=ImageDraw.Draw(im); X=X0+W*S+70; Y=Y0+2260; q=draw(True).resize((int(W*3),int(H*2.1)),Image.LANCZOS) if 0 else None
     for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y a un lado, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Andando solo ves zanjas. La forma del medio','se ve desde lo alto.')): d.text((X,Y+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66))
     Y=Y0+H*S+50; q=draw(True); q=q.resize((int(W*3.6),int(H*2.25)),Image.LANCZOS) if 0 else q.resize((560,896),Image.LANCZOS); im.paste(q,(X0,Y+56)); d.rectangle([X0,Y+56,X0+q.width,Y+56+q.height],outline=(66,48,38),width=5); d.text((X0,Y),'Cuando los has apagado todos',font=F(36),fill=INK)
@@ -223,5 +234,5 @@ if __name__=='__main__':
     im.save(sys.argv[1],quality=88); print(im.size)
     if len(sys.argv)>2:
         a,b=lookout(); w,h=a.size; o=Image.new('RGB',(w+80,2*h+330),(252,244,228)); d=ImageDraw.Draw(o); d.text((40,16),'Desde el último molino',font=F(50),fill=INK)
-        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todo apunta al medio, y el medio tiene una forma rara'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
+        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todo apunta al medio, y en el medio hay una luz'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
         o.save(sys.argv[2],quality=88); print(o.size)

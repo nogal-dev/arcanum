@@ -21,9 +21,10 @@ Pelearon juntas contra algo que estaba en medio. **Ningún hechizo pasa del redo
 - **El redondel es su huella:** un hueco redondo y cuatro zanjas gruesas, unas 100 casillas de punta a punta. Son cuatro dedos enfrentados, como una garra que se cierra: nada que ver con una mano nuestra. Una zanja es más corta y otra más larga, porque la arrastró al volver abajo. El brazo baja por debajo de la granja.
 - **Puede parecer varias cosas:** la boca de un gusano gigante, el foso de un fuerte, una estrella. Nadie acierta. Cuando se vea a la criatura, se entiende que lo que parecía un gusano entero era solo una de sus manos.
 - **Andando solo se ven zanjas.** La forma se ve desde el último molino, y nadie dice nada. Cuando haya mapa, puede salir tal cual: no descubre nada.
+- **Fue cosa de tres** (dueño, 2 de enero). Los magos la empujaron, y **la magia sagrada la selló.** Quien mandaba en la Vela fue en persona, puso una llama en el centro y murió haciéndolo. Están los doce: los diez elementos alrededor, la luz en medio y la oscuridad debajo.
 - **El último manotazo** es el golpe que paran Alrik y Thyra (`zona-molinos.md`).
 - **Al final se entiende el tamaño:** dos ejércitos, y era solo una mano.
-- **Quién estaba** (aprobado, 2 de enero; `final.md`): mandaban Solenne y el antiguo Archimago del Círculo, el que hoy está preso; las dos sillas eran suyas. **Noctis, de alumno, con los blancos,** y Barnaby con él. En una tienda blanca, dos camas con sus dos nombres rascados. Quien lo ve se pregunta qué hacía Noctis en ese lado.
+- **Quién estaba** (aprobado, 2 de enero; `final.md`): mandaban Solenne y el antiguo Archimago del Círculo, el que hoy está preso; las dos sillas eran suyas. **Noctis, de alumno, con los blancos,** y Barnaby con él. El banquito, de quien mandaba en la Vela. En una tienda blanca, dos camas con sus dos nombres rascados. Quien lo ve se pregunta qué hacía Noctis en ese lado.
 
 Cada pista tiene una explicación corriente, así que sola no basta:
 
@@ -33,11 +34,27 @@ Cada pista tiene una explicación corriente, así que sola no basta:
 | Cuatro zanjas gruesas que salen del redondel | El foso de un fuerte que no se acabó |
 | Un camino de un campamento al otro | Se hizo después |
 | Un hospital con camas de los dos | Los médicos no eligen bando |
-| Una mesa y dos sillas | La tregua |
+| Una mesa, dos sillas y un banquito | La tregua. En el banquito se sentaría un criado |
+| Una tumba con una llama grabada, entre las otras | Algún cura del hospital |
+| La capilla del centro, con su vela | La pusieron por los muertos |
 | Las tumbas mezcladas, blancas y negras | Los enterró quien vino luego |
 | Desde el último molino, de noche: todo apunta al redondel | Nadie ha subido a mirar |
 
 **Fue hace cincuenta años.** El escudo de Alrik y Thyra, que huyeron hacia el sur, es de la misión de Los molinos (`zona-molinos.md`), y el golpe que paraba salió del redondel.
+
+## La capilla (idea del dueño, 2 de enero de 2027)
+
+![La capilla](zonas/batalla-capilla.jpg)
+
+Programa: `python tools/planos/batalla_capilla.py docs/zonas/batalla-capilla.jpg`.
+
+- **En el centro justo del redondel,** pequeña, baja, de piedra clara. Tejado, y paredes con arcos muy estrechos para que no entre el viento. Se entra andando desde el principio, y allí no hay criaturas.
+- **Dentro, un altar con una vela de la Vela.** Arde sola desde hace cincuenta años. La regla es que siempre haya alguien despierto al lado, así que cualquier cura te dirá que es imposible. La vela gemela de la catedral (`religion.md`).
+- **En la pared, diez piedras de colores en arco;** en medio, la llama; debajo del altar, una losa negra. Nadie lo explica.
+- **De noche, desde el último molino,** un punto de luz en mitad de lo oscuro.
+- **Los dormidos de Los molinos** se paran en el borde y miran: miran la llama.
+- **Si apagas los diez,** el agujero se abre bajo la granja y no aquí, porque aquí sigue la vela.
+- **Con el agua,** queda en un islote en medio del lago. Jorunn y Halvard, sin encargo, deciden quedarse a velarla, y la Vela lo acepta.
 
 ## La misión principal: «Lo que no se apaga» (aprobada por el dueño, 2 de enero de 2027)
 
@@ -65,7 +82,7 @@ Programa: `python tools/planos/batalla_finales.py docs/zonas/batalla-finales.jpg
 
 | Qué haces | Qué queda |
 |---|---|
-| **Llevas el agua** (bueno para todos, el difícil) | Un lago en medio, todo sembrado, y Jorunn y Halvard libres de su encargo |
+| **Llevas el agua** (bueno para todos, el difícil) | Un lago en medio con la capilla en su islote, todo sembrado, y Jorunn y Halvard velando la llama porque quieren |
 | **Los dejas encendidos y le cuentas por qué** | Torunn se queda con lo poco que tiene, sabiendo la verdad |
 | **Los dejas encendidos y le mientes** | Cree que la tierra está maldita y se va |
 | **Los apagas todos y ya** | Una cosecha enorme. Semanas después, donde estaba la granja hay un agujero |

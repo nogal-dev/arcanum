@@ -80,7 +80,7 @@ Propuesta de Claude:
 
 Cayó del cielo en la esquina suroeste del continente, dentro de una piedra que hoy está abierta y vacía: **la Estrella Hueca,** el santuario de la oscuridad. Los primeros de la Vela lo persiguieron y lo encerraron donde hoy está la capital (`religion.md`).
 
-**Hace cincuenta años sacó una mano** en los llanos del oeste, de cuatro dedos enfrentados, como una garra (**sus manos son así;** dueño: un ser de la oscuridad no tiene por qué parecerse a una persona), y las dos torres la hicieron volver abajo entre las dos (aprobado, 2 de enero de 2027; `zona-batalla.md`). Lo callan Solenne, Noctis, Barnaby y el preso. Su huella mide unas 100 casillas, y la capital entera unas 290 de lado a lado: al dibujarlo, que cuadre.
+**Hace cincuenta años sacó una mano** en los llanos del oeste, de cuatro dedos enfrentados, como una garra (**sus manos son así;** dueño: un ser de la oscuridad no tiene por qué parecerse a una persona), y las dos torres la hicieron volver abajo; **la selló la Vela,** con una llama sagrada (dueño; aprobado, 2 de enero de 2027; `zona-batalla.md`). Lo callan Solenne, Noctis, Barnaby, el preso y quienes mandan en la Vela. Su huella mide unas 100 casillas, y la capital entera unas 290 de lado a lado: al dibujarlo, que cuadre.
 
 ### Por qué Noctis ayudó a encerrarla y ahora la quiere despertar (aprobado, 2 de enero de 2027)
 
