@@ -43,7 +43,7 @@ def box(x,y,w,h,a,c,o=(44,32,26),lw=3):
     d.line(q+q[:2],fill=o,width=lw)
 def free(x,y,r): k.ellipse([x-r,y-r,x+r,y+r],fill=255)
 # the sea
-coast=sm([(220,42),(200,51),(183,69),(172,92),(168,118),(172,142),(180,163),(196,180),(220,189)]); sea=P(coast+[(222,120)])
+coast=sm([(220,42),(200,51),(183,69),(172,92),(168,118),(171,144),(177,168),(188,192),(204,211),(222,222)]); sea=P(coast+[(222,120)])
 d.polygon(sea,fill=(48,92,136)); d.line(P(coast),fill=(222,204,156),width=30); d.line(P([(x+1.6,y) for x,y in coast]),fill=(96,146,170),width=10); k.polygon(coast+[(222,120)],fill=255); k.line(coast,fill=255,width=8)
 # the capital, over the corner
 c0=(274,-97)
@@ -67,7 +67,7 @@ for x,y,w,h,a,c in[(x,y,w,h,a,(G1 if old else G2) if STAGE<2 else (G3 if (x*7+y)
     for i in range(int(w/2)):
         r=math.radians(a); u=-w/2+1+i*2; pt=lambda u,v:((x+u*math.cos(r)-v*math.sin(r))*S,(y+u*math.sin(r)+v*math.cos(r))*S); d.line([pt(u,-h/2+1),pt(u,h/2-1)],fill=(118,112,62) if c[0]==150 else (92,112,46) if c[0]==126 else (178,142,58),width=3)
 ROAD=[(32,270),(35,250),(46,225),(62,204),(80,186),(98,165),(110,145),(114,122),(106,100),(92,78),(80,50),(70,24),(66,0)]
-way([(8+16,270),(25,258),(24,244),(30,232),(41,230)],1.6,(140,112,76)); way([(66,200),(96,202),(130,199),(170,203),(220,207)],2.6,(158,132,90)); way([(131,200),(134,209)],1.8,(150,124,86))
+way([(8+16,270),(25,258),(24,244),(30,232),(41,230)],1.6,(140,112,76)); way([(66,200),(96,202),(126,200),(150,208),(176,217),(200,227),(222,230)],2.6,(158,132,90)); way([(131,200),(134,209)],1.8,(150,124,86))
 way([(82,54),(62,52),(50,48)],2,(158,132,90)); way([(114,128),(134,123),(152,119),(168,118)],3.4,(158,132,90)); way([(112,142),(86,142),(70,140)],2.4,(158,132,90))
 # the town's trodden ground
 for x,y,r in((113,140,17),(120,122,17),(136,126,14),(104,118,12),(100,152,12),(150,119,10)): d.ellipse([(x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S],fill=(156,132,94)); free(x,y,r+1)
@@ -76,7 +76,7 @@ for x,y in road[::6]: d.line([(x-1.8)*S,y*S,(x+1.8)*S,y*S],fill=(128,120,106),wi
 LV={1:[(100,104),(118,94),(142,96),(156,110),(158,128),(142,146),(118,154),(99,146),(92,124)],
  2:[(68,182),(68,160),(71,140),(73,122),(80,104),(94,86),(114,78),(134,86),(158,98),(168,108),(170,130),(166,158),(140,170),(112,177),(84,182)],
  3:[(50,180),(44,150),(44,120),(52,94),(66,72),(84,60),(106,58),(136,64),(174,80),(170,110),(172,140),(168,157),(140,170),(112,177),(84,182)],
- 4:[(9,199),(5,178),(4,150),(6,118),(20,88),(46,68),(66,48),(92,40),(122,44),(152,56),(180,72),(170,110),(172,140),(184,170),(196,186),(170,206),(142,205),(112,208),(82,209),(62,206),(46,200)]}
+ 4:[(9,199),(5,178),(4,150),(6,118),(20,88),(46,68),(66,48),(92,40),(122,44),(152,56),(180,72),(170,110),(169,140),(172,166),(180,190),(170,206),(142,205),(112,208),(82,209),(62,206),(46,200)]}
 POLY=sm(LV[STAGE]+LV[STAGE][:1],10) if STAGE else []
 if STAGE>=3: way(stk0:=[(68,180),(68,160),(71,140),(73,122),(80,104),(94,86),(114,78),(134,86),(158,98),(166,106)],3,(168,146,108)); way([(112,142),(80,141),(58,140),(30,142)],3,(168,146,108)); way([(146,122),(142,150),(120,170)],2.8,(168,146,108))
 if STAGE>=4: way([(50,180),(44,150),(44,120),(52,94),(66,72),(84,60),(106,58),(136,64),(170,80)],3,(168,146,108)); way([(30,142),(-20,142)],2.8,(168,146,108)); way([(66,200),(40,198),(20,196)],2.6,(168,146,108)); way([(20,196),(20,150),(24,112),(52,94)],2.4,(168,146,108))
@@ -180,7 +180,7 @@ for _ in range(90):
     x,y=g.uniform(-46,216),g.uniform(212,245)
     if keep.getpixel((int(x+OFF),int(y))): continue
     v=g.randint(120,156); r=g.uniform(5,12); d.regular_polygon((x*S,y*S,r),6,rotation=g.uniform(0,60),fill=(v,v-4,v-12),outline=(70,64,58))
-for x,y in((20,214),(100,218),(178,222),(-24,40),(140,30),(18,20),(-8,222),(200,214)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
+for x,y in((20,214),(100,218),(172,230),(-24,40),(140,30),(18,20),(-8,222),(196,238)): d.ellipse([x*S-9,y*S-9,x*S+9,y*S+9],fill=(140,44,40),outline='white',width=3)
 TU=sm([(138,322),(147,298),(182,281),(228,273)],14)
 TT=[(a[0]+(b[0]-a[0])*t/6,a[1]+(b[1]-a[1])*t/6) for a,b in zip(TU,TU[1:]) for t in range(6)]
 for w_,c_ in((26.6,(66,60,58)),(25,(38,34,36))):
@@ -204,7 +204,7 @@ im=Image.new('RGB',(W,H),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(i
 d.rectangle([X0-3,Y0-3,X0+MW*S+2,Y0+MH*S+2],outline=(70,52,40),width=5); d.text((X0,16),'El camino de la piedra, y Ninguna Parte',font=F(42),fill=(46,34,34))
 def B(x,y,t,a='mm'):
     X,Y=T(x,y); q=d.textbbox((X,Y),t,font=F(24),anchor=a); d.rectangle([q[0]-8,q[1]-6,q[2]+8,q[3]+8],fill=(250,244,226),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(24),fill=(50,38,28),anchor=a)
-B(72,4,'Al Alto y a la capital','lm'); B(50,266,'A la cantera (derrumbe)','lm'); B(198,116,'El golfo'); B(217,212,'Al este, por el golfo (cerrado)','rm'); B(217,8,'La capital','rm'); B(-44,58,'Hasta aquí crecerá tu ciudad','lm')
+B(72,4,'Al Alto y a la capital','lm'); B(50,266,'A la cantera (derrumbe)','lm'); B(198,116,'El golfo'); B(217,236,'A la orilla del golfo','rm'); B(217,8,'La capital','rm'); B(-44,58,'Hasta aquí crecerá tu ciudad','lm')
 L=[('El derrumbe, y el sendero que lo rodea',(33,262)),('Los hoyos',(pr[2][0],pr[2][1])),('La posada vieja, vacía',(42,206)),('El cementerio de los carreteros',(75,220)),('El puente: la entrada del sur',(88,192)),('Ninguna Parte',(108,132)),('La casa grande',(133,108)),('El hoyo de las subastas',(px+4.5,py-5)),('Las cuadras: ahí encierran a la gente',(160,132)),('El muelle viejo, con la barca',(183,116)),('Los campos sin arar',(12,121)),('El peaje: la entrada del norte',(95,58)),('El campo de los viajeros',(42,37)),('El alto del vigía: se ve el pueblo de frente',(146,221)),('La muralla de la capital. Aquí no hay puerta',(204,20)),('El túnel de la ciudad de acero',(196,264))]
 for i,(t,p) in enumerate(L):
     X,Y=T(*p); d.ellipse([X-22,Y-22,X+22,Y+22],fill=(166,30,34),outline='white',width=4); d.text((X,Y-2),str(i+1),font=F(24),fill='white',anchor='mm')

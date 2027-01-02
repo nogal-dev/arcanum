@@ -1,0 +1,62 @@
+# La orilla del golfo
+
+Entre el camino de la piedra y las tierras del acero, con el paso a la ciudad de la tierra al sur. 292 × 425 casillas, pero casi la mitad es montaña que no se sube. **La idea, aprobada por el dueño** (2 de enero de 2027): la cala que se vacía, los baños y el mar del camino de la piedra alargado son cosas suyas o que le gustaron mucho. **El plano, los nombres y los detalles, propuesta de Claude.**
+
+![El plano](zonas/golfo.jpg)
+![Los tres estados](zonas/golfo-estados.jpg)
+
+Programa: `tools/planos/zonas/golfo.py <full | dry | baths>`. La montaña que queda hasta La carretera vieja, con `rock`.
+
+## Qué es este sitio
+
+**Un pueblo que tiene marea una vez cada cuatro días, y la marea es una ciudad.** La ciudad de acero y vapor (52 × 80) sale del túnel nuevo, para junto a la cala y se la bebe entera. Hace sesenta años la cerró con un muro y una compuerta. Cuando está seca, todo Bajamar baja al fondo con cestas a coger lo que ha quedado. Al irse, abre la compuerta y el mar vuelve.
+
+## Los sitios
+
+1. **Bajamar.** Seis casas, una plaza con pozo y una taberna, en un alto de un nivel, apartado de los surcos.
+2. **La cala.** Se baja por una escalera tallada. En el fondo, el embarcadero viejo y dos barcos de antes del muro. Una poza no se seca nunca.
+3. **El muro y la compuerta.** Se anda por encima. Desde la caseta, **la vista de frente:** la cala a tus pies y la ciudad entera detrás, bebiendo.
+4. **Donde se para la ciudad.** Con su mercado al lado sur, para quien va de camino.
+5. **Las bocas.** Cinco tomas de hierro. De ahí bajan las mangueras.
+6. **El desagüe.** Devuelve el agua hirviendo por una zanja pelada.
+7. **La cría.** El rincón de agua tranquila donde nacían los peces, ahora blanco y muerto.
+8. **La cueva del fondo.** Su boca queda bajo el agua. Se entra con la cala seca, o buceando con la burbuja de la ciudad del agua (dueño): así el secreto no se pierde aunque la ciudad no vuelva.
+9. **El túnel nuevo,** con su puerta de hierro.
+10. **El cruce.** El camino pasa por encima de los surcos. Con la ciudad en marcha no se pasa.
+11. **El cobertizo de las barcas.** Donde se esconde el goliat joven.
+12. **El paso de debajo.** El atajo: un desagüe viejo bajo los surcos, con reja que se abre desde la playa. Cierra la vuelta: pueblo, cruce, campo, playa, muro y pueblo.
+13. **La playa de las nasas.** De lo que se vive los otros tres días.
+14. **El campo de los viajeros.**
+15. **La lumbre de los dos.** Dos goliats de la ciudad de la tierra que buscan a uno de los suyos.
+16. **La manguera vieja.** Cien pasos de largo, tirada en la hierba. Algo vive dentro.
+17. **El depósito partido.** Se le cayó a la ciudad.
+18. **El paso de atrás,** a la ciudad de la tierra.
+19. **El banco de los goliats.** Hecho a su medida, con un escalón para los demás.
+
+## Las misiones (idea aprobada; los pasos, sin escribir)
+
+- **Cada vez hay menos peces.** El agua hirviendo del desagüe mata a las crías. Lo bueno para todos: pozas en escalera que la enfrían antes de llegar al mar, y que además son baños. También puedes cerrarle la compuerta, y se va a beber a otra parte.
+- **El goliat que se fue.** Uno joven ha dejado la ciudad de la tierra y se esconde aquí. Dos de los suyos lo buscan. Ha dado su palabra de no contar por qué se lo pidieron.
+
+**El secreto,** sin diseñar: qué hay en la cueva del fondo.
+
+## Cómo queda después de la ciudad de acero
+
+| Cómo acabó ella | Aquí |
+|---|---|
+| Se queda junto al volcán | Si hiciste las pozas, les deja una caldera vieja y la bomba, y Bajamar pasa a vivir de **unos baños termales** (dueño): casa de baños, taberna más grande, gente de paso. Si no, se va sin más. En los dos casos los peces vuelven y en los surcos crece hierba |
+| Cambia de ruta a medias | Sigue viniendo. Enfría ella el agua si llevaste a alguien de Bajamar a la reunión |
+| Se hunde con el túnel | Un día no viene. La gente espera en la orilla con las cestas. Luego sale gente por el túnel, y Bajamar la acoge |
+
+La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
+
+## Los bordes
+
+- **Oeste:** el camino (30) y la costa (22) siguen los del camino de la piedra (230 y 222). Más abajo, el túnel y montaña.
+- **Sur:** el paso (de 66 a 81, el camino en 74) entra en la puerta norte de la ciudad de la tierra.
+- **Este:** los surcos (192), el camino largo (236) y la costa (133), hacia las tierras del acero, sin plano todavía.
+- **Alturas:** el mar a 0, todo el llano a 2 y Bajamar a 3. El paso sube poco a poco.
+
+## Falta
+
+Los pasos de las misiones, el secreto, las criaturas y el pedido al Cartógrafo.

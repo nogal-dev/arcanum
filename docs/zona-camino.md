@@ -38,7 +38,7 @@ Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia e
 15. **La muralla de la capital,** en la esquina. Se ve, pero no hay puerta: se entra por el oeste, dando la vuelta por el Alto.
 16. **El túnel de la ciudad de acero.** Pasa por dentro de la montaña del sur y sale justo al otro lado de la esquina de abajo a la derecha. Es tan ancho como la ciudad, 52 casillas (`zona-rodadas.md`), así que en este mapa solo se sabe que está: tiembla el suelo cuando pasa. La boca y las huellas se ven más al este.
 
-**Salidas:** el Alto y la capital, al norte; la cantera, al sur; y al este, bordeando el golfo, hacia la entrada de atrás de la ciudad de tierra (`ciudades.md`), cerrada por ahora: hay que cruzar las rodadas de la ciudad de acero.
+**Salidas:** el Alto y la capital, al norte; la cantera, al sur; y al este, bordeando el golfo, hacia La orilla del golfo (`zona-golfo.md`), y por ella a la entrada de atrás de la ciudad de tierra.
 
 ## Antes de liberarlo
 
@@ -105,6 +105,7 @@ Los campos y las granjas están fuera de la muralla en todos los niveles: es lo 
 ## Lo que hay que tocar en otros sitios
 
 - **El golfo entra más hacia el oeste** en el mapa del continente (ya cambiado en `mundo-con-dibujos.jpg`).
+- **La costa ya no se cierra en media luna** (dueño, 2 de enero de 2027): sigue bajando y sale por la esquina de abajo a la derecha, hacia La orilla del golfo (`zona-golfo.md`), con el camino del este por la orilla. Las láminas de cómo crece el pueblo aún tienen la costa de antes.
 - **La ruta de la ciudad de acero** ya no hay que apartarla: cruza la esquina de abajo a la derecha por su túnel.
 - **En la cantera,** el otro cabo del sendero, junto al hoyo de los juncos.
 
