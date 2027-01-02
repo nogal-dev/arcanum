@@ -34,6 +34,8 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 
 ## Una criatura
 
+**Atrévete** (dueño, 2 de enero de 2027). No hace falta que exista algo así. Puede ser un animal de verdad en versión mágica, un autómata, un monstruo o un animal cambiado por la magia. **Las que más le gustan son aquellas a las que el mundo les ha hecho algo:** la rata que se ató el imán que se le cayó a la ciudad. Lo único que se pide es que se vea de dónde le viene. Para las casillas difíciles, empieza por ahí: qué hay en esa zona que pueda cambiar a un bicho.
+
 **Se piensa en este orden:**
 
 1. **De qué vive y por qué está ahí.** Tiene que salir del sitio: una zona de chatarra da bichos que usan chatarra. En un campo de hierba no pinta nada un gólem de forja.
@@ -59,7 +61,7 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 | Variantes | Si van en grupo, dos o tres, para que no parezcan la misma |
 | Vida y daño | Para empezar, comparados con una que ya esté en el juego |
 
-Si imita a un animal, que haga lo que hace el de verdad: el pelotero empuja de espaldas y el sapo corredor corre.
+Si es un animal corriente, que haga lo que hace el de verdad, y lo raro va encima: el pelotero empuja de espaldas y el sapo corredor corre.
 
 Una grande de caza necesita además algo que le haya pasado y se le note. Un jefe, un momento de quedar vendido que te ganes (`docs/choques.md`).
 
