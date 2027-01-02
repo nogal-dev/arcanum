@@ -28,7 +28,7 @@ Del dueño (2 de enero): una montaña no baja como una pared recta, baja en cues
 ## Lo que cambia en las zonas
 
 - **El Risco:** se alarga 33 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio desaparece: es la ladera de la propia montaña.
-- **Rimewater:** se alarga 50 casillas. En el continente crece hacia la izquierda, debajo de la cordillera, hasta la cascada; en su propio mapa crece por la derecha, y lo construido no se mueve. El lago queda entero en la nieve.
+- **Rimewater:** se alarga 50 casillas. En el continente crece hacia la izquierda, debajo de la cordillera, hasta la cascada; en su propio mapa crece por la derecha, y lo construido no se mueve. El lago queda entero en la nieve. Dibujada abajo.
 
 ## El Risco nuevo
 
@@ -42,3 +42,15 @@ Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 
 - **Extra: nieve suelta en la carrera** (al dueño le convence, 2 de enero): en algún sitio cae nieve de la ladera de arriba a la pista, avisada, y hay que esquivarla. Además de las rachas, no en su lugar.
 - **Las salidas:** a Las cuestas por el este (y 196), a La bajada por arriba (x 169,6), al puerto por el derrumbe (y 24), a Rimewater por abajo (x 40).
 - **Los montes de los lados no se suben.**
+
+## La Rimewater nueva
+
+Lámina: `zonas/rimewater-nueva.jpg` (`python tools/planos/zonas/rimewater.py`). 250 × 146 casillas. **Propuesta, pendiente del sí del dueño.** Lo que ya está en el juego sale de `tools/carto/rime.py` y queda en su casilla; lo nuevo son 50 casillas por la derecha y la subida. Altura 3.
+
+- **La nieve acaba poco a poco:** entera hasta pasado el lago (x 150), a trozos hasta x 215, y de ahí a la linde, hierba. El campo de los viajeros, que hoy está en lo verde, queda en la última nieve. El río corre desde el mismo sitio que ahora (x 170).
+- **La subida al valle de la riada** sigue desde el mirador, hacia el oeste, entre la montaña y el hielo: tres escaleras más, de altura 6 a 9. Cerrada hasta que exista el valle. El camino del sur, por la grieta, sigue llevando al pie de la cascada y al pico del gigante.
+- **La majada** (propuesta de Claude), en (218, 48): el corral de piedra de los pastores que metían las ovejas por la boca helada (`sierra.md`). Vacío desde la riada. Al reabrir el paso podrían volver las ovejas.
+- **El tejado varado** (propuesta de Claude), en (224, 121), en la orilla sur: el agua que iba por delante no llegó a helarse y dejó aquí un tejado de la aldea. Solo se llega cruzando el lago helado. Lo que hay debajo, sin decidir.
+- **La boca helada,** en (205, 33), con una senda desde el camino. Se ajusta con el monte de la cueva.
+- **Las salidas:** al Risco por arriba (x 133), al valle del río por la derecha (camino y 60, río y 100).
+- **Por retocar en el juego:** las dos manadas de la esquina de arriba a la derecha de hoy, (151, 22) y (177, 22): la segunda queda al pie del monte.

@@ -91,9 +91,9 @@ def leaning(m):                                                            # the
         t=b.crop([int(v*U) for v in q]); m.paste(t,(int((q[0]-X0)*U),int((q[1]-Y0)*U))); d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(255,246,214),width=5)
     q=G.DONE['El puerto'][1]; t=b.crop([int(v*U) for v in q]); m.paste(t,(int((q[0]-X0)*U),int((q[1]-Y0)*U))); d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(255,246,214),width=5)
     t=Image.open('tools/planos/base/risco-nuevo.jpg').convert('RGB').resize((int((RISCO[2]-RISCO[0])*U),int((RISCO[3]-RISCO[1])*U)),Image.LANCZOS); m.paste(t,(int((RISCO[0]-X0)*U),int((RISCO[1]-Y0)*U)))
-    for q in(RIME,): d.rectangle([(q[0]-X0)*U,(q[1]-Y0)*U,(q[2]-X0)*U,(q[3]-Y0)*U],outline=(206,28,40),width=7)
+    t=Image.open('tools/planos/base/rimewater-nueva.jpg').convert('RGB').resize((int((RIME[2]-RIME[0])*U),int((RIME[3]-RIME[1])*U)),Image.LANCZOS); m.paste(t,(int((RIME[0]-X0)*U),int((RIME[1]-Y0)*U)))
     return m
-WALK=[(212,1352),(186,1342),(168,1330),(152,1312),(132,1302),(108,1306),(86,1316),(64,1306),(54,1278),(62,1230),(72,1180),(78,1130),(88,1080),(112,1016),(144,956),(172,896),(188,842),(186,806)]   # the way that is walked, from Rimewater up to the glacier
+WALK=[(182,1338),(156,1332),(142,1322),(138,1306),(132,1297),(120,1293),(106,1299),(92,1309),(78,1317),(64,1318),(52,1300),(54,1270),(62,1230),(72,1180),(78,1130),(88,1080),(112,1016),(144,956),(172,896),(188,842),(186,806)]   # the way that is walked, from Rimewater up to the glacier
 WALK2=[(76,1142),(96,1134),(118,1130),(142,1132),(158,1122)]                 # from the Galecrag's last crag, through the cave
 ROAD=[(262,1338),(236,1338),(206,1336),(182,1324),(174,1302),(174,1288),(182,1268),(198,1254),(226,1243),(262,1240),(306,1240)]
 SIGNS=(('La ciudad del hielo','De su lago bajó la riada',(232,742)),('El valle de la riada','Nuevo. El hielo llenó todo el fondo',(150,920)),('La cascada parada','Por aquí se sube desde Rimewater',(58,1338)),('La espalda del Risco','Altísima. No se sube nunca',(118,1206)),('La boca de la cordillera','Una cueva une el Risco con el valle',(132,1118)),('El barranco del trineo','Baja por la ladera del Risco',(264,1172)),('El monte del este','El mismo que el del puerto',(296,1150)),('El monte de la cueva','Lo comparten cuatro zonas',(276,1304)),('El paso','Del Risco a Rimewater, entre dos montes',(190,1282)),('La cresta de fuera','El final del mapa. No se cruza',(22,1040)))
@@ -124,7 +124,7 @@ def sheet(m,out,H_):
     y=150; x=W+90
     for i,(a,b,p) in enumerate(SIGNS): n(*P(*p),str(i+1)); n(x,y+40,str(i+1)); d.text((x+62,y),a,font=F(46),fill=(44,34,30)); d.text((x+62,y+56),b,font=F(36,'segoeui'),fill=(96,80,66)); y+=150
     y+=30; [d.ellipse([x-30+i*26,y+32,x-14+i*26,y+48],fill=(255,206,40),outline=(60,40,20),width=3) for i in range(4)]; d.text((x+92,y+10),'Por donde se anda',font=F(42),fill=(44,34,30)); y+=100
-    d.rectangle([x-30,y+8,x+56,y+60],outline=(206,28,40),width=8); d.text((x+92,y+4),'Zonas que se vuelven a dibujar',font=F(42),fill=(44,34,30)); O.save(out,quality=88); C=Image.new('RGB',(1700,1330),(252,244,228)); cuts(ImageDraw.Draw(C),40,30,1620,H_); C.save(out.replace('.jpg','-lado.jpg'),quality=88); print(O.size)
+    O.save(out,quality=88); C=Image.new('RGB',(1700,1330),(252,244,228)); cuts(ImageDraw.Draw(C),40,30,1620,H_); C.save(out.replace('.jpg','-lado.jpg'),quality=88); print(O.size)
 if __name__=='__main__':
     H,X,Y,ice=relief(); a,H=paint(H,X,Y,ice); m=Image.fromarray(a); d=ImageDraw.Draw(m); l=sm(ROAD,20); [d.ellipse([(x-X0-1)*U,(y-Y0-1)*U,(x-X0+1)*U,(y-Y0+1)*U],fill=(168,132,90)) for x,y in l]
     if os.environ.get('CLEAN'): m.save(sys.argv[1],quality=92)

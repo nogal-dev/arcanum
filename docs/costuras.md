@@ -16,7 +16,7 @@
 | Los prados bajos | Hollowmere y la marisma | Pastos en tres escalones; abajo entra el agua salada con la marea | 2 a 0 |
 | El valle del río | Rimewater y la marisma | El río baja del deshielo en tres saltos; verde ya desde Rimewater, de pinos a sauces | 3 a 0 |
 
-- **Las zonas ya hechas no crecen.** Rimewater se queda en 200 × 144: su bajada es el valle del río. A las hechas solo se les retoca el borde.
+- **Las zonas ya hechas no crecen,** salvo las dos que se dibujan de nuevo (`cordillera.md`): el Risco, 210 × 257, y Rimewater, 250 × 146 (propuesta). Más allá de Rimewater, la bajada es el valle del río. A las hechas solo se les retoca el borde.
 - **Tres tramos en cada una:** junto al pueblo, bandidos y viajeros; en medio, bandidos y alguna criatura suelta del elemento, sola; al final, su primera manada pequeña.
 - **Se pasa de una a otra** por caminos pequeños, sin volver al pueblo.
 - **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. Aprobadas: `zona-penas.md`, `zona-cuestas.md`, `zona-bosque.md`, `zona-prados.md` y `zona-valle.md`.
