@@ -11,7 +11,7 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 - **Pueden compartir** las de un cuerpo parecido: a varios de pelo les puede pasar lo mismo.
 - **Resistencias, aparte:** que un elemento haga algo más o algo menos de daño según lo que son podría estar bien en el futuro. Por pensar.
 
-**Una a una** (propuesta de Claude, mirando sus dibujos; pendiente del sí del dueño). Se usan las mismas siete palabras de siempre.
+**Una a una** (de Claude, mirando sus dibujos; **aprobado por el dueño** el 2 de enero, con la condición de «Cortar un ataque»). Se usan las mismas siete palabras de siempre.
 
 **Se quedan con la tabla entera,** porque están hechas de su elemento: gota de escoria, duende de guijarro, bruto, púa de aguja, montículo temblón, gólem de la mina, gólem de yunque, gotita, arquera de hielo (una armadura de hielo sin nadie dentro), fuego fatuo de niebla, acechador del pantano, remolino de polvo, céfiro, escarchillo, mole glacial, centinela de hierro y centinela de la tormenta.
 
@@ -32,6 +32,16 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 | Gusano de hielo | 6, de hielo | **Fuego:** lo obliga a esconderse antes de morder (corta) |
 | Araña de carámbano | 6, de hielo | Solo lo de sus hilos, que ya está |
 | Llamavientos, lancero del cielo | 5, de aire | Nada: son gente |
+
+**Cortar un ataque es cuestión de momento, como un bloqueo perfecto** (dueño, 2 de enero). Si bastara con llevar el elemento, esa criatura dejaría de servir. Vale para todo lo que le quite un ataque a alguien, también para la olla a presión y para las hechas de su elemento.
+
+- **Solo mientras carga el ataque a la vista:** la garganta hinchada, los atizadores al rojo, la página abierta. Nunca antes de que empiece ni mientras espera a que te acerques.
+- **El hueco es corto** (números de Claude, para probar): el último medio segundo de la carga. Si la carga pasa de 1,5 segundos, hasta 0,8. Ese rato se tiene que ver: brilla más, o tiembla.
+- **Antes de tiempo no pasa nada especial:** tu hechizo hace su daño y el ataque sale.
+- **Después de cortarle uno, el siguiente sale siempre** (propuesta de Claude). Así nunca se queda sin atacar, aunque aciertes todas.
+- **Tiene que ser un golpe suelto.** Lo que se mantiene (canalización, haz, aura, órbita) o se queda en el suelo caería siempre dentro del hueco: no corta.
+
+**Lo que hay hoy en el juego no cumple esto:** el hueco son los 0,6 segundos antes de que empiece la carga, cuando todavía no se ve nada; una criatura lista que espera a tenerte cerca se puede cortar siempre; y a la olla se la apaga en cualquier momento de su carga, todas las veces.
 
 **Guardianes.** El Guardián de Ceniza, el Coloso y el Corazón de Escarcha se quedan: son de brasa, de piedra y de hielo. **Halla e Ivo son personas: nada.** Los jefes de mazmorra, como estaban.
 
