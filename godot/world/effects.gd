@@ -29,6 +29,8 @@ func _draw() -> void:
 		Layer.OVER:      # (over you: what has you in its teeth)
 			for f in Run.FX: if f.type == "maw" and _on_view(f.tr): MarshArt.maw(self, f, true)
 			if not Artifacts.acts.is_empty(): ArtifactFX.over(OrbFX.on(self))
+			if not Run.BARRIERS.is_empty(): BarrierFX.over(OrbFX.on(self), Run.time)
+			elif has_meta("orbs"): BarrierFX.bare(get_meta("orbs"))
 			RimeFoes.bound(self)
 		Layer.TEXT: _text()
 
@@ -82,6 +84,7 @@ func _ground() -> void:
 	for w in Run.LANCES: LanceFX.ground(fx, w, t_now)
 	for w in Run.CHANS: ChannelFX.ground(fx, w, t_now)
 	BeamFX.ground(fx, t_now)
+	if not Run.BARRIERS.is_empty(): BarrierFX.ground(fx, t_now)
 	ShieldFX.ground(fx, t_now)
 	ChainFX.ground(fx, t_now)
 	OrbitFX.ground(fx, t_now)
@@ -172,6 +175,9 @@ func _air() -> void:
 	for w in Run.LANCES: LanceFX.top(fx, w, Run.time)
 	for w in Run.CHANS: ChannelFX.top(fx, w, Run.time)
 	BeamFX.top(fx, Run.time)
+	if not Run.BARRIERS.is_empty():
+		BarrierFX.top(fx, Run.time)
+		BarrierFX.back(fx)
 	ShieldFX.top(fx, Run.time)
 	ChainFX.top(fx, Run.time)
 	OrbitFX.top(fx, Run.time)

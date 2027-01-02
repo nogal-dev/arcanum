@@ -699,6 +699,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	var P := Run.P
 	if P.hp <= 0 or Sled.busy() or not Storeys.reaches(int(from.get("storey", P.storey)), P): return      # (on another floor of the house)
 	if Rest.stops(from): return Rest.knock(from)
+	if not Run.BARRIERS.is_empty() and Barriers.stops(dmg, form, from): return
 	# Dashing through creature magic counts as dodging it (at most once per 0.2 s).
 	if P.iframes > 0:
 		if Run.time - _dash_dodge_at > .2:

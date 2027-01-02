@@ -229,7 +229,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want
 	velocity = slide * (.45 if propelled else 1.0) + Vector2(kx, ky) + thrust
-	if not ride.is_empty(): velocity = Waves.carry(self, dash_held and dash_cd <= 0)
+	if not ride.is_empty(): velocity = (Barriers if ride.has("bar") else Waves).carry(self, dash_held and dash_cd <= 0)
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
 	var over = Storeys.over(self, mv) if moving and hop.is_empty() else null
 	var out := Storeys.outdoors(self)

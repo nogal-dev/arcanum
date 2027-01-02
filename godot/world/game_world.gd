@@ -267,7 +267,7 @@ func _physics_process(dt: float) -> void:
 	# casting: one action per slot; held forms run while their button is down
 	var out := [false, false, false, false]      # (a chain already out answers to its own key: caught, or torn off)
 	if not Conjure.is_open() and not Run.eat_click:
-		for i in 4: out[i] = (Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])) or (Save.d.slots[i].form == "wave" and Waves.button(i, slots[i]))
+		for i in 4: out[i] = (Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])) or (Save.d.slots[i].form == "wave" and Waves.button(i, slots[i])) or (Save.d.slots[i].form == "barrier" and Barriers.button(i, slots[i]))
 	var unbroken := 1.0
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
@@ -275,7 +275,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	var tied: bool = Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands() or Waves.riding()
+	var tied: bool = Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands() or Waves.riding() or Barriers.ties()
 	if player.running or tied:
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4:
@@ -308,6 +308,7 @@ func _physics_process(dt: float) -> void:
 	Sight.update(dt)
 	Nightlife.update(dt, zone)
 	Creatures.update(dt, zone)
+	if not Run.BARRIERS.is_empty(): Barriers.walls()
 	Troubles.update(dt)
 	var alive := []
 	for e in Run.E:

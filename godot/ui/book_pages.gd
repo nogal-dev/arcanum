@@ -365,7 +365,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 	var m := Rules.mods_for(el, form)
 	var held := MagicData.HELD.has(form)
 	var base: Dictionary = MagicData.FORM_BASE[form]
-	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else ChainData.KINDS.get(el) if form == "chain" else OrbitData.KINDS.get(el) if form == "orbit" else WaveData.KINDS.get(el) if form == "wave" else BeamData.KINDS.get(el) if form == "beam" else null
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else ChainData.KINDS.get(el) if form == "chain" else OrbitData.KINDS.get(el) if form == "orbit" else WaveData.KINDS.get(el) if form == "wave" else BeamData.KINDS.get(el) if form == "beam" else BarrierData.KINDS.get(el) if form == "barrier" else null
 	v.add_child(h3(T("What it does")))
 	var ed: String = T(MagicData.ELEMENTS[el].desc)
 	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
@@ -378,7 +378,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		sp.add_child(rich(T(sig.desc), 15))
 		v.add_child(sp)
 	var worth: float = base.dmg * (1 + m.dmg)
-	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield", "chain", "orbit", "wave", "beam"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
+	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield", "chain", "orbit", "wave", "beam", "barrier"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
 	# (a nova or a lance may hit twice, or more or less hard: their data say how that is written)
 	if form in ["nova", "lance"] and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k))))
 	# (a channel, by the second)
@@ -400,6 +400,10 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		for i in sig.get("then", []).size():
 			var q: Array = sig.then[i]
 			rows.insert(1 + i, [T(q[0]), " - ".join(q.slice(1).map(func(k): return str(roundi(worth * BeamData.HIT * k))))])
+	if form == "barrier" and sig:      # (opening it; what each blow adds; and what it does besides)
+		rows[0] = [T("On opening"), str(roundi(worth * BarrierData.HIT * sig.dmg))]
+		if sig.has("blow"): rows.insert(1, [T(BarrierData.PER_BLOW), str(roundi(worth * BarrierData.HIT * sig.blow))])
+		for q in sig.get("then", []): rows.insert(rows.size() - 1, [T(q[0]), str(roundi(worth * BarrierData.HIT * q[1]))])
 	if dmg == "": rows.pop_front()
 	if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(el, form)])
 	rows.append([T("Critical chance"), Combat.crit_label(Combat.crit_chance(m, form))])
@@ -764,23 +768,24 @@ static func _circle(kind: String) -> Array:
 			else T("The orb sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.")), rc])
 	if not is_el:
 		var solo := Kit.hbox(10)
-		var sb := Button.new()
-		sb.custom_minimum_size = Vector2.ONE * Kit.px(52)
-		sb.flat = true
-		sb.set_meta("key", "rune:shield")
-		var sh_on := book.rune == "shield"
-		sb.draw.connect(func():
-			var cc := sb.size / 2
-			sb.draw_circle(cc, Kit.px(22), Color("#1a0f2c"))
-			sb.draw_arc(cc, Kit.px(22), 0, TAU, 32, Color.WHITE if sh_on else Magic.color("shield") if Rules.unlocked("shield") else Color("#0b0614"), 2, true)
-			if _known("shield"): Icons.draw(sb, "shield", cc, Kit.px(30), Magic.color("shield") if Rules.unlocked("shield") else Color("#3e2b5c"))
-			else: Ink.draw(sb, Look.TITLE, Kit.fs(20), "?", cc, Color("#8a7bb0")))
-		sb.pressed.connect(func():
-			if _known("shield"):
-				book.rune = "shield"
-				book.refresh())
-		solo.add_child(sb)
-		var t := hint(T("The shield is a form of its own: nothing blends from it yet."))
+		for id: String in ["shield", "barrier"]:
+			var sb := Button.new()
+			sb.custom_minimum_size = Vector2.ONE * Kit.px(52)
+			sb.flat = true
+			sb.set_meta("key", "rune:" + id)
+			var sh_on := book.rune == id
+			sb.draw.connect(func():
+				var cc := sb.size / 2
+				sb.draw_circle(cc, Kit.px(22), Color("#1a0f2c"))
+				sb.draw_arc(cc, Kit.px(22), 0, TAU, 32, Color.WHITE if sh_on else Magic.color(id) if Rules.unlocked(id) else Color("#0b0614"), 2, true)
+				if _known(id): Icons.draw(sb, id, cc, Kit.px(30), Magic.color(id) if Rules.unlocked(id) else Color("#3e2b5c"))
+				else: Ink.draw(sb, Look.TITLE, Kit.fs(20), "?", cc, Color("#8a7bb0")))
+			sb.pressed.connect(func():
+				if _known(id):
+					book.rune = id
+					book.refresh())
+			solo.add_child(sb)
+		var t := hint(T("The shield is a form of its own. From it and the nova comes the barrier."))
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		solo.add_child(t)

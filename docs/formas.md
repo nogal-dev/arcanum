@@ -1,6 +1,6 @@
 # Todas las formas, y por dónde vamos (28 de diciembre)
 
-Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis: once en el juego y cinco por venir. «No» en la última columna, en las once que ya existen, es que se usan pero sin los efectos propios de cada elemento.
+Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis: doce en el juego y cuatro por venir. «No» en la última columna, en las doce que ya existen, es que se usan pero sin los efectos propios de cada elemento.
 
 **Norma del dueño (28 de diciembre), para todo hechizo que falte por diseñar:** cada uno sirve por sí solo, aunque sea de alguna pequeña forma. Combinarlo con otros es lo que mola de la magia, y tiene que poder hacerse, pero es un extra, nunca todo su efecto.
 
@@ -33,20 +33,20 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 |---|---|---|---|---|
 | Trampa | Orbe + nova | Sí (`trampas.md`) | Sí | Sí (v0.162) |
 | Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | Sí (v0.183) |
-| Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
-| Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
-| Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | No |
+| Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | Sí (v0.186) |
+| Ola | Lanza + nova | Sí (`olas.md`) | Sí | Sí (v0.211) |
+| Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | Sí (v0.213) |
 | Aura | Nova + canalización | Sí (`auras.md`) | Sí | No |
 
 ## De mezclar con el escudo
 
-Todavía no existen en el juego. La idea es de `design.md`. Las cuatro, aprobadas por el dueño el 28 de diciembre en los doce elementos, con luz y oscuridad; los daños son propuesta.
+De las cuatro, en el juego está la barrera. La idea es de `design.md`. Las cuatro, aprobadas por el dueño el 28 de diciembre en los doce elementos, con luz y oscuridad; los daños son propuesta.
 
 | Forma | De qué sale | Qué es | Efectos | Nombres | Montada |
 |---|---|---|---|---|---|
 | Muro | Escudo + lanza | Una pared que se queda donde la pones; reacciona con tus hechizos, y sirve para estrellarlos contra ella (`choques.md`) | Sí (`muros.md`) | Sí | No |
 | Escudos giratorios | Escudo + orbe | Tres que dan vueltas a tu alrededor: cada uno lo gastas en parar un golpe o en lanzarlo | Sí (`escudos-giratorios.md`) | Sí | No |
-| Barrera | Escudo + nova | Te encierras, aguantas hasta tres golpes, y al abrirla revienta | Sí (`barreras.md`) | Sí | No |
+| Barrera | Escudo + nova | Te encierras, aguantas hasta tres golpes, y al abrirla revienta | Sí (`barreras.md`) | Sí | Sí (v0.214) |
 | Armadura | Escudo + canalización | La enciendes y la apagas, va contigo, y los golpes te quitan maná en vez de vida | Sí (`armaduras.md`) | Sí | No |
 
 ## Aparte

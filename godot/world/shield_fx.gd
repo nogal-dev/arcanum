@@ -68,6 +68,9 @@ static func _tile(fx: OrbFX, w: Dictionary, a: float, b: float, r0: float, r1: f
 
 static func ground(fx: OrbFX, t: float) -> void:
 	for q in Shields.ice:
+		if q.get("big", false):
+			fx.lines(BarrierFX.rink.bind(fx, q))
+			continue
 		fx.lines(_rink.bind(fx, q))
 		fx.lines(ShieldSeekFX.rim_ice.bind(fx, q))
 	for w in Run.SHIELDS:

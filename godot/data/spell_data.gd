@@ -23,6 +23,8 @@ const NAMES := {
 		"light": "Aurora", "dark": "Tide of Nightmares"},
 	"beam": {"fire": "Powder Trail", "water": "Sky Cascade", "earth": "Stone Penance", "wind": "Hurricane Cannon", "lightning": "Thunder Loom", "steel": "Reaper's Thread", "plant": "Spring Slumber", "frost": "Frozen Frontier", "sand": "Voracious Wear", "steam": "Geyser",
 		"light": "Inner Radiance", "dark": "Hands of the Abyss"},
+	"barrier": {"fire": "Cradle of the Phoenix", "water": "Jellyfish Embrace", "earth": "Ancient Tortoise", "wind": "Vacuum Bell", "lightning": "Plasma Sphere", "steel": "Thundering Toll", "plant": "Guardian of the Forest", "frost": "Polar Refuge",
+		"sand": "Alcazar of Sand", "steam": "Maddened Balloon", "light": "Iridescent Prism", "dark": "Cloak of Bats"},
 	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
 		"light": "False Dawn", "dark": "Wolf's Maw"},
 }
@@ -49,7 +51,7 @@ const CHANGE_H := "Change spell"
 const CHOOSE_H := "Choose a spell"
 const CHANGE_HINT := "The spells you have made. You can carry the same one on several keys."
 const MANY := {"": "All of them", "orb": "Orbs", "chain": "Chains", "lance": "Lances", "wave": "Waves", "nova": "Novas", "channel": "Streams",
-	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps"}
+	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps", "barrier": "Barriers"}
 const NO_KEY := "On no key"
 const WHERE := "Which one does it replace?"
 const KEEP := "None for now"

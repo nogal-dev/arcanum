@@ -1,6 +1,6 @@
 # Las barreras, elemento por elemento (escudo + nova, 28 de diciembre)
 
-**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar; los dibujos, entregados el 2 de enero de 2027** en `Artifacts/DND/encargos/arcanum-hechizos/entrega/barreras/` (empezar por `LEEME.md`), con sus iconos, que el dueño aún no ha visto en su última versión. Los tiempos de los GIF van condensados: mandan los de aquí. Los nombres, en `nombres-hechizos.md`. «Una barrera a tu alrededor» es de `design.md`.
+**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Montadas en la v0.214** (`world/barriers.gd`, `barrier_fx.gd`, `data/barrier_data.gd`), con sus maestrías y las siete runas (abajo). Los dibujos, de `Artifacts/DND/encargos/arcanum-hechizos/entrega/barreras/` (empezar por `LEEME.md`), con sus iconos, que el dueño aún no ha visto en su última versión. Los tiempos de los GIF van condensados: mandan los de aquí. Los nombres, en `nombres-hechizos.md`. «Una barrera a tu alrededor» es de `design.md`.
 
 ![Boceto](barreras.png)
 
@@ -41,6 +41,13 @@ Daños sobre un golpe normal de 100.
 - **Rayo:** como las bolas de cristal con rayos dentro, que si pones el dedo se van todos a él, pero sin cristal: es rayo y nada más (dueño: el hierro es del acero).
 - **Planta:** al despertar te deja salir por el hueco. El roble no se mueve, y los enemigos no van a por él.
 - **Oscuridad:** los murciélagos vuelven a ti y se deshacen.
+
+## Lo que se decidió al montarlas (v0.214, por confirmar jugando)
+
+- **Una cada vez:** levantar otra abre la primera. Una ráfaga de la misma mano cuenta como un solo golpe. La lava y cosas así no cuentan.
+- **Vapor:** el segundo toque y los siguientes a la misma criatura, 25. **Oscuridad:** hasta seis criaturas.
+- **Maestrías:** nivel 3, dos segundos más o un 25 % más de fuerza al abrirse; 8, empezar con un golpe guardado o un 25 % más lejos; 14, maná el doble de rápido dentro o un 50 % más lo que hace cerrada; 21, un cuarto golpe o segundo y medio menos de recarga por golpe; 30, volver a golpear medio segundo después al 40 % o levantarse sola por debajo del 30 % de vida, una vez por minuto.
+- **Runas:** en `runas-formas.md`.
 
 ## Lo que hay que vigilar
 

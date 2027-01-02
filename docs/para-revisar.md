@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.214: las doce barreras
+
+**Qué trae:** lo aprobado en `barreras.md`, con sus nombres, iconos, maestrías y las siete runas. El escudo y la barrera van juntos, aparte del círculo, en la página de las formas.
+
+**Lo que decidí yo:** solo una cada vez; una ráfaga de la misma mano cuenta como un golpe; en el vapor, los toques siguientes a la misma criatura hacen 25; las diez maestrías y lo que hace cada runa. Cerrada, el dibujo se aclara justo donde estás tú, para que no te pierdas debajo.
+
+**Por mirar jugando:** si se entiende que hay que pulsar otra vez; si tres golpes llegan demasiado pronto contra una manada; si la tortuga, que lo para todo, es demasiado cómoda; y si la campana de viento, sin pared, se nota que protege.
+
 ## v0.213: los doce haces, y las trampas de luz y oscuridad
 
 **Qué trae:** lo aprobado en `haces.md`, con sus nombres, iconos y las siete runas; y el farol y el pozo de `luz-oscuridad.md`.

@@ -3,7 +3,7 @@ class_name FormGlyph
 ## form, the colour the element, so a page of the grimoire (or anything small) reads at a glance.
 ## orb: a fat dot · lance: a line · nova: a ring · trap: a diamond with a dot · channel: a wavy line ·
 ## shield: a thick arc · chain: four dots down a lightning bolt · orbit: a dot with three circling it ·
-## beam: two thick parallel lines · aura: a dot in a dashed ring · wave: three arcs rolling outward.
+## barrier: three thick arcs shut round a dot · beam: two thick parallel lines · aura: a dot in a dashed ring · wave: three arcs rolling outward.
 
 
 ## Draw the glyph of a form centred at c, of radius r, with lines w wide.
@@ -39,6 +39,9 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 			ci.draw_circle(c, r * .16, col, true, -1.0, true)
 			ci.draw_arc(c, r * .5, 0, TAU, 40, Color(col, col.a * .6), w, true)
 			for i in 3: ci.draw_circle(c + Vector2(r * .5, 0).rotated(-.8 + i * TAU / 3), r * .12, col, true, -1.0, true)
+		"barrier":
+			ci.draw_circle(c, r * .17, col, true, -1.0, true)
+			for i in 3: ci.draw_arc(c, r * .55, i * TAU / 3 - PI / 2 + .14, (i + 1) * TAU / 3 - PI / 2 - .14, 18, col, w * 2.6, true)
 		"beam":
 			for s in [-1, 1]: ci.draw_line(c + Vector2(s * r * .17, k), c + Vector2(s * r * .17, -k), col, w * 2.0, true)
 		"aura":

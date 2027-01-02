@@ -94,7 +94,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var slot: Dictionary = Save.d.slots[i]
 	var P := Run.P
 	# No casting while your shield is up.
-	if slot.el == null or slot.form == null or Run.cds[i] > 0 or P.stun > 0 or P.frozen > 0 or Run.shield.t > 0 or Waves.riding(): return
+	if slot.el == null or slot.form == null or Run.cds[i] > 0 or P.stun > 0 or P.frozen > 0 or Run.shield.t > 0 or Waves.riding() or Barriers.ties(): return
 	var el: String = slot.el
 	var form: String = slot.form
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
@@ -171,7 +171,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		mods.born = _free_point(far_point(Vector2(tx, ty), mods))
 		for r in [22, 13]: Run.ring(mods.born.x, mods.born.y, r, C(el), .28)
 	var cast := func(b: float):
-		if rn.has("gemini") and form != "shield" and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
+		if rn.has("gemini") and not form in ["shield", "barrier"] and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
 	if el == "light": Flames.fire(base, mods)
@@ -179,7 +179,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if not Run.ORBITS.is_empty(): Orbits.copy(form, el, base, mods, Vector2(tx, ty))
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and form == "shield": Run.after(RuneData.ECHO_T, func(): _shield(el, base, mods, Run.P.aim.x, Run.P.aim.y, true))
-	elif rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+	elif rn.has("resonance") and form != "barrier" and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
 	Run.fx_ctx = {}
 
 
@@ -192,6 +192,7 @@ static func _form(form: String, el: String, base: float, mods: Dictionary, tx: f
 		"chain": _chain(el, base, mods, tx, ty)
 		"trap": _trap(el, base, mods, tx, ty)
 		"wave": _wave(el, base, mods, tx, ty)
+		"barrier": Barriers.cast(el, base, mods, Vector2(tx, ty))
 
 
 # ---------- runes (v0.69) ----------
@@ -757,6 +758,7 @@ static func update_spells(dt: float) -> void:
 			p.y += p.vy * dt * slow
 		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
 		p.life -= dt * slow
+		if p.team == "enemy" and (not Run.BARRIERS.is_empty() or p.has("dud")) and Barriers.meets(p, dt): continue
 		if p.team == "enemy" and Rest.meets(p):
 			p.life = 0.0
 			p.hit.append(P)
@@ -947,6 +949,7 @@ static func update_spells(dt: float) -> void:
 	Chains.update(dt)
 	Orbits.update(dt)
 	Waves.update(dt)
+	Barriers.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:
@@ -991,6 +994,7 @@ static func update_spells(dt: float) -> void:
 					Combat.hit_enemy(e, w.dmg, w.el, wm, {"form": "wave"})
 				if w.push and w.hit.has(e) and absf(along) < 30: Combat.shove(e, w.dx * 60, w.dy * 60, dt)
 		else:
+			if not Run.BARRIERS.is_empty() and Barriers.wave(w): continue
 			if Rest.meets(w):
 				w.hit.append(P)
 				w.dist = w.max

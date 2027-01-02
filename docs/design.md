@@ -390,7 +390,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.213: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.214: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -496,6 +496,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.213
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.214 | Godot: the twelve barriers (shield and nova): you shut yourself in, each of the three blows it stands makes it stronger, and it bursts when you open it. |
 | v0.213 | Godot: the twelve beams, light and darkness too: what changes is what kind of line it is, whether it bends, bounces, stays, or you move it with your feet. And the traps of light (a lantern they go to like moths) and darkness (a pit that gives them back through another's shadow). |
 | v0.212 | Godot: every common creature with art comes in two looks, and has its portrait from the front in the bestiary. Rimewater's nights: the frost worm, that bites out of the ice, and the icicle spider with its threads. |
 | v0.211 | Godot: the twelve waves, light and darkness too: what changes is the ground they go over, whom they carry and whether you go with them. All seven runes serve them. |

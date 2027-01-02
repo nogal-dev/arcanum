@@ -158,6 +158,7 @@ const FORMS := {
 	"trap": "Marks the ground where you stand, and it bursts a second later.",
 	"orbit": "Circles it for a while and burns whoever comes close.",
 	"beam": "Marks a long, thin line, then fires along it.",
+	"barrier": "Shuts itself in.",
 	"aura": "Marks a circle around it that takes longer to burst, and hits harder.",
 	"strike": "A blow in front, from up close.",
 	"shot": "An arrow along the line it marks.",

@@ -264,7 +264,7 @@ Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el
 
 ### Barreras: escudo y nova
 
-Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
+Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, en el juego desde la v0.214.
 
 | Elemento | Español | Inglés |
 |---|---|---|
