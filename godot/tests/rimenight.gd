@@ -79,7 +79,7 @@ func _worm() -> void:
 	t.check(ups.size() >= 10 and gap >= RimeFoeData.APART - .05, "they take turns")
 	t.check(ups.all(func(q): return q[1] > 50 and q[1] < 95), "never under your feet, always near")
 	t.check(hurts >= 8 and lost > 8 and lost < 20, "and bite if you stand there")
-	t.check(Save.d.xp.get("frost", 0.0) > frost and Save.d.xp.get("lance", 0.0) == form, "it teaches frost and no form")
+	t.check(Save.d.xp.get("frost", 0.0) > frost and Save.d.xp.get("lance", 0.0) > form and Save.d.xp.get("lance", 0.0) - form < (Save.d.xp.get("frost", 0.0) - frost) * .8, "it teaches frost, and less lance")
 
 
 ## Walking on, and hitting it while it is out.

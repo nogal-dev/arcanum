@@ -299,7 +299,7 @@ static func _check(id: String) -> void:
 	else: Run.toast(T("You understand {name}, and its magic: {what}.").format({"name": name, "what": names_of(got)}), BestiaryData.GOLD)
 	for kind in [true, false]:
 		var ids := got.filter(func(x): return Magic.is_el(x) == kind)
-		for x in ids: _teach(x, gain_of(id) / ids.size())
+		for x in ids: _teach(x, gain_of(id) / ids.size() * (BestiaryData.LIKE if attacks(id).any(func(a): return a.get("like", "") == x) else 1.0))
 	Save.save()
 
 
@@ -308,9 +308,16 @@ static func lessons(id: String) -> Array:
 	var out := []
 	for a in attacks(id):
 		if a.el == "": continue
-		for x in [rec(id).get("el", a.el), a.form]:
+		for x in [rec(id).get("el", a.el), a.form, a.get("like", "")]:
 			if not out.has(x) and Magic.ALL_IDS.has(x): out.append(x)
 	return out
+
+
+## The form a blow of its body is like, if it is like one ("like" in its attack): no magic, so it teaches BestiaryData.LIKE of it.
+static func like(id: String, form: String) -> String:
+	if id == "" or not form in BestiaryData.BLOWS: return ""
+	for a in def_of(id).get("attacks", []): if a.form == form and a.has("like"): return a.like
+	return ""
 
 
 ## "fire, earth and orb"

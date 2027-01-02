@@ -24,7 +24,7 @@ seen = set()
 for m in re.finditer(r'"id":"(\w+)","name":"([^"]+)".*?"attacks":\[(.*)\]', src):
     seen.add(m[1])
     if m[1] in words("fuera"): continue
-    at = [(a, b if b in FO else "solo") for a, b in re.findall(r'"el":"(\w+)","form":"(\w+)"', m[3])]
+    at = [(a, c or (b if b in FO else "solo")) for a, b, c in re.findall(r'"el":"(\w+)","form":"(\w+)"(?:,"like":"(\w+)")?', m[3])]
     for l in S["cambian"]:
         if l.split("|")[0].strip() == m[1]: at = [tuple(l.split("|")[1].split())]
     put(es.get(m[2], m[2]), at, "unica" if m[1] in words("unicas") else "circulo" if m[1] in words("circulo") else "hecha")

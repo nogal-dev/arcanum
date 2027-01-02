@@ -15,8 +15,6 @@ golem warden2
 minegolem = Gólem de la mina | earth nova, earth orb
 
 [cambian] en el juego todavía no enseñan su forma: id | elemento forma (quitarlas cuando el juego lo diga)
-windweasel | wind orbit
-frostworm | frost lance
 
 [golpe] del juego, con su diseño, que no enseñan elemento ni forma
 Ermitaño de tintero

@@ -196,6 +196,8 @@ const THEIRS := {
 	"octoreader:nova": "A wave of ink on every side. A stun cuts it short.",
 	"jelly:nova": "Throws its arms out stiff on every side, not very far.",
 }
+## What a blow that is like a form of spell teaches of it, next to the spell itself.
+const LIKE := .5
 const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 
 ## What there is to find out about the masters (Bestiary.struck): its id, its name, what it is, and what to ask until then.

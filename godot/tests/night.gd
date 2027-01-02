@@ -56,7 +56,7 @@ func _weasel() -> void:
 	var turned := 0.0
 	var a := (e.position - P.position).angle()
 	P.hp = P.max
-	var form: float = Save.d.xp.get("lance", 0.0)
+	var form: float = Save.d.xp.get("orbit", 0.0)
 	var wind: float = Save.d.xp.get("wind", 0.0)
 	for i in 1200:
 		var hp := P.hp
@@ -77,7 +77,7 @@ func _weasel() -> void:
 	t.check(cuts >= 3 and cuts <= 6, "in 20 s she cuts %d times" % cuts)
 	t.check(turned > TAU * .7, "after running round you (%.1f turns)" % (turned / TAU))
 	t.check(lost > 8 and lost < 20, "it hurts %.1f" % lost)
-	t.check(Save.d.xp.get("wind", 0.0) > wind and Save.d.xp.get("lance", 0.0) == form, "it teaches wind and no form")
+	t.check(Save.d.xp.get("wind", 0.0) > wind and Save.d.xp.get("orbit", 0.0) > form and Save.d.xp.get("orbit", 0.0) - form < (Save.d.xp.get("wind", 0.0) - wind) * .8, "it teaches wind, and less orbit (%.1f, %.1f)" % [Save.d.xp.get("wind", 0.0) - wind, Save.d.xp.get("orbit", 0.0) - form])
 
 
 ## Walk out of it, stun her in the middle, and three together.

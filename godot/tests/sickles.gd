@@ -223,7 +223,7 @@ func _looks() -> void:
 		Bestiary.complete(id)
 		var said := Bestiary.names_of(Bestiary.lessons(id))
 		print("      %s teaches %s" % [id, said])
-	t.check(Bestiary.lessons("windweasel") == ["wind"] and Bestiary.lessons("nightjar") == ["wind", "nova"], "each teaches its own")
+	t.check(Bestiary.lessons("windweasel") == ["wind", "orbit"] and Bestiary.lessons("frostworm") == ["frost", "lance"] and Bestiary.lessons("nightjar") == ["wind", "nova"], "each teaches its own")
 	for id in ["windweasel", "nightjar", "sickles"]: t.check(Bestiary.natives("crag").has(id), "%s is in the Galecrag's pages" % id)
 	t.check(Adventurers.step("sickles") == HuntWords.SHORT.sickles, "the journal says where")
 	# its paper: only once you wear the C, and then it hangs there

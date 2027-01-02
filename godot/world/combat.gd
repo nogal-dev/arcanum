@@ -680,6 +680,13 @@ static func learn_by_facing(id: String, amount: float) -> void:
 	Rules.gain(id, amount)
 
 
+static func _face_form(who: String, form, k: float) -> void:
+	if not form: return
+	learn_by_facing(form, k)
+	var as_ := Bestiary.like(who, form)
+	if as_ != "": learn_by_facing(as_, k * BestiaryData.LIKE)
+
+
 ## Creature magic stopped by your shield (who: the creature's id, for the bestiary; also below). A block in the shield's first 0.2 seconds is a perfect block.
 static func blocked(el: String, form, who := "", from := {}) -> void:
 	var s := Shields.which()
@@ -687,7 +694,7 @@ static func blocked(el: String, form, who := "", from := {}) -> void:
 	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	learn_by_facing(el, k)
-	if form: learn_by_facing(form, k)
+	_face_form(who, form, k)
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex") + (3 if M("shield", "Absorb") else 0))
 	if M("shield", "Retort"): Run.retort = true
 	if perfect and M("shield", "Sanctuary"): Run.sanct = 3
@@ -738,7 +745,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	# Facing magic teaches it, even magic you cannot cast yet.
 	var k := 1.5 * (1 + Rules.race_fx("hitLearn"))
 	learn_by_facing(el, k)
-	if form: learn_by_facing(form, k)
+	_face_form(from.get("who", ""), form, k)
 
 
 ## Creature magic that narrowly missed: dodging teaches more than being hit. Perfect: dashed through it (50% more).
@@ -748,7 +755,7 @@ static func dodged(el: String, form, perfect := false, who := "") -> void:
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex"))
 	learn_by_facing(el, k)
-	if form: learn_by_facing(form, k)
+	_face_form(who, form, k)
 	if perfect: Smoke.puff()
 	Run.txt(Run.P.x, Run.P.y - 22, "Perfect dodge" if perfect else "Dodged", "#ffd76a" if perfect else "#cfe", perfect)
 

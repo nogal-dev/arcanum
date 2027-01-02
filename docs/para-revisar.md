@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.220.1: la comadreja y el gusano enseñan una forma
+
+**Qué trae:** la comadreja de viento enseña también órbita y el gusano de hielo también lanza, como acordaste el 2 de enero.
+
+**Lo que decidí yo:** enseñan la mitad de la forma, por la regla de que pegan con el cuerpo.
+
 ## v0.220: las piezas definitivas del Risco
 
 **Qué trae:** paredes y rampas de roca, puentes de cuerda, la gente de La Calma, y lo de sus misiones: redes, tejados atados y arrancados, mesa larga, capas, hielo del paso viejo, carro helado, saltos y meta del trineo.
