@@ -62,3 +62,8 @@ Ciervo volante | plant shield | el camino de los elfos y bosques
 Avispa taladradora | plant chain | el camino de los elfos y bosques
 Babosa de pedos de lobo | plant nova | el camino de los elfos y bosques
 Calamar luciérnaga | water beam | el camino de los elfos, la costa del norte, la marisma
+Lanzones | sand lance | la orilla del golfo, la costa del norte, la marisma
+Araña de campana | water barrier | la orilla del golfo, la marisma, el valle del río
+Escarabajo bombardero | steam beam | la orilla del golfo, Las rodadas, la ceniza
+Rata de imán | steel ring | la orilla del golfo, Las rodadas y tierras del acero
+Culebra de manguera | lightning aura | la orilla del golfo, Las rodadas, la ciudad del rayo

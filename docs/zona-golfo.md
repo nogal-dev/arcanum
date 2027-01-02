@@ -89,17 +89,17 @@ Si la ciudad ya se fue antes de empezarla, no hay misión: los peces vuelven sol
 
 ## Las criaturas
 
-**Propuesta de Claude, sin el sí del dueño** (2 de enero de 2027). Cinco nuevas, las cinco en casillas vacías de la tabla.
+**Aprobadas por el dueño** (2 de enero de 2027). El pedido, en `zonas/pedido-golfo-criaturas.md`. Cinco nuevas, las cinco en casillas vacías de la tabla.
 
 | Criatura | Enseña | Tamaño | Dónde aquí | Dónde más |
 |---|---|---|---|---|
-| **Lanzones** | Arena y lanza | 0,8 cada pez; banco de diez, 4 de largo | La playa de las nasas | La costa del norte, el banco de arena de la marisma |
+| **Lanzones** | Arena y lanza | 0,8 cada pez; cinco en fila, 4 de largo | La playa de las nasas | La costa del norte, el banco de arena de la marisma |
 | **Araña de campana** | Agua y barrera | 1,3; la campana, 3 | Los charcos de los surcos | La marisma, el valle del río |
 | **Escarabajo bombardero** | Vapor y haz | 1,1 | Los surcos calientes y el depósito partido | Las rodadas, las fuentes de la ceniza, la costa del vapor |
 | **Rata de imán** | Acero y escudos giratorios | 1, sin contar las chapas | La chatarra del este | Las rodadas, las tierras del acero |
 | **Culebra de manguera** (la pesada) | Rayo y aura | 7 de largo, 0,8 de grueso | La manguera vieja | Tubos y desagües de las tierras del acero, Las rodadas, la ciudad del rayo |
 
-- **Lanzones.** Peces finos y plateados que se entierran de verdad en la arena. Aviso: una raya de arena que tiembla 0,7 segundos. Saltan en fila de punta a punta. Después quedan un segundo y medio coleando fuera. En roca o en arena mojada y helada no pueden enterrarse.
+- **Lanzones.** Peces finos y plateados que se entierran de verdad en la arena. Aviso: una raya de arena que tiembla 0,7 segundos. Saltan en fila por la misma raya, uno detrás de otro. **Cinco por banco y un solo banco cada vez; mueren de un golpe; cada pez que te toca hace un poco de daño,** y los cinco juntos, lo que un golpe fuerte (dueño). Después quedan un segundo y medio coleando fuera. En arena helada no pueden enterrarse.
 - **Araña de campana.** La de verdad vive bajo el agua en una burbuja que llena con los pelos de la tripa. Al acercarte se encierra en una campana de agua y aire, aguanta tres golpes y revienta hacia fuera. Después está seca dos segundos y corre a por otro charco.
 - **Escarabajo bombardero.** El de verdad dispara líquido hirviendo. Se planta, levanta la cola 0,8 segundos y echa una raya recta de vapor a golpes, dos segundos, que gira despacio. Se vacía y tarda cuatro en volver a llenarse.
 - **Rata de imán.** Lleva atado al lomo un trozo de imán de la ciudad, como quien guarda un tesoro. Tres chapas le dan vueltas: cada una para un golpe, o te la lanza. Sin chapas huye a por más, y ese es el momento. El rayo le quita fuerza al imán y se le caen todas.
@@ -136,4 +136,4 @@ La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
 
 ## Falta
 
-Los apuntes y rumores, las criaturas y el pedido al Cartógrafo.
+Los apuntes y rumores, los bocetos de las criaturas y el pedido de las piezas al Cartógrafo.
