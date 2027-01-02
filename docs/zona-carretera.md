@@ -81,7 +81,7 @@ Si primero las arreglaste y te fuiste, todavía puedes volver y hacer el bueno h
 
 | Criatura | Dónde |
 |---|---|
-| **La enlosada** (nueva, tierra y trampa): una raya de piedra que se tumba en la calle y parece tres losas más. La pisas, se levanta y te lanza, y entonces enseña la tripa. Encima no le crece hierba | La carretera rota, de una en una. **En el trozo de Greta no hay: las echa a escobazos.** Dónde más, abajo |
+| **La enlosada** (nueva; tierra, trampa y nova): una raya de piedra que se tumba en la calle y parece tres losas más. La pisas, se levanta y te lanza, y entonces enseña la tripa. Solo embosca una vez: después sale del hoyo y te persigue, y al dejarse caer de plancha el suelo se ondula a su alrededor. Encima no le crece hierba | La carretera rota, de una en una. **En el trozo de Greta no hay: las echa a escobazos.** Dónde más, abajo |
 | **Urraca de tuercas** (`zona-rodadas.md`) | Cerca de la mina |
 | **Erizo de roca** (`criaturas-nuevas.md`) | Los prados del norte |
 | **El farolero,** un autómata que enciende las lámparas y no te hace nada | La mina. Sabe la ronda y se mete en los huecos antes de que pase el taladro: mirándolo se aprende |

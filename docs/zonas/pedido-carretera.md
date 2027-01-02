@@ -16,22 +16,30 @@
 - **La tripa:** blanda, de color arcilla rosada, con la boca en medio. Solo se ve cuando se levanta.
 - **Cómo se la descubre:** tumbada se confunde con la calle, pero sus juntas están limpias, sin una brizna de hierba.
 
-**Qué hace:**
+**Qué hace** (cambiado por el dueño con el Cartógrafo, 2 de enero de 2027): embosca **una sola vez**. Donde se tumba había suelo, así que al levantarse queda un hoyo; no puede volver a esconderse y que el suelo desaparezca otra vez porque sí.
 
 | Postura | Cuánto | Cómo se ve |
 |---|---|---|
 | Tumbada | Hasta que la pisas o te paras a menos de una casilla | Solo losas. Los ojos, cerrados |
 | Aviso | 0,6 s | Las losas tiemblan y abre los ojos |
-| El golpe | 0,25 s | Dobla de golpe la parte de delante hacia atrás, como una trampilla que gira un poco por delante de las alas, y lanza a quien tiene encima por encima de su cola |
+| La emboscada | 0,25 s | Dobla de golpe la parte de delante hacia atrás, como una trampilla que gira un poco por delante de las alas, y lanza a quien tiene encima por encima de su cola |
 | Vendida | 1,6 s | La parte de delante queda echada hacia atrás, pasada la vertical y apoyada en la cola: la tripa mira al cielo, con la boca en medio. La zona de golpe es lo que se ve, la tripa y lo que asoma debajo; donde estaba la parte de delante queda el suelo vacío |
 | Cae | 0,3 s | Vuelve a tumbarse, y el borde da contra el suelo |
-| Se desliza | Anda | Pegada al suelo, con los bordes ondulando, hasta otro sitio de la calle |
-| Se coloca | 0,8 s | Se remueve hasta encajar |
+| Te persigue | Anda | Sale del hoyo, que se queda ahí, y va por encima del suelo con los ojos abiertos y los bordes ondulando. Ya no se esconde |
+| Planchazo, el ataque de siempre | tripa al aire 0,8 s; cae en 0,2 s | Levanta la parte de delante y enseña la tripa: es el aviso y su punto débil. Al caer, un anillo crece a su alrededor hasta unas 4,2 casillas en 0,7 s, y te lanza |
+| Aturdida | cerca de 1 s | Después de cada planchazo |
+| Coletazo, para más adelante en la partida | aviso 0,55 s; barrido, algo menos de 0,5 s | Si te pones detrás, recoge la cola y barre con ella, un 60 % más larga |
 | Muerta | | Las losas sueltas y separadas, como una calle rota |
+
+**El anillo:** el suelo entero se ondula y se curva, con sus losas. No es una ola de tierra. Es una nova, pero no tiene que parecerse a la del mago: basta con que la recuerde.
+
+Los tiempos y medidas del planchazo y del coletazo son una propuesta del Cartógrafo, por ajustar en el juego.
 
 **Variantes:** tres, elegidas: losas de caliza clara, adoquines pequeños y grises, y lajas de arenisca naranja con un sol grabado.
 
-**Para saber cómo se pelea:** si la ves antes, le lanzas algo desde lejos y se levanta sin nadie encima. Vida 110 y daño 16 (un bruto de piedra tiene 70 y 14). Enseña tierra y trampa.
+**Para saber cómo se pelea:** si la ves antes, le lanzas algo desde lejos y se levanta sin nadie encima. Vida 110 y daño 16 (un bruto de piedra tiene 70 y 14). Ese golpe desde lejos gasta la emboscada igual. Enseña tierra, trampa (la emboscada) y nova (el planchazo); el coletazo, de momento, nada.
+
+**Por decidir:** si te sales de la calle, tiene que seguirte, o se la mata desde la hierba sin riesgo. Entonces el anillo ha de servir también sobre tierra sin losas. Propuesta de Claude.
 
 ## 2. El taladro
 
