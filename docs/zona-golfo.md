@@ -38,12 +38,54 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | pools | baths>`. La montañ
 
 **Por qué le basta con esta cala** (lo preguntó el dueño; cuentas a ojo de Claude, con una casilla de un metro y mil personas a bordo): hay unas 20.000 toneladas de agua. La gente gasta menos de 100 al día; las calderas, unas 3.000 si anda sin parar. Da para una semana larga, lo que se supone que dura la vuelta; lo de un día de cada cuatro es cosa del juego. Llena, lleva un depósito de cinco metros de alto debajo de toda la ciudad, así que una cala mayor no le serviría.
 
-## Las misiones (idea aprobada; los pasos, sin escribir)
+## Las misiones
 
-- **Cada vez hay menos peces.** El agua hirviendo del desagüe mata a las crías. Lo bueno para todos: pozas en escalera que la enfrían antes de llegar al mar, y que además son baños. También puedes cerrarle la compuerta, y se va a beber a otra parte.
-- **El goliat que se fue.** Uno joven ha dejado la ciudad de la tierra y se esconde aquí. Dos de los suyos lo buscan. Ha dado su palabra de no contar por qué se lo pidieron.
+**La idea de las dos, aprobada por el dueño** (2 de enero de 2027). **Los pasos, los nombres y el secreto, propuesta de Claude, sin su sí todavía.**
 
-**El secreto,** sin diseñar: qué hay en la cueva del fondo.
+**La gente.** **Grete,** la que toca el cuerno cuando viene la ciudad. **Hakon,** el pescador más viejo, y su nieta **Marit,** doce años, que lo cuenta todo. **Jorun,** la tabernera. **Embla,** la de la casa que se bajó: llevaba una caldera. **Birk,** el que maneja las bocas de la ciudad. Los goliats: **Hauk,** diecinueve años, y los dos que lo buscan, **Solvi** y **Brant.**
+
+### 1. Cada vez menos
+
+1. **El cuerno.** La ciudad para, la cala baja y Grete toca. Te dan una cesta y corres con todos al fondo. Cuando el cuerno suena otra vez hay que subir: vuelve el agua. Solo has visto peces grandes y viejos, ninguno pequeño.
+2. **Las muescas de Marit.** Apunta las cestas de cada visita en la pared del cobertizo. Cada vez son menos. Hakon dice que las mangueras se tragan las crías; otros, que pescan demasiado.
+3. **Qué pasa.** En las rejas de las bocas no hay ni una cría. Te plantas en la zanja cuando la ciudad suelta el agua: sale hirviendo y va derecha al rincón donde nacen. Embla sabe por qué ahora: antes la ciudad esperaba a que se enfriara; desde que da la vuelta entera, hace veinte años, tiene prisa.
+4. **Birk te ofrece sesenta coronas** por decir que es cosa de la pesca.
+5. **Tú decides.** Si haces las pozas: cinco hoyos en la zanja, con tierra, acero o una pala, y losas que se giran a mano para que el agua dé el rodeo largo. Se prueba con la ciudad delante: si corre mucho, llega caliente; si corre poco, rebosa hacia el pueblo. El viento la enfría y la planta sujeta los bordes. La escarcha enfría solo esa vez; la arena deja escapar el agua.
+
+| Qué haces | Qué queda |
+|---|---|
+| **Las pozas** (bueno para todos) | Marit y tú soltáis un cubo de crías en el rincón. A los días hay un brillo de plata. Hakon es el primero que mete los pies en una poza, y no sale. Embla por fin tiene vecinos. Si la ciudad se va, de aquí salen los baños |
+| **Cierras la compuerta** | La ciudad llega con sed y golpea el muro. Tras tres vueltas se va a beber más al este y, de camino, seca pozos del desierto. Los peces vuelven, pero ya no hay cala seca ni mercado: dos casas se cierran |
+| **Coges el dinero** | Dejan de pescar y da igual. Cada vez bajan con menos cestas, y un día el cuerno suena y no corre nadie. Quedan dos casas con luz |
+
+Si la ciudad ya se fue antes de empezarla, no hay misión: los peces vuelven solos y nadie ha pensado en unos baños.
+
+### 2. Una piedra de menos
+
+1. **La lumbre.** Solvi y Brant te preguntan si has visto a uno como ellos, más joven. No dicen por qué lo buscan: han dado su palabra.
+2. **La fila de piedras.** El goliat que sale a un encargo deja una con su marca: es su palabra de que vuelve. Al final hay un hueco escarbado. Hauk sacó la suya y se la llevó.
+3. **Bajamar miente.** Nadie ha visto a nadie, y cada uno lo niega de una forma. Pero hay barcas que dos hombres no mueven y amanecen varadas, una cama hecha con redes, un plato enorme en la taberna. Jorun lo esconde porque trabaja por cuatro y pide perdón por todo.
+4. **Hauk, en el cobertizo.** Nació abajo y nunca había visto el mar. Lleva un saco con once cosas: un mitón, un nudo, un peine de hueso. No dice de quién son; también ha dado su palabra. Lo entiendes tú: los de abajo juraron no escribir, y nadie les hizo jurar que no mandarían un mitón. Una es de Ulfar, para Hervor (`zona-llanos-altos.md`).
+5. **Su plan no vale.** Quiere esconderse en la ciudad y bajar en la cantera, lo más cerca del hielo. Embla sabe lo que él no: antes para dentro de la montaña, debajo mismo de su casa.
+6. **Tú decides.**
+
+| Qué haces | Qué queda |
+|---|---|
+| **Que ponga su piedra** (bueno para todos) | Se la saca del saco y la deja en la fila delante de los dos: vuelve. Ya no es un huido, sale a un encargo. Solvi mira a otro lado, y Brant le da la número doce, que llevaba encima desde el principio. Lo encuentras luego en el hielo, repartiendo, y un día la piedra no está: ha vuelto |
+| **Lo ayudas a escapar** | De noche, en la barca de Hakon. Llega al hielo. Los dos de la lumbre no pueden volver sin él, y siguen ahí en cada visita, con más leña y menos conversación |
+| **Lo entregas** | Va sin pelear. En la ciudad de la tierra se fían más de ti. Lo ves en la sala de carga, y no te saluda. Los once saben quién fue |
+| **Lo dejas subir a la ciudad** | Lo cogen en el túnel. Como si lo hubieras entregado, pero sin que nadie te lo agradezca |
+
+**No cuenta el secreto de la ciudad de la tierra,** solo deja ver que hay uno: gente que no puede irse ni escribir.
+
+## El secreto: la ventana de abajo
+
+1. **La cueva** sube hacia dentro, así que tiene aire aunque la cala esté llena. Se entra con la cala seca o con la burbuja.
+2. **Dentro hay una habitación.** La talló **Dagfin,** el enano que levantó el muro, y vivió ahí hasta morir: una cama, una mesa y **un ventanal de vidrio gordo que da a la cala por debajo del agua.** Es una vista de frente: los barcos hundidos y los peces; con la cala seca, la gente con sus cestas; con los baños, piernas que patalean.
+3. **Si te quedas mirando, vuelve el agua y te encierra.** La salida es una escalera de hierro hasta la caseta de la compuerta, con una trampilla que solo se abre desde abajo. Desde entonces es un atajo.
+4. **Una caja de hierro** con tres ruedas y una frase: «La noche que no debimos seguir». Se abre con la fecha tallada en la boca del primer túnel, que es la de Vegahonda.
+5. **El premio: una de las dos páginas arrancadas del cuaderno de ruta** (`ciudades.md`). Es de hace sesenta años, de la noche del volcán: las horas, los golpes, y la orden de seguir. Dagfin la arrancó, no se atrevió a enseñarla ni a quemarla, y se quedó a vivir al lado.
+6. **Para qué vale:** es un tesoro. Aldous entiende al fin que no fue él; en la reunión de la ciudad de acero es una prueba; y hay quien allí pagaría mucho por quemarla.
 
 ## Cómo queda después de la ciudad de acero
 
@@ -74,4 +116,4 @@ La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
 
 ## Falta
 
-Los pasos de las misiones, el secreto, las criaturas y el pedido al Cartógrafo.
+El sí a los pasos y al secreto, los apuntes y rumores, las criaturas y el pedido al Cartógrafo.
