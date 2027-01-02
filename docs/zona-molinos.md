@@ -59,6 +59,36 @@ El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
 
 **Lo que hay que vigilar:** Agda también sale de noche (`aventureros-encargos-nuevos.md`), pero ella te habla; aquí son once a la vez y dormidos. La granja de la batalla siembra donde se apagan los hechizos: su trigo también sueña hasta el relevo.
 
+## La secundaria: «Las aspas en cruz» (aprobada por el dueño, 2 de enero de 2027)
+
+**En una frase:** dos molineros peleados llevan ocho años creyendo que el otro dejó de darles las buenas noches, y es que el molino de en medio ya no repite el mensaje.
+
+**El código.** Parados, los molinos hablan con la postura de las aspas, como en los molinos de verdad: **en cruz,** vuelvo enseguida; **en equis,** se acabó el día, buenas noches; **un aspa justo antes de llegar arriba,** alegría; **un aspa recién pasada de arriba,** luto.
+
+**La gente.** **Alvar** lleva el segundo molino e **Inga** el cuarto. Se pelearon hace veinte años y no se hablan, pero cada noche ponían la equis. Del segundo no se ve el cuarto: el tercero lo tapa, y Asmund repetía el mensaje. Cuando murió Signy lo paró y no dijo nada, por vergüenza.
+
+1. Uno de los dos, el que trates antes, te pregunta como quien no quiere la cosa si el otro sigue vivo.
+2. **Aprendes el código:** está pintado en una viga del primer molino, y los viejos de la aldea recuerdan alguna postura.
+3. **Repites el mensaje** en el tercero, girando las aspas a mano o con viento. Se hace de frente: se ve el molino de al lado y lo copias antes de que se haga de noche. Las rachas te las mueven.
+4. Van contestando, y lo que se dicen deja de ser solo «buenas noches».
+
+| Qué haces | Qué queda |
+|---|---|
+| **Los pasas tal cual** (bueno para todos) | Una noche los dos ponen alegría a la vez, y suben a la loma a hablar. La fila entera vuelve a usar el código |
+| **Los cambias** | Haces que se junten antes, o que se peleen del todo. Se enteran cuando comparan lo que se dijeron |
+| **Se lo dices a la cara** | Se mueren de vergüenza. Se saludan de día, pero nadie vuelve a usar las aspas |
+
+- **La pista para la principal:** el tercer molino se quedó parado en la postura de **luto.** Está a la vista desde que llegas. Quien aprenda el código sabe que Signy murió antes de que Asmund lo cuente.
+- **Si el tercer molino ya gira** (final bueno de la principal), es Asmund quien repite, y te pide que se lo expliques tú a los otros dos.
+- **El premio:** dinero, y **los molinos te avisan desde lejos:** luto si sale oscuridad en el campo de batalla, alegría si hay viajeros acampados.
+
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Enteras en `zonas/pedido-llanos-criaturas.md`. El hámster de grano, en `zona-bajada.md`.
+
+- **Gato de espigas** (planta, sin forma): en la hierba alta no se ve; la racha dobla la hierba hacia un lado y por donde va él la línea va al revés. Aquí, en El Alto y en los llanos altos. Con el ave vendida no hay rachas, y entonces se ve moverse la única hierba que se mueve.
+- **Ganso de fuelle** (canalización de viento), de tres en tres, en las orillas del arroyo y la charca grande, lejos de la aldea. También en el río de la batalla, y en el lago de Hollowmere si vuelve.
+
 ## Lo que toca
 
 | Lado | Qué hay |
@@ -72,4 +102,4 @@ El sueño era de ellos dos: sin escudo, el trigo vuelve a ser trigo.
 
 ## Por decidir
 
-Las criaturas, además del hámster de grano; una misión secundaria.
+Nada, por ahora.

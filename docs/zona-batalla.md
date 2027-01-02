@@ -102,6 +102,34 @@ Programa: `python tools/planos/batalla_sello.py docs/zonas/batalla-sello.jpg`.
 
 **No depende de Los molinos.** Se hacen en cualquier orden: allí la causa es el escudo; aquí, el sello. El lago se queda con esa forma, y el mapa puede enseñarla.
 
+## La secundaria: «La misma tumba» (aprobada por el dueño, 2 de enero de 2027)
+
+**En una frase:** dos viejos llevan flores a la misma tumba sin nombre, cada uno seguro de que es la de su hermano, y no es de ninguno.
+
+**La gente.** **Dagmar** busca a su hermana **Thyra,** del Círculo; **Ketil,** a su hermano **Alrik,** de la Orden. Las torres les escribieron «desaparecido» y nada más. Vienen una vez al año, cada uno por su lado. Este año coinciden y discuten. No pueden entrar en el hospital, rodeado de hechizos y de bichos, y te lo piden a ti.
+
+1. **El hospital, de frente:** las camas de los dos bandos y lo que dejó cada uno. Dos están juntas, una blanca y otra negra, hechas, sin botas debajo. En la tablilla: **Alrik y Thyra, salieron de noche.**
+2. **Por dónde:** el rastro de lo que fueron soltando va hacia el sur, a Los molinos. Son los dos del escudo.
+
+| Qué haces | Qué queda |
+|---|---|
+| **Les cuentas toda la verdad y les das las dos insignias** (bueno para todos) | Las entierran juntas en esa tumba y le ponen los dos nombres. Vuelven cada año, ya juntos |
+| **Les mientes:** la tumba es del suyo, a cada uno por separado | Se van en paz, hasta que un año se lo digan el uno al otro |
+| **Dices solo que desertaron** | Ketil no vuelve. Dagmar sigue trayendo flores, pero a todas |
+
+- **Si aún no has relevado el escudo,** esto te lleva hasta él; los viejos esperan. Si ya lo hiciste, tienes las insignias encima.
+- **Las insignias solo se dan una vez:** aquí, o a Maren. Ella no se enfada si sabe dónde están.
+
+## Las criaturas (aprobadas por el dueño, 2 de enero de 2027)
+
+Enteras en `zonas/pedido-llanos-criaturas.md`. También hay hámsteres de grano junto a la granja, y gansos de fuelle en el río.
+
+- **Escarabajo bebehechizos** (haz, del elemento que haya bebido): junto a cada hechizo vivo. Cuando apagas uno, se van al siguiente. Sin ninguno, se mudan a donde un elemento sea muy fuerte: los manantiales de la ceniza, la pared de Rimewater, la cima del Risco, que también son su sitio.
+- **Jabalí de hierro** (acero, sin forma), el pesado, de uno en uno: entre las trincheras. También en Las peñas, mayor que los de allí, en el bosque de la Horca y en las tierras del acero.
+  - **Se estampa contra lo que le pongas delante** (dueño): piedra, parapeto, máquina, árbol o un muro tuyo. Se queda con los colmillos clavados y las patas de atrás escarbando, unos tres segundos.
+  - **Una tienda se la lleva puesta** y corre a ciegas hasta que choca. **Esa tienda ya no vuelve:** la lona se queda rota donde cayó. Es un regalo cuando lo hay, no la manera normal de ganarle.
+- **Sombra sin dueño** (oscuridad, sin forma): solo de noche, y solo por el hueco de un hechizo apagado. Junto a un fuego o una luz se queda pegada al suelo. También en la Estrella Hueca. **Solo te enseña oscuridad si ya la has aprendido.**
+
 ## Lo que se hace
 
 - **Donde un hechizo sigue vivo, los tuyos cambian** (`entorno.md`): pelear es llevar a cada enemigo a la mancha que te conviene.
@@ -121,4 +149,4 @@ Programa: `python tools/planos/batalla_sello.py docs/zonas/batalla-sello.jpg`.
 
 ## Por decidir
 
-Qué hacía Maren aquí (su arcón, `zona-hollowmere.md`); qué criaturas hay; una misión secundaria.
+Qué hacía Maren aquí (su arcón, `zona-hollowmere.md`).
