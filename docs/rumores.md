@@ -87,3 +87,16 @@ Todos llevan a algo que ya está hecho:
 - **Que no hablen todos a la vez:** una pareja por zona como mucho, y nunca en combate ni en medio de una misión con diálogo.
 - **Que no te pare:** se oye andando despacio al lado. Nada de quedarse quieto obligado.
 - **Que no canse:** cada conversación se apunta una vez. Luego esas parejas hablan de otras cosas.
+
+## Recuerdos: lo que ve tu mago (idea y nombre del dueño, 2 de enero de 2027; sin construir)
+
+Los rumores son lo que te cuentan. **Los Recuerdos son lo que has visto tú** y has apuntado para no olvidarlo. Van en la misma pestaña, la tercera al lado de Misiones y Rumores.
+
+- **Con dibujo:** un apunte rápido a lápiz y una o dos frases de tu mago. El ejemplo del dueño, el pico del gigante en la cascada de Rimewater, con su signo: «Un pico tan grande como una puerta, arriba de una cascada. Tenía este signo.»
+- **Solo si sirve para más adelante.** Lo que se resuelve en el momento no se apunta.
+- **Cuando encuentras la otra mitad, tu mago la dibuja al lado** y escribe lo que entiende. Ahí queda cerrado.
+- **Nunca dice que algo sea una pista** (Claude): solo lo que se ve. Y alguna página es nada más que una cosa bonita, para que estar apuntado no lo delate.
+- **El primero:** la sombra sin dueño (`zona-batalla.md`).
+- **No es lo mismo que** las Notas de campo (lo que hace tu magia en el mundo), los Apuntes (dentro de cada misión) ni los Tesoros (lo que llevas encima).
+
+**Otros que ya existen y servirían** (Claude): los hoyos junto al camino de la piedra, la isla dentro de una nube vista desde el mirador del Risco, la segunda sombra sobre las nubes y la huella del campo de batalla.
