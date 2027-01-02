@@ -100,7 +100,7 @@ Descritas enteras en `zonas/pedido-tendido-criaturas.md`; faltan los bocetos del
 | **Liebre erizada** | Corre en zigzag, se carga con el roce y salta en línea recta | Si falla, 2 s agotada. Mojada no se carga | Rayo, lanza (corrección del dueño) | La orilla del salar, los campos del Colegio |
 | **Alce de costra** (pesado) | Ya pedido con El paso del río | | Arena, nova | |
 
-**Al campamento no se acercan:** hay fuego y gente toda la noche, y a los longicornios los espantan a escobazos, pero los tramos viejos del cable ya no los vigila nadie. **Por decidir:** la naturaleza de la liebre, porque ninguna de las siete es rayo; el longicornio es de hierro y el siluro, de agua.
+**Al campamento no se acercan:** hay fuego y gente toda la noche, y a los longicornios los espantan a escobazos, pero los tramos viejos del cable ya no los vigila nadie. **Naturaleza:** la liebre, de rayo (dueño, 2 de enero); el longicornio, de hierro; el siluro, de agua. La de rayo no tiene todavía su columna en `naturalezas.md`, porque hasta ahora no había ninguna criatura que la usara: falta escribir cómo reacciona a cada elemento.
 
 ## Los bordes
 
