@@ -73,6 +73,7 @@ Al elegirse, se apunta en `docs/criaturas-tabla.txt` y se rehace con `python too
 - Los momentos con sus tiempos: sale, vuela, da, lo que queda, se apaga. Y qué pasa contra uno solo y contra una pared.
 - Tiene grosor y materia: nunca una línea de color. Tonos planos y bordes limpios.
 - No se dibuja más allá de lo que daña.
+- **Lo que se ve en el suelo hace lo que parece** (dueño, 2 de enero de 2027): si arde, quema; si es hielo, resbalas; si son raíces, sujetan. «Aquí hay una hoguera, pero si pasas por encima no te quema. ¿Por qué?». Vale para tus hechizos, los de las criaturas y lo que queda después de un golpe. O hace su efecto todo el tiempo que se ve, o no se deja. Lo que ya se ha apagado (ceniza, hollín, piedra rota) sí puede quedar, si no brilla ni se mueve.
 - Cada hechizo sirve por sí solo. El nombre sale del efecto y es un sustantivo (`docs/nombres-hechizos.md`).
 - Lo que haga el juego (luz, polvo, brasas) se dice, para que no lo pinte.
 
@@ -101,6 +102,7 @@ Al elegirse, se apunta en `docs/criaturas-tabla.txt` y se rehace con `python too
 - [ ] ¿Hay una postura o un estado por cada cosa que hace?
 - [ ] ¿Tamaños, tiempos y piezas sueltas de todo?
 - [ ] ¿Tiene sentido donde vive, se ve en más de un sitio y se ha dicho qué enseña?
+- [ ] ¿Todo lo que queda en el suelo hace lo que parece, mientras se ve?
 - [ ] ¿Está claro qué dibuja él y qué pone el juego?
 - [ ] ¿Le diste tu opinión antes de escribirlo?
 - [ ] ¿Lo ha aprobado el dueño?
