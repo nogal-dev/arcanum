@@ -11,16 +11,33 @@ Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregid
 - **Pueden compartir** las de un cuerpo parecido: a varios de pelo les puede pasar lo mismo.
 - **Resistencias, aparte:** que un elemento haga algo más o algo menos de daño según lo que son podría estar bien en el futuro. Por pensar.
 
-**A quién le toca revisión** (propuesta de Claude; hoy todas usan la tabla entera):
+**Una a una** (propuesta de Claude, mirando sus dibujos; pendiente del sí del dueño). Se usan las mismas siete palabras de siempre.
 
-| Cuerpo | Criaturas |
-|---|---|
-| Hechas de su elemento: se quedan | Gota de escoria, las cinco de piedra, gotita, escarchillo, mole glacial, remolino de polvo, fuego fatuo de niebla, céfiro, centinela de hierro, centinela de la tormenta, gólem de yunque, acechador del pantano |
-| Objeto con algo dentro: por su objeto | Olla a presión (ya tiene la suya), rana de papel y serpiente de pergamino (papel: arden), ermitaños de tintero y del depósito (tinta) |
-| Animal: una o dos propias | Salamandra, mantis, anguila, medusa, pulpo, pez pluma, halcón, comadreja, chotacabras, gusano de hielo, araña de carámbano |
-| Persona o con forma de persona | Arquera de hielo, lancero del cielo, llamavientos |
+**Se quedan con la tabla entera,** porque están hechas de su elemento: gota de escoria, duende de guijarro, bruto, púa de aguja, montículo temblón, gólem de la mina, gólem de yunque, gotita, arquera de hielo (una armadura de hielo sin nadie dentro), fuego fatuo de niebla, acechador del pantano, remolino de polvo, céfiro, escarchillo, mole glacial, centinela de hierro y centinela de la tormenta.
 
-La salamandra sí lleva brasa en la garganta cuando va a escupir, así que el agua se la apaga: ahí la regla y la tabla dicen lo mismo. Los guardianes se miran uno a uno.
+| Criatura | Hoy | Le queda |
+|---|---|---|
+| Salamandra de ascuas | 6, de brasa | **Agua:** si le das cuando hincha la garganta, le apaga la brasa (corta). **Fuego:** se lo come (aviva) |
+| Mantis de atizadores | 6, de brasa | **Agua o hielo:** antes de lanzarlos, se le enfrían los atizadores (corta) |
+| Olla a presión | 6, de brasa, y la suya | **Agua o hielo** la apagan (ya lo hace). **Fuego:** hierve antes (aviva) |
+| Anguila, medusa | 7, de agua | **Rayo:** pasa por el agua a quien esté cerca (contagia) |
+| Pez pluma | 7, de agua | **Rayo,** igual, mientras esté en el agua |
+| Pulpo lector | 7, de agua | **Fuego:** mientras lee, le quema la página (corta) |
+| Rana de papel mojado | 7, de agua | **Fuego:** primero la seca y, con tres cargas de Quemado, arde y lo pasa (contagia) |
+| Serpiente de pergamino | 7, de agua | **Fuego:** arde y lo pasa (contagia). **Agua:** se reblandece (frena) |
+| Ermitaño de tintero | 7, de agua | **Agua o hielo, si antes la has calentado:** el cristal se raja (agrieta) |
+| Ermitaño del depósito | 7, de agua | Lo del cristal, igual. **Hielo:** se le hiela la tinta cuando va a salpicar (corta) |
+| Comadreja de viento, chotacabras, las tres hoces | 5, de aire | **De pelo o pluma. Agua:** empapadas, van más despacio (frena). Las hoces, además, lo del tarro, que ya está |
+| Halcón del vendaval | 5, de aire | De pluma, como las anteriores; se remira cuando tenga dibujo |
+| Gusano de hielo | 6, de hielo | **Fuego:** lo obliga a esconderse antes de morder (corta) |
+| Araña de carámbano | 6, de hielo | Solo lo de sus hilos, que ya está |
+| Llamavientos, lancero del cielo | 5, de aire | Nada: son gente |
+
+**Guardianes.** El Guardián de Ceniza, el Coloso y el Corazón de Escarcha se quedan: son de brasa, de piedra y de hielo. **Halla e Ivo son personas: nada.** Los jefes de mazmorra, como estaban.
+
+**Las que vienen:** la liebre erizada es de pelo, pero el agua, en vez de frenarla, no la deja cargarse.
+
+**Lo que cambia en el bestiario:** hoy lo que descubres de una vale para todas las de su elemento. Ahora valdrá para las hechas de lo mismo y para las de pelo y pluma; lo demás se descubre con cada una.
 
 ## La idea
 
