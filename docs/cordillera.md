@@ -39,5 +39,6 @@ Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 
 - **La Calma entera** se corre 12 casillas a la izquierda respecto a lo demás, con las mismas peñas y los mismos puentes, para dejar sitio a la ladera del trineo.
 - **El trineo baja por la ladera** (idea del dueño, 2 de enero): no hay monte suelto ni cresta. El Risco es una sola montaña, y su costado este baja al valle del camino. De abajo arriba: el valle, la ladera, una repisa por la que va el trineo (del borde de la nieve al prado), más ladera, y encima los escalones. Junto a La Calma, la ladera acaba arriba en un borde de roca con la nube detrás. Es empinada y no se sube a pie.
 - **Las rachas de la carrera se quedan** como están en el juego (dueño, 2 de enero): son parte de la carrera. Propuesta de Claude, para que cuadre con ir pegado a la ladera: que entren por dos o tres cortes del borde de arriba, que se vean venir.
+- **Extra: nieve suelta en la carrera** (al dueño le convence, 2 de enero): en algún sitio cae nieve de la ladera de arriba a la pista, avisada, y hay que esquivarla. Además de las rachas, no en su lugar.
 - **Las salidas:** a Las cuestas por el este (y 196), a La bajada por arriba (x 169,6), al puerto por el derrumbe (y 24), a Rimewater por abajo (x 40).
 - **Los montes de los lados no se suben.**
