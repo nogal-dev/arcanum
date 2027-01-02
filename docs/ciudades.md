@@ -421,7 +421,7 @@ Programa: `tools/planos/zonas/arena.py`. 240 × 180 casillas, esquina (1010, -70
 ![El plano](zonas/agua-plano.jpg)
 ![Mientras bajas en la campana](zonas/agua-corte.jpg)
 
-Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 274 × 234 casillas, en mitad del golfo. La parte seca mide casi 100 de ancho y 112 de alto: el dueño la pidió un poco mayor, porque al principio es lo único que se puede andar.
+Programas: `tools/planos/zonas/agua.py` y `agua_corte.py`. 274 × 234 casillas, en mitad del golfo. **Recolocada en el continente el 2 de enero** (el dueño pidió centrarla; el sitio exacto, propuesta de Claude): estaba pegada a la costa de los elfos, tapando su puerto. Ahora tiene 87 casillas al norte, 105 al sur y 168 hasta los muelles de la capital, y una línea ley mediana pasa por su torre, que es de donde los magos sacan la fuerza de la cúpula. La parte seca mide casi 100 de ancho y 112 de alto: el dueño la pidió un poco mayor, porque al principio es lo único que se puede andar.
 
 **Aprobado por el dueño (1 de enero):**
 

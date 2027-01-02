@@ -12,7 +12,7 @@ RAYO,PLANTA,EXILE,FAIR,GALLOWS,ICE,EARTH=(285,212),(1083,285),(1432,768),(1116,8
 STRONG=[[(40,120),(150,178),RAYO,(640,175),PLANTA,(1420,365),(1590,400)],[(960,30),(1000,150),PLANTA,(1275,540),EXILE,(1592,968)],[(1592,690),EXILE,(1320,852),FAIR,(980,800),EARTH],
     [(1130,600),(1150,720),FAIR,(1010,1085),(800,1350),GALLOWS,(440,1597)],[(565,1597),GALLOWS,(447,1120),(388,690),RAYO,(222,30)]]   # each goes from one end of the land to the other; the third ends where the dwarves' runes drink it
 WAY=[(0,RAYO,PLANTA),(1,PLANTA,EXILE),(2,EXILE,FAIR),(3,FAIR,GALLOWS),(4,GALLOWS,RAYO)]   # the islands: along a strong one until another crosses it, and on by that one
-SURE=[[(1290,60),PLANTA,(980,560),EARTH,(700,1080),(585,1240),GALLOWS,(510,1600)],[(560,40),(650,210),(764,402),EARTH,(905,975),(1000,1262),(1050,1420)]]      # the two of the city of earth; the first reaches the great tree
+SURE=[[(1290,60),PLANTA,(1072.5,490),EARTH,(700,1080),(585,1240),GALLOWS,(510,1600)],[(560,40),(650,210),(764,402),EARTH,(905,975),(1000,1262),(1050,1420)]]      # the two of the city of earth; the first reaches the great tree
 MAYBE=[[ICE,(330,700),(509,765),(680,905),(960,900),FAIR],[(40,930),(268,905),(509,1000),(862,990),(1092,1010),(1375,962),(1590,930)],[(1330,1270),(1333,1190),(1375,962),(1310,866),(1262,700),(1250,540)],[(30,1500),(200,1462),GALLOWS,(760,1590)],[RAYO,(300,520),(268,905),(195,1068),(200,1462)]]
 # the points above are on the old map, 1600 across: taken to where each place is now
 def T(p):
