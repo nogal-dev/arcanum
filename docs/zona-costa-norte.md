@@ -57,7 +57,7 @@ Idea del dueño (2 de enero de 2027): volver con la burbuja de la ciudad del agu
 
 ## La misión principal: «La costa que se cae»
 
-**La idea y los cuatro finales, aprobados por el dueño** (2 de enero de 2027); el de las almejas y los nobles sale de una corrección suya. **Los pasos, los nombres y los detalles son de Claude, pendientes de su sí.**
+**La idea y los cuatro finales, aprobados por el dueño** (2 de enero de 2027); el de las almejas y los nobles sale de una corrección suya. **Los pasos, los nombres y los detalles, de Claude, aprobados** (mismo día).
 
 **La gente.** **Wilma,** que manda en las grúas y no piensa mudarse otra vez. **Gerrit,** el de los bueyes, que quiere irse ya. **Rikke,** capitana del barco que se atasca. **Birgit,** de las casas colgadas: dice que tiene ciento cuatro años, baja por la cuerda a por huevos y nadie la cree. **Ambros,** el alquimista. Sus tres alumnos de hace treinta años: **Sefa** (ya está en el mercado de la capital), **Theobald,** el monje del licor, en las viñas del Alto, e **Isolde,** la envenenadora de Ninguna Parte. **Casimir,** secretario de **lady Ottoline,** del barrio noble. **Agnete,** la del retrato del fondo.
 
