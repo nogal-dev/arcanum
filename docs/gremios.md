@@ -7,7 +7,7 @@ Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en pro
 - **Cambio (24 de diciembre): los aventureros sí miran lo que eres.** No aceptan a un mago malvado, y si te vuelves uno te echan. A cambio hay otro gremio para quien va por ese lado (más abajo). Artificieros y cartógrafos siguen siendo para todos.
 - Dos gremios aparte de las torres (al principio, los dos fuera del karma), para dar más tareas y más líneas de progresión, y un mundo más vivo. La magia no es solo de los magos.
 - **Aventureros:** como en el anime. Gente de distintas clases, edificio de un par de pisos, tablón con misiones (cazar una bestia que ha aparecido, recolección que sea interesante y no «tráeme diez plantas»), rangos y recompensas propios. Lo ve en el mercado, junto a la taberna; si no, en los muelles.
-- **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no sube el daño de tus hechizos**: cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
+- **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no va casi nunca de daño** (la regla, abajo): cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
 - Nada de equipo al azar, como ya estaba decidido.
 - **Compañeros (24 de diciembre):** puedes conseguirlos y formar un grupo, solo para algunas misiones del gremio de aventureros. **Se eligen al subir de rango,** uno entre dos en cada ascenso (25 de diciembre). El nombre del grupo lo pones tú al volver del primero, y los que no eliges siguen en el gremio. Y contratos de cazador, para acabar con bestias.
 - **Una sucursal en Hollowmere (25 de diciembre),** donde puedes conocer el gremio y subir como mucho de la D a la C. Para seguir hay que ir al cuartel general de la capital (`gremios-historias.md`).
@@ -184,7 +184,9 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 **Recetas encontradas por el mundo** (idea del dueño, 2 de enero de 2027). Igual que las de pociones: das con los planos en algún sitio, y solo se pueden fabricar en el gremio. Tu libro apunta lo que tú entenderías: si no conoces el gremio, que se lo preguntes a alguien que trabaje el metal; él te manda a la capital; y si ya eres del gremio, que puedes hacerlo tú. La primera, la ciudad de bolsillo (`zona-cuna.md`).
 
 **Tres reglas para que no se coman la magia**
-1. Una herramienta hace algo cómodo o algo nuevo. **Puede hacer daño ella sola; lo que no hace es subir el de tus hechizos** (dueño, corregido el 2 de enero de 2027: son dos cosas distintas).
+1. Una herramienta hace algo cómodo o algo nuevo. **El daño, solo en unas pocas y con miga** (dueño, 2 de enero de 2027, corrige lo que ponía aquí):
+   - **Vale:** la que hace daño ella sola, la que sube una cosa y baja otra (su ejemplo: una piedra de calor que sube el fuego y baja el agua) y la que da mucho a cambio de algo que fastidia de verdad.
+   - **No vale:** la subida plana, sin nada más («+100 % de daño», o una de «+50 %» para cada elemento), ni que casi todas vayan de daño.
 2. Conjurar siempre es más fuerte. El farol alumbra menos que tu fuego fatuo.
 3. Pocas y con nombre: unas quince o veinte en todo el juego, y un cinturón con tres ganchos. Elegir qué llevas es parte de la gracia.
 
