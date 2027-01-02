@@ -248,7 +248,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 | 5 | Acero y vapor | Dos derivados en uno. Necesita la tierra, el agua y la arena, y cambia el mapa entero |
 
 - **Acero y vapor empieza pronto y acaba la última.** La ves pasar desde el principio, y puedes subir y conocer a las dos mitades mucho antes de poder resolver nada.
-- **La carta entre el hielo y la tierra vale en los dos sentidos** (Claude): si llegas antes a la tierra, es un goliat joven quien te pide que les digas a los suyos que está bien, porque él ha dado su palabra de no escribir.
+- **La carta entre el hielo y la tierra vale en los dos sentidos** (Claude): si llegas antes a la tierra, es un goliat joven quien te pide que les digas a los suyos que está bien, porque él ha dado su palabra de no escribir. Uno de ellos es **Ulfar,** el hijo de la pastora de Los llanos altos (`zona-llanos-altos.md`).
 - **Tu pueblo** se funda con el tercer rango, hacia la 1. Empieza con la madera de las chabolas.
 - **La madera, de los leñadores del este de la capital.** No hace falta antes (dueño): cuando fundas tu pueblo ya has llegado a la capital, y el bosque lo conoces o te lo dice alguien.
 
