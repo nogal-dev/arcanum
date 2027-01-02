@@ -37,6 +37,8 @@ def paint():
     lay((~sea)*soft((1.1-inl)*2)*.8,(206,198,156)); LV=np.where(sea|(inl<2),98,LV)
     # what the castle has poured down its drain for centuries
     for x,y,r,cc in((231,13,11,(122,196,110)),(224,7,8,(196,92,168)),(240,10,7,(236,190,84)),(234,4,6,(110,90,190))): lay(nsea*soft((1-np.hypot((Xp-x)/r,(Yp-y)/r*1.4)+mid*.9+big*.5)*1.6)*.6,cc)
+    # clear water, where one can dive: the castle's other half lies at the bottom
+    q=np.hypot((Xp-210)/17,(Yp-5.6)/7.6)+mid*.1+big*.16; lay(nsea*soft((1-q)*5)*soft((dl-6)/1.5)*.9,blend((150,214,214),(120,190,202),soft((nz(5,77,2)-.45)*5))); lay(nsea*soft(1-np.abs(q-1)/.05)*soft((dl-6)/1)*.6,(226,246,244))
     # the ground that has sunk over the clams' galleries
     for x,y,r in PITS:
         q=np.hypot(Xp-x,(Yp-y)*1.15)+mid*1.6+big*1.2; lay(soft((r+2.4-q)/2)*.6,(168,150,112)); lay(soft((r-q)/.7),(120,106,90)); lay(soft((r*.78-q)/.8),(72,62,58)); lay(soft((r*.5-q)/.8),(58,112,128)); lay(soft((r-q)/.5)*soft((q-r+1.1)/.5)*soft((y-Yp)/r+.4)*.6,(206,194,166)); LV=np.where(q<r+2,97,LV)
@@ -94,7 +96,7 @@ def things(LV):
         q=rect(x,y,6,4.6,t); [i.stone(a+g.uniform(-.1,.1),b+g.uniform(-.1,.1),.5,g,(196,188,170)) for (a,b),_ in every(q+q[:1],.9) if at(a,b)!=98 and g.random()<.8]; spots.append((x,y,5))
     # the old road's end, on a rock by itself, with a house still on it
     x,y=STACK; q=rough(ring(x,y,7,14),4,.8,2); i.shade(q,2); i.poly([(a,b+2.6) for a,b in q],(128,114,98),dk,3); i.poly(q,(152,162,104),(206,198,160),3); [i.poly(rough(rect(x+1.6+k*.3,y+3+o*1.7-3,1.4,1.5),k+o,.07,2),(168,164,132),(120,110,92),1) for k in range(3) for o in range(3)]; i.house(x-2.6,y-1,5,4.2,.2,(128,112,98)); i.poly(rect(x-3.4,y-2,1.6,1.4,.3),(40,34,34),dk,1)
-    for x,y,r in((160,16,2.6),(184,19,2.2),(206,8,2.6),(252,24,3),(262,28,2),(22,2,2.2),(60,5,2.6)): i.poly([(a,b+1.2) for a,b in rough(ring(x,y,r,9),int(x),.4,2)],(112,100,88),dk,2); i.poly(rough(ring(x,y,r,9),int(x),.4,2),(168,160,136),None)
+    for x,y,r in((160,16,2.6),(184,19,2.2),(252,24,3),(262,28,2),(22,2,2.2),(60,5,2.6)): i.poly([(a,b+1.2) for a,b in rough(ring(x,y,r,9),int(x),.4,2)],(112,100,88),dk,2); i.poly(rough(ring(x,y,r,9),int(x),.4,2),(168,160,136),None)
     # the three hanging houses: half of each over the edge, on props, with their ropes
     for x,y,t,c in((27,16.6,.2,(150,92,66)),(37,18.6,.1,(118,112,106)),(47,19.6,.02,(146,112,68))):
         i.poly(rect(x,y-2.2,7.4,1.4,t),(112,80,56),dk,2); i.house(x,y-1,6,5.4,t,c); spots.append((x,y,7)); [i.line([(x+a,y-3.8),(x+a*1.1,y-8.6)],(232,222,190),2) for a in(-1.6,1.4)]; i.poly(rect(x+1.5,y-8.8,1.1,1.1),(178,138,84),dk,1)
@@ -105,7 +107,10 @@ def things(LV):
     for a,b,r in((203,42,3.2),(232,42,3.2),(203,24,2.8)): i.shade(ring(a,b,r,12),3); i.dot(a,b,r,wc,dk,4); i.dot(a,b,r*.66,(112,104,110),dk,2)
     i.poly(rect(214,42,4,2.8),(104,76,54),dk,2); i.house(218,31,15,8,0,(98,92,112)); i.dot(226.4,26.6,3.6,wc,dk,4); i.dot(226.4,26.6,2.4,(104,130,104),dk,2); [i.dot(228+k*.8,23-k*1.6,.7+k*.35,(150,206,130,150-k*26)) for k in range(5)]
     for a in(209,213): i.dot(a,37,1,(96,128,76),dk,1)
-    for a,b,t in((211,13,.5),(217,9.4,-.3),(223,12,.9),(214,5,1.3),(228,7,.2)): i.poly(rect(a,b,g.uniform(3,5),1.9,t),mix(wc,(70,90,104),.35),dk,2)
+    sub=(104,158,164); i.line([(198,9),(199,3.4),(208,1.6)],(84,136,146),16); i.line([(198,9),(199,3.4),(208,1.6)],sub,11); i.line([(203,10.4),(213,9),(214,3)],(84,136,146),14); i.line([(203,10.4),(213,9),(214,3)],sub,9)
+    for a,b,z in((198,9.4,2.2),(208,1.8,2),(221,4,1.8)): i.dot(a,b,z,sub,(74,124,136),3); i.dot(a,b,z*.55,(70,116,132))
+    i.poly(rect(205.6,5.6,6.4,4,.12),(128,140,158),(74,110,128),3); i.line([(202.5,5.2),(208.7,6)],(160,176,186),2)
+    for a,b,t in((211,13,.5),(217,12.4,-.3),(224,12,.9),(228,8,.2)): i.poly(rect(a,b,g.uniform(3,5),1.9,t),mix(wc,(70,90,104),.35),dk,2)
     i.dot(219,13.4,2.6,mix(wc,(70,90,104),.3),dk,3); i.dot(219,13.4,1.5,(70,100,120),dk,2)
     i.poly(rect(235,31,2,1.6,.5),(40,34,34),dk,2); i.line(sm([(235.4,30.4),(236.4,26.6),(235,21)],12),(122,196,110),9); i.line(sm([(236.4,31),(238,27),(238,21)],12),(196,92,168),5)
     spots+=[(218,32,20)]
@@ -164,7 +169,7 @@ def draw():
     m,LV=paint(); m=Image.fromarray(np.clip(m,0,255).astype('uint8')); i=things(LV); m.paste((26,24,30),(0,0),i.s.resize((w,h),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6)).point(lambda v:v*105//255)); t=i.i.resize((w,h),Image.LANCZOS); m.paste(t,(0,0),t)
     import grande as G; u=6.25; k=G.draw(None,u,False).crop([int(v*u) for v in(878.84,259,997.84,371.6)]).resize((int(CX*S),h-int(CY*S)),Image.LANCZOS) if not os.environ.get('FAST') else None
     k and m.paste(k,(0,int(CY*S))); return m
-SITES=((119,64,'El puerto de arriba','Las grúas suben el barco entero'),(139,104,'El camino de los barcos','Losas con dos surcos, de mar a mar'),(198,178,'El cambio','A medio camino: bueyes, cuadra y apartadero'),(206,262,'La playa del golfo','Aquí vuelven al agua'),(76,28,'Las casas que ya no están','Tres filas de cimientos; una ya cae'),(37,12,'Las casas colgadas','Antes estaban lejos del borde'),(218,36,'El castillo del acantilado','Medio en el agua. Siempre la misma cara'),(242,24,'El desagüe','Siglos de pociones que salieron mal'),(226,92,'La boca grande','Por aquí se baja a los túneles'),(246,76,'El suelo hundido','Cada hoyo, un túnel que se ha caído'),(174,20,'La roca de la casa','El camino viejo sigue ahí enfrente'),(171,86,'El barco del revés','Se rompió el carro, y viven en él'),(262,122,'El templo de los dioses','Un mural con las caras borradas'),(74,140,'La aldea de la otra orilla','Huertas para la capital'),(172,244,'La aldea de los muelles','Redes, barcas y quien guía los barcos'),(262,264,'El banco del golfo','De noche, algo brilla bajo el agua'),(222,176,'El campo de los viajeros','Junto al camino de los elfos'))
+SITES=((119,64,'El puerto de arriba','Las grúas suben el barco entero'),(139,104,'El camino de los barcos','Losas con dos surcos, de mar a mar'),(198,178,'El cambio','A medio camino: bueyes, cuadra y apartadero'),(206,262,'La playa del golfo','Aquí vuelven al agua'),(76,28,'Las casas que ya no están','Tres filas de cimientos; una ya cae'),(37,12,'Las casas colgadas','Antes estaban lejos del borde'),(218,36,'El castillo del acantilado','Medio en el agua. Siempre la misma cara'),(242,24,'El desagüe','Siglos de pociones que salieron mal'),(226,92,'La boca grande','Por aquí se baja a los túneles'),(246,76,'El suelo hundido','Cada hoyo, un túnel que se ha caído'),(174,20,'La roca de la casa','El camino viejo sigue ahí enfrente'),(171,86,'El barco del revés','Se rompió el carro, y viven en él'),(262,122,'El templo de los dioses','Un mural con las caras borradas'),(74,140,'La aldea de la otra orilla','Huertas para la capital'),(172,244,'La aldea de los muelles','Redes, barcas y quien guía los barcos'),(262,264,'El banco del golfo','De noche, algo brilla bajo el agua'),(222,176,'El campo de los viajeros','Junto al camino de los elfos'),(192,5,'El castillo hundido','Agua clara: se baja con la burbuja'))
 if __name__=='__main__':
     m=draw(); len(sys.argv)>2 and m.save(sys.argv[2],quality=92); s=m.copy(); d=ImageDraw.Draw(s); q=int(CX*S),int(CY*S); s.paste((247,240,222),(0,q[1],q[0],h),Image.new('L',(q[0],h-q[1]),110)); d.line([(0,q[1]),q,(q[0],h)],fill=(60,44,40),width=6)
     R_.sheet(s,'La costa del norte',[q[:2] for q in SITES],((3,42,'Al Colegio','lm'),(293,172,'Al bosque de los elfos','rm'),(75,236,'La capital','mm'),(262,5,'El mar del norte','mm'),(250,300,'El golfo','mm')),[q[2:] for q in SITES],((208,68),(232,80),(194,92),(212,112),(250,58),(178,46),(144,44),(282,80),(284,216),(284,246),(232,246),(20,80)),0,880,112).save(sys.argv[1],quality=86)

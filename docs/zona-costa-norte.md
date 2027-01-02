@@ -31,6 +31,29 @@ Un cuello de tierra entre dos mares. Por agua, para ir de uno a otro hay que rod
 15. **La aldea de los muelles.** Pescadores y quienes guían los barcos en la playa. A la capital van en barca.
 16. **El banco del golfo.** De noche se ve brillar algo bajo el agua: es la ciudad del agua, y nadie te lo dice.
 17. **El campo de los viajeros.**
+18. **El castillo hundido.** La otra mitad, en el fondo. Abajo, su apartado.
+
+## El castillo hundido
+
+Idea del dueño (2 de enero de 2027): volver con la burbuja de la ciudad del agua (`ciudades.md`) y explorar los restos. **Lo que hay abajo, de Claude, aprobado** (mismo día).
+
+- **Se ve desde el principio:** delante del castillo el agua es más clara y se adivinan los muros. Sin la burbuja no se puede entrar.
+- **El fondo:** un salón del revés, una escalera que ya no sube a nada, torres en las que se entra por la ventana.
+- **Las almejas más grandes** están justo debajo del desagüe, con el agua de colores cayéndoles encima. Quien no lo entendiera arriba lo entiende aquí.
+- **La bodega donde hizo la primera poción,** cerrada y con aire dentro: se entra buceando y se sale en seco.
+
+**Lo que hay en la bodega:**
+
+- **El retrato de una mujer.** El único del castillo con otra cara.
+- **El diario.** La poción de no morir era para ella, que estaba enferma. Él la probó primero, por si no era segura, y ella murió antes de que pudiera hacer la segunda.
+- **La receta original.** La perdió cuando el mar se llevó esta parte. Sin ella no ha podido deshacer lo suyo. Intentó bajar a por ella: se ahoga, no se muere y amanece en la playa.
+
+**Para qué sirve:**
+
+- **Si sigue allí,** la receta es otro camino al final bueno, sin juntar a los tres alumnos. La misión se puede acabar sin bucear.
+- **Si ya murió,** te enteras tarde de por qué lo hizo, y puedes dejar el retrato en su tumba.
+- **Si vendiste su secreto,** el diario cuenta lo que vendiste. Lo que pase entonces se piensa con la misión.
+- **Siempre** aprendes una poción de hoguera que solo está aquí. Su efecto, con las demás (`maestros.md`).
 
 ## Lo que se hace aquí
 

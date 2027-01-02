@@ -106,7 +106,7 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 | Una envenenadora del pueblo de los forajidos | Un veneno que duerme, para entrar callando |
 | El viejo alquimista | La poción más fuerte, la «de alquimista» de `dinero.md` |
 
-**El final.** Los otros tres fueron alumnos del viejo y se marcharon por lo mismo: encontró la manera de no morir, la probó en sí mismo y lleva siglos sin poder deshacerla. **Te pide la única receta que nunca le salió: la que lo mata.** Se la das, se la niegas o te quedas con su secreto para venderlo.
+**El final.** Los otros tres fueron alumnos del viejo y se marcharon por lo mismo: encontró la manera de no morir, la probó en sí mismo y lleva siglos sin poder deshacerla. **Te pide la única receta que nunca le salió: la que lo mata.** Se la das, se la niegas o te quedas con su secreto para venderlo. **El final bueno, dónde vive y para quién era la poción** (2 de enero de 2027): `zona-costa-norte.md`.
 
 Comprar pociones sigue sirviendo al principio; lo tuyo llega después, con el viaje hecho.
 
