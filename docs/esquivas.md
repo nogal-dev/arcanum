@@ -1,6 +1,6 @@
 # Las esquivas, elemento por elemento
 
-**Las doce, aprobadas por el dueño el 2 de enero de 2027.** La idea es suya: «como las invocaciones, un solo tipo de magia, que no combine con el resto, pero que haya una de cada elemento». **Sin montar.** Los daños, sobre un golpe normal de 100, por ajustar jugando. Los nombres, abajo, elegidos por él; falta el de agua.
+**Las doce, aprobadas por el dueño el 2 de enero de 2027.** La idea es suya: «como las invocaciones, un solo tipo de magia, que no combine con el resto, pero que haya una de cada elemento». **Sin montar.** Los daños, sobre un golpe normal de 100, por ajustar jugando. Los nombres, abajo, elegidos por él.
 
 ![Boceto](esquivas.png)
 
@@ -37,7 +37,7 @@ Los españoles, del dueño (2 de enero de 2027); los ingleses, propuesta. Al mon
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Estallido fugaz | Fleeting Blast |
-| Agua | (por elegir) |  |
+| Agua | Corriente submarina | Undertow |
 | Tierra | Catapulta rocosa | Rock Catapult |
 | Viento | Hojarasca | Fallen Leaves |
 | Rayo | Zigzag fulminante | Thunderous Zigzag |
@@ -64,4 +64,4 @@ Los españoles, del dueño (2 de enero de 2027); los ingleses, propuesta. Al mon
 
 ## Por decidir
 
-Quién las enseña y dónde; el nombre de la de agua.
+Quién las enseña y dónde.
