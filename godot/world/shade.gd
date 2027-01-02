@@ -65,6 +65,11 @@ static func _again(o: Dictionary) -> void:
 static func tex(ci: CanvasItem, t: Texture2D, x: Transform2D, r: Rect2, k := 1.0, from := Rect2()) -> bool:
 	if here(ci): _said(ci).append({"t": t, "x": x, "r": r, "k": k, "from": from})
 	return takes(ci)
+## The shadow of what stands on the ground begins at its feet: its outline, a few times over, from where it is to `off` (v0.212; the
+## Cartographer's rule). What is in the air has it apart, and only once.
+static func drag(ci: CanvasItem, t: Texture2D, turn: float, k: Vector2, off: Vector2, r: Rect2, from := Rect2(), air := false) -> void:
+	var n := 1 if air else clampi(ceili(off.length() / 4.0), 1, 3)
+	for i in n: tex(ci, t, Transform2D(turn, k, 0, off * (i + 1) / n), r, 1.0, from)
 static func oval(ci: CanvasItem, p: Vector2, r: float, k := 1.0, squash := Vector2.ONE, turn := 0.0) -> bool:
 	if here(ci): _said(ci).append({"c": r, "x": Transform2D(turn, squash, 0, p), "k": k})
 	return takes(ci)

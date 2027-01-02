@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.212: dos diseños por criatura, sus retratos y las noches de Aguaescarcha
+
+**Qué trae:** veinte criaturas corrientes salen con un diseño o con otro; 41 retratos de frente en el bestiario; el gusano de hielo y la araña de carámbano.
+
+**Lo que decidí yo:** el diseño sale al azar, mitad y mitad, salvo la gota: verde en la marisma y clara en la cueva del mar. El libro dibuja el que te atacó, y con los dos vistos un botón cambia de uno a otro. Bajo el hielo al gusano no le llega nada, y asoman por turnos. Nada lo saca de su agujero. La araña, una por noche, en el bosque de cristal; cuatro hilos como mucho.
+
+**Por mirar jugando:** si los hilos se ven a tiempo de noche sin luz; si cuatro gusanos por turnos agobian; y si un segundo sujeto se hace largo.
+
 ## v0.211: las doce olas
 
 **Qué trae:** lo aprobado en `olas.md`, con luz y oscuridad, sus nombres, sus iconos y las siete runas.

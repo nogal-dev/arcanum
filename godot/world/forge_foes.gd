@@ -32,10 +32,15 @@ static func book(id: String) -> Dictionary:
 	if _book.is_empty(): 
 		for q in ["forge", "water", "night"]: _book.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/foes/%s/foes.json" % q)))
 	return _book[id]
+static func has(id: String) -> bool:
+	if _book.is_empty(): book("imp")
+	return _book.has(id)
 
 
 static func pic(n: String) -> Texture2D:
-	if not _pics.has(n): _pics[n] = load("res://assets/foes/%s/%s.webp" % ["water" if WaterFoeData.OUT.has(n) or n in WaterFoes.INKS else "night" if n in NightFoes.SHEETS else "forge", n])
+	if not _pics.has(n):
+		var of := n.trim_suffix("_b")
+		_pics[n] = load("res://assets/foes/%s/%s.webp" % ["water" if WaterFoeData.OUT.has(of) or of in WaterFoes.INKS else "night" if of in NightFoes.SHEETS else "forge", n])
 	return _pics[n]
 
 
@@ -225,7 +230,7 @@ static func spikes(ci: CanvasItem, f: Dictionary) -> void:
 	if stuck > 0 and s.get("snapped", false): return
 	var fade := 1.0 if stuck <= 0 else 1 - smoothstep(MarshArt.STUCK * .55, MarshArt.STUCK, stuck)
 	var tail := maxf(start, start + (on_ - .13) * MarshArt.ARROW_SPEED)
-	var t := pic("blade")
+	var t := pic("file" if f.get("dress", "") == "_b" else "blade")
 	for side: float in [-1.0, 1.0]:
 		var tip: Vector2 = a + d * (gone - (6.0 if side > 0 else 0.0)) + n * side * 5 * f.k
 		if stuck <= 0:
@@ -261,16 +266,19 @@ static func draw_it(e: Enemy) -> void:
 
 
 ## One of its pictures, with its shadow and where it can be hit.
-static func paint(e: Enemy, id: String, n: int, up: Vector2, turn: float, size: Vector2, sheet := "") -> void:
-	var t := pic(id if sheet == "" else sheet)
-	var from := cell(id, n)
-	var k := size * T / px(id)
+static func paint(e: Enemy, id: String, n: int, up: Vector2, turn: float, size: Vector2, sheet := "", base := Vector2.ZERO) -> void:
+	var what := sheet if sheet != "" else id + e.dress
+	var b := what if has(what) else id      # (a sheet with nothing of its own but the drawing goes by its first one)
+	var t := pic(what)
+	var from := cell(b, n)
+	var k := size * T / px(b)
 	var box := Rect2(-from.size / 2, from.size)
-	Shade.tex(e, t, Transform2D(turn, k, 0, Vector2(3, 4) * absf(size.y) + (up if up.length() < 10 else Vector2.ZERO)), box, 1.0, from)
+	Shade.drag(e, t, turn, k, Vector2(3, 4) * absf(size.y) + (up if up.length() < 10 else Vector2.ZERO) + base, box, from, up.length() >= 10 or base != Vector2.ZERO)
+	up += base
 	e.draw_set_transform(up, turn, k)
 	e.draw_texture_rect_region(t, box, from, StoneArt.COLD if e.frozen > 0 else (StoneArt.DAZED if e.stun > 0 else Color.WHITE))
 	e.draw_set_transform(Vector2.ZERO)
-	for h in book(id).frames[n].hit: Hits.round_(up + (Vector2(h[0], h[1]) * size).rotated(turn), h[2] * absf(size.y))
+	for h in book(b).frames[n].hit: Hits.round_(up + (Vector2(h[0], h[1]) * size).rotated(turn), h[2] * absf(size.y))
 
 
 static func _face(e: Enemy) -> void:

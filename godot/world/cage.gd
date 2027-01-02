@@ -161,6 +161,7 @@ static func left_alone(e: Enemy) -> bool: return is_it(e)
 static func _in() -> void:
 	var e: Enemy = w.e
 	w.done = true
+	w.dress = e.dress
 	if w.rock != null: Grip.drop_rock(w.rock)
 	w.rock = null
 	if Grip.pushing() and is_same(Grip.held.thing, w.thing): Grip.let_go()
@@ -190,6 +191,7 @@ static func fell(e: Enemy) -> void:
 
 static func _chill() -> void:
 	var e: Enemy = w.e
+	w.dress = e.dress
 	var was := cold()
 	w.cool = CageData.COLD
 	w.told.erase("WARM")
@@ -197,7 +199,7 @@ static func _chill() -> void:
 	Sound.play("hit_steam", e.position, -3)
 	_once("COOL", e.position)
 	var k := Grip.add_rock(e.position, 14.0, 0)
-	k.draw = func(ci: CanvasItem, at: Vector2, _s: float) -> void: if Grip.in_hand(k): CageArt.beast(ci, "imp", at, (Run.P.aim - Run.P.position).angle() + PI, 1.0, CageArt.COLD)
+	k.draw = func(ci: CanvasItem, at: Vector2, _s: float) -> void: if Grip.in_hand(k): CageArt.beast(ci, "imp", at, (Run.P.aim - Run.P.position).angle() + PI, 1.0, CageArt.COLD, w.get("dress", ""))
 	k.put = func(p: Vector2) -> void: _down(p)
 	k.dropped = func() -> void:
 		w.rock = null

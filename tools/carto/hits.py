@@ -15,6 +15,8 @@ SETS = [
     ('deep/mine/golem-stand.webp', 64 / 48, 4), ('deep/mine/golem-strike.webp', 64 / 48, 4), ('deep/mine/heart-*-body.webp', 64 / 48, 4),
     ('foes/pebble-[!f]*.webp', 128 / 48, 2.2), ('foes/pebble-front.webp', 128 / 48, 2.2), ('foes/spiker-*.webp', 128 / 48, 2.2), ('foes/brute-*.webp', 2, 3), ('foes/quaker-*.webp', 2, 2.5),
     ('foes/wisp-*.webp', 128 / 48, .8), ('foes/lurker-*.webp', 128 / 48, 1.2), ('foes/archer-*.webp', 128 / 48, 1),
+    ('foes/pebble_b-[!f]*.webp', 128 / 48, .8), ('foes/pebble_b-front.webp', 128 / 48, .8), ('foes/spiker_b-*.webp', 128 / 48, .8), ('foes/brute_b-*.webp', 2, .8), ('foes/quaker_b-*.webp', 2, .8),
+    ('foes/wisp_b-*.webp', 128 / 48, .8), ('foes/lurker_b-*.webp', 128 / 48, 1.2), ('foes/archer_b-*.webp', 128 / 48, 1),
     ('forge/mother-stand-c*.webp', 0, 4), ('forge/mother-raise-c*.webp', 0, 4),
     ('quarry/colossus-body-?.webp', 64 / 48, 4), ('quarry/colossus-left-*.webp', 64 / 48, 4), ('quarry/colossus-right-*.webp', 64 / 48, 4), ('quarry/colossus-sleep.webp', 64 / 48, 4), ('quarry/colossus-rise*.webp', 64 / 48, 4),
     ('marsh/crab.webp', 96 / 58, 4), ('marsh/crab-bruised.webp', 96 / 58, 4), ('marsh/crabclaw-*.webp', 96 / 58, 4), ('marsh/crableg-*.webp', 96 / 58, 3), ('marsh/bow-worn.webp', 2, 4), ('marsh/roofshell.webp', 1.92, 4),

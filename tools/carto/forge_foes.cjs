@@ -12,8 +12,10 @@ const KINDS = {
   // (its left throw is the right one the other way round; of the spin, only how it opens its arms: the turning is the game's)
   forgegolem: ['forgeAnvilGolem', { idle: 6, walk: 22, throwR: 54, spinR: 12 }, { part: 'bare' }],
 };
-const DENSE = { forgegolem: 256, emberlancer: 192, blade: 192, crucible: 256, leaning: 256, pouring: 256, link: 256, linkSide: 256 };
-const BITS = ['fresh', 'warm', 'cold', 'blade', 'crucible', 'leaning', 'pouring', 'link', 'linkSide'];
+// (id_b: its second design, v0.212; Cartographer v1178 to v1184)
+for (const [id, design] of Object.entries({ imp: 'axolotl', cinderling: 'glass', flarecaller: 'censer', emberlancer: 'blued', forgegolem: 'brick' })) { const [piece, clips, more] = KINDS[id]; KINDS[id + '_b'] = [piece, clips, { ...more, design }]; }
+const DENSE = { forgegolem_b: 256, emberlancer_b: 192, file: 192, clayCrucible: 256, clayLeaning: 256, clayPouring: 256, forgegolem: 256, emberlancer: 192, blade: 192, crucible: 256, leaning: 256, pouring: 256, link: 256, linkSide: 256 };
+const BITS = ['fresh', 'warm', 'cold', 'blade', 'crucible', 'leaning', 'pouring', 'link', 'linkSide', 'file', 'clayCrucible', 'clayLeaning', 'clayPouring'];
 (async () => {
   const only = process.argv.slice(3), c = await openCarto(process.argv[2]), book = only.length ? JSON.parse(fs.readFileSync('test/forge_foes.json')) : {};
   try {
@@ -22,7 +24,7 @@ const BITS = ['fresh', 'warm', 'cold', 'blade', 'crucible', 'leaning', 'pouring'
     for (const [id, [piece, clips, more]] of Object.entries(KINDS)) {
       if (only.length && !only.includes(id)) continue;
       const [url, said] = await c.call(async (C, piece, clips, more, PX) => {
-        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0' }).clips; let half = 0;
+        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0', ...more }).clips; let half = 0;
         for (const [k, n] of Object.entries(clips)) {
           where[k] = { at: pics.length, n, ms: all[k].ms, loop: !!all[k].loop, strike: all[k].strike ?? -1 };
           for (let i = 0; i < n; i++) {
@@ -39,7 +41,7 @@ const BITS = ['fresh', 'warm', 'cold', 'blade', 'crucible', 'leaning', 'pouring'
       }, piece, clips, more || {}, DENSE[id] || PX);
       savePng(url, OUT + id + '.webp'); book[id] = said; console.log(id, said.cell, said.frames.length);
     }
-    for (const b of BITS) savePng(await c.call(async (C, b, px) => { const i = new Image(); i.src = await C.stamp('forgeCastings', { stage: b, px, shadow: false }); await i.decode(); const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; q.getContext('2d').drawImage(i, 0, 0); return q.toDataURL('image/webp', .94); }, b, DENSE[b] || PX), OUT + b + '.webp');
+    for (const b of BITS.filter(b => !only.length || only.includes(b))) savePng(await c.call(async (C, b, px) => { const i = new Image(); i.src = await C.stamp('forgeCastings', { stage: b, px, shadow: false }); await i.decode(); const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; q.getContext('2d').drawImage(i, 0, 0); return q.toDataURL('image/webp', .94); }, b, DENSE[b] || PX), OUT + b + '.webp');
     fs.writeFileSync('test/forge_foes.json', JSON.stringify(book));
   } finally { await c.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

@@ -57,3 +57,12 @@ La canalización se ocupa de quien tienes cerca y delante. El haz llega lejos y 
 - **Luz:** la llama de su efecto sale a los pies, una cada dos segundos, como en las demás que se mantienen. Lo que lleva lleno se le va en tres segundos si lo sueltas. A jefes, igual: les revienta cada segundo y medio. Cada uno se llena solo mientras está dentro del haz. **El reventón se encadena (la duda es del dueño; las cifras, propuesta):** llena la mitad a los que estén a casilla y media, así que quien ya iba por la mitad revienta también. Quien acaba de reventar no se llena con los reventones de otros durante segundo y medio, para que no den vueltas sin fin, y cada uno recibe como mucho tres reventones ajenos por cadena (120).
 - **Oscuridad:** lo que se mueve es la sombra, no ellos: cada uno se queda pegado a la sombra donde lo agarraron, y **solo van con ella cuando mueves la puntería** (dueño). **La sombra acaba en el punto del suelo donde apuntas** (dueño), entre dos y ocho casillas: si lo acercas, se encoge y los trae, cada vez más juntos; si lo alejas, se estira y los aparta; si giras, van de lado. Con mando, la distancia la da cuánto inclinas la palanca. Si andas sin mover la puntería, el punto se queda en su sitio del suelo y ellos también; si te alejas a más de ocho casillas, se sueltan. Que copien tus pasos queda para el Titiritero. Al soltar, se quedan donde estén. Los agarrados siguen pudiendo atacar. Con alguien agarrado, el haz gira más despacio, porque pesa: en la punta, los lleva al paso de quien anda. A cada uno lo sujetan tres segundos como mucho, y luego descansa otros tres. A los jefes no los mueven: las manos les arañan, 80 por segundo.
 - **Mejoras que chocan:** «Burn-in» y «Overheat» con el vapor y el fuego, «Prism» con el agua y el acero, «Twin rays» con el acero. Para el repaso de las maestrías.
+
+## Los dibujos, entregados (2 de enero de 2027; sin montar)
+
+En `Artifacts/DND/encargos/arcanum-hechizos/entrega/haces/` (`LEEME.md` lo explica todo), con sus iconos. Según la sesión del Cartógrafo, cambia el dibujo y no las reglas:
+
+- **Tierra:** no deja surco; todas las piedras salen de un solo hoyo delante del mago, que al soltar se rellena.
+- **Viento:** el tubo nace en un punto de la mano y se abre en casilla y media, con cintas de aire.
+- **Planta:** la flor se abre hacia arriba, se inclina hacia donde apuntas en unos 0,35 s y entonces suelta el polen.
+- **Oscuridad:** la sombra copia al personaje que lanza y sujeta a los agarrados por delante de la cabeza.

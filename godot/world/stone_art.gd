@@ -87,7 +87,7 @@ static func draw_it(e: Enemy) -> void:
 	_face(e)
 	var id: String = e.def.id
 	var now := pose(e)
-	var t := pic(id + "-" + now)
+	var t := pic(id + e.dress + "-" + now)
 	var k := big(e) * T / float(KINDS[id])
 	var turn := e.rotation_face + Traps.spin(e) + PI / 2
 	var way := Vector2.from_angle(e.rotation_face)
@@ -102,7 +102,7 @@ static func draw_it(e: Enemy) -> void:
 		elif id == "quaker": size *= Vector2(1 + .12 * f, 1 - .08 * f)
 		else: up += way * 6 * f
 	var box := Rect2(-t.get_size() / 2, t.get_size())
-	Shade.tex(e, t, Transform2D(turn, size, 0, Vector2(3, 4) + float_ + (up if up.length() < 10 else Vector2.ZERO)), box)
+	Shade.drag(e, t, turn, size, Vector2(3, 4) + float_ + (up if up.length() < 10 else Vector2.ZERO), box, Rect2(), up.length() >= 10 or id == "wisp")
 	if id == "wisp": MarshArt.rays(e, now, up, turn, big(e))
 	e.draw_set_transform(up, turn, size)
 	e.draw_texture_rect(t, box, false, COLD if e.frozen > 0 else (DAZED if e.stun > 0 else Color.WHITE))
@@ -111,8 +111,8 @@ static func draw_it(e: Enemy) -> void:
 
 
 ## The fist in the air, tumbling.
-static func fist(ci: CanvasItem, at: Vector2, r: float, spin: float) -> void:
-	var t := pic("pebble-fist")
+static func fist(ci: CanvasItem, at: Vector2, r: float, spin: float, dress := "") -> void:
+	var t := pic("pebble%s-fist" % dress)
 	ci.draw_circle(at, r + 6, Color(Color(MagicData.ELEMENTS.earth.c), .25), true, -1, true)
 	ci.draw_set_transform(at, spin, Vector2.ONE * T / KINDS.pebble * r / 7.0)
 	ci.draw_texture(t, -t.get_size() / 2)

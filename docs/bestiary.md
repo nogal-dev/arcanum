@@ -100,7 +100,7 @@ El juego solo guarda un total de derrotados, sin decir de qué, y ese reparto no
 - **La capucha del jefe bandido** (`npcBanditChiefFront`) está dibujada plana por arriba, como cortada. No la corta el juego: sale igual en la v995 del Cartógrafo. Hay que cerrarla en redondo, como las de los otros cinco forajidos.
 - **Cuando haga las criaturas pequeñas:** a la vez la figura desde arriba, para el mundo, y un retrato de frente, para el libro. Son 28. Hechas las cuatro de piedra (v0.158 y v0.158.1), con los retratos a la misma escala.
 - **Los 9 jefes tampoco tienen retrato de frente.** La Madre Forja usa por ahora su figura desde arriba.
-- **Retratos de frente ya hechos por el Cartógrafo, sin montar** (1 de enero de 2027): los 31 primeros (`para-arcanum-bestiario.md`) y los 20 de los segundos diseños (`para-arcanum-retratos-segundos.md`), en `Artifacts/DND`. Los segundos van a la vez que sus figuras desde arriba, que tampoco están en el juego (`Artifacts/DND/para-arcanum-v1176.md` y v1178 a v1184; la v1185 cambia las zonas de golpe de las criaturas de noche, hay que volver a exportarlas): el libro enseña el diseño que te atacó. Por decidir, qué enseña si te han atacado los dos. Los cuatro de piedra de los segundos no van a escala común: junto al mago, escalarlos por su altura.
+- **Retratos de frente: montados 41** (v0.212, `world/dress.gd`, `tools/carto/fronts.py`), de los dos diseños. El libro dibuja el que has visto y luego el que te atacó; si te han atacado los dos, un botón cambia de uno a otro (decidido por Claude). En la tarjeta se ve de cerca y en la página, entero.
 - Fondo transparente, a color y con la figura entera dentro del lienzo. El carboncillo y la tinta los saca el juego.
 
 ## Cómo está hecho

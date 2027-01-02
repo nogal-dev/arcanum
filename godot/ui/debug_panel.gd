@@ -261,6 +261,7 @@ func _ready() -> void:
 		close()
 		Daytime.wait(float(q[1]))))
 	dayrow.add_child(_button(tr("The Galecrag's night creatures"), func(): _guild("night")))
+	dayrow.add_child(_button(tr("Rimewater's night creatures"), func(): _guild("rimenight")))
 	# the adventurers' guild (v0.168)
 	var adrow := HBoxContainer.new()
 	adrow.add_theme_constant_override("separation", 8)

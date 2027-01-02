@@ -166,7 +166,7 @@ static func _met(w: Dictionary, e: Enemy, way := Vector2.ZERO) -> void:
 		"water":
 			_hit(w, e, d.hit)
 			if not _here(e): return
-			if e.tier == "boss": w.stay.append(e)
+			if e.tier == "boss" or RimeFoes.rooted(e): w.stay.append(e)
 			else:
 				if e.has_meta("whirl"): return      # (another one has it)
 				cut(e)
@@ -238,7 +238,7 @@ static func _go(w: Dictionary, was: float) -> void:
 					e.ky = (to.y - e.y) * k
 					e.get_meta("whirl").gone = true
 					Crash.fling(e, Crash.FAIR, w)
-				for e in w.stay: _hit(w, e, d.clash)
+				for e in _alive(w.stay): _hit(w, e, d.clash)
 			if at.call(d.crash):
 				w.ride = _alive(w.ride)
 				if not w.ride.is_empty():

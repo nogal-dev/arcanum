@@ -115,7 +115,7 @@ const NIGHT_OUT := {
 	"marsh": [["wisp", "archer"], 3, 4],
 	"crag": [["windweasel"], [1, 3], 3],
 	"quarry": [["quaker", "pebble"], 2, 4],
-	"rime": [["wisp", "rimeling"], 3, 3],
+	"rime": [["frostworm"], 4, 3],
 	"rise": [["shaman", "devil"], 2, 3],
 	"gallows": [["wisp", "shaman"], 3, 3],
 }

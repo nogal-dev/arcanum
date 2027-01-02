@@ -611,6 +611,10 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	if what == "told":
 		d.ros = "told"
 		d.ros_at = -9e9
+	if what == "rimenight":
+		world.enter_zone("rime", sq([109.5, 19.6]))
+		if not Daytime.dark_out(): Daytime._pass(Daytime.until(DaytimeData.NIGHT + 60))
+		return
 	if what == "night":
 		d.hunts.sickles = "alive"      # (only the ordinary ones)
 		world.enter_zone(SickleData.ZONE, sq([78.4, 183.0]))

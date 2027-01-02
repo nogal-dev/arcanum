@@ -275,6 +275,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 		_own += dir * f
 		iframes = .25 + .1 * Rules.char_stat("dash")
 		Sound.play("dash", position)
+		RimeFoes.held = 0.0      # (out of a spider's thread)
 		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd"))
 
 	# regeneration

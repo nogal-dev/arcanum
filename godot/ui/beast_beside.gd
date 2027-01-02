@@ -21,7 +21,7 @@ var _me: TextureRect
 
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
-static func can(who: String) -> bool: return BestiaryPages.FRONTS.has(who) and Bestiary.sized(who) == 3
+static func can(who: String) -> bool: return Dress.has_front(who) and Bestiary.sized(who) == 3
 
 
 static func of(who: String, fresh: bool) -> BeastBeside:
@@ -35,13 +35,14 @@ static func of(who: String, fresh: bool) -> BeastBeside:
 
 
 ## The creature from the front, cut to itself, and how tall and wide it is in human mages.
-static func them(who: String) -> Dictionary:
+static func them(id: String) -> Dictionary:
+	var who := id + Dress.look(id)
 	if not _them.has(who):
-		var im: Image = load("res://assets/foes/front-%s.webp" % who).get_image()
+		var im: Image = load(Dress.front(id)).get_image()
 		if im.is_compressed(): im.decompress()
 		im = im.get_region(im.get_used_rect())
 		im.generate_mipmaps()
-		_them[who] = {"tex": ImageTexture.create_from_image(im), "size": Vector2(im.get_size()) / FRAME_MAGE}
+		_them[who] = {"tex": ImageTexture.create_from_image(im), "size": Vector2(im.get_size()) / (FRAME_MAGE if Dress.scaled(id) else im.get_height() / (SizeData.TALL[id] / 100.0))}
 	return _them[who]
 
 
@@ -85,11 +86,11 @@ func _lay() -> void:
 	var a: Vector2 = them(id).size
 	var b: Vector2 = you().size
 	var room := size - Vector2(Kit.px(24), Kit.px(76))
-	var k := minf(room.x / (a.x + b.x + .3), room.y / maxf(a.y, b.y))
+	var k := minf(room.x / (a.x + b.x + .3), room.y / maxf(a.y + SizeData.FLOATS.get(id, 0.0), b.y))
 	var ground := size.y - Kit.px(50)
 	var from := (size.x - (a.x + b.x + .3) * k) / 2
 	_it.size = a * k
-	_it.position = Vector2(from, ground - a.y * k)
+	_it.position = Vector2(from, ground - (a.y + SizeData.FLOATS.get(id, 0.0)) * k)
 	_me.size = b * k
 	_me.position = Vector2(from + (a.x + .3) * k, ground - b.y * k)
 	for r: TextureRect in [_it, _me]: r.material.set_shader_parameter("box", r.size)
@@ -109,7 +110,7 @@ func _show() -> void:
 
 
 func _draw() -> void:
-	var ground := _it.position.y + _it.size.y
+	var ground := _me.position.y + _me.size.y
 	draw_line(Vector2(Kit.px(4), ground + 2), Vector2(size.x - Kit.px(4), ground), Color(LEAD, .6), 1.6, true)
 	var f := clampf((t - FIRST - SECOND) / LAST, 0, 1)
 	if f > 0:

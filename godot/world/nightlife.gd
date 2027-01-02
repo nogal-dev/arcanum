@@ -32,7 +32,8 @@ static func _places(zone: Zone) -> void:
 			var p: Vector2 = o + Vector2.from_angle(TAU * (float(k) / 16 + float(absi(hash([zone.def.id, i])) % 100) / 100)) * DaytimeData.AWAY[k % 2]
 			if not Rect2(Vector2.ONE * 150, zone.size - Vector2.ONE * 300).has_point(p) or zone.in_lava(p) or keep.any(func(q): return q.distance_to(p) < DaytimeData.CLEAR): continue
 			if absf(Heights.level(zone, p) - Heights.level(zone, o)) > .1 or not _free(zone, p): continue
-			w.spots.append([p, i, how[0], _many(how[1], i)])
+			if zone.def.id == "rime" and p.x > RimeFoeData.SNOW_ENDS * 48: w.spots.append([p, i, RimeFoeData.EAST[0], RimeFoeData.EAST[1]])
+			else: w.spots.append([p, i, how[0], _many(how[1], i)])
 			break
 	for q in NightFoes.lone(zone): w.spots.append([q[0], 0, [q[1]], 1])
 

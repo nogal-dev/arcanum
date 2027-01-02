@@ -99,6 +99,9 @@ const F = {
   lurker: ['marshPlant', each(['idle', 'breath', 'move1', 'move2', 'crack', 'half', 'attack'], 'stage', { px: 128, ...bare })],
   archer: ['marshArcher', each(['idle', 'move1', 'move2', 'reach', 'draw', 'attack', 'loose'], 'stage', { px: 128, ...bare })],
 };
+// (name_b: its second design, v0.212; v1178+ and v1180+)
+for (const [n, design] of Object.entries({ pebble: 'slate', brute: 'ruin', spiker: 'clay', quaker: 'malachite', wisp: 'boat', lurker: 'lotus', archer: 'fox' }))
+  F[n + '_b'] = [F[n][0], Object.fromEntries(Object.entries(F[n][1]).map(([k, o]) => [k, { ...o, design }]))];
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
 const S = {
@@ -170,7 +173,7 @@ const W = { coach: 'trCoachTeam', cart: ['trFarmCart', { meal: 'empty' }], horse
     for (const d in sizes) fs.writeFileSync(book(d), JSON.stringify(sizes[d]));
     // (the marsh's creatures say themselves where they are solid: hits.py measures that instead of the picture)
     const said = 'tools/carto/foe_hits.json', hits = fs.existsSync(said) ? JSON.parse(fs.readFileSync(said, 'utf8')) : {};
-    for (const n in seen) if (/^(wisp|lurker|archer)-/.test(n) && seen[n].where) hits['foes/' + n] = { px: 128, hit: seen[n].where.hit, light: seen[n].where.light };
+    for (const n in seen) if (/^(wisp|lurker|archer)-|^\w+_b-(?!fist)/.test(n) && seen[n].where) hits['foes/' + n] = { px: /^(brute|quaker)/.test(n) ? 96 : 128, hit: seen[n].where.hit, light: seen[n].where.light };
     fs.writeFileSync(said, JSON.stringify(hits));
     fs.writeFileSync('test/pieces.json', JSON.stringify(seen, null, 1));
   } finally { await c.close(); }

@@ -1,6 +1,6 @@
 # Criaturas que solo salen de noche
 
-29 de diciembre. **Le gustan al dueño, con sus cambios ya puestos. Las del Risco y su cacería están hechas (v0.180); las de las otras cuatro zonas, no.** Lámina: `criaturas-noche.jpg`. Sale de `tiempo.md`: un par por zona, que no son más fuertes por ser de noche.
+29 de diciembre. **Le gustan al dueño, con sus cambios ya puestos. Hechas las del Risco y su cacería (v0.180) y las de Aguaescarcha (v0.212); las de las otras tres zonas, no.** Lámina: `criaturas-noche.jpg`. Sale de `tiempo.md`: un par por zona, que no son más fuertes por ser de noche.
 
 | Zona | Criatura | Vida | Daño | Aviso | Cuántas | Qué hace la luz |
 |---|---|---|---|---|---|---|
@@ -55,4 +55,5 @@ Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*k
 Los ocho de la v1177 del Cartógrafo no valen: se rehacen uno a uno. **No montar ninguno que no salga aquí como listo.**
 
 - **Gusano de escarcha: listo** (v1187, 1 de enero de 2027). `frostWorm`, lienzo de 2,8 casillas, y `frostHole`, 1,3. Clips (segundos/fotogramas): idle 2.4/24 y seek 1.2/12 en bucle, warn .9/10, bite .5/14 (golpea a los .2 s), hide .4/6, rise .5/8, melt 1.2/10 (se derrite en su agujero). Ataca desde `parts().mouth`. Se golpea en el cuerpo; derretido o con el agujero solo, en un círculo sobre el agujero.
-- Araña de carámbano: en ello. Las otras seis, después.
+- **Araña de carámbano: lista y montada** (v0.212). Las otras seis, después.
+- **Montadas las dos en la v0.212** (`world/rime_foes.gd`, números en `data/rime_foe_data.gd`). Lo que decidió Claude: bajo el hielo al gusano no le llega nada; no se le puede sacar de su agujero; asoman por turnos, uno cada 0,8 segundos; junto a un fuego se cansa a los 5 segundos. La araña tiene como mucho cuatro hilos, de 12 segundos; un impulso, el fuego o cualquier hechizo los rompe, y la piedra tibia los derrite. Los gusanos solo salen en la nieve; en el este verde siguen saliendo escarchillos y fuegos fatuos.

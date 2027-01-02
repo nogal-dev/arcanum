@@ -21,7 +21,7 @@ const OUTLAWS := "outlaws"
 const CLOSED := ["deep2", "deep3"]
 ## The adventurers' hunts: one of each, ever (HuntData).
 const HUNTED := ["ironimp", "beatling", "heap", "deaf", "sickles"]
-const ALSO := {"cinder": ["ironimp"], "rime": ["beatling"], "marsh": ["heap"], "quarry": ["deaf"], "crag": ["windweasel", "nightjar", "sickles"], "deep": ["minegolem"], "capgate": ["sip", "gulp"]}
+const ALSO := {"cinder": ["ironimp"], "rime": ["frostworm", "icespider", "beatling"], "marsh": ["heap"], "quarry": ["deaf"], "crag": ["windweasel", "nightjar", "sickles"], "deep": ["minegolem"], "capgate": ["sip", "gulp"]}
 ## Creatures of a single night (the capital's lamps): ending their quest completes their pages, and nothing more is taught.
 const ONCE := ["sip", "gulp"]
 ## Creatures whose element changes: in their pages only the form of an attack counts.
@@ -35,6 +35,8 @@ const INK := Color("#e8d8b0")
 const WAITING := ["warden2"]
 
 const NOTES := {
+	"frostworm": ["The ice opened a step and a half from me, and something looked out.", "It finds me by my feet. Beside a fire it won't come up: it would be the last thing it did."],
+	"icespider": ["I took it for an icicle. It let itself fall.", "It doesn't chase me, it lays threads and waits. With a light I see them before my legs do."],
 	"windweasel": ["A streak in the grass, going round me. It went round again, closer.", "It cuts when the ring is closed, along one line. I leave the ring on one side, and it cuts the air."],
 	"nightjar": ["I nearly trod on that stone. It had eyes.", "It isn't after anybody. It sleeps on the road because the road is still warm, and it wants me to look where I put my feet."],
 	"sickles": ["One knocks you down, one cuts you, and the last one heals you. In that order.", "In a land far to the east they tell the same thing: one trips, one cuts and one heals, so fast that you take it for the wind."],
@@ -167,6 +169,9 @@ const MAW := "Opens a mouth in the ground under you. Its teeth show first; you s
 const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
 ## Theirs and nobody else's, by creature and form.
 const THEIRS := {
+	"frostworm:strike": "A bite along a line, out of a hole that opens beside you.",
+	"icespider:strike": "A bite, from close. It comes running for whoever is caught.",
+	"icespider:trap": "A thread of ice across your way, that holds you for a second. A dash or any spell breaks it.",
 	"windweasel:strike": "A cut along one line, once it has closed its ring round you.",
 	"nightjar:nova": "Opens its wings all at once, if you tread on it, and throws you two squares off.",
 	"sickles:strike": "One shoves you off your feet along a line; another cuts along a longer one.",

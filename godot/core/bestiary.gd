@@ -175,6 +175,7 @@ static func faced(id: String, el: String, form, pts: int) -> void:
 	var k := key(id, el, String(form))
 	if not attacks(id).any(func(a): return key(id, a.el, a.form) == k): return
 	if BestiaryData.CHANGING.has(id): r.el = el
+	Dress.faced(id, r)
 	var was := int(r.atk.get(k, 0))
 	if was >= BestiaryData.NEED: return
 	r.atk[k] = mini(BestiaryData.NEED, was + pts)

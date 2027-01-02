@@ -17,6 +17,8 @@ const KINDS = {
   eelstrike: ['deepEel', 180, ['idle', 'walk', 'lunge']],
   jelly: ['deepJelly', 160, ['idle', 'walk', 'settle', 'sting']],
 };
+// (id_b: its second design, v0.212; Cartographer v1178 to v1184)
+for (const [id, design] of Object.entries({ paperfrog: 'map', scrollsnake: 'stars', penfish: 'koi', droplet: 'pond', eelstrike: 'glass', jelly: 'mane' })) { const [piece, px, clips, more] = KINDS[id]; KINDS[id + '_b'] = [piece, px, clips, { ...more, design }]; }
 (async () => {
   const only = process.argv.slice(3), c = await openCarto(process.argv[2]), book = only.length ? JSON.parse(fs.readFileSync('test/water_foes.json')) : {};
   fs.mkdirSync(OUT, { recursive: true });
@@ -26,7 +28,7 @@ const KINDS = {
     for (const [id, [piece, px, clips, more]] of Object.entries(KINDS)) {
       if (only.length && !only.includes(id)) continue;
       const [url, said] = await c.call(async (C, piece, clips, more, PX) => {
-        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0' }).clips; let half = 0;
+        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0', ...more }).clips; let half = 0;
         for (const k of clips) {
           const n = all[k].frames;
           where[k] = { at: pics.length, n, ms: all[k].ms, loop: !!all[k].loop, strike: all[k].strike ?? -1 };

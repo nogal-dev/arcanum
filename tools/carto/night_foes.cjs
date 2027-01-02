@@ -9,7 +9,14 @@ const KINDS = {
   sicklecut: ['bladeSickle', 120, ['idle', 'walk', 'leap', 'cut', 'spin', 'look']],
   sicklejar: ['jarSickle', 120, ['idle', 'walk', 'leap', 'cut', 'spin', 'look', 'heal']],
   nightjar: ['nightjar', 130, ['idle', 'wake', 'burst', 'walk']],
+  // (Rimewater's, v0.212: Cartographer v1188+)
+  frostworm: ['frostWorm', 128, ['idle', 'seek', 'warn', 'bite', 'hide', 'rise', 'melt']],
+  frosthole: ['frostHole', 128, ['idle']],
+  icespider: ['iceSpider', 128, ['idle', 'walk', 'weave', 'warn', 'bite', 'hang']],
+  icethread: ['iceThread', 128, ['idle', 'grow', 'broken', 'melted']],
 };
+// (id_b: its second design, v0.212; Cartographer v1178 to v1184)
+for (const [id, design] of Object.entries({ windweasel: 'summer', nightjar: 'ash' })) { const [piece, px, clips, more] = KINDS[id]; KINDS[id + '_b'] = [piece, px, clips, { ...more, design }]; }
 (async () => {
   const only = process.argv.slice(3), c = await openCarto(process.argv[2]), book = only.length ? JSON.parse(fs.readFileSync('test/night_foes.json')) : {};
   fs.mkdirSync(OUT, { recursive: true });
@@ -19,7 +26,7 @@ const KINDS = {
     for (const [id, [piece, px, clips, more]] of Object.entries(KINDS)) {
       if (only.length && !only.includes(id)) continue;
       const [url, said] = await c.call(async (C, piece, clips, more, PX) => {
-        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0' }).clips; let half = 0;
+        const pics = [], frames = [], where = {}, all = C.parts(piece, { stage: 'idle0', ...more }).clips; let half = 0;
         for (const k of clips) {
           const n = all[k].frames;
           where[k] = { at: pics.length, n, ms: all[k].ms, loop: !!all[k].loop, strike: all[k].strike ?? -1 };
@@ -29,7 +36,7 @@ const KINDS = {
             const q = document.createElement('canvas'); q.width = im.width; q.height = im.height; const g = q.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
             const d = g.getImageData(0, 0, q.width, q.height).data; let far = 0;
             for (let y = 0; y < q.height; y++) for (let x = 0; x < q.width; x++) if (d[(y * q.width + x) * 4 + 3] > 8) { half = Math.max(half, Math.abs(x - q.width / 2), Math.abs(y - q.height / 2)); far = Math.max(far, Math.hypot(x - q.width / 2, y - q.height / 2)); }
-            pics.push(q); const p = C.parts(piece, o); frames.push({ hit: p.hit, launch: p.launch, eyes: p.eyes, far: far / PX });
+            pics.push(q); const p = C.parts(piece, o); frames.push({ hit: p.hit, launch: p.launch, eyes: p.eyes, mouth: p.mouth, far: far / PX });
           }
         }
         const cell = 2 * Math.ceil(half + 4), n = Math.ceil(Math.sqrt(pics.length)), s = document.createElement('canvas'); s.width = cell * n; s.height = cell * Math.ceil(pics.length / n);

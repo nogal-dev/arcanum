@@ -63,6 +63,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 	e.cast_at = Run.time
 	e.cast_ang = ang
 	e.cast_len = 0.0
+	Dress.strikes(e)
 	if ForgeFoes.is_it(e) and ForgeFoes.attack(e, a, dmg, ang, P): return
 	if WaterFoes.is_it(e): return WaterFoes.attack(e, a, dmg, ang, P)
 	match a.form:
@@ -89,7 +90,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 				# (its own fist, from the end of its arm: v0.158)
 				var from := StoneArt.fist_from(e, ang)
 				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
-				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "fist"}, true)
+				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "fist", "dress": e.dress}, true)
 			elif e.def.id == "wisp":
 				# (the light out of its lantern: v0.161)
 				var from := MarshArt.light_from(e, ang)
@@ -300,9 +301,12 @@ static func update(dt: float, zone: Zone) -> void:
 		if far == e.is_processing(): e.set_process(not far)
 		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
-		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not NightFoes.unseen(e) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
+		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not NightFoes.unseen(e) and not e.sunk and not (e.def.get("hidden", false) and e.hidden_t >= 0):
+			Bestiary.met(e.def.id, e.position)
+			Dress.seen(e)
 		if ForgeFoes.still(e) and (e.has_meta("dazed") or e.has_meta("aloft")): ForgeFoes.drop(e)
 		var watery := WaterFoes.is_it(e)
+		if e.def.id == "frostworm": RimeFoes.clings(e)
 		if watery and (e.has_meta("dazed") or e.has_meta("aloft")): WaterFoes.drop(e)
 		if (NightFoes.is_it(e) or Sickles.is_it(e)) and (e.has_meta("dazed") or e.has_meta("aloft") or e.has_meta("borne") or e.has_meta("whirl") or e.has_meta("spun")): NightFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)

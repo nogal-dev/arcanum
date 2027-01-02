@@ -14,17 +14,17 @@ static func _hh(x: float) -> float: return Effects.hh(x)
 
 
 ## A creature that isn't about any more: in your arms, behind bars.
-static func beast(ci: CanvasItem, id: String, p: Vector2, turn: float, k := 1.0, tint := Color.WHITE) -> void:
+static func beast(ci: CanvasItem, id: String, p: Vector2, turn: float, k := 1.0, tint := Color.WHITE, dress := "") -> void:
 	var t: Texture2D
 	var from: Rect2
 	var s: float
 	if id == "pebble":
-		t = StoneArt.pic("pebble-idle")
+		t = StoneArt.pic("pebble%s-idle" % dress)
 		from = Rect2(Vector2.ZERO, t.get_size())
 		s = 48.0 / float(StoneArt.KINDS.pebble)
 	else:
-		t = ForgeFoes.pic(id)
-		from = ForgeFoes.cell(id, ForgeFoes.at(id, "idle", Run.time))
+		t = ForgeFoes.pic(id + dress)
+		from = ForgeFoes.cell(id + dress, ForgeFoes.at(id, "idle", Run.time))
 		s = 48.0 / ForgeFoes.px(id) * (ForgeFoeData.SCALE.get(id, 1.0) if id == "imp" else WaterFoeData.SCALE[id])
 	ci.draw_set_transform(p, turn, Vector2.ONE * s * k)
 	ci.draw_texture_rect_region(t, Rect2(-from.size / 2, from.size), from, tint)
@@ -41,7 +41,7 @@ static func draw(v: Node2D) -> void:
 		s.was = s.walk
 		QuarrySecrets._pic(v, "flock-walk" if goes and fmod(s.walk * 3, 1) > .5 else "flock-still", s.p, s.dir + PI / 2 + .06 * sin(s.walk * 11), .92, Color.WHITE, Vector2(3, 5))
 	_cage(v, false)
-	if w.done and not w.has("empty"): beast(v, w.c.what, Cage.cage(), float(w.c.turn) + PI / 2 + w.look + .12 * sin(Run.time * .9), 1.0)
+	if w.done and not w.has("empty"): beast(v, w.c.what, Cage.cage(), float(w.c.turn) + PI / 2 + w.look + .12 * sin(Run.time * .9), 1.0, Color.WHITE, w.get("dress", ""))
 
 
 static func over(v: Node2D) -> void:

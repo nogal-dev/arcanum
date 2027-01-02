@@ -125,7 +125,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 
 
 static func speed_factor(e: Body, by_player_milestones: bool) -> float:
-	if e.stun > 0 or e.frozen > 0 or e.st.plant > 0 or Lances.buried(e): return 0.0
+	if e.stun > 0 or e.frozen > 0 or e.st.plant > 0 or Lances.buried(e) or e == Run.P and RimeFoes.caught(): return 0.0
 	# (wading a ford or a flood, or carried by a wind you conjured)
 	var f := Crossing.pace(e.position) * Sinking.pace(e.position) * Pulse.pace(e.position) * Artifacts.winds(e)
 	if e.held > 0: f *= .25
@@ -384,6 +384,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if Escort.is_stand_in(e):
 		Escort.hit(e, el, str(opts.get("form", "")))
+		return
+	if RimeFoes.is_stand_in(e):
+		RimeFoes.hit(e, el)
 		return
 	if Cage.is_stand_in(e):
 		Cage.hit(e, el)
@@ -775,7 +778,7 @@ static func enemy_died(e: Enemy) -> void:
 	Adventurers.fell(e)
 	if ForgeFoes.is_it(e): ForgeFoes.died(e)
 	if WaterFoes.is_it(e): WaterFoes.drop(e)
-	if NightFoes.is_it(e): NightFoes.drop(e)
+	if NightFoes.is_it(e): NightFoes.died(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

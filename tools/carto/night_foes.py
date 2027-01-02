@@ -9,6 +9,7 @@ F = 'godot/assets/foes/night/'
 book = json.load(open('test/night_foes.json'))
 r2 = lambda v: round(v * U, 1)
 for id, b in book.items():
+    for c in b["clips"].values(): c["ms"] = c["ms"] or 1000
     out = []
     for f in b['frames']:
         hit = []
@@ -30,12 +31,13 @@ for id, b in book.items():
         q = {'hit': kept}
         if f.get('launch'): q['launch'] = [r2(sum(p[e] for p in f['launch']) / len(f['launch'])) for e in 'xy']
         if f.get('eyes'): q['eyes'] = [[r2(p['x']), r2(p['y'])] for p in f['eyes']]
+        if f.get('mouth'): q['mouth'] = [r2(f['mouth']['x']), r2(f['mouth']['y'])]
         out.append(q)
     b['frames'] = out
     print(id, 'at most', max(len(q['hit']) for q in out), 'circles, at least', min(len(q['hit']) for q in out))
 json.dump(book, open(F + 'foes.json', 'w'), separators=(',', ':'))
 
-for id, clip, i in (('windweasel', 'walk', 2), ('nightjar', 'walk', 1), ('sicklepull', 'look', 3), ('sicklecut', 'cut', 11), ('sicklejar', 'heal', 8)):
+for id, clip, i in (('windweasel', 'walk', 2), ('nightjar', 'walk', 1), ('sicklepull', 'look', 3), ('sicklecut', 'cut', 11), ('sicklejar', 'heal', 8), ('frostworm', 'bite', 5), ('icespider', 'idle', 0)):
     b = book[id]; n = b['clips'][clip]['at'] + i; c = b['cell']
     im = Image.open(F + id + '.webp').convert('RGBA').crop((n % b['wide'] * c, n // b['wide'] * c, (n % b['wide'] + 1) * c, (n // b['wide'] + 1) * c))
     im = im.crop(im.getbbox()); k = 300 / max(im.size)

@@ -285,9 +285,17 @@ final done: los cuatro han caído.
 
 [criatura:rimeling] Escarchillo
 estado: hecha
-que: La criatura más corriente de Rimewater. De noche salen más.
+que: La criatura más corriente de Rimewater. De noche salen más, en el este sin nieve.
 sitio: zona:rime
 > mision:props | con agua sin helar en una caja | salen del hielo, van a ella y la derraman | world/props.gd ~ var e := Enemy.make("rimeling", p
+[criatura:frostworm] Gusano de hielo
+estado: hecha
+que: Sale de noche en la nieve, de cuatro en cuatro. Va por debajo del hielo, abre un agujero a tu lado y muerde en línea. Junto a un fuego no asoma.
+sitio: zona:rime
+[criatura:icespider] Araña de carámbano
+estado: hecha
+que: Una cada noche, en el bosque de cristal. Parece un carámbano, se deja caer y te cruza hilos de hielo que te sujetan un segundo.
+sitio: zona:rime
 [criatura:glacier] Mole glacial
 estado: hecha
 que: Sale en cuatro grupos, en la mitad de la zona más cercana a la riada.

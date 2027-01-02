@@ -75,6 +75,8 @@ var cast_ang := 0.0
 var cast_lead := 0.0      # (how long before it lands the archer lets go: MarshArt.nock)
 ## Under the ground: nothing reaches it, nothing is seen of it (Deaf).
 var sunk := false
+## Which of its two looks it has (Dress): what its pictures' names end in.
+var dress := ""
 ## What it is in the middle of (the Forge's creatures: ForgeFoes).
 var act := {}
 static var _tex := {}
@@ -93,6 +95,7 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	e.max = e.hp
 	e.sp = d.sp
 	e.def = d
+	e.dress = Dress.pick(d.id)
 	e.tier = t
 	if ForgeFoes.is_it(e): e.r = ForgeFoes.feet(e)
 	if WaterFoes.is_it(e): WaterFoes.born(e)

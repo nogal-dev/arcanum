@@ -91,7 +91,7 @@ static func nock(e: Enemy, shot: Dictionary, whom: Body) -> void:
 	e.cast_lead = clampf((e.position.distance_to(whom.position) - 34) / ARROW_SPEED, .05, .33)
 	shot.arrow = true
 	var life: float = shot.total + Vector2(shot.x, shot.y).distance_to(Vector2(shot.x2, shot.y2)) / ARROW_SPEED + STUCK
-	Run.FX.append({"type": "arrow", "x": shot.x, "y": shot.y, "t": life, "life": life, "c": Color.WHITE, "el": shot.el, "tr": shot, "from": shot.total - e.cast_lead, "k": StoneArt.big(e)})
+	Run.FX.append({"type": "arrow", "x": shot.x, "y": shot.y, "t": life, "life": life, "c": Color.WHITE, "el": shot.el, "tr": shot, "from": shot.total - e.cast_lead, "k": StoneArt.big(e), "dress": e.dress})
 
 
 ## It breaks on your shield.

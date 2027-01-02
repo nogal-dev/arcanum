@@ -97,7 +97,8 @@ static func _card(b: Book, id: String) -> Control:
 		var lit: bool = on or c.is_hovered() or c.has_focus()
 		c.draw_rect(frame, PAPER)
 		c.draw_rect(frame, Color("#8a5a2a") if lit else LINE, false, 2.0 if lit else 1.0)
-		portrait(c, id, frame.grow(-Kit.px(6)), k)
+		portrait(c, id, frame.grow(-1.5 if k != Bestiary.GLIMPSED and Dress.has_front(id) else -Kit.px(6)), k, true)
+		if lit: c.draw_rect(frame, Color("#8a5a2a"), false, 2.0)
 		if k == Bestiary.UNDERSTOOD: _seal(c, frame.end - Vector2(7, 7))
 		if unread: c.draw_circle(Vector2(frame.end.x - 5, frame.position.y + 5), 3.5, Color("#c0442a"), true, -1, true)
 		_caption(c, name, Look.BODY_BOLD if on else Look.BODY, Kit.px(96), c.size.x))
@@ -119,8 +120,10 @@ static func _seal(c: Control, at: Vector2) -> void:
 # ---------- the drawings ----------
 ## The creature inside a box, whole, never cut: people, and creatures the Cartographer has drawn, from their pictures, the rest as they look in
 ## the world today (until the Cartographer draws them).
-static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
-	var tex := _picture(id, k)
+## `near`: its face, filling the box, for the cards of those you have faced (v0.212); else, whole.
+static func portrait(c: CanvasItem, id: String, box: Rect2, k: int, near := false) -> void:
+	near = near and k != Bestiary.GLIMPSED and Dress.has_front(id)
+	var tex := _picture(id, k, box.size.aspect() if near else 0.0)
 	if tex:
 		var ts := tex.get_size()
 		var sz := ts * minf(box.size.x / ts.x, box.size.y / ts.y)
@@ -162,24 +165,28 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 
 
 ## Creatures the Cartographer has drawn from above.
-const PICTURES := {"windweasel": "foes/night/page-windweasel", "nightjar": "foes/night/page-nightjar", "sickles": "foes/night/page-sicklejar", "forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
+const PICTURES := {"frostworm": "foes/night/page-frostworm", "icespider": "foes/night/page-icespider", "windweasel": "foes/night/page-windweasel", "nightjar": "foes/night/page-nightjar", "sickles": "foes/night/page-sicklejar", "forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
 	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack",
 	"imp": "foes/forge/page-imp", "ironimp": "foes/forge/page-ironimp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem",
 	"inkling": "foes/water/page-inkling", "paperfrog": "foes/water/page-paperfrog", "penfish": "foes/water/page-penfish", "scrollsnake": "foes/water/page-scrollsnake", "octoreader": "foes/water/page-octoreader", "inkcrab": "foes/water/page-inkcrab", "droplet": "foes/water/page-droplet", "eelstrike": "foes/water/page-eelstrike", "jelly": "foes/water/page-jelly"}      # (these, from above until they have a portrait)
-## Their portraits, from the front. The files are all on one same frame, for the drawing beside you (BeastBeside); here each fills its card.
-const FRONTS := ["pebble", "spiker", "brute", "quaker"]
 static var _pictures := {}
 ## A picture cut to what is drawn in it; without colour until the creature is understood. Null when it has none.
-static func _picture(id: String, k: int) -> Texture2D:
+static func _picture(id: String, k: int, near := 0.0) -> Texture2D:
 	var d := Bestiary.def_of(id)
-	var path: String = "res://assets/people/portraits/%s.png" % d.person if d.has("person") else "res://assets/foes/front-%s.webp" % id if FRONTS.has(id) else "res://assets/" + PICTURES[id] + ".webp" if PICTURES.has(id) else ""
+	var path: String = "res://assets/people/portraits/%s.png" % d.person if d.has("person") else Dress.front(id) if Dress.has_front(id) else "res://assets/" + PICTURES[id] + ".webp" if PICTURES.has(id) else ""
 	if path == "" or not ResourceLoader.exists(path): return null
 	var grey := k != Bestiary.UNDERSTOOD
-	var key: String = path + str(grey)
+	var key: String = path + str(grey) + ("%.2f" % near if near > 0 else "")
 	if not _pictures.has(key):
 		var im: Image = load(path).get_image()
 		if im.is_compressed(): im.decompress()
-		im = im.get_region(im.get_used_rect())
+		if near > 0:
+			# (as wide as its card, round its close-up)
+			var q := Dress.close(id)
+			var high: float = q[2] * im.get_width()
+			var wide := minf(high * near, im.get_width())
+			im = im.get_region(Rect2i(Rect2(clampf(q[0] * im.get_width() - (wide - high) / 2, 0, im.get_width() - wide), minf(q[1] * im.get_height(), im.get_height() - high), wide, high)))
+		else: im = im.get_region(im.get_used_rect())
 		if im.get_height() > 480: im.resize(480 * im.get_width() / im.get_height(), 480, Image.INTERPOLATE_LANCZOS)
 		if grey:
 			im.convert(Image.FORMAT_LA8)
@@ -226,6 +233,7 @@ static func _beast_page(b: Book, id: String) -> Control:
 	var person := d.has("person")
 	var once := BestiaryData.ONCE.has(id) or BestiaryData.HUNTED.has(id)
 	var v := BookPages.page([_head(id, k)])
+	if Dress.both(id): v.add_child(_other(b, id))
 
 	# what it does to you
 	var all := Bestiary.attacks(id)
@@ -266,6 +274,7 @@ static func _beast_page(b: Book, id: String) -> Control:
 	else:
 		if id == "nightjar": v.add_child(_fact(T("Keeps still"), T("It goes for nobody. It flies off if you tread on it, or strike it.")))
 		elif tier != "boss" and not person and not once: v.add_child(_fact(T("Notices you"), T("Some {n} paces away, and calls those near it.").format({"n": roundi(360 / SQ)})))
+		if id == "frostworm": v.add_child(_fact(T("Hides"), T("Under the ice, and nothing reaches it there. It hates fire.")))
 		if d.get("hidden", false): v.add_child(_fact(T("Hides"), T("You hardly see it until you are close.")))
 		if id != "nightjar": v.add_child(_fact(T("How close"), _distance(all)))
 		if SpireData.FLYERS.has(id): v.add_child(_fact(T("Flies"), T("It crosses the open air.")))
@@ -319,6 +328,17 @@ static func _leaf_button(b: Book, text: String, to: String, way: int) -> Button:
 		b._pages[-1].turn_in(way), "gbtn", 14)
 	c.set_meta("key", "beside")
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return c
+
+
+## Both have been at you: the drawing turns from one to the other.
+static func _other(b: Book, id: String) -> Button:
+	var c := Kit.button(T("Draw the other one"), func():
+		Dress.other(id)
+		Sound.play("page")
+		b.refresh(), "gbtn", 14)
+	c.set_meta("key", "look")
 	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	return c
 

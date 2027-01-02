@@ -256,6 +256,7 @@ que: Una esquiva perfecta aparta a los que tienes encima, sin hacerles daño.
 [artefacto:warmstone] La piedra tibia
 estado: hecha
 que: La escarcha de los enemigos te hace daño, pero ni te frena ni te congela.
+> criatura:icespider | si la llevas y te enredas en un hilo | el hilo se derrite y no te sujeta | world/rime_foes.gd ~ elif Combat.warm(P):
 
 [artefacto:iron] El hierro de marcar
 estado: hecha

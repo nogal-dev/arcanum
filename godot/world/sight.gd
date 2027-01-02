@@ -171,6 +171,7 @@ static func noise(p: Vector2, el: String) -> void:
 	Witch.lands(p, el)
 	Pulse.lands(p, el)
 	Deaf.lands(p, el)
+	RimeFoes.lands(p, el)
 	if not _any or Run.P == null: return
 	hear(p, SightData.LOUD if el in SightData.LOUD_ONES else SightData.SOFT)
 

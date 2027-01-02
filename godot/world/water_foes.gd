@@ -10,6 +10,8 @@ const INKS := ["inkling", "inklingp", "inklingg"]
 const UNDER := Color(.60, .76, .86, .72)
 const INK := Color("#241c3c")
 const RIM := Color("#a99be0")
+## What the green drop spits: [edge, body, glint].
+const POND := [Color("#2f4a24"), Color("#6fa052"), Color("#e4f3c8")]
 
 ## Off for the tests that compare the fights with the browser's.
 static var on := true
@@ -38,7 +40,7 @@ static func born(e: Enemy) -> void:
 	ForgeFoes.pic(_sheet(e))
 
 
-static func _sheet(e: Enemy) -> String: return e.act.get("ink", e.def.id)
+static func _sheet(e: Enemy) -> String: return e.act.get("ink", e.def.id + e.dress)
 
 
 # ---------------------------------------------------------------- the water they live in
@@ -246,6 +248,7 @@ static func _lands(e: Enemy) -> void:
 	p.lv = Storeys.height(e)
 	if Storeys.on(): p.storey = e.storey
 	if e.def.id != "droplet": p.look = "ink"
+	elif e.dress == "_b": p.look = "pond"
 	Run.PR.append(p)
 
 
@@ -336,16 +339,16 @@ static func _face(e: Enemy) -> void:
 
 
 ## A drop of ink in the air: dark, with a pale edge so that it is seen in the dark, and two that come off behind.
-static func ink(ci: CanvasItem, at: Vector2, r: float, v: Vector2) -> void:
+static func ink(ci: CanvasItem, at: Vector2, r: float, v: Vector2, tint := [RIM, INK, Color("#e9e3ff")]) -> void:
 	var d := v.normalized()
 	var n := d.orthogonal()
 	var wob := sin(Run.time * 22) * .8
-	for q: Array in [[r + 1.8, RIM], [r, INK]]:
+	for q: Array in [[r + 1.8, tint[0]], [r, tint[1]]]:
 		var k: float = q[0]
 		ci.draw_colored_polygon(PackedVector2Array([at + n * k * .92, at - d * (k * 2.5 + wob), at - n * k * .92]), q[1])
 		ci.draw_circle(at, k, q[1], true, -1, true)
 		for i in 2: ci.draw_circle(at - d * (r * 3.1 + i * 7) + n * sin(Run.time * 17 + i * 2.2) * 2.4, k * (.42 - i * .12), q[1], true, -1, true)
-	ci.draw_circle(at + Vector2(-.32, -.36) * r, r * .27, Color("#e9e3ff"), true, -1, true)
+	ci.draw_circle(at + Vector2(-.32, -.36) * r, r * .27, tint[2], true, -1, true)
 
 
 ## Where it burst.

@@ -5,7 +5,7 @@ class_name NightFoes
 ## as the Forge's are (ForgeFoes). `e.act`: what it is in the middle of ("do"), and how long it has been at it.
 
 const T := 48.0
-const SHEETS := ["windweasel", "nightjar", "sicklepull", "sicklecut", "sicklejar", "sicklebare"]
+const SHEETS := ["windweasel", "nightjar", "sicklepull", "sicklecut", "sicklejar", "sicklebare", "frostworm", "frosthole", "icespider", "icethread"]
 
 static var _last_cut := -9.0      # (one of them at a time)
 
@@ -21,18 +21,20 @@ static func born(e: Enemy) -> void:
 	e.r = NightFoeData.FEET[e.def.id] * _grown(e)
 	e.act = {"do": "", "t": 0.0, "ph": randf() * 2, "R": NightFoeData.FAR, "side": 1 if randf() < .5 else -1, "round": 0.0, "h": 0.0, "hp": -1.0}
 	_last_cut = minf(_last_cut, Run.time)
-	ForgeFoes.pic(e.def.id)
+	if RimeFoes.is_it(e.def.id): RimeFoes.born(e)
+	ForgeFoes.pic(e.def.id + e.dress)
 
 
 ## Nobody would tell it from a stone, unless its eyes shine or it has got up.
 ## Lying there, with nothing done to it: no bar over a stone.
-static func asleep(e: Enemy) -> bool: return e.def.id == "nightjar" and doing(e) == "" and e.hp >= e.max
+static func asleep(e: Enemy) -> bool: return e.def.id == "icespider" and doing(e) == "hang" or e.def.id == "nightjar" and doing(e) == "" and e.hp >= e.max
 static func unseen(e: Enemy) -> bool: return e.def.id == "nightjar" and doing(e) == "" and not glints(e)
 
 
 ## Its own mind. True: it has thought for itself, and moved.
 static func mind(e: Enemy, dt: float, zone: Zone, Q: Body) -> bool:
 	if not is_it(e): return false
+	if RimeFoes.is_it(e.def.id): return RimeFoes.mind(e, dt, zone, Q)
 	if e.def.id == "nightjar": return _jar(e, dt, zone)
 	return _weasel(e, dt, zone, Q)
 
@@ -58,9 +60,16 @@ static func mark(e: Enemy, t: Dictionary) -> Dictionary:
 static func drop(e: Enemy) -> void:
 	if e.act.get("tele") != null and e.act.tele.t > 0: Run.TE = Run.TE.filter(func(q): return not is_same(q, e.act.tele))
 	e.act.tele = null
+	if RimeFoes.is_it(e.def.id): return RimeFoes.drop(e)
 	if e.def.id == "nightjar" and doing(e) in ["", "fly"]: return
 	if doing(e) != "": _to(e, "")
 	e.act.R = NightFoeData.FAR
+
+
+## It falls.
+static func died(e: Enemy) -> void:
+	drop(e)
+	if RimeFoes.is_it(e.def.id): RimeFoes.died(e)
 
 
 static func dmg_of(e: Enemy) -> float: return e.dmg * (.75 if e.st.steam > 0 else 1.0)
@@ -285,6 +294,7 @@ static func draw_it(e: Enemy) -> void:
 	_face(e)
 	var turn := e.rotation_face + Traps.spin(e) + PI / 2
 	var up := Vector2(-4, -26) * (Artifacts.lift(e) + float(e.act.h))
+	if RimeFoes.is_it(e.def.id): return RimeFoes.draw_it(e, turn, up)
 	ForgeFoes.paint(e, e.def.id, now(e), up, turn, Vector2.ONE * big(e))
 	if e.def.id != "nightjar" or doing(e) != "" or not glints(e): return
 	var k := .75 + .25 * sin(Run.time * 1.3 + e.hx)
@@ -298,7 +308,8 @@ static func _face(e: Enemy) -> void:
 	if StoneArt.dazed(e): return
 	var to := e.rotation_face
 	var clip := doing(e)
-	if clip == "cut": to = e.cast_ang
+	if RimeFoes.is_it(e.def.id): to = RimeFoes.face(e)
+	elif clip == "cut": to = e.cast_ang
 	elif clip == "fly" or e.def.id != "nightjar" and e.velocity.length() > 8: to = e.velocity.angle()
 	elif e.def.id != "nightjar" and e.aggro and Run.P != null: to = (StoneArt._whom(e).position - e.position).angle()
 	e.rotation_face = lerp_angle(e.rotation_face, to, 1 - exp(-e.get_process_delta_time() * 12))
@@ -310,7 +321,7 @@ static func _face(e: Enemy) -> void:
 static func lone(zone: Zone) -> Array:
 	if not NightFoeData.LONE.has(zone.def.id): return []
 	var L: Array = NightFoeData.LONE[zone.def.id]
-	var at: Array = L[1].map(func(q): return Vector2(q[0], q[1]) * T).filter(func(p): return safe(zone, p))
+	var at: Array = L[1].map(func(q): return Vector2(q[0], q[1]) * T).filter(func(p): return safe(zone, p) if L[0][0] == "nightjar" else not zone.bad_step(p, 14))
 	var g := RandomNumberGenerator.new()
 	g.seed = hash([zone.def.id, Daytime.day()])
 	for i in range(at.size() - 1, 0, -1):

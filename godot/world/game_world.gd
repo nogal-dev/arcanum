@@ -163,6 +163,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Missing.lay(self, zone)
 	Props.lay(self, zone)
 	RimeSecrets.lay(self, zone)
+	RimeFoes.clear(self)
 	Adventurers.lay(self, zone)
 	Coach.lay(zone)
 	QuarrySecrets.lay(self, zone)
@@ -210,6 +211,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 
 ## A creature joins the zone (its packs, and the ones tests and the test panel set out).
 func add_creature(e: Enemy) -> Enemy:
+	Dress.settle(e)
 	creatures.add_child(e)
 	Run.E.append(e)
 	return e
@@ -454,6 +456,7 @@ func _physics_process(dt: float) -> void:
 	Missing.update(dt)
 	Props.update(dt)
 	RimeSecrets.update(dt)
+	RimeFoes.update(dt)
 	Adventurers.update(dt)
 	Chick.update(dt)
 	Kite.update(dt)

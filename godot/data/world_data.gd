@@ -51,6 +51,8 @@ const ENEMIES := {
 	"witch": {"id":"witch","name":"Rime Witch","c":"#7fc8e8","r":24,"sp":55,"hp":560,"dmg":16,"xp":80,"attacks":[{"el":"frost","form":"lance","cd":2.2,"range":380},{"el":"water","form":"wave","cd":3.2,"range":320},{"el":"frost","form":"trap","cd":3,"range":400},{"el":"frost","form":"aura","cd":6,"range":170},{"el":"wind","form":"nova","cd":4.5,"range":150}]},
 	"shaman": {"id":"shaman","name":"Storm shaman","c":"#c9b13a","r":12,"sp":62,"hp":50,"dmg":14,"xp":9,"attacks":[{"el":"lightning","form":"chain","cd":2.4,"range":280}]},
 	"windweasel": {"id":"windweasel","name":"Wind weasel","c":"#dfe9ee","r":11,"sp":185,"hp":35,"dmg":11,"xp":8,"attacks":[{"el":"wind","form":"strike","cd":2,"range":90,"keep":60}]},
+	"frostworm": {"id":"frostworm","name":"Frost worm","c":"#bfe3f2","r":13,"sp":150,"hp":30,"dmg":11,"xp":7,"attacks":[{"el":"frost","form":"strike","cd":2,"range":74}]},
+	"icespider": {"id":"icespider","name":"Icicle spider","c":"#a9d8ec","r":15,"sp":95,"hp":70,"dmg":13,"xp":12,"attacks":[{"el":"frost","form":"strike","cd":2,"range":62},{"el":"frost","form":"trap","cd":3.4,"range":300}]},
 	"nightjar": {"id":"nightjar","name":"Nightjar","c":"#a9a9a6","r":12,"sp":120,"hp":30,"dmg":6,"xp":5,"attacks":[{"el":"wind","form":"nova","cd":2,"range":62}]},
 	"hawk": {"id":"hawk","name":"Gale hawk","c":"#cfd8dc","r":10,"sp":120,"hp":40,"dmg":11,"xp":8,"attacks":[{"el":"wind","form":"lance","cd":2,"range":300}]},
 	"sentinel": {"id":"sentinel","name":"Iron sentinel","c":"#7d8a99","r":17,"sp":45,"hp":110,"dmg":18,"xp":11,"attacks":[{"el":"steel","form":"wave","cd":3,"range":300}]},

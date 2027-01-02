@@ -29,6 +29,7 @@ func _draw() -> void:
 		Layer.OVER:      # (over you: what has you in its teeth)
 			for f in Run.FX: if f.type == "maw" and _on_view(f.tr): MarshArt.maw(self, f, true)
 			if not Artifacts.acts.is_empty(): ArtifactFX.over(OrbFX.on(self))
+			RimeFoes.bound(self)
 		Layer.TEXT: _text()
 
 
@@ -58,9 +59,12 @@ func _ground() -> void:
 			if _on_view(f.tr): ForgeFoes.drip(self, f)
 		elif f.type == "blot":
 			if _on_view(f.tr): WaterFoes.blot(self, f)
+		elif f.type == "thaw":
+			if _on_view(f.tr): RimeFoes.thaw(self, f)
 		elif f.type == "ripple":
 			if _on_view(f.tr): WaterFoes.ripple(self, f)
 		else: fx.ground(f)
+	RimeFoes.draw_threads(self)
 	for t in Run.TE:
 		if not _on_view(t): continue
 		var c := C(t.el)
@@ -201,13 +205,14 @@ func _air() -> void:
 	for p in Run.PR:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
-		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
+		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13, p.get("dress", ""))
 		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
+		elif p.get("look", "") == "pond": WaterFoes.ink(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy), WaterFoes.POND)
 		elif p.get("look", "") == "ink": WaterFoes.ink(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		elif p.get("seek", false) and not p.get("sk", {}).is_empty(): OrbSeekFX.air(self, fx, p, tier, Run.time)
 		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
-		if f.type in ["maw", "drip", "blot", "ripple"]: continue
+		if f.type in ["maw", "drip", "blot", "ripple", "thaw"]: continue
 		if f.type == "arrow":
 			if _on_view(f.tr): MarshArt.arrow(self, f)
 			continue

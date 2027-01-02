@@ -10,6 +10,7 @@ const ID := "forgegolem"
 
 
 static func begin(e: Enemy, what: String, a: Dictionary, dmg: float, whom: Body) -> void:
+	Dress.strikes(e)
 	_ready(e)
 	e.act.merge({"do": what, "t": 0.0, "th": 0.0, "a": a, "dmg": dmg, "whom": whom, "shot": false, "hurt": false, "tele": null, "side": 1.0 if Run.rand() < .5 else -1.0}, true)
 	e.act.throws = 0 if what == "spin" else e.act.get("throws", 0) + 1
@@ -262,7 +263,8 @@ static func _crucible(e: Enemy, i: int, hand: Vector2, up: Vector2, big: float) 
 		e.draw_set_transform(a + d.normalized() * (j + .5) * (d.length() - 6 * big) / n, turn, Vector2.ONE * k)
 		e.draw_texture(t, -t.get_size() / 2, tint)
 	var fast: float = e.act.V[i].length() / (T * big)
-	var pot := ForgeFoes.pic("pouring" if e.act.tip[i] > 0 else ("leaning" if fast > 2.2 else "crucible"))
+	var k2 := 0 if e.act.tip[i] > 0 else (1 if fast > 2.2 else 2)
+	var pot := ForgeFoes.pic((["clayPouring", "clayLeaning", "clayCrucible"] if e.dress == "_b" else ["pouring", "leaning", "crucible"])[k2])
 	e.draw_set_transform(b, turn - PI / 2, Vector2.ONE * k)
 	e.draw_texture(pot, -pot.get_size() / 2, tint)
 	e.draw_set_transform(Vector2.ZERO)

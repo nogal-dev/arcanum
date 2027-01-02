@@ -164,7 +164,7 @@ func _creatures() -> void:
 		await t.step(60)
 		await _at(z, 1700)
 		var more: int = Run.E.filter(func(e): return e.has_meta("nightly")).size()
-		t.check(more > 0 and Run.E.size() == day + more, "%s: %d by day, %d more at night" % [z, day, more])
+		t.check(more > 0 and Run.E.filter(func(e): return e.trouble == "" or not e.def.id.begins_with("icethread")).size() == day + more, "%s: %d by day, %d more at night" % [z, day, more])
 		_put(700)
 		Run.P.position = Vector2(Run.zone.def.spawn[0], Run.zone.def.spawn[1])
 		await t.step(40)

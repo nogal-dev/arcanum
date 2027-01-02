@@ -18,6 +18,7 @@ func start(m: Node, test_name: String) -> void:
 		return
 	Hits.show = OS.get_environment("HITS") == "1"      # (where blows land, painted over every picture; HITS=off: old circles)
 	Hits.on = OS.get_environment("HITS") != "off"
+	Dress.only = 0                                     # (creatures with their first look; the `dress` test shows both)
 	var test = load(path).new()
 	print("== test ", test_name)
 	await test.run(self)
