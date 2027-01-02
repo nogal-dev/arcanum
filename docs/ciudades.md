@@ -634,7 +634,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
   - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
 
-**Lo que cambia fuera** (idea del dueño, 2 de enero de 2027; detalle en `zona-tendido.md`): si en El tendido se pusieron cadenas y luego se arregla la ciudad, las torres siguen solas hasta la capital, sin los dormidos. A un dormido reciente se le despierta con una cadena a tierra (de Claude, pendiente).
+**Lo que cambia fuera** (idea del dueño, 2 de enero de 2027; detalle en `zona-tendido.md`): si en El tendido se pusieron cadenas y luego se arregla la ciudad, las torres siguen solas hasta la capital, sin los dormidos. A un dormido reciente se le despierta con una cadena a tierra (de Claude, aprobado).
 
 ### El plano de la ciudad del hielo (aprobado por el dueño, 1 de enero, salvo el retoque del agujero)
 

@@ -42,7 +42,7 @@ Dos pistas que nadie explica (`ciudades.md`): una noche sin tormenta, el cable t
 
 ## La misión principal: «Nueve varas»
 
-**La idea, aprobada por el dueño** (2 de enero de 2027), con un cambio suyo: el final bueno se queda a medias aquí, y cuando se arregla la ciudad del rayo la luz llega a la capital sin los dormidos. **Los pasos, los nombres y los detalles, de Claude, pendientes de su sí.**
+**La idea, aprobada por el dueño** (2 de enero de 2027), con un cambio suyo: el final bueno se queda a medias aquí, y cuando se arregla la ciudad del rayo la luz llega a la capital sin los dormidos. **Los pasos, los nombres y los detalles, de Claude, aprobados** (mismo día).
 
 **La gente.** **Anneke,** que busca a su hermano. **Sander,** el hermano, al que le cayó un rayo en la última torre. **Lutz,** el capataz: cobra por torre, y dice que los que se van en el carro se asustan y no vuelven. No lo cree del todo, y no ha mirado. **Mags,** marinera vieja, en la casa de al lado. **Piet,** que lleva el carro blanco. **Klaas,** el obrero que va dentro esta vez.
 
@@ -100,4 +100,4 @@ La luz no llegaba a la capital porque casi todo el rayo se lo quedaban los dueñ
 
 ## Lo que falta
 
-**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: **sitio reservado para una cacería de rango alto,** por pensar (dueño, 2 de enero; no tiene que ser una de las que ya hay). No se llena con otra cosa. Idea suelta de Claude: un alce de costra con un trozo del cable caído enredado en los cuernos, al que le caen todos los rayos. El sí a la misión paso a paso. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
+**Algo en el hueco de abajo,** entre la charca y el camino de la Orden: **sitio reservado para una cacería de rango alto,** por pensar (dueño, 2 de enero; no tiene que ser una de las que ya hay). No se llena con otra cosa. Idea suelta de Claude: un alce de costra con un trozo del cable caído enredado en los cuernos, al que le caen todos los rayos. Las criaturas; puede salir el alce de costra (`zona-paso.md`).
