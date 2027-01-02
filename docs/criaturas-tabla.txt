@@ -67,3 +67,8 @@ Araña de campana | water barrier | la orilla del golfo, la marisma, el valle de
 Escarabajo bombardero | steam beam | la orilla del golfo, Las rodadas, la ceniza
 Rata de imán | steel ring | la orilla del golfo, Las rodadas y tierras del acero
 Culebra de manguera | lightning aura | la orilla del golfo, Las rodadas, la ciudad del rayo
+Paraguas | steel nova | La Cuna y tierras del acero, la mina de La carretera vieja
+Bañera | steam wave | La Cuna y tierras del acero, la costa del vapor
+Remachador | steel channel | La Cuna y tierras del acero, la mina de La carretera vieja
+Mono de los baños | steam ring | La Cuna, las fuentes de la ceniza, la costa del vapor
+Mudanza | steel barrier | La Cuna y tierras del acero, el camino de los convoyes
