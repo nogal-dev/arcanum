@@ -40,7 +40,7 @@ Programa: `tools/planos/zonas/golfo.py <full | dry | pools | baths>`. La montañ
 
 ## Las misiones
 
-**La idea de las dos, aprobada por el dueño** (2 de enero de 2027). **Los pasos, los nombres y el secreto, propuesta de Claude, sin su sí todavía.**
+**La idea de las dos, aprobada por el dueño** (2 de enero de 2027). **Los pasos, los nombres y el secreto, de Claude, aprobados** (mismo día).
 
 **La gente.** **Grete,** la que toca el cuerno cuando viene la ciudad. **Hakon,** el pescador más viejo, y su nieta **Marit,** doce años, que lo cuenta todo. **Jorun,** la tabernera. **Embla,** la de la casa que se bajó: llevaba una caldera. **Birk,** el que maneja las bocas de la ciudad. Los goliats: **Hauk,** diecinueve años, y los dos que lo buscan, **Solvi** y **Brant.**
 
@@ -116,4 +116,4 @@ La cala se queda llena cuando deja de venir, y al fondo se llega con la burbuja.
 
 ## Falta
 
-El sí a los pasos y al secreto, los apuntes y rumores, las criaturas y el pedido al Cartógrafo.
+Los apuntes y rumores, las criaturas y el pedido al Cartógrafo.
