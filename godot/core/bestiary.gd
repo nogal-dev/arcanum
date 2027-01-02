@@ -321,7 +321,7 @@ static func names_of(ids: Array) -> String:
 
 
 static func gain_of(id: String) -> float:
-	return 0.0 if BestiaryData.MASTERS.has(id) or BestiaryData.ONCE.has(id) else BestiaryData.GAIN_GUARDIAN if BestiaryData.GUARDIANS.has(id) else BestiaryData.GAIN
+	return 0.0 if BestiaryData.MASTERS.has(id) or BestiaryData.ONCE.has(id) else BestiaryData.GAIN_GUARDIAN if BestiaryData.GUARDIANS.has(id) else float(know(id).gain)
 
 
 ## Derived magic you haven't opened stops at the same level as when you face it (Combat.learn_by_facing).

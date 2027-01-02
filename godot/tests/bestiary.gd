@@ -113,7 +113,8 @@ func _learn() -> void:
 	t.check(Bestiary.stage("imp") == Bestiary.FACED and Bestiary.sized("imp") == 2, "fourteen victories are not enough")
 	_beat("imp", 4)
 	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.sized("imp") == 3, "fifteen, one of them without a scratch: understood, its size as well")
-	t.check(Save.d.xp.fire - f0 >= BestiaryData.GAIN and Save.d.xp.orb - b0 >= BestiaryData.GAIN, "it taught fire (+%.0f) and orb (+%.0f)" % [Save.d.xp.fire - f0, Save.d.xp.orb - b0])
+	t.check(Save.d.xp.fire - f0 >= 100 and Save.d.xp.orb - b0 >= 100, "it taught fire (+%.0f) and orb (+%.0f)" % [Save.d.xp.fire - f0, Save.d.xp.orb - b0])
+	t.check(["imp", "brute", "wisp", "jelly", "cultist", "warden", "forgemother"].map(func(id): return Bestiary.gain_of(id)) == [100.0, 80.0, 50.0, 40.0, 40.0, 60.0, 0.0], "the more of them it asks for, the more it teaches")
 	f0 = Save.d.xp.fire
 	Bestiary.fell(Enemy.make("imp", Vector2.ZERO, 5, "elite"))
 	t.check(Save.d.xp.fire == f0 and Bestiary.rec("imp").elite == 1 and Bestiary.beaten("imp") == 16, "only once; the elite is counted apart")

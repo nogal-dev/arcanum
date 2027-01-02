@@ -4,8 +4,8 @@ class_name BestiaryData
 ## What it takes to know one whole (the owner, 30 December; v0.218): how many victories, how many points for each of its attacks, with how many
 ## you can say how big it is, and after how many your mage adds something (WORN). It goes by how many of them there are wherever there are most,
 ## each time you come in: 25 or more, 15 to 24, 8 to 14, fewer. Of those there is only one of, one victory and short bars.
-const KNOW := [{"n": 15, "bar": 30, "size": 5, "worn": 100}, {"n": 10, "bar": 30, "size": 4, "worn": 60}, {"n": 5, "bar": 20, "size": 3, "worn": 30}, {"n": 3, "bar": 15, "size": 2, "worn": 15}]
-const ONLY := {"n": 1, "bar": 10, "size": 1, "worn": 0}
+const KNOW := [{"n": 15, "bar": 30, "size": 5, "worn": 100, "gain": 100.0}, {"n": 10, "bar": 30, "size": 4, "worn": 60, "gain": 80.0}, {"n": 5, "bar": 20, "size": 3, "worn": 30, "gain": 50.0}, {"n": 3, "bar": 15, "size": 2, "worn": 15, "gain": 40.0}]
+const ONLY := {"n": 1, "bar": 10, "size": 1, "worn": 0, "gain": 20.0}
 const LIVES := {
 	"tide": 0, "hawk": 0, "rimeling": 0, "imp": 0, "pebble": 0, "cinderling": 0, "zephyr": 0,
 	"brute": 1, "devil": 1, "spiker": 1, "shaman": 1, "lurker": 1, "inkling": 1, "windweasel": 1,
@@ -18,9 +18,8 @@ const DODGE := 2
 const PERFECT := 3
 ## How near a creature is when its page opens.
 const SIGHT := 420.0
-## Mastery for understanding a creature: this much shared by its elements, and as much by its forms. A master gives its
+## Mastery for understanding a creature ("gain", above; the more it asks, the more it gives: owner, v0.218.1): this much shared by its elements, and as much by its forms. A master gives its
 ## seal instead.
-const GAIN := 20.0
 const GAIN_GUARDIAN := 60.0
 const GUARDIANS := ["warden", "witch", "tempest", "colossus", "rimeheart"]
 const MASTERS := ["stoneheart", "forgemother", "archivist", "sovereign"]

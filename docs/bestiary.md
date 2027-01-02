@@ -69,7 +69,7 @@ Los señores de las mazmorras sí tienen reacciones: el fuego pone al rojo a la 
 Nada de daño extra. Son dos cosas:
 
 1. **Ves venir sus ataques.** En cuanto comprendes un ataque, algo más de medio segundo antes de que lo use sale una señal roja cuya forma dice qué viene y hacia dónde. Hoy los orbes y las olas salen sin aviso, así que ahí es donde más sirve. Se puede apagar en las opciones («Avisos que has aprendido»).
-2. **Una subida única de maestría** al comprender la criatura entera: 20 puntos para sus elementos y 20 para sus formas en una común, 60 y 60 en un guardián (el sello de una mazmorra da 150). Los señores no dan más, porque ya dan su sello. La magia derivada sin abrir respeta el tope de hoy.
+2. **Una subida única de maestría** al comprender la criatura entera: para sus elementos, y otro tanto para sus formas, 100 puntos en las que piden 15 victorias, 80 en las de 10, 50 en las de 5 y 40 en las de 3 (dueño, v0.218.1; antes, 20 en todas); 60 en un guardián (el sello de una mazmorra da 150). Los señores no dan más, porque ya dan su sello. La magia derivada sin abrir respeta el tope de hoy.
 
 | Ataque | Señal |
 |---|---|

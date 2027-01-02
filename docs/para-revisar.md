@@ -10,7 +10,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Por mirar jugando:** si las barras y las victorias se llenan más o menos a la vez, y si a mitad de la zona tienes ya las básicas.
 
-**Duda:** comprender una sigue dando 20 puntos de maestría a sus elementos y 20 a sus formas, y ahora cuesta mucho más.
+**Lo que enseña (v0.218.1, con tu sí):** 100, 80, 50 o 40 puntos a sus elementos y otros tantos a sus formas, según las victorias que pide; antes, 20.
 
 ## v0.217: los doce escudos giratorios
 
