@@ -71,9 +71,9 @@ El viento no mueve piedras: empuja los fardos y, desde la cubierta, el mástil. 
 3. **La Galana,** inclinándola con las rachas, con peso o con tu viento. Al fondo, junto al freno, Gudmar dejó escrito en la madera: «Se ha abierto la costura. Frenamos». Nadie lo ha leído: solo se llega a esa puerta con el carro inclinado.
 4. Decides qué cuentas, y bajas la cuesta con Iver llevando tú la vela.
 
-**El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta es pálida, con alas de vela remendada y seis casillas de ala a ala. **Aprobada por el dueño** (2 de enero); entera en `zonas/pedido-bajada-criaturas.md`, pedidos los bocetos.
+**El jefe: la polilla de la lana.** Enorme y pálida, criada en la lana de la carga. Vuela (`voladores.md`) y ciega con su polvo. Se queda vendida si inclinas el carro a tiempo y los fardos la aplastan contra la pared. Ya hay una polilla de fuego, pequeña y de noche, en el camino de ceniza (`criaturas-noche.md`): esta es pálida, con alas de vela remendada y seis casillas de ala a ala. **Aprobada por el dueño** (2 de enero); entera en `zonas/pedido-bajada-criaturas.md`. **Diseño elegido** (2 de enero): el 3, aparejo viejo, con alas de vela latina, varas, ojales y cuerda.
 
-**Los gusanos de estuche** (aprobados el mismo día, en el mismo pedido). Sus crías: viven en un tubo hecho con la tela que se comen, y ruedan hacia ti. Si el carro se inclina, ruedan todos. Dentro del tubo casi no les haces daño; al chocar quedan atontados, y el fuego les quema el tubo. Criatura corriente: salen también en el bosque de mástiles y en almacenes de lana de otras zonas. Solo golpean: no enseñan elemento ni forma.
+**Los gusanos de estuche** (aprobados el mismo día, en el mismo pedido). Sus crías: viven en un tubo hecho con la tela que se comen, y ruedan hacia ti. Si el carro se inclina, ruedan todos. Dentro del tubo casi no les haces daño; al chocar quedan atontados, y el fuego les quema el tubo. Criatura corriente: salen también en el bosque de mástiles y en almacenes de lana de otras zonas. Solo golpean: no enseñan elemento ni forma. **Diseños elegidos:** los tres, lona de vela, lana roja y saco.
 
 | Qué haces | Qué pasa |
 |---|---|
@@ -121,7 +121,7 @@ Iver lleva el timón y tú la vela. El carro va por su carril: no se gira ni se 
 
 ## El hámster de grano (aprobado por el dueño, 2 de enero de 2027)
 
-Criatura corriente de los trigales de abajo, y también de Los molinos, el campo de batalla y cualquier sitio con grano. Entera en `zonas/pedido-bajada-criaturas.md`, pedidos los bocetos.
+Criatura corriente de los trigales de abajo, y también de Los molinos, el campo de batalla y cualquier sitio con grano. Entera en `zonas/pedido-bajada-criaturas.md`. **Diseños elegidos** (2 de enero): el 1, rojizo con la tripa negra, y el 2, oscuro y flaco.
 
 - Escupe semillas que brotan donde caen y te sujetan los pies un momento. Enseña **orbe de planta.**
 - Con cada ráfaga se le vacían los mofletes. Sin nada, corre al trigo a llenarlos: ahí está vendido, y si te pones en medio no recarga.

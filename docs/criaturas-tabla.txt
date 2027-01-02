@@ -39,3 +39,4 @@ Lombriz de aros | steel orbit, steam trap | Las rodadas y tierras del acero
 Enlosada | earth trap, earth nova | La carretera vieja y otros caminos abandonados
 Marmota de alud | frost solo | el puerto, el Risco y tierras del hielo
 Quebrantahuesos | wind solo | el puerto, lo alto del Risco y la sierra
+Hámster de grano | plant orb | la bajada, Los molinos y campos con grano
