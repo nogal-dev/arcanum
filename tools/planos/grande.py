@@ -40,7 +40,7 @@ def near(out):
         d.text((W+146,y-4),n,font=F(38),fill=(44,34,30)); d.text((W+146,y+42),t,font=F(28),fill=(96,80,66)); y+=128
     O.save(out,quality=90); print(O.size)
 NEW=[
- ('El salar y el río', 'Entre la ciudad del rayo y el Colegio', (352, 152, 242, 180)),
+ ('El salar y el río', 'Entre la ciudad del rayo y el Colegio', (352, 152, 242, 158)),
  ('Los llanos altos', 'Entre el hielo y el campo de batalla', (268, 472, 146, 191)),
  ('La bajada del Risco', 'Del Risco a Los molinos', (262, 773, 210, 314)),
  ('La carretera vieja', 'De la cantera al pueblo de la luz', (583, 681, 180, 264)),
@@ -52,7 +52,7 @@ NEW=[
  ('Las caravanas', 'Cruce de la feria, la arena y los desterrados', (1556, 984, 377, 169)),
  ('El puerto', 'El paso de montaña, junto al Risco', (306, 1040, 147, 156))]   # the new land, shared out: name, where, and its box
 DONE={'La bajada del Risco':('tools/planos/base/bajada.jpg',(262,773,472,1087),(360,1030)),'La carretera vieja':('tools/planos/base/carretera.jpg',(558,669,758,955)),'El Risco':('tools/planos/base/risco-ancho.jpg',(142,1087,306,1262)),'El puerto':('tools/planos/base/puerto.jpg',(306,1040,453,1196)),'El valle escondido':('tools/planos/base/valle-escondido.jpg',(472,773,558,956)),
- 'Los molinos':('tools/planos/base/molinos.jpg',(415.8,626,570.8,773)),'El campo de batalla':('tools/planos/base/batalla.jpg',(426.8,459,621.8,625)),'El camino de la piedra':('tools/planos/base/camino.jpg',(621.8,459,831.8,669)),'':('tools/planos/base/hueco.jpg',(570.8,625,621.8,669))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
+ 'Los molinos':('tools/planos/base/molinos.jpg',(415.8,626,570.8,773)),'El campo de batalla':('tools/planos/base/batalla.jpg',(426.8,312,621.8,625),(513,612)),'El camino de la piedra':('tools/planos/base/camino.jpg',(621.8,459,831.8,669)),'':('tools/planos/base/hueco.jpg',(570.8,625,621.8,669))}   # new land that has its plan already: its clean picture (CLEAN=1) and where it goes
 COAST=[(1120,154),(1150,146),(1172,118),(1206,104),(1222,74),(1262,70),(1282,44),(1326,52),(1352,26),(1400,22),(1424,44),(1462,34),(1496,26),(1524,52),(1512,74),(1552,78),(1590,70),(1618,100),(1612,128),(1656,134),(1682,168),(1672,200),(1706,222),(1722,262),(1694,288),(1698,322),(1660,344),(1664,378),(1622,388),(1596,420),(1560,408),(1536,438),(1498,428),(1490,396),(1466,384),(1461,354)]   # round the two woods; the harbour's shore is in the city's own plan
 ROOTS=[[(1390,210),(1404,150),(1376,104),(1398,62),(1386,8)],[(1430,230),(1486,206),(1512,150),(1566,128),(1586,74),(1618,58)],[(1430,262),(1510,252),(1560,282),(1640,262),(1690,284),(1744,272)],[(1410,300),(1478,328),(1504,368),(1556,388),(1564,434),(1590,462)],[(1330,210),(1322,150),(1286,122),(1276,76),(1244,40)],
  [(1512,150),(1500,104),(1470,70),(1478,14)],[(1560,282),(1594,326),(1640,340),(1690,372)],[(1640,262),(1660,222),(1700,196),(1722,176)]]   # the last three branch off

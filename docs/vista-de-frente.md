@@ -59,7 +59,7 @@ El árbol de la ciudad de la planta (`ciudades.md`) se ve desde todo el continen
 | **El Risco del Vendaval,** el puesto del vigía | Las cuatro zonas del principio a la vez, con lo que has hecho en ellas. Muy de vez en cuando, una forma dentro de una nube: la isla del viento |
 | **La colina de Halla,** en la marisma. Ya era un mirador al que la gente dejó de subir | Con la marea baja, la calzada vieja dibujada bajo el agua, que sigue hacia donde ya no va nadie. Y el ermitaño pasando por el mar, si lo mudaste |
 | **Lo alto del camino de ceniza** | Los dos cauces secos, enteros: se entiende por dónde bajará la lava antes de la gran noche |
-| **El último molino,** en los llanos | El campo de batalla. De noche se ve que todos los hechizos van al mismo sitio, en medio (`zona-batalla.md`) |
+| **El último molino,** en los llanos | El campo de batalla. De noche se ve que todos los hechizos van al mismo sitio, en medio, y que ese sitio tiene forma de mano (`zona-batalla.md`) |
 | **El sueño del pan,** en Los molinos (2 de enero) | La batalla con los ojos de un soldado: solo se puede mirar a los lados, y eso dice dónde estaba (`zona-molinos.md`) |
 | **Lo alto de la torre del Cénit** | La capital entera. Sus calles y canales dibujan un círculo: ya estaba decidido que se descubriera desde un sitio así (`capital.md`). Tras la misión final, la misma vista con la ciudad cambiada |
 | **El hueco del centro de la isla del viento** | El suelo pasando por debajo: la zona que toque ese día |

@@ -1,29 +1,36 @@
 """The battlefield of the western plains: python tools/planos/zonas/batalla.py <plan.jpg> [from the last mill.jpg]   (CLEAN=1: no numbers, labels or frame)
-Two camps that seem to face each other. Every spell that is still going points at AIM, in the middle, and none goes past it."""
+Two camps that seem to face each other, each on its own side of the continent and with a river behind it. Every spell that is still going
+points at AIM, in the middle, and none goes past it. What came out there was one hand: its print is the hollow with five furrows. El Alto covers its north-east corner (x over 223, y under 188)."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from trazos import *
 import carretera as C
-CLEAN=os.environ.get('CLEAN'); W,H=250,214; AIM=(118,94); SUN=(38,88); ASH=(198,92)
+CLEAN=os.environ.get('CLEAN'); W,H=250,400; AIM=(114,196); SUN=(104,72); ASH=(116,318)
+WHITE_WALL=((-64,-26),(-8,22),(36,70),(110,146),(160,196),(208,244)); BLACK_WALL=((-166,-118),(-98,-62),(-40,16),(30,76),(104,160))
 GOLD,WHITE,BLACK,RUST=(214,166,62),(214,206,186),(62,54,58),(150,62,46)
-ROAD=[(77,218),(92,207),(124,200),(160,196),(188,184),(202,163),(220,130),(231,88),(236,42),(239.6,-4)]; OLD=[(77,216),(84,190),(100,150),(118,94),(150,60),(196,26),(239,-2)]
-STREAM=[(9,150),(30,158),(56,172),(92,180),(132,176),(170,162),(203,162),(228,166),(254,168)]
+ROAD=[(77,406),(92,393),(124,387),(160,383),(188,371),(202,349),(216,312),(226,272),(232,232),(237,206),(239.6,180)]; SPUR=[(235,216),(216,172),(204,126),(168,94),(128,80)]; WEST=[(84,62),(62,50),(36,46),(-4,48)]
+RIVER=[(-6,31),(40,33),(90,28),(140,25),(190,18),(228,15),(256,14)]; TRACK=[(84,80),(48,100),(26,126),(21,172),(20,224),(36,268),(66,298),(98,316)]
+TENTS=[(132+i*7.2,62+j*6,0,i,j) for i in range(4) for j in range(3)]+[(50+i*7.2,62+j*6,0,i,j) for i in range(3) for j in range(3)]+[(143+i*7,312+j*6,1,i,j) for i in range(4) for j in range(3)]+[(66+i*7,318+j*6,1,i,j) for i in range(3) for j in range(3)]
+FLAGS=[(88,96,0),(122,97,0),(104,46,0),(96,296,1),(138,298,1),(116,343,1)]; ENGINES=[(226,106,0),(241,105,0),(299,105,0),(314,106,0),(46,106,1),(61,105,1),(119,105,1),(134,106,1)]
+FINGERS=[(99,50,3.6),(122,56,4.1),(145,57,4.2),(168,51,3.7),(228,40,4.4)]                       # where each points, how far it gets and how thick
+STREAM=[(9,336),(30,345),(56,359),(92,367),(132,364),(170,350),(203,348),(228,352),(254,354)]
 def to(a,r):                                                               # a point r squares from the middle, at angle a (degrees)
     t=math.radians(a); return AIM[0]+r*math.cos(t),AIM[1]+r*.9*math.sin(t)
-SPELLS=[('fire',188,20,52),('ice',160,22,54),('bolt',214,20,50),('wind',236,24,58),('earth',133,24,56),('fire2',-8,20,50),('blades',20,22,54),('thorns',-34,22,52),('water',46,22,50),('steam',-58,24,50)]
+SPELLS=[('fire',220,60,96),('ice',246,62,98),('bolt',270,58,98),('wind',294,60,98),('water',318,62,96),('blades',40,62,96),('thorns',64,62,96),('fire2',90,64,96),('earth',115,66,100),('steam',141,66,98)]
 def ground(u,v):
-    a=mix((160,162,94),(150,163,92),u); b=mix((172,160,92),(138,142,84),u); return mix(a,b,v)
+    t=max(0,(v*400-186)/214); a=mix((160,162,94),(150,163,92),u); b=mix((172,160,92),(138,142,84),u); return mix(a,b,t)
 def draw(quiet=False):
     p=Plano(W,H,ground,((134,142,80),(186,176,108),(150,134,90),(124,146,80)),5); g=random.Random(4)
-    if quiet: p.soft([to(a,64) for a in range(0,360,20)],(142,164,86),60,.8)
-    else: p.soft([to(a,62+6*math.sin(a)) for a in range(0,360,20)],(132,118,88),60,.9)
-    p.way(STREAM,4.6,(70,110,132)); p.way(STREAM,3.2,(96,146,168)); p.way(OLD,2.2,(176,156,116),1,lambda t:.25 if .24<t<.6 else .7); p.way(ROAD,2.4,(190,162,116))
-    p.way([(46,64),(70,44),(100,37),(118,38.5),(140,38),(170,48),(190,66)],1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
-    C.W,C.H=W,H; C.rock(p,[(0,20),(9,40),(5,70),(11,100),(6,126),(13,146),(7,170),(12,196),(4,214)],[(-6,214),(-6,20)],(112,108,98),3)
-    C.rock(p,[(184,220),(192,207),(206,203),(222,205),(238,201),(256,204)],[(256,220)],(112,108,98),8)
-    p.free(*AIM,15)
+    if quiet: p.soft([to(a,106) for a in range(0,360,20)],(142,164,86),70,.8)
+    else: p.soft([to(a,104+8*math.sin(a)) for a in range(0,360,20)],(132,118,88),70,.9)
+    p.way(STREAM,4.6,(70,110,132)); p.way(STREAM,3.2,(96,146,168)); p.way(RIVER,15,(72,112,138)); p.way(RIVER,12.6,(88,140,176)); p.way(ROAD,2.4,(190,162,116)); p.way(SPUR,1.8,(184,160,116)); p.way(WEST,1.8,(184,160,116))
+    for x,y,ww in((158,14,7),(157,21,3.4),(160,33,6)): p.box(x,y,4.4,ww,-.1,(168,152,122),.8); p.free(x,y,5)              # the bridge the Order came by, and cut behind it
+    p.way(TRACK,1.8,(180,160,118),1,lambda t:.75)                                     # the track that joins both camps
+    C.W,C.H=W,H; C.rock(p,[(-8,66),(2,70),(9,86),(6,112),(12,140),(6,168),(10,196),(9,226),(5,256),(11,286),(6,312),(13,332),(7,356),(12,382),(4,402)],[(-8,402)],(112,108,98),3)
+    C.rock(p,[(184,406),(192,393),(206,389),(222,391),(238,387),(256,390)],[(256,406)],(112,108,98),8)
+    p.free(*AIM,34); [p.k.line([AIM,to(a,r+3)],fill=255,width=14) for a,r,_ in FINGERS]
     # ---- what each spell left, from its caster to just short of the middle
     for n,a,r0,r1 in SPELLS:
-        q=[to(a-3.2,r0),to(a+3.2,r0),to(a+8,r1),to(a-8,r1)]; pts=[to(a+g.uniform(-7,7)*(.4+.6*t),r0+(r1-r0)*t) for t in [g.random() for _ in range(46)]]; p.k.polygon([to(a-7,r0-3),to(a+7,r0-3),to(a+11,r1+3),to(a-11,r1+3)],fill=255); al=.35 if quiet else 1; z=sorted(pts,key=lambda c:c[1]); up=math.radians(a)+math.pi
+        q=[to(a-3.2,r0),to(a+3.2,r0),to(a+8,r1),to(a-8,r1)]; pts=[to(a+g.uniform(-7,7)*(.4+.6*t),r0+(r1-r0)*t) for t in [g.random() for _ in range(92)]]; p.k.polygon([to(a-7,r0-3),to(a+7,r0-3),to(a+11,r1+3),to(a-11,r1+3)],fill=255); al=.35 if quiet else 1; z=sorted(pts,key=lambda c:c[1]); up=math.radians(a)+math.pi
         if quiet: p.soft(q,(150,146,84),9,.6); continue
         if n in('fire','fire2'):
             p.soft(q,(58,44,38),9); p.soft([to(a-2.4,r0+1),to(a+2.4,r0+1),to(a+6,r1-3),to(a-6,r1-3)],(196,82,34),9,.8)
@@ -31,100 +38,104 @@ def draw(quiet=False):
         elif n=='ice':
             p.soft(q,(214,232,240),9)
             for i in range(5):
-                for j in range(4): x,y=to(a-5+j*3.4,r0+5+i*6); p.box(x,y,2.1,2.5,0,(168,208,226),1.6,(92,136,162)); p.dot(x,y-.2,.65,(226,242,248),(92,136,162),2); p.line([(x,y),(x+2.6*math.cos(up),y+2.6*math.sin(up))],(92,136,162),4)   # each with its spear toward the middle
+                for j in range(5): x,y=to(a-5.4+j*2.7,r0+5+i*6.4); p.box(x,y,2.1,2.5,0,(168,208,226),1.6,(92,136,162)); p.dot(x,y-.2,.65,(226,242,248),(92,136,162),2); p.line([(x,y),(x+2.6*math.cos(up),y+2.6*math.sin(up))],(92,136,162),4)   # each with its spear toward the middle
         elif n=='bolt':
-            p.soft(q,(96,86,92),9); c=[to(a,r1-4),to(a+5,40),to(a-4,34),to(a+4,28),to(a-2,24),to(a,r0)]; p.line(c,(250,222,96),22); p.line(c,(255,252,222),9); [p.line([c[i],(c[i][0]+g.uniform(-5,5),c[i][1]+g.uniform(-5,5))],(250,222,96),6) for i in(1,2,3,4)]
+            p.soft(q,(96,86,92),9); c=[to(a,r1-3),to(a+4,88),to(a-4,81),to(a+4,74),to(a-3,67),to(a,r0)]; p.line(c,(250,222,96),22); p.line(c,(255,252,222),9); [p.line([c[i],(c[i][0]+g.uniform(-5,5),c[i][1]+g.uniform(-5,5))],(250,222,96),6) for i in(1,2,3,4)]
         elif n=='wind':
             p.soft(q,(190,200,170),9,.7)
-            for r in(r0+4,r0+15,r0+28): x,y=to(a,r); w=2.6+(r-r0)*.07; [p.then(lambda d,x=x,y=y,i=i,w=w:d.arc(P([(x-w*(1-i*.2),y-w*.8*(1-i*.2)),(x+w*(1-i*.2),y+w*.8*(1-i*.2))]),40+i*70,300+i*70,fill=(236,244,232),width=7)) for i in range(4)]
+            for r in(r0+4,r0+17,r0+32): x,y=to(a,r); w=3.4+(r-r0)*.1; [p.then(lambda d,x=x,y=y,i=i,w=w:d.arc(P([(x-w*(1-i*.2),y-w*.8*(1-i*.2)),(x+w*(1-i*.2),y+w*.8*(1-i*.2))]),40+i*70,300+i*70,fill=(236,244,232),width=7)) for i in range(4)]
         elif n=='earth':                                                   # a wave of it, stopped as it was about to fall
-            for i in range(4): r=r1-i*9; l=[to(a+b*1.3,r+2.5*math.cos(b*.28)) for b in range(-6,7)]; k=[to(a+b*1.3,r-5-i*.7+2.5*math.cos(b*.28)) for b in range(-6,7)]; p.poly(l+k[::-1],mix((132,98,68),(168,130,90),i/3),(84,60,44),4,1.8); p.line(k,(206,172,122),7)
+            for i in range(4): r=r1-i*9; l=[to(a+b*1.3,r+2.5*math.cos(b*.28)) for b in range(-5,6)]; k=[to(a+b*1.3,r-5-i*.7+2.5*math.cos(b*.28)) for b in range(-5,6)]; p.poly(l+k[::-1],mix((132,98,68),(168,130,90),i/3),(84,60,44),4,1.8); p.line(k,(206,172,122),7)
         elif n=='blades':
             p.soft(q,(120,116,112),9,.7)
-            for x,y in z[:34]: u=g.uniform(2,3.6); e=(x+u*math.cos(up),y+u*math.sin(up)); o=(.45*math.sin(up),-.45*math.cos(up)); p.poly([(x+o[0],y+o[1]),e,(x-o[0],y-o[1])],(188,196,204),(74,78,88),2,1)
+            for x,y in z[:64]: u=g.uniform(2,3.6); e=(x+u*math.cos(up),y+u*math.sin(up)); o=(.45*math.sin(up),-.45*math.cos(up)); p.poly([(x+o[0],y+o[1]),e,(x-o[0],y-o[1])],(188,196,204),(74,78,88),2,1)
         elif n=='thorns':
             p.soft(q,(84,96,56),9,.8)
-            for b in(-5,-1,3,6): l=sm([to(a+b+3*math.sin(i*1.5+b),r1-(r1-r0)*i/6) for i in range(7)],8); p.line(l,(62,70,40),13); p.line(l,(106,124,62),6); [p.line([c,(c[0]+1.5*math.cos(t+1.4),c[1]+1.5*math.sin(t+1.4))],(62,70,40),4) for c,t in every(l,2.6)]
+            for b in(-6,-2.5,1,4.5): l=sm([to(a+b+2*math.sin(i*1.5+b),r1-(r1-r0)*i/6) for i in range(7)],8); p.line(l,(62,70,40),13); p.line(l,(106,124,62),6); [p.line([c,(c[0]+1.5*math.cos(t+1.4),c[1]+1.5*math.sin(t+1.4))],(62,70,40),4) for c,t in every(l,2.6)]
         elif n=='water':                                                   # a whole wave in drops, hanging in the air
             p.soft(q,(118,136,104),9,.8)
             for x,y in z: u=g.uniform(.5,1.7); p.dot(x,y,u,(110,178,204),(54,112,146),3,2.6); p.dot(x-u*.3,y-u*.3,u*.3,(228,246,250),None)
         else: p.soft(q,(228,230,224),26,.95); p.soft([to(a-4,r0+6),to(a+4,r0+6),to(a+6,r1-8),to(a-6,r1-8)],(244,244,238),18,.9)
     # ---- the middle: nothing grows, and nothing that was thrown goes in
-    p.soft(ring(*AIM,13.5,24),(176,168,150),7); p.soft(ring(*AIM,10,24),(198,190,172),9)
-    for i in range(11): t=i*.571+.2; p.line([(AIM[0]+r*math.cos(t+.1*math.sin(r)),AIM[1]+r*.9*math.sin(t+.1*math.sin(r))) for r in(3,5.5,8,10.5)],(142,132,116),4)
-    p.d.ellipse(P([(AIM[0]-2.6,AIM[1]-2.3),(AIM[0]+2.6,AIM[1]+2.3)]),fill=(120,110,100))
+    p.soft([to(a,38) for a in range(0,360,15)],(176,168,150),16,.9); palm=C.oval(AIM[0]+3,AIM[1]-1,24,19.5,-.55,34); f=[]
+    for a,r,wd in FINGERS:                                                 # one furrow for each, deepest at the end, with two places where it bent
+        n=9; x0,y0=to(a,12); m=[]
+        for i in range(n+1): t=i/n; x,y=to(a+4*math.sin(t*2.4)*(1 if a<200 else -1),12+(r-12)*t); m.append((x,y,wd*(1.08-.34*t+.16*(abs(t-.45)<.06)+.14*(abs(t-.75)<.06))))
+        tx,ty=m[-1][0]-m[-2][0],m[-1][1]-m[-2][1]; u=math.hypot(tx,ty); L_=[(x-ty/u*k,y+tx/u*k) for x,y,k in m]; R_=[(x+ty/u*k,y-tx/u*k) for x,y,k in m]; f.append(rough(L_+[(m[-1][0]+tx/u*wd*.9,m[-1][1]+ty/u*wd*.9)]+R_[::-1],int(a),.25,3))
+    hole=p.L(); e=ImageDraw.Draw(hole); [e.polygon(P(q),fill=255) for q in f+[rough(palm,5,.5,3)]]; hole=hole.filter(ImageFilter.GaussianBlur(5)).point(lambda v:255 if v>127 else 0)
+    deep=Image.new('RGB',p.sz,(150,141,124)); dd=ImageDraw.Draw(deep); [dd.ellipse(P([(x-u,y-u*.7),(x+u,y+u*.7)]),fill=mix((150,141,124),c,.25)) for x,y,u,c in [(AIM[0]+g.uniform(-60,60),AIM[1]+g.uniform(-55,55),g.uniform(1,4),g.choice(((110,100,88),(196,188,170)))) for _ in range(260)]]
+    wall=ImageChops.subtract(hole,ImageChops.offset(hole,int(1.5*S),int(2.1*S))); p.m.paste(deep,(0,0),hole); p.m.paste((92,82,70),(0,0),wall); p.m.paste((112,102,88),(0,0),ImageChops.multiply(hole,wall.filter(ImageFilter.GaussianBlur(14)).point(lambda v:min(255,int(v*.9)))))
+    rim=ImageChops.subtract(hole,hole.filter(ImageFilter.MinFilter(7))); p.m.paste((206,198,178),(0,0),rim); p.d=ImageDraw.Draw(p.m)
     # ---- the camp of the sun: a small fort of pale stone, half of it on the ground
     x0,y0=SUN; p.free(x0,y0,27); p.soft(ring(x0,y0,24,14),(170,152,112),16,.8)
-    for a,b,n_ in((-76,-34,3),(-20,8,2),(26,70,3),(104,150,3),(168,236,4)):      # what still stands of the wall
+    for a,b in WHITE_WALL:      # what still stands of the wall
         l=[(x0+20*math.cos(math.radians(a+(b-a)*i/8)),y0+21*math.sin(math.radians(a+(b-a)*i/8))) for i in range(9)]; p.shade(l+[(u+.1,v+.1) for u,v in l[::-1]],2.4); p.line(l,(70,62,56),30); p.line(l,(196,188,168),21); [p.dot(u,v,.55,(222,214,194),(120,110,96),2) for (u,v),_ in every(l,2.4)]
     for i in range(54): a=g.choice((-27,17,87,159,-106))+g.uniform(-9,9); r=g.uniform(17,26); p.dot(x0+r*math.cos(math.radians(a)),y0+r*1.04*math.sin(math.radians(a)),g.uniform(.4,1.2),g.choice(((196,188,168),(170,162,146))),(110,100,88),2,.6)
     for a,ok in((-55,1),(0,0),(48,1),(128,1),(200,0)):
         x,y=x0+20*math.cos(math.radians(a)),y0+21*math.sin(math.radians(a)); q=ring(x,y,4,8) if ok else ring(x,y,4,8)[:5]+[(x-1,y+1),(x+1,y-.6)]; p.poly(q,(204,196,176),EDGE,4,3 if ok else 1.4); p.poly([(x+(u-x)*.6,y+(v-y)*.6) for u,v in q],(150,140,124),EDGE,2)
     p.box(x0-5,y0-3,11,8.4,.06,(206,198,178),2.4); p.box(x0-5,y0-3,8,5.6,.06,(132,122,108),0); p.poly([(x0-8,y0-5),(x0-3,y0-5.6),(x0-5,y0-1)],(186,140,70),EDGE,2); p.dot(x0+7,y0+2,1.6,(96,84,74),EDGE,4)
-    TENT=[]
     def tent(x,y,t,c,torn):
         w,h=5.2,3.8; q=rect(x,y,w,h,t); z=((q[0][0]+q[3][0])/2,(q[0][1]+q[3][1])/2),((q[1][0]+q[2][0])/2,(q[1][1]+q[2][1])/2); p.free(x,y,3.6)
         if torn: p.poly(q,mix(c,(110,96,76),.5),EDGE,2,.4); p.line([q[0],z[1],q[3]],(104,78,54),6); p.poly([z[0],((q[0][0]+x)/2,(q[0][1]+y)/2),(x,y),((q[3][0]+x)/2+.6,(q[3][1]+y)/2)],mix(c,(70,58,48),.5),None,0)
         else: p.poly(q,c,EDGE,3,1.6); p.poly([q[0],q[1],z[1],z[0]],mix(c,(255,250,235),.3),None,0); p.line(z,(104,78,54),4)
-    for i in range(3):
-        for j in range(3): tent(24+i*7.2,117+j*6,.05,(206,192,150) if (i+j)%3 else GOLD,(i*3+j)%4 in(1,2))
-    for x,y in((50,110),(60,76),(30,62)): p.line([(x,y),(x,y-5)],(84,62,46),6); p.poly([(x,y-5),(x+3.4,y-4.6),(x+2.2,y-3.4),(x+3,y-2.4),(x,y-2.2)],GOLD,EDGE,2); p.dot(x+1.2,y-3.6,.5,(250,232,170),None)
+    for x,y,_,i,j in [t for t in TENTS if not t[2]]: tent(x,y,.05,(206,192,150) if (i+j)%3 else GOLD,(i*3+j)%4 in(1,2))
+    for x,y,_ in [t for t in FLAGS if not t[2]]: p.line([(x,y),(x,y-5)],(84,62,46),6); p.poly([(x,y-5),(x+3.4,y-4.6),(x+2.2,y-3.4),(x+3,y-2.4),(x,y-2.2)],GOLD,EDGE,2); p.dot(x+1.2,y-3.6,.5,(250,232,170),None)
     # ---- and the camp of ash: a bank of earth with a palisade, burnt and fallen in
     x0,y0=ASH; p.free(x0,y0,26); p.soft(ring(x0,y0,23,14),(120,106,92),16,.9)
-    for a0,a1 in((112,176),(190,262),(280,330),(-14,62)):
+    for a0,a1 in BLACK_WALL:
         l=[(x0+(20+1.2*math.sin(a*.2))*math.cos(math.radians(a)),y0+19*math.sin(math.radians(a))) for a in range(a0,a1+1,4)]; p.line(l,(92,76,62),34); p.line([(x0+(u-x0)*.93,y0+(v-y0)*.93) for u,v in l],(124,104,82),10)
         for i,((u,v),t) in enumerate(every(l,1.25)): (i*7+a0)%6 and (p.dot(u,v,.72,(66,54,50),(34,28,28),2,1.8)) or p.line([(u,v),(u+2.6*math.cos(t+1),v+2.6*math.sin(t+1))],(66,54,50),9)
     for a in(184,-84,86): x,y=x0+20*math.cos(math.radians(a)),y0+19*math.sin(math.radians(a)); p.box(x,y,5.6,5.6,math.radians(a),(84,68,58),3); [p.line([(x-2.2,y-2+i*1.3),(x+2.2,y-2+i*1.3)],(54,42,38),3) for i in range(4)]
     p.poly([(x0-2,y0-7),(x0+7,y0-5),(x0+8,y0+3),(x0+1,y0+6),(x0-5,y0+1)],(70,58,64),EDGE,4,2.4); p.line([(x0-2,y0-7),(x0+2,y0),(x0+8,y0+3)],(104,86,92),5); p.line([(x0+7,y0-5),(x0+2,y0),(x0+1,y0+6)],(104,86,92),5); p.dot(x0-9,y0+6,2,(66,58,56),EDGE,4,.6); p.dot(x0-9,y0+6,1.1,(150,138,130),None)
-    for i in range(3):
-        for j in range(3): tent(193+i*7,46+j*6,-.06,BLACK if (i+j)%3 else RUST,(i+j*2)%4 in(0,3))
-    for x,y in((182,112),(178,72),(214,118)): p.line([(x,y),(x,y-5)],(44,36,34),6); p.poly([(x,y-5),(x+3.4,y-4.4),(x+2,y-3.5),(x+3.2,y-2.2),(x,y-2.2)],BLACK,(24,20,22),2); p.dot(x+1.3,y-3.6,.5,(206,196,190),None)
+    for x,y,_,i,j in [t for t in TENTS if t[2]]: tent(x,y,-.06,BLACK if (i+j)%3 else RUST,(i+j*2)%4 in(0,3))
+    for x,y,_ in [t for t in FLAGS if t[2]]: p.line([(x,y),(x,y-5)],(44,36,34),6); p.poly([(x,y-5),(x+3.4,y-4.4),(x+2,y-3.5),(x+3.2,y-2.2),(x,y-2.2)],BLACK,(24,20,22),2); p.dot(x+1.3,y-3.6,.5,(206,196,190),None)
     # engines and trenches, on both sides, and every one of them faces the middle
-    for a,r,c in((176,62,0),(200,63,0),(147,62,0),(8,61,1),(-20,62,1),(34,62,1)):
+    for a,r,c in ENGINES:
         x,y=to(a,r); t=math.atan2(AIM[1]-y,AIM[0]-x); p.free(x,y,4); w=(128,96,68) if not c else (78,64,58); p.box(x,y,6,2.8,t,w,1.6); p.line([(x-2.6*math.cos(t),y-2.6*math.sin(t)),(x+4.6*math.cos(t),y+4.6*math.sin(t))],mix(w,(20,16,14),.4),9); [p.dot(x+u*math.cos(t)-v*math.sin(t),y+u*math.sin(t)+v*math.cos(t),.9,mix(w,(20,16,14),.3),EDGE,3) for u in(-1.9,1.9) for v in(-1.9,1.9)]
-    for a0,a1,r in((166,204,57),(138,154,60),(-24,-12,57),(0,26,57)): l=[to(a+(a1-a0)*0,r+1.1*(i%2)) for i,a in enumerate(range(a0,a1+1,3))]; p.d.line(P(l),fill=(150,128,92),width=30,joint='curve'); p.d.line(P(l),fill=(82,66,52),width=15,joint='curve'); p.k.line(l,fill=255,width=5)
+    for a0,a1,r in((214,233,101),(236,258,101),(282,304,101),(307,330,101),(30,52,100),(55,78,100),(102,127,103),(130,152,101)): l=[to(a+(a1-a0)*0,r+1.1*(i%2)) for i,a in enumerate(range(a0,a1+1,3))]; p.d.line(P(l),fill=(150,128,92),width=30,joint='curve'); p.d.line(P(l),fill=(82,66,52),width=15,joint='curve'); p.k.line(l,fill=255,width=5)
     # between the two, on the track: one hospital, with the beds of both, and one table with two chairs
-    x,y=118,29; p.free(x,y,13); p.box(x,y,21,9.5,0,(216,206,182),2); [p.box(x-8+i*4,y-2,2,3.4,0,(WHITE,BLACK)[i%2],0,EDGE,2) for i in range(5)]; [p.box(x-8+i*4,y+2.3,2,3.4,0,(BLACK,WHITE)[i%2],0,EDGE,2) for i in range(5)]; p.poly([(x-10.5,y-4.8),(x-3,y-4.8),(x-6,y-1),(x-10.5,y+1)],(180,166,140),EDGE,3); p.poly([(x+10.5,y+4.8),(x+4,y+4.8),(x+8,y),(x+10.5,y-1)],(180,166,140),EDGE,3)
-    x,y=150,26; p.free(x,y,6); p.poly([(x-4.4,y-3),(x+4,y-3.6),(x+4.6,y+3),(x-4,y+3.4)],(150,120,84),EDGE,3,1.4); p.box(x,y,3.8,2,0,(176,134,88),0); p.box(x-2.9,y,1,1.2,0,GOLD,0); p.box(x+2.9,y,1,1.2,0,BLACK,0)
+    x,y=44,172; p.free(x,y,13); p.box(x,y,21,9.5,0,(216,206,182),2); [p.box(x-8+i*4,y-2,2,3.4,0,(WHITE,BLACK)[i%2],0,EDGE,2) for i in range(5)]; [p.box(x-8+i*4,y+2.3,2,3.4,0,(BLACK,WHITE)[i%2],0,EDGE,2) for i in range(5)]; p.poly([(x-10.5,y-4.8),(x-3,y-4.8),(x-6,y-1),(x-10.5,y+1)],(180,166,140),EDGE,3); p.poly([(x+10.5,y+4.8),(x+4,y+4.8),(x+8,y),(x+10.5,y-1)],(180,166,140),EDGE,3)
+    x,y=46,195; p.free(x,y,6); p.poly([(x-4.4,y-3),(x+4,y-3.6),(x+4.6,y+3),(x-4,y+3.4)],(150,120,84),EDGE,3,1.4); p.box(x,y,3.8,2,0,(176,134,88),0); p.box(x-2.9,y,1,1.2,0,GOLD,0); p.box(x+2.9,y,1,1.2,0,BLACK,0)
     for i in range(9):                                                     # the graves, white and black by turns
-        for j in range(3): x,y=82+i*3.1,10+j*3.8; p.box(x,y,1.2,.9,0,(224,218,202) if (i+j)%2 else (74,68,72),.9,EDGE,2)
-    p.k.rectangle([78,6,112,22],fill=255)
+        for j in range(4): x,y=31+i*3.1,211+j*3.8; p.box(x,y,1.2,.9,0,(224,218,202) if (i+j)%2 else (74,68,72),.9,EDGE,2)
+    p.k.rectangle([28,207,60,228],fill=255)
     # craters, shields, wheels
     def junk(x,y,r):
-        if math.dist((x,y),AIM)>70: return
+        if math.dist((x,y),AIM)>122: return
         k=r.random()
         if k<.16: u=r.uniform(1.4,3); p.d.ellipse(P([(x-u,y-u*.8),(x+u,y+u*.8)]),fill=(122,106,80)); p.d.ellipse(P([(x-u*.7,y-u*.5),(x+u*.7,y+u*.62)]),fill=(92,78,62)); p.free(x,y,u)
-        elif k<.55: c=r.choice((GOLD,WHITE) if x<AIM[0] else (BLACK,RUST)); p.dot(x,y,.8,c,EDGE,2,.5)
+        elif k<.55: c=r.choice((GOLD,WHITE) if y<AIM[1] else (BLACK,RUST)); p.dot(x,y,.8,c,EDGE,2,.5)
         elif k<.8: t=r.uniform(0,3); p.line([(x-1.5*math.cos(t),y-1.5*math.sin(t)),(x+1.5*math.cos(t),y+1.5*math.sin(t))],(96,76,58),4)
         else: p.then(lambda d:d.ellipse(P([(x-1.1,y-1.1),(x+1.1,y+1.1)]),outline=(92,70,52),width=4)); p.line([(x-1.1,y),(x+1.1,y)],(92,70,52),3)
-    p.scatter(330,7,junk)
+    p.scatter(950,7,junk)
     # ---- the farm that gains ground, its fields, the bridge and the field of the travellers
-    FI=[(150,142,20,13,.06,1),(172,143,17,12,.1,1),(127,143,15,11,-.08,quiet)]+([(96,136,22,13,.1,1),(84,58,17,14,.1,1),(156,70,18,14,.2,1),(160,116,18,12,.1,1),(70,120,18,13,-.2,1),(150,98,16,10,0,1)] if quiet else [])
+    FI=[(198,186,20,13,.06,1),(200,203,18,12,.1,1),(178,196,15,11,-.08,quiet)]+([(*to(a,80),24,15,.1*math.sin(a),1) for a in(220,246,270,294,318,40,64,90,115,141)] if quiet else [])
     for x,y,w,h,t,ok in FI:
         p.free(x,y,w*.62); q=rect(x,y,w,h,t); p.poly(q,(214,182,92) if ok else (132,108,74),(122,104,58),4); [p.line([(x+u*math.cos(t)-(-h/2+.8)*math.sin(t),y+u*math.sin(t)+(-h/2+.8)*math.cos(t)),(x+u*math.cos(t)-(h/2-.8)*math.sin(t),y+u*math.sin(t)+(h/2-.8)*math.cos(t))],(184,150,68) if ok else (106,84,58),3) for u in [-w/2+1+i*1.8 for i in range(int((w-1)/1.8))]]
-    p.house(188,142,8,5.4,.1); p.house(190,150,5,4,.1,(124,96,70)); p.box(202.5,163,4,7.4,.5,(150,118,82),1); [p.line([(200.4+i*.9,166.6-i*1.6),(203.6+i*.9,168.2-i*1.6)],(106,80,56),3) for i in range(5)]
-    p.soft(rect(226,186,42,9,-.05),(188,170,124),7); p.k.rectangle([200,178,250,194],fill=255); [p.box(210+i*8,186.8-i*.4,5,2.6,-.05,(WHITE,RUST,(70,118,120),GOLD,WHITE)[i],1) for i in(0,1,4)]; p.dot(228,191.6,.9,(96,86,78),EDGE,4)
-    p.way([(206,166),(214,176),(220,184)],1.6,(190,162,116))
+    p.house(216,186,8,5.4,.1); p.house(217,194,5,4,.1,(124,96,70)); p.box(202.5,349,4,7.4,.5,(150,118,82),1); [p.line([(200.4+i*.9,352.6-i*1.6),(203.6+i*.9,354.2-i*1.6)],(106,80,56),3) for i in range(5)]
+    p.soft(rect(226,372,42,9,-.05),(188,170,124),7); p.k.rectangle([200,364,250,380],fill=255); [p.box(210+i*8,372.8-i*.4,5,2.6,-.05,(WHITE,RUST,(70,118,120),GOLD,WHITE)[i],1) for i in(0,1,4)]; p.dot(228,377.6,.9,(96,86,78),EDGE,4)
+    p.way([(206,352),(214,362),(220,370)],1.6,(190,162,116))
     # woods: toward El Alto, and thin everywhere but where they fought
     def wood(x,y,r):
-        k=min(1,max(0,(x-150)/70))*min(1,max(0,(70-y)/50))+min(1,max(0,(x-212)/30))*.55+min(1,max(0,(30-y)/26))*.5+min(1,max(0,(y-186)/20))*.16+.03
-        if math.dist((x,y),AIM)<74 and not quiet: k*=.12
+        k=min(1,max(0,(x-165)/50))*min(1,max(0,(150-y)/90))*.8+min(1,max(0,(x-222)/24))*.55+(y<12)*.3+min(1,max(0,(y-372)/20))*.16+.06*(x<60)+.03
+        if math.dist((x,y),AIM)<118 and not quiet: k*=.12
         if r.random()<k: p.tree(x,y,r.uniform(1.1,2.1),r.choice(((84,112,56),(70,100,54),(104,126,62))))
         elif r.random()<.14: p.dot(x,y,r.uniform(.3,.8),r.choice(((140,140,72),(154,148,128),(122,132,66))),(96,92,64),2)
-    p.scatter(1000,11,wood); p.dot(9.5,150,2.2,(96,146,168),(110,104,92),6)
+    p.scatter(1900,11,wood); p.dot(9.5,336,2.2,(96,146,168),(110,104,92),6)
     return p.done()
 def lookout(size=(1900,900)):                                              # the same ground from the last mill, by day and by night: the marks light up
     import numpy as np
-    w,h=size; m=draw(); hor=int(h*.24); FAR=3.5; Y1=168; HALF=50; r=random.Random(3); dk=ImageChops.multiply(m,Image.new('RGB',m.size,(66,80,136))); gl=Image.new('RGB',m.size); e=ImageDraw.Draw(gl)
+    w,h=size; m=draw(); hor=int(h*.2); FAR=3.5; Y1=352; HALF=62; r=random.Random(3); dk=ImageChops.multiply(m,Image.new('RGB',m.size,(66,80,136))); gl=Image.new('RGB',m.size); e=ImageDraw.Draw(gl)
     C=dict(fire=(255,120,30),fire2=(255,120,30),ice=(120,200,255),bolt=(255,224,90),wind=(170,235,200),earth=(200,136,74),blades=(190,205,235),thorns=(130,200,70),water=(60,150,230),steam=(210,214,220))
     for n,a,r0,r1 in SPELLS: e.polygon(P([to(a-2,r0),to(a+2,r0),to(a+7,r1+2),to(a-7,r1+2)]),fill=C[n])
+    e.polygon([to(a,24) for a in range(0,360,12)],fill=(70,76,104)); [e.line(P([AIM,to(a,r)]),fill=(70,76,104),width=int(k*2*S)) for a,r,k in FINGERS]
     dk=ImageChops.screen(dk,gl.filter(ImageFilter.GaussianBlur(30)).point(lambda v:int(v*.9)))
     zz=lambda y:1+(1-y/Y1)*(FAR-1)
     def at(x,y,up=0): z=zz(y); k=w/2/(HALF*z); return w/2+(x-AIM[0])*k,hor+(h-hor)/z-up*k*1.25
     def lay(im,top,bot):
         o=Image.new('RGB',(w,h)); d=ImageDraw.Draw(o); end=hor+int((h-hor)/FAR); [d.line([0,y,w,y],fill=mix(top,bot,y/end)) for y in range(end)]; out=np.asarray(o).copy(); src=np.asarray(im); X=np.arange(w)
         for i in range(end,h):
-            z=(h-hor)/(i-hor); y=(1-(z-1)/(FAR-1))*Y1; sx=(AIM[0]+(X-w/2)/(w/2)*HALF*z)*S; n=im.width-1; sx=np.abs(sx); sx=np.where(sx>n,2*n-sx,sx).clip(0,n).astype(int); f=max(0,(z-1)/(FAR-1))*.34; out[i]=src[int(max(0,min(im.height-1,y*S)))][sx]*(1-f)+np.asarray(bot)*f
+            z=(h-hor)/(i-hor); y=(1-(z-1)/(FAR-1))*Y1; sx=(AIM[0]+(X-w/2)/(w/2)*HALF*z)*S; n=im.width-1; sx=np.where(sx>n,2*n-sx,np.maximum(sx,4*S+np.abs(sx)%24)).clip(0,n).astype(int); f=max(0,(z-1)/(FAR-1))*.34; out[i]=src[int(max(0,min(im.height-1,y*S)))][sx]*(1-f)+np.asarray(bot)*f
         return Image.fromarray(out.astype('uint8')),end
     res=[]
     for night in(0,1):
@@ -133,37 +144,38 @@ def lookout(size=(1900,900)):                                              # the
         d.polygon([(0,end+2)]+[(x,end-20-38*abs(math.sin(x*.0052+1))-14*math.sin(x*.019)) for x in range(0,w+20,20)]+[(w,end+2)],fill=(32,38,70) if night else (146,162,158)); T=[]
         add=lambda y,f:T.append((y,f)); pol=lambda q,c,lw=3:(d.polygon(q,fill=c),d.line(q+q[:1],fill=O,width=lw,joint='curve'))
         def tower(x,y,rr,hh,c,cut): a,b=at(x-rr,y),at(x+rr,y); u,v=at(x-rr,y,hh),at(x+rr,y,hh-cut); pol([a,u,((u[0]+v[0])/2,(u[1]+v[1])/2+(6 if cut else 0)),v,b],N(c)); d.polygon([b,v,((u[0]+v[0])/2+4,(u[1]+v[1])/2+(6 if cut else 0)),((a[0]+b[0])/2+4,a[1])],fill=N(mix(c,(50,40,40),.3)))
-        for a0,a1 in((-76,-34),(-20,8),(26,70),(104,150),(168,236)):                                                 # the white fort
+        for a0,a1 in(*WHITE_WALL,):                                                 # the white fort
             l=[(SUN[0]+20*math.cos(math.radians(a0+(a1-a0)*i/5)),SUN[1]+21*math.sin(math.radians(a0+(a1-a0)*i/5))) for i in range(6)]; H_=[r.uniform(3,5.6) for _ in l]
             for i in range(5): add((l[i][1]+l[i+1][1])/2,lambda i=i,l=l,H_=H_:pol([at(*l[i]),at(*l[i],H_[i]),at(*l[i+1],H_[i+1]),at(*l[i+1])],N((206,198,178))))
         for a,ok in((-55,1),(0,0),(48,1),(128,1),(200,0)): x,y=SUN[0]+20*math.cos(math.radians(a)),SUN[1]+21*math.sin(math.radians(a)); add(y+1,lambda x=x,y=y,ok=ok:tower(x,y,3.4,10 if ok else 4.6,(214,206,186),2.4 if ok else 3))
-        add(86,lambda:tower(SUN[0]-5,86,5.5,7.5,(206,198,178),3.4))
-        for a0,a1 in((112,176),(190,262),(280,330),(-14,62)):                                                         # the black palisade
+        add(SUN[1]-2,lambda:tower(SUN[0]-5,SUN[1]-2,5.5,7.5,(206,198,178),3.4))
+        for a0,a1 in BLACK_WALL:                                                         # the black palisade
             for a in range(a0,a1,4): x,y=ASH[0]+20*math.cos(math.radians(a)),ASH[1]+19*math.sin(math.radians(a)); hh=r.uniform(2.2,5.4); add(y,lambda x=x,y=y,hh=hh:pol([at(x-.8,y),at(x-.8,y,hh),at(x,y,hh+.9),at(x+.8,y,hh),at(x+.8,y)],N((72,58,54)),2))
         for a in(184,-84,86): x,y=ASH[0]+20*math.cos(math.radians(a)),ASH[1]+19*math.sin(math.radians(a)); add(y+1,lambda x=x,y=y:([d.line([at(x+u,y),at(x+u*.8,y,7)],fill=N((66,52,48)),width=7) for u in(-2.4,2.4)],pol([at(x-3.4,y,7),at(x-3,y,9.6),at(x+2.4,y,9),at(x+3.4,y,6.6)],N((92,74,64)))))
-        add(ASH[1],lambda:pol([at(190,92),at(193,92,4),at(198,92,8.5),at(203,92,3.6),at(207,92)],N((78,64,72))))
-        tc=[(24+i*7.2,117+j*6,(214,200,158) if (i+j)%3 else GOLD,(i*3+j)%4 in(1,2)) for i in range(3) for j in range(3)]+[(193+i*7,46+j*6,(84,72,78) if (i+j)%3 else RUST,(i+j*2)%4 in(0,3)) for i in range(3) for j in range(3)]
+        for y in range(74,352,14): k=at(3+4*math.sin(y*.05),y); v=[at(3-i*9,y,min(26,i*3.4)*(.8+.35*math.sin(i*1.7+y*.3))) for i in range(1,26)]; add(y-8,lambda k=k,v=v,y=y:(d.polygon([k]+v+[(v[-1][0],k[1])],fill=N(mix((126,120,110),(150,160,156),1-y/360))),d.line([k]+v,fill=O,width=3)))
+        add(ASH[1],lambda:pol([at(ASH[0]+u,ASH[1],v) for u,v in((-8,0),(-5,4),(0,8.5),(5,3.6),(9,0))],N((78,64,72))))
+        tc=[(x,y,((214,200,158) if (i+j)%3 else GOLD) if not b else (84,72,78) if (i+j)%3 else RUST,(i*3+j)%4 in(1,2) if not b else (i+j*2)%4 in(0,3)) for x,y,b,i,j in TENTS]
         for x,y,c,torn in tc: add(y,lambda x=x,y=y,c=c,torn=torn:pol([at(x-2.6,y),at(x-.3,y,1.4 if torn else 3.6),at(x+2.6,y)],N(c)) if torn else (pol([at(x-2.6,y),at(x-.6,y,3.8),at(x+.9,y,3.8),at(x+2.6,y)],N(c)),d.polygon([at(x-.5,y),at(x,y,2.4),at(x+.7,y)],fill=N((70,54,46)))))
-        for x,y,c in((50,110,GOLD),(60,76,GOLD),(30,62,GOLD),(182,112,BLACK),(178,72,BLACK),(214,118,BLACK)): add(y,lambda x=x,y=y,c=c:(d.line([at(x,y),at(x,y,11)],fill=N((80,60,46)),width=5),pol([at(x,y,11),at(x+4.4,y,10.2),at(x+2.8,y,9),at(x+4.2,y,7.4),at(x,y,7.8)],N(c),2)))
-        for a,rr in((176,62),(200,63),(147,62),(8,61),(-20,62),(34,62)): x,y=to(a,rr); s_=1 if x<AIM[0] else -1; add(y,lambda x=x,y=y,s_=s_:(pol([at(x-3,y,.8),at(x-3,y,2),at(x+3,y,2),at(x+3,y,.8)],N((116,88,66))),d.line([at(x-2.4*s_,y,1.6),at(x+3.4*s_,y,6.2)],fill=N((92,68,52)),width=8),[d.ellipse([at(x+u,y)[0]-9,at(x+u,y)[1]-14,at(x+u,y)[0]+9,at(x+u,y)[1]+4],fill=N((84,62,50)),outline=O,width=3) for u in(-2,2)]))
-        add(33,lambda:(pol([at(107.5,33),at(109,33,4),at(118,33,5),at(127,33,4),at(128.5,33)],N((224,214,190))),))
+        for x,y,c in [(x,y,BLACK if b else GOLD) for x,y,b in FLAGS]: add(y,lambda x=x,y=y,c=c:(d.line([at(x,y),at(x,y,11)],fill=N((80,60,46)),width=5),pol([at(x,y,11),at(x+4.4,y,10.2),at(x+2.8,y,9),at(x+4.2,y,7.4),at(x,y,7.8)],N(c),2)))
+        for a,rr,_ in ENGINES: x,y=to(a,rr); s_=1 if x<AIM[0] else -1; add(y,lambda x=x,y=y,s_=s_:(pol([at(x-3,y,.8),at(x-3,y,2),at(x+3,y,2),at(x+3,y,.8)],N((116,88,66))),d.line([at(x-2.4*s_,y,1.6),at(x+3.4*s_,y,6.2)],fill=N((92,68,52)),width=8),[d.ellipse([at(x+u,y)[0]-9,at(x+u,y)[1]-14,at(x+u,y)[0]+9,at(x+u,y)[1]+4],fill=N((84,62,50)),outline=O,width=3) for u in(-2,2)]))
+        add(176,lambda:(pol([at(33.5,176),at(35,176,4),at(44,176,5),at(53,176,4),at(54.5,176)],N((224,214,190))),))
         for n,a,r0,r1 in SPELLS:                                                                                     # the spells, standing, lit from within once it is dark
             c=C[n]; K=(lambda q:q) if night else N
-            for i in range(30 if n in('fire','fire2','blades','water') else 20 if n=='ice' else 0):
-                t=r.random(); x,y=to(a+r.uniform(-6.5,6.5)*(.4+.6*t),r0+(r1-r0)*t) if n!='ice' else to(a-5+(i%4)*3.4,r0+5+(i//4)*6)
+            for i in range(54 if n in('fire','fire2','blades','water') else 25 if n=='ice' else 0):
+                t=r.random(); x,y=to(a+r.uniform(-6.5,6.5)*(.4+.6*t),r0+(r1-r0)*t) if n!='ice' else to(a-5.4+(i%5)*2.7,r0+5+(i//5)*6.4)
                 if 'fire' in n: u=r.uniform(2,5); add(y,lambda x=x,y=y,u=u:(d.polygon([at(x-u*.35,y),at(x-u*.1,y,u),at(x+u*.05,y,u*.7),at(x+u*.2,y,u*.85),at(x+u*.35,y)],fill=(240,136,42)),d.polygon([at(x-u*.15,y),at(x,y,u*.55),at(x+u*.16,y)],fill=(255,228,130))))
                 elif n=='ice': add(y,lambda x=x,y=y:(pol([at(x-.9,y),at(x-.7,y,2.6),at(x,y,3.5),at(x+.7,y,2.6),at(x+.9,y)],(150,206,232) if night else (176,214,230),2),d.line([at(x+.4,y,1.8),at(x+3.4,y,2.6)],fill=(214,238,248),width=3)))
                 elif n=='blades': u=r.uniform(3,6); add(y,lambda x=x,y=y,u=u:pol([at(x-.5,y),at(x-u*.5,y,u),at(x+.5,y)],(150,162,186) if night else (196,204,212),2))
                 else: u=r.uniform(1,5.5); add(y,lambda x=x,y=y,u=u:d.ellipse([at(x,y,u)[0]-6,at(x,y,u)[1]-7,at(x,y,u)[0]+6,at(x,y,u)[1]+6],fill=(96,176,216),outline=(36,92,140),width=2))
-            if n=='bolt': q=[to(a,r0),to(a,r0),to(a+4,31),to(a-3,39),to(a+4,46)]; z=[at(*q[0]),at(*q[1],5),at(*q[2],12),at(*q[3],13),at(*q[4],27)]; add(q[0][1],lambda z=z:(d.line(z,fill=(250,214,80),width=17,joint='curve'),d.line(z,fill=(255,253,228),width=7,joint='curve')))
+            if n=='bolt': q=[to(a,r0),to(a,r0),to(a+4,70),to(a-3,80),to(a+4,90)]; z=[at(*q[0]),at(*q[1],5),at(*q[2],12),at(*q[3],13),at(*q[4],27)]; add(q[0][1],lambda z=z:(d.line(z,fill=(250,214,80),width=17,joint='curve'),d.line(z,fill=(255,253,228),width=7,joint='curve')))
             if n=='wind':
-                for rr in(r0+4,r0+15,r0+28): x,y=to(a,rr); add(y,lambda x=x,y=y:[d.arc([at(x-.8-i*.42,y)[0],at(x,y,i*1.7)[1]-8,at(x+.8+i*.42,y)[0],at(x,y,i*1.7)[1]+8],10,330,fill=(176,226,206) if night else (238,246,236),width=4) for i in range(7)])
+                for rr in(r0+4,r0+17,r0+32): x,y=to(a,rr); add(y,lambda x=x,y=y:[d.arc([at(x-.8-i*.42,y)[0],at(x,y,i*1.7)[1]-8,at(x+.8+i*.42,y)[0],at(x,y,i*1.7)[1]+8],10,330,fill=(176,226,206) if night else (238,246,236),width=4) for i in range(7)])
             if n=='earth':
-                for i in range(4): rr=r1-i*9; l=[to(a+b*1.3,rr) for b in range(-6,7)]; add(l[6][1],lambda l=l,i=i:(pol([at(*q) for q in l]+[at(q[0]+2.4,q[1],6.4-i*.8-abs(b-6)*.34) for b,q in reversed(list(enumerate(l)))],N((150,112,76)) if not night else (104,74,62))))
+                for i in range(4): rr=r1-i*9; l=[to(a+b*1.3,rr) for b in range(-5,6)]; add(l[5][1],lambda l=l,i=i:(pol([at(*q) for q in l]+[at(q[0]+2.4,q[1],6.4-i*.8-abs(b-5)*.34) for b,q in reversed(list(enumerate(l)))],N((150,112,76)) if not night else (104,74,62))))
             if n=='thorns':
-                for b in(-5,-1,3,6): l=[to(a+b+3*math.sin(i*1.5+b),r1-(r1-r0)*i/12) for i in range(13)]; add(l[6][1],lambda l=l,b=b:(d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(40,50,32) if night else (62,70,40),width=10,joint='curve'),d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(106,150,66),width=5,joint='curve')))
+                for b in(-6,-2.5,1,4.5): l=[to(a+b+2*math.sin(i*1.5+b),r1-(r1-r0)*i/12) for i in range(13)]; add(l[6][1],lambda l=l,b=b:(d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(40,50,32) if night else (62,70,40),width=10,joint='curve'),d.line([at(*q,2.4*abs(math.sin(i*.9+b))) for i,q in enumerate(l)],fill=(106,150,66),width=5,joint='curve')))
         for _,f in sorted(T,key=lambda t:t[0]): f()
-        x,y=to(-58,36); q=Image.new('L',(w,h)); e=ImageDraw.Draw(q); [e.ellipse([at(x+u,y,v)[0]-34,at(x+u,y,v)[1]-22,at(x+u,y,v)[0]+34,at(x+u,y,v)[1]+22],fill=215) for u,v in((-5,1),(0,3),(5,2),(2,6),(-3,5))]; o.paste((168,176,204) if night else (244,244,240),(0,0),q.filter(ImageFilter.GaussianBlur(13)))
+        x,y=to(141,82); q=Image.new('L',(w,h)); e=ImageDraw.Draw(q); [e.ellipse([at(x+u,y,v)[0]-34,at(x+u,y,v)[1]-22,at(x+u,y,v)[0]+34,at(x+u,y,v)[1]+22],fill=215) for u,v in((-5,1),(0,3),(5,2),(2,6),(-3,5))]; o.paste((168,176,204) if night else (244,244,240),(0,0),q.filter(ImageFilter.GaussianBlur(13)))
         if night:
             q=Image.new('RGB',(w,h)); e=ImageDraw.Draw(q)
             for n,a,r0,r1 in SPELLS: e.polygon([at(*to(a-3,r0)),at(*to(a-7,r1)),at(*to(a-7,r1),4),at(*to(a+7,r1),4),at(*to(a+7,r1)),at(*to(a+3,r0))],fill=C[n])
@@ -172,14 +184,17 @@ def lookout(size=(1900,900)):                                              # the
     return res
 if __name__=='__main__':
     if CLEAN: draw().save(sys.argv[1]); sys.exit()
-    im=sheet(draw(),'El campo de batalla',((38,76),(198,78),(118,84),(74,97),(83,108),(148,110),(74,69),(118,40),(150,34),(96,26),(70,118),(160,132),(176,160),(226,178)),
-      ((234,7,'Al Alto','rm'),(82,208,'A los molinos','lm'),(247,160,'El arroyo sigue','rm')),
-      (('El fuerte blanco','De la Orden. Medio en el suelo'),('La empalizada negra','Del Círculo. Quemada'),('El redondel','No crece nada, y nadie sabe qué hubo'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('Las cuchillas','Un bosque de acero'),('El rayo clavado','Cayó y se quedó'),('El hospital','Camas de los dos bandos, mezcladas'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo')),
-      ((60,40),(100,120),(140,60),(112,66),(160,104),(66,142),(30,40),(210,150)),620)
-    d=ImageDraw.Draw(im); Y=Y0+H*S+50; q=draw(True).resize((int(W*2.8),int(H*2.45)),Image.LANCZOS); im.paste(q,(X0,Y+56)); d.rectangle([X0,Y+56,X0+q.width,Y+56+q.height],outline=(66,48,38),width=5); d.text((X0,Y),'Cuando los has apagado todos',font=F(36),fill=INK)
-    X=X0+q.width+60; c=Image.open(sys.argv[1]) if 0 else im.crop((X0+78*S,Y0+2*S,X0+168*S,Y0+44*S)).resize((1080,504),Image.LANCZOS); im.paste(c,(im.width-1120,Y+56)); d.rectangle([im.width-1120,Y+56,im.width-40,Y+560],outline=(66,48,38),width=5); d.text((im.width-1120,Y),'De cerca',font=F(36),fill=INK); [d.text((X,Y+80+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66)) for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y detrás, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Se apagan uno a uno. El redondel no cambia.'))]
+    m=draw(); v=m.crop((223*S,0,W*S,188*S)); m.paste(Image.blend(v,Image.new('RGB',v.size,(252,244,228)),.62),(223*S,0)); ImageDraw.Draw(m).line(P([(223,0),(223,188),(250,188)]),fill=(66,48,38),width=5)
+    im=sheet(m,'El campo de batalla',((104,104),(116,290),(123,196),(50,136),(97,132),(114,122),(55,202),(58,180),(64,211),(78,278),(190,218),(208,340),(226,362),(147,20)),
+      ((236.5,90,'El Alto','mm'),(82,395,'A los molinos','lm'),(247,345,'Al camino de la piedra','rm'),(4,56,'Al paso del río','lm')),
+      (('El fuerte blanco','De la Orden, al norte, con el río a la espalda'),('La empalizada negra','Del Círculo, al sur, con el arroyo detrás'),('El redondel','No crece nada. De él salen cinco zanjas'),('El fuego que aún arde','Hay otro igual, enfrente'),('Los soldados de hielo','No se derriten, y no están vivos'),('El rayo clavado','Cayó y se quedó'),('Una mesa y dos sillas','Aquí se sentaban los dos que mandaban'),('El hospital','Camas de los dos bandos, mezcladas'),('Las tumbas','Blancas y negras, una sí y una no'),('La ola de tierra','Parada a medio caer'),('Los campos','Cada hechizo que apagas es tierra que se siembra'),('El puente','El camino da un rodeo para no pasar por medio'),('El campo de los viajeros','Al otro lado del arroyo'),('El puente cortado','Por él vino la Orden. Lo cortó ella misma')),
+      ((60,120),(190,150),(150,256),(170,300),(40,250),(204,90),(60,340),(214,250)),980,gap=150)
+    d=ImageDraw.Draw(im); X=X0+W*S+70; Y=Y0+2260; q=draw(True).resize((int(W*3),int(H*2.1)),Image.LANCZOS) if 0 else None
+    for i,t in enumerate(('A primera vista, dos ejércitos uno enfrente del otro.','Pero los muros, las máquinas y las trincheras','de los dos miran al mismo sitio: al medio.','Y a un lado, lo que no cuadra con una guerra:','un camino de un campamento al otro, un solo','hospital, una sola mesa y las tumbas juntas.','Andando solo ves zanjas. La forma del medio','se ve desde lo alto.')): d.text((X,Y+i*54),t,font=F(31),fill=INK if i%3==0 else (96,80,66))
+    Y=Y0+H*S+50; q=draw(True); q=q.resize((int(W*3.6),int(H*2.25)),Image.LANCZOS) if 0 else q.resize((560,896),Image.LANCZOS); im.paste(q,(X0,Y+56)); d.rectangle([X0,Y+56,X0+q.width,Y+56+q.height],outline=(66,48,38),width=5); d.text((X0,Y),'Cuando los has apagado todos',font=F(36),fill=INK)
+    for k,(t,b) in enumerate((('El medio, de cerca',(50,138,182,254)),('Lo que comparten',(14,144,96,232)))): c=im.crop((X0+b[0]*S,Y0+b[1]*S,X0+b[2]*S,Y0+b[3]*S)); c=c.resize((int(c.width*896/c.height),896),Image.LANCZOS); x=X0+620+k*1090; im.paste(c,(x,Y+56)); d.rectangle([x,Y+56,x+c.width,Y+952],outline=(66,48,38),width=5); d.text((x,Y),t,font=F(36),fill=INK)
     im.save(sys.argv[1],quality=88); print(im.size)
     if len(sys.argv)>2:
         a,b=lookout(); w,h=a.size; o=Image.new('RGB',(w+80,2*h+330),(252,244,228)); d=ImageDraw.Draw(o); d.text((40,16),'Desde el último molino',font=F(50),fill=INK)
-        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todos los hechizos van al mismo sitio'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
+        for i,(q,t) in enumerate(((a,'De día: una batalla entre dos torres'),(b,'De noche: todo apunta al medio, y el medio tiene forma'))): y=100+i*(h+110); d.text((40,y),t,font=F(36),fill=INK); o.paste(q,(40,y+54)); d.rectangle([40,y+54,40+w,y+54+h],outline=(66,48,38),width=6)
         o.save(sys.argv[2],quality=88); print(o.size)

@@ -80,6 +80,8 @@ Propuesta de Claude:
 
 Cayó del cielo en la esquina suroeste del continente, dentro de una piedra que hoy está abierta y vacía: **la Estrella Hueca,** el santuario de la oscuridad. Los primeros de la Vela lo persiguieron y lo encerraron donde hoy está la capital (`religion.md`).
 
+**Hace cincuenta años sacó una mano** en los llanos del oeste, y las dos torres la hicieron volver abajo entre las dos (aprobado, 2 de enero de 2027; `zona-batalla.md`). Solenne y Noctis lo callan. Su huella mide unas 85 casillas, y la capital entera unas 290 de lado a lado: al dibujarlo, que cuadre.
+
 ## Con qué encaja de lo que ya hay
 
 - **El poder de los jefes ya se escapa.** Decidido el 21 de diciembre: al morir un señor de mazmorra, su maná estalla, tú te quedas una parte y el resto se esparce por el mundo. Por eso las criaturas se hacen más fuertes con cada sello. Solo falta decir quién se bebe la mayor parte.
