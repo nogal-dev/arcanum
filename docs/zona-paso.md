@@ -34,7 +34,7 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 
 ## La misión principal: «Lo que trae el río»
 
-**La idea y los finales en general, aprobados** (dueño, 2 de enero de 2027): es el propio pueblo quien rompe la ciudad, y casi nadie lo sabe. **El detalle de cada paso, los nombres y el premio, propuesta de Claude.**
+**Aprobada por el dueño** (2 de enero de 2027), con sus pasos, finales, nombres y premio. Es el propio pueblo quien rompe la ciudad, y casi nadie lo sabe.
 
 **La gente.** **Eyvind,** que manda en el pueblo y levantó la barrera. **Bersi,** goliat viejo de la ciudad del hielo, gruñón y gracioso; no se parece en nada a Hervor. **Ylva,** su mujer, que murió hace años.
 
@@ -87,4 +87,4 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 
 ## Lo que falta
 
-El sí a los pasos, los nombres y el premio. Las criaturas, sin pensar. En el río ya había gansos de fuelle (`zona-batalla.md`), y en la nieve puede salir el gusano de escarcha.
+Las criaturas, sin pensar. En el río ya había gansos de fuelle (`zona-batalla.md`), y en la nieve puede salir el gusano de escarcha.
