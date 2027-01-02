@@ -1,0 +1,27 @@
+# La cordillera, de la ciudad del hielo a Rimewater
+
+**Propuesta, sin aprobar todavía** (2 de enero de 2027). Láminas: `docs/zonas/cordillera.jpg` (desde arriba) y `docs/zonas/cordillera-lado.jpg` (de lado). Las hace `python tools/planos/cordillera.py <lámina.jpg>`; con `CLEAN=1`, solo el dibujo.
+
+Es una sola montaña con sus alturas de verdad, y las zonas que se apoyan en ella toman de ahí su roca: así sigue de una a otra. Las alturas son los niveles del juego, con el mar a 0.
+
+| Sitio | Altura | ¿Se sube? |
+|---|---|---|
+| La cresta de fuera, al oeste | 20 a 30 | Nunca. Es el final del mapa |
+| El valle de la riada | de 12 (ciudad del hielo) a 9 (cascada) | Se anda por el fondo |
+| La espalda del Risco | 20 a 30 | Nunca. Es lo que se ve a la izquierda del Risco |
+| El Risco | 3 el prado, 9 La Calma, 12 la nieve | Como ahora |
+| El monte del trineo | 18 arriba, baja hacia el sur | Solo por el barranco, desde la nieve |
+| El monte del este | 15 a 20 | No. Es el mismo del puerto y de Las cuestas |
+| El monte de la cueva | 13 a 23 | Solo por dentro (`sierra.md`) |
+| El paso del Risco a Rimewater | 3 | Por él va el camino |
+
+## El valle de la riada
+
+Por aquí bajó el agua del glaciar hasta Rimewater: sale del lago de la ciudad del hielo por el canal del sur, pasa por detrás del Risco y cae por la cascada parada. Se entra por tres sitios: la ciudad, los escalones de Rimewater junto a la cascada y la boca de la cordillera, una cueva que sale del Risco más allá de La Calma.
+
+De punta a punta son unas 810 casillas, tres minutos largos andando: es una zona propia, sin diseñar. Mientras no se diseñe, es el hueco entre las dos.
+
+## Lo que cambia en las zonas
+
+- **El Risco:** se alarga 26 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio pasa a ser un monte ancho.
+- **Rimewater:** se alarga 50 casillas. En el continente crece hacia la izquierda, debajo de la cordillera, hasta la cascada; en su propio mapa crece por la derecha, y lo construido no se mueve. El lago queda entero en la nieve.
