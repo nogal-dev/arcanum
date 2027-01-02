@@ -107,7 +107,7 @@ El premio, lo que dicen las cartas, y que los de la zona lo comenten.
 ### Marmota de alud
 
 - **Naturaleza:** hielo. **Enseña:** hielo, sin forma. **Dónde:** el puerto, la nieve del Risco y las tierras del hielo. Tres o cuatro juntas; acaban de despertarse del invierno, con hambre. Es la pelea del rastro de Tilo.
-- **Aspecto:** una marmota gorda y parda, de patas cortas, dientes naranjas y cola corta, con nieve apelmazada en el lomo y la cabeza. Mide una casilla de largo y 0,7 de ancho.
+- **Aspecto:** una marmota gorda y parda, de patas cortas, dientes naranjas y cola corta, con nieve apelmazada en el lomo y la cabeza. Mide una casilla de largo y 0,7 de ancho. **Diseños elegidos** (2 de enero de 2027): la parda, con bola de nieve, y la canosa, con bola de hielo transparente, sin carámbanos.
 - **Ataque:** se pone de pie y silba (0,9 s). Se hace una bola y rueda en línea recta hasta diez casillas. La bola sale de una casilla de ancho y crece hasta 2,2 según rueda; el daño crece con ella, de 7 a 15.
 - **Cómo se le gana:** no gira. Si falla, se estampa contra lo primero que pille, la nieve se rompe y queda sentada y mareada dos segundos. El fuego y el vapor le quitan la nieve por el camino: llega pequeña. Cuesta arriba casi no rueda, y cuesta abajo llega más lejos.
 - **Posturas:** andando, de pie silbando, bola (sin nieve, con la nieve aparte en tres tamaños), mareada sentada, y dormida hecha un ovillo.
@@ -117,8 +117,10 @@ El premio, lo que dicen las cartas, y que los de la zona lo comenten.
 
 - **Naturaleza:** viento. **Enseña:** viento, sin forma. **Dónde:** el puerto, lo alto del Risco y la sierra. Solo, o una pareja.
 - **Aspecto:** el buitre de verdad: pecho y cabeza naranja óxido, alas y espalda pizarra oscura con el borde más claro, cola larga en rombo, antifaz negro con barbas y un cerco rojo en el ojo. De ala a ala, 3 casillas; de largo, 1,3. Posado, 1 de ancho.
-- **Ataque:** vuela en círculos con un hueso en las garras. Se pone encima de ti: su sombra se te echa encima y se hace pequeña y oscura durante 1,1 s, y cae el hueso. Hace 14 en un círculo de una casilla, y las astillas 5 a una casilla más.
+- **Ataque:** vuela en círculos con un hueso en las garras. Se pone encima de ti: su sombra se te echa encima y se hace pequeña y oscura durante 1,1 s, y cae el hueso. Hace 14 en un círculo de una casilla de radio, y las astillas 5 hasta dos.
 - **Cómo se le gana:** arriba le da lo que va por el aire (`voladores.md`). Dándole al hueso se le cae ahí mismo, antes de tiempo. Roto el hueso, baja a comer el tuétano unos tres segundos y le da todo. Si cae en nieve no se rompe: baja solo a cogerlo, un segundo, y vuelve a subir enfadado.
+- **Enfadado** (aprobado por el dueño, 2 de enero de 2027): se le eriza la gola, chilla y aletea más fuerte. Va derecho a por ti, sin dar vueltas, y suelta el siguiente hueso antes, con el mismo aviso de 1,1 s y el mismo daño. Se le pasa al soltarlo. Llevarlo a la nieve te salva del golpe, pero no te da hueco para pegarle: para eso el hueso tiene que romperse en suelo duro, o que le des en vuelo. Propuesta de Claude: enfadado tarda la mitad en ponerse encima de ti.
+- **Diseños elegidos:** el de verdad (óxido y pizarra) y el pálido (crema y ceniza, puntas negras), con los tres huesos.
 - **Posturas:** planeando con hueso y sin él, aleteando, soltándolo, posado comiendo, y derribado con las alas abiertas.
 - **Piezas sueltas:** tres huesos distintos, enteros y rotos, y astillas.
 - **Vida:** 60.
