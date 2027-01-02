@@ -56,7 +56,7 @@ func _ground() -> void:
 
 func _foot() -> void:
 	await _in(Vector2(136, 195.6))
-	t.check(await _walk([[128, 194], [112, 192], [96, 193], [86, 187], [79.6, 182], [78, 178.4], [78, 169.4]]), "along the road and up to the first height")
+	t.check(await _walk([[128, 194], [123.5, 189.8], [114, 189.8], [112, 192], [96, 193], [86, 187], [79.6, 182], [78, 178.4], [78, 169.4]]), "along the road and up to the first height")
 	t.check(_lv() == 1, "the first height (%s)" % _lv())
 	t.check(await _walk([[66, 169], [53, 167], [48.4, 162.4], [48.2, 153.8]]) and _lv() == 2, "up to the pines")
 

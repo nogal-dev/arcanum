@@ -126,24 +126,29 @@ class Window:
         for a, b in zip(poly, poly[1:] + poly[:1]): e.polygon([P(*p) for p in (a, b, (b[0] + far, b[1] + far), (a[0] + far, a[1] + far))], fill=255)
         k = Image.new('L', m.size, 0); ImageDraw.Draw(k).polygon([P(*p) for p in poly], fill=255); no = Image.new('L', m.size, 0); m = Image.composite(no, m, k) if hill else Image.composite(m, no, k)
         m = m.filter(ImageFilter.GaussianBlur(z * .16)).crop((g * z, g * z, (g + s.w) * z, (g + s.h) * z)).resize((s.pw, s.ph), Image.BICUBIC); s.tint((14, 14, 24), np.asarray(m, np.float32) / 255 * much)
-    def face(s, poly, drop, strips, gaps=(), hill=False, seed=0, dark=1.0, tone=(1, 1, 1), part=None, shift=0):
+    def face(s, poly, drop, strips, gaps=(), hill=False, seed=0, dark=1.0, tone=(1, 1, 1), part=None, shift=0, fade=None, till=None):
         """The wall of a cut (or a hill): the Cartographer's straight strips bent along its outline, with the light from the north-west.
         gaps: [(point, way down, half)] where a ramp opens it. dark: how much darker, the deeper it is. part: only the stretches from one
-        to another; shift: a band of rock further down a high cliff, so many squares below its lip."""
+        to another; shift: a band of rock further down a high cliff, so many squares below its lip. fade: (from, to), squares below its lip
+        between which it comes undone, and then it has no foot. till: how far south it goes before the ground rises over it."""
         d, at, way = s.distance(poly); lines = [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]; k_ = []
         cw = turned(poly) != hill                              # (the low side is to the right of the way it goes)
         for a, b in lines: L = math.dist(a, b) or 1; nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L; k_.append((nx + ny) / math.sqrt(2) * (1 if cw else -1))
         ins = np.asarray(s.mask(poly)) > 0; d = np.where(ins != hill, d, -d) - shift; base = face_depth(drop); m = (d > -.35) & (d < (min(1.9, FAR - shift) if shift else 1.9))      # (further off than FAR nothing is measured)
         if part: m &= (way >= part[0]) & (way < part[1])
+        foot_ = m.copy()                                       # (the shade at its foot goes on beside a ramp, as far as the way down)
         for c, down, half in gaps:
             p = s.part(c[0] - 9, c[1] - 9, c[0] + 9, c[1] + 9)
-            if p: n = unit(down); X, Y = s.X[p[1]][None, :] - c[0], s.Y[p[0]][:, None] - c[1]; m[p] &= ~((np.abs(-X * n[1] + Y * n[0]) < half) & (np.abs(X * n[0] + Y * n[1]) < 3))
+            if p: n = unit(down); X, Y = s.X[p[1]][None, :] - c[0], s.Y[p[0]][:, None] - c[1]; g, h = np.abs(-X * n[1] + Y * n[0]), np.abs(X * n[0] + Y * n[1]) < 3; m[p] &= ~((g < half) & h); foot_[p] &= ~((g < half - 1) & h)
         if not m.any(): return
-        ao = np.clip(1 - np.abs(d - base) / .9, 0, 1) * (d > base * .8); s.light(1 - .34 * ao * m)                 # (the ground is darker at its foot)
+        ao = np.clip(1 - np.abs(d - base) / .9, 0, 1) * (d > base * .8) * (fade is None); ao = ao * np.clip((till - s.Y[:, None]) * .7, 0, 1) if till else ao; s.light(1 - .34 * ao * foot_)                 # (the ground is darker at its foot)
         yy, xx = np.nonzero(m); k = np.array(k_, np.float32)[way[m]]; dd, u = d[m], at[m] + 400 + seed * 7.3; z = strips.shape[1] / 3; n = strips.shape[2]; one = strips; w = (u * z // n).astype(np.int64) * 5 % len(strips); acc = 0
         for du, dv in ((-.25, -.25), (.25, -.25), (-.25, .25), (.25, .25)):
             uu = (u if not cw else -u) + du / PX; v = np.clip(((1 + dd + dv / PX) * z).astype(np.int64), 0, one.shape[1] - 1); c = one[w, v, np.mod((uu * z).astype(np.int64), n)].astype(np.float32); a = c[:, 3:] / 255; acc = acc + np.concatenate([c[:, :3] * a, a], 1) / 4
-        a = acc[:, 3:]; c = acc[:, :3] / np.maximum(a, 1e-3); foot = dd > base; lit = np.where(foot, 1, 1.17 - .24 * k)[:, None] * dark; s.im[yy, xx] = s.im[yy, xx] * (1 - a) + np.clip(c * lit * np.array(tone, np.float32), 0, 255) * a
+        a = acc[:, 3:]; c = acc[:, :3] / np.maximum(a, 1e-3); foot = (dd > base) & (fade is None)
+        if fade: a = a * np.clip((fade[1] - dd + np.sin(u * 2.1) * .07 + np.sin(u * 5.3 + 1) * .05) / (fade[1] - fade[0]), 0, 1)[:, None]
+        if till: y_ = s.Y[yy]; a = a * np.clip((till - y_ + np.sin(s.X[xx] * 1.7) * .35 + np.sin(y_ * 2.3 + s.X[xx] * 3.1) * .2) * 1.6, 0, 1)[:, None]
+        lit = np.where(foot, 1, 1.17 - .24 * k)[:, None] * dark; s.im[yy, xx] = s.im[yy, xx] * (1 - a) + np.clip(c * lit * np.array(tone, np.float32), 0, 255) * a
     def way(s, line, wide, f, seed, ruts=True, k=1., worn=None):
         """A beaten track: earth with a frayed edge, and the marks of the wheels."""
         d = s.distance(line, False)[0]

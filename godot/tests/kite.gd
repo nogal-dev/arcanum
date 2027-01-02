@@ -58,7 +58,7 @@ func _places() -> void:
 	for n in z.def.npcs:
 		var p := Vector2(n.x, n.y)
 		t.check(not z.bad_step(p, 10), "%s stands on something %s" % [n.id, p / T])
-		if not n.id in ["odo", "wren"]: t.check(Heights.level(z, p) == plaza, "%s is in La Calma" % n.id)
+		if not n.id in ["odo", "wren", "driver_crag"]: t.check(Heights.level(z, p) == plaza, "%s is in La Calma" % n.id)
 	for q in [KiteData.WREN_HOME, KiteData.ODO_UP]: t.check(not z.bad_step(Kite.sq(q), 12), "there is room at %s" % [q])
 
 

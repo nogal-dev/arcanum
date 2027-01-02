@@ -126,21 +126,24 @@ scatter('tallGrass', 230, (0, 1, 2), .35, turn=False); scatter('grassTuft', 130,
 # where a company of travellers can stop, in the meadow at the foot (v0.149)
 FIELD = Field(WAYS[1][0], (81, 197), (46, 198), 1, (7.6, 8.8, 9.4, 9.2, 8), seed=24); FIELD.clear(THINGS, OFF)
 PACKS[:] = [{(66, 190): (61, 205), (40, 191): (30, 189)}.get(p[:2], p[:2]) + p[2:] for p in PACKS]      # (these two or three stood where the field is, or by it: moved once all is scattered, so that nothing else moves)
-for x, y in BOULDERS: THINGS.append(ob('bigRockA', x - .5 + OFF, y - .5 + OFF, round(y) % 4, rsnow='lots'))
+for x, y in BOULDERS: THINGS.append(ob('bigRockA', x - 1 + OFF, y - 1 + OFF, round(y) % 4, w=2, h=2, rsnow='lots'))
 SEEN_ONLY = ('bush', 'tallGrass', 'grassTuft', 'pebbles', 'snowPatch')
 if not all(o['t'] in shapes.SHAPE or o['t'] in SEEN_ONLY for o in THINGS): sys.exit(f"the game would walk through {set(o['t'] for o in THINGS if o['t'] not in shapes.SHAPE and o['t'] not in SEEN_ONLY)}")
 
 # ---- the pictures
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); FLOORS = 'üecqydsu'
-tinted = lambda im, k: Image.merge('RGBA', [*(c.point(lambda v, a=a: min(255, int(v * a))) for c, a in zip(im.split()[:3], k)), im.split()[3]])
+def tinted(im, k, roof=False):
+    """A picture in another colour; roof: all but its walls, which are pale and of no colour."""
+    a = np.asarray(im.convert('RGBA')).astype(np.float32); c = np.clip(a[..., :3] * np.array(k, np.float32), 0, 255)
+    if roof: hi, lo = a[..., :3].max(-1), a[..., :3].min(-1); w = (np.clip((hi - 130) / 25, 0, 1) * np.clip((40 - hi + lo) / 15, 0, 1))[..., None]; c = c * (1 - w) + a[..., :3] * w
+    return Image.fromarray(np.dstack([c, a[..., 3]]).astype('uint8'), 'RGBA')
 def part(x, y, w, h, g=11): return doc(w + 2 * g, h + 2 * g, objs=[dict(o, x=o['x'] - OFF - x + g, y=o['y'] - OFF - y + g) for o in THINGS if x - g + 1 < o['x'] - OFF < x + w + g - 3 and y - g + 1 < o['y'] - OFF < y + h + g - 3])
 def jobs():
     j, at = [], {}; ask = lambda k, x: (at.__setitem__(k, len(j)), j.append(x)); st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, shadow=False, **o))
     for f in FLOORS: ask(('floor', f), dict(doc=doc(T.SHEET + 2, T.SHEET + 2, t=f * (T.SHEET + 2) ** 2), opt=dict(px=PX, area=dict(x=1, y=1, w=T.SHEET, h=T.SHEET))))
-    for d in (2, 3):
-        for c in ('none', 'ivy'):
-            for i in range(4): ask(('wall', d, c, i), st('quarryWall', face='rough', len=40, drop=d, cover=c, seed=3 + i * 4))
-    for i, q in enumerate(RAMPS): ask(('ramp', i), st('quarryRamp', width=q['w'], len=q['len'], drop=ONE, rails='none', seed=i + 2))
+    for d, c, t in ((2, 'none', 'mountainWall'), (2, 'snow', 'mountainWall'), (3, 'none', 'mountainWall'), (3, 'snow', 'mountainWall'), (3, 'fade', 'mountainWallFade')):      # (v0.220: its own wall, which comes undone where it goes down into the cloud)
+        for i in range(4): ask(('wall', d, c, i), st(t, len=40, drop=d, cover='none' if c == 'fade' else c, seed=3 + i * 4))
+    for i, q in enumerate(RAMPS): ask(('ramp', i), st('mountainRamp', width=q['w'], len=q['len'], drop=ONE, cover='snow' if q['lv'] >= 8 else 'none', seed=i + 2))
     [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
     road = [doc(44, 146, objs=[T.path('paved', 3, [(x - 97, y + 3 - o) for x, y in paved[::2] if o - 2 < y < o + 142], sm=1)]) for o in (0, 90)]      # (in two halves: the app's maps are no longer than 150)
     for x, y, w, h in tiles(W, H, TW, TH):
@@ -175,40 +178,42 @@ def compose(files, at, tile):
     if ('paved', x, y) in at: p = np.zeros((s.ph, s.pw, 4), np.float32); q = np.asarray(get(('paved', x, y))).astype(np.float32); p[:, -q.shape[1]:] = q; k = p[..., 3:] / 255 * np.clip((s.field(1.6, 61) + .3 * F_(.4, 62) - .2) * 6, .3, 1)[..., None]; s.im = s.im * (1 - k) + np.clip(p[..., :3] * np.array([1.42, 1.36, 1.24], np.float32), 0, 255) * k
     for i, (l, wide) in enumerate(way_lines):
         if seen(l): high = np.clip((92 - Y) / 6, 0, 1); snow = np.clip((50 - Y) / 3, 0, 1); s.way(l, wide, ('d', (162, 134, 90), .55), 200 + i * 10, wide > 1.3, .9 * (1 - snow * .5) * (1 - .25 * high))
-    walls_ = {d: {c: strip(*(files[at[('wall', d, c, i)]] for i in range(4))) for c in ('none', 'ivy')} for d in (2, 3)}
+    walls_ = {(d, c): strip(*(files[at[('wall', d, c, i)]] for i in range(4))) for d, c in ((2, 'none'), (2, 'snow'), (3, 'none'), (3, 'snow'), (3, 'fade'))}
     for i, q in enumerate(STEPS):
         if q.get('void') or s.inward(q['q']).min() >= FAR or s.inward(q['q']).max() <= -FAR: continue
-        n = len(q['q']); gaps = [(r['c'], 90, (r['w'] + 2) / 2) for r in RAMPS if r['lv'] == q['lv']]
+        n = len(q['q']); gaps = [(r['c'], 90, (round(r['w']) + 2) / 2) for r in RAMPS if r['lv'] == q['lv']]
         k = 0
         while k < n:                                           # stretch by stretch, as high as each one stands
             v = q['walls'][k]; e = k
             while e < n and q['walls'][e] == v: e += 1
             if v:
                 bands = max(1, min(4, v))
+                x1, y1 = [(q['q'][k][c] + q['q'][(k + 1) % n][c]) / 2 for c in (0, 1)]; fog = v == 3 and q['lv'] >= 5 and not any(level((x1 + math.cos(t) * 1.2, y1 + math.sin(t) * 1.2)) == q['lv'] - 3 for t in (0, .8, 1.6, 2.4, 3.2, 4, 4.8, 5.6))      # (under it there is only the drop)
                 if v < 4: s.dusk(q['q'], 1.1 + .35 * v, True, .34)
-                for b in range(bands - 1, -1, -1): s.face(q['q'], ONE if b == 0 else 3, walls_[2 if b == 0 else 3]['ivy' if q['lv'] in (2, 3, 4) else 'none'], gaps, hill=True, seed=30 + i + b * 5, dark=(1, .93, .86, .8)[b], tone=TONE[q['lv']], part=(k, e), shift=b * BAND)
+                for b in range(bands - 1, -1, -1):              # (from the lowest up; each one comes undone over the next, so that a high cliff is one wall)
+                    last = b == bands - 1; snow = q['lv'] >= 7 and b == 0; f = (1.1, 1.55) if last and fog else None if last else (.85, 1.3)
+                    s.face(q['q'], ONE if last and b == 0 else 3, walls_[(3, 'fade') if last and fog else (2 if last and b == 0 else 3, 'snow' if snow else 'none')], gaps, hill=True, seed=30 + i + b * 5, dark=(1, .84, .66)[b] if fog else (1, .93, .86, .8)[b], tone=TONE[q['lv']], part=(k, e), shift=b * BAND, fade=f)
             k = e
     for q, low in ((RIFT, .85), (GLEN, .7)):                   # the chasm and the crack by the road: their near walls, and then the dark
         d = s.inward(q)
         if d.max() <= -FAR: continue
-        m = np.clip(d * 20 + .5, 0, 1); s.over(('c', (74, 72, 76)), m, 520); s.dusk(q, 1.6, False, .5); s.face(q, 3, walls_[3]['none'], seed=77, tone=(.86, .84, .84)); s.tint((9, 10, 18), m * np.clip((d - .7) / 1.1, 0, 1) * low + m * np.clip(d / .8, 0, 1) * .25)
+        m = np.clip(d * 20 + .5, 0, 1); s.over(('c', (74, 72, 76)), m, 520); s.dusk(q, 1.6, False, .5); s.face(q, 3, walls_[3, 'none'], seed=77, tone=(.86, .84, .84)); s.tint((9, 10, 18), m * np.clip((d - .7) / 1.1, 0, 1) * low + m * np.clip(d / .8, 0, 1) * .25)
     # what nobody climbs, each step further back standing higher, with snow to the north
     for i, q in enumerate(HILLS):
         d = s.inward(q)
         if d.max() <= -FAR: continue
         m = np.clip(d * 20 + .5, 0, 1); cold = np.clip((64 - Y + F_(8, 700) * 26) / 26, 0, 1); far_ = (i + 2) // 3; s.over(('c', [(134, 126, 112), (140, 131, 116), (150, 141, 126), (160, 152, 138)][min(3, far_)]), m, 700 + i); s.over(('e', (112, 118, 62), .8), m * np.clip((s.field(5, 720 + i) - .55) * 6, 0, 1) * .7 * (1 - cold), 730 + i); s.over(('s', (232, 238, 245), .7), m * cold * np.clip((s.field(4, 740 + i) + .15 * n2 - .36) * 7, 0, 1), 750 + i)
-        s.dusk(q, 2.4, True); s.face(q, 3, walls_[3]['none'], hill=True, seed=60 + i)
+        s.dusk(q, 2.4, True); s.face(q, 3, walls_[3, 'none'], hill=True, seed=60 + i)
         if i == 0:                                             # its east side stands over the valley all the way down
             e0 = len(INNER) + 2 if q == INNER + [(97.2, 47), (106.8, 47)] + EAST[::-1] else 0; e1 = e0 + len(EAST) - 1
-            for b in (3, 2, 1): s.face(q, 3, walls_[3]['none'], hill=True, seed=64 + b, dark=(1, .93, .86, .8)[b], part=(e0, e1), shift=b * BAND)
-            s.face(q, 3, walls_[3]['none'], hill=True, seed=60, part=(e0, e1))
+            for b in (3, 2, 1, 0): s.face(q, 3, walls_[3, 'none'], hill=True, seed=60 + b * 5, dark=(1, .93, .86, .8)[b], part=(e0, e1), shift=b * BAND, fade=None if b == 3 else (.85, 1.3), till=(None, 175.6, 173.4, 171.2)[b])
             g = smooth(GULLY, 8); dg, *_ = s.distance(g, False); mo = np.maximum(m, np.abs(X - 100.6) < 5); mg = np.clip((SLIDE - dg + n1 * .7 + n2 * .3) * 4, 0, 1) * mo * np.clip((177.4 - Y + n1 * 2) * 1.2, 0, 1); s.light(1 - .3 * np.clip(1 - np.abs(dg - SLIDE - .15) / .4, 0, 1) * m); s.over(('s', (232, 239, 247), .6), mg, 760); s.tint((150, 172, 205), mg * np.clip((dg - SLIDE + 1) / 1.1, 0, 1) * .35)
     pic = T.Picture(Image.fromarray(np.clip(s.im, 0, 255).astype('uint8')), (-x, -y), None)
     for i, q in enumerate(RAMPS): d = q['len'] / 2 - lip(q['len']); pic.lay(tinted(get(('ramp', i)), TONE[q['lv']]), q['c'][0], q['c'][1] + d, 0)
     if seen([SPIRE[:2]], 14): s.im = np.asarray(pic.im).astype(np.float32); spire(s, X, Y, n1, n2); pic.im = Image.fromarray(np.clip(s.im, 0, 255).astype('uint8'))
     pic.shadows([(q, .9) for h_ in HOMES for q in homes.outline(h_)])
     FIELD.stones(pic)
-    for i, h_ in enumerate(HOMES): pic.lay(tinted(get(('home', i, 0)), h_['tint']), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
+    for i, h_ in enumerate(HOMES): pic.lay(tinted(get(('home', i, 0)), h_['tint'], True), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
     t = np.asarray(get(('things', x, y))).astype(np.float32).copy(); r_, g_, b_ = t[..., 0], t[..., 1], t[..., 2]; larch = np.clip(np.minimum((g_ - r_ * 1.12) / 14, (g_ - b_ * 1.45) / 14), 0, 1) * np.clip((g_ - 66) / 20, 0, 1)      # (its broad trees are larches here, golden in autumn)
     t[..., :3] = t[..., :3] * (1 - larch[..., None]) + np.clip(g_[..., None] * np.array([1.16, .86, .30]), 0, 255) * larch[..., None]; pic.over(Image.fromarray(t.astype('uint8'))); os.makedirs(OUT, exist_ok=True); pic.im.save(f'{OUT}{x // TW}-{y // TH}.webp', 'WEBP', quality=84, method=2); return f'{x // TW}-{y // TH}', round(time.time() - t0)
 lip = lambda n: n - face_depth(ONE)

@@ -2,6 +2,17 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.220: las piezas definitivas del Risco
+
+**Qué trae:** paredes y rampas de roca, puentes de cuerda, la gente de La Calma, y lo de sus misiones: redes, tejados atados y arrancados, mesa larga, capas, hielo del paso viejo, carro helado, saltos y meta del trineo.
+
+**Lo que decidí yo:**
+- Van en el mapa de ahora. El plano nuevo, más grande, está por montar; las piezas valen para los dos.
+- La cordelería de Corin detrás de su casa y la lana de Tove junto a la suya. Solo se ven.
+- Las rocas del barranco del trineo chocaban media casilla más allá de donde se veían. Corregido: el barranco se siente algo distinto.
+
+**Por mirar jugando:** si los puentes se leen bien con niebla; y si los dos lomos de nieve se entienden como salto.
+
 ## v0.219: cada criatura reacciona por su cuerpo
 
 **Qué trae:** lo aprobado el 2 de enero en `naturalezas.md`: reacciones propias para los animales, y cortar un ataque solo en su último momento, cuando brilla.

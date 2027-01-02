@@ -440,7 +440,7 @@ static func _sees(p: Vector2) -> bool: return Run.P.position.distance_to(p) < 15
 
 func _draw() -> void:
 	if not on() or Run.P == null or not is_same(w.zone, get_parent()): return
-	for q in SledData.RAMPS: if _sees(spot(q[0], q[1])): _ramp(spot(q[0], q[1]))
+	for q in SledData.RAMPS: if _sees(spot(q[0], q[1])): _ramp(spot(q[0], q[1]), "1" if int(q[0]) % 2 else "2")
 	if _sees(spot(SledData.LINE, 0)): _cloth()
 	for i in range(1, w.tracks.size()):
 		var a: Vector2 = w.tracks[i - 1][0]
@@ -477,60 +477,30 @@ static func _board(ci: Node2D, p: Vector2, turn: float, k: float, c := Color("#a
 	ci.draw_set_transform(Vector2.ZERO)
 
 
-## Hard snow, blown into a ridge: lit along its lip, blue under it.
-func _ramp(p: Vector2) -> void:
-	var r := SledData.RAMP_WIDE * SledData.T
-	var top := PackedVector2Array()
-	var low := PackedVector2Array()
-	for i in 13:
-		var u := i / 6.0 - 1
-		top.append(p + Vector2(u * r * 1.1, -34 * (1 - u * u) - 4))
-		low.append(p + Vector2(u * r * 1.1, 13 * (1 - u * u * .5)))
-	var back := low.duplicate()
-	back.reverse()
-	draw_colored_polygon(top + back, Color("#cfe2f2"))
-	for k in 3: draw_line(p + Vector2(-r * .6 + k * r * .5, -22 + absf(k - 1) * 9), p + Vector2(-r * .66 + k * r * .55, 5), Color(1, 1, 1, .8), 4, true)
-	draw_polyline(low, Color("#6f8fb4"), 9, true)
-	draw_polyline(low, Color("#ffffff"), 4, true)
+## Hard snow, blown into a ridge: you come up it from the north, and its lip is to the south.
+func _ramp(p: Vector2, which: String) -> void:
+	for k: int in [-1, 1]: RopeArt.put(self, "bump-" + (which if k < 0 else str(3 - int(which))), p + Vector2(k * SledData.RAMP_WIDE * 23, -20 - k * 4), PI / 2, Vector2(1.05, SledData.RAMP_WIDE * 1.15 * k))
 
 
-## Two poles and a red cloth between them, across the end.
+## Two poles and a cloth between them, across the end.
 func _cloth() -> void:
 	var a := spot(SledData.LINE, -3.1)
 	var b := spot(SledData.LINE, 3.1)
-	var n := 16
-	for i in n:
-		var p := a.lerp(b, i / float(n))
-		var q := a.lerp(b, (i + 1) / float(n))
-		draw_line(p, q, Color("#c8503c", .9) if i % 2 else Color("#f2ead8", .9), 9)
-	for p in [a, b]:
-		Shade.disc(self, p + Vector2(3, 4), 8)
-		draw_circle(p, 8, Color("#241a11"), true, -1, true)
-		draw_circle(p, 6, Color("#a8743f"), true, -1, true)
-		draw_circle(p - Vector2(1.5, 1.5), 2.6, Color("#d8a468"), true, -1, true)
+	var up := PackedVector2Array()
+	var low := PackedVector2Array()
+	for i in 17:
+		var p := a.lerp(b, i / 16.0) + Vector2(0, 2.5 * sin(w.t * 3 + i * .9) * sin(PI * i / 16.0))
+		up.append(p - Vector2(0, 7))
+		low.append(p + Vector2(0, 7))
+	RopeArt.band(self, "finishcloth", up, low)
+	for p in [a, b]: RopeArt.put(self, "finish", p, 0, Vector2.ONE * 1.2, Color.WHITE, 4)
 
 
 ## A big wicker basket on its rope; above, with the beam it hangs from.
 func _basket(p: Vector2, high: bool) -> void:
 	p += Vector2(0, -44)
-	if high:
-		draw_line(p + Vector2(-54, -8), p + Vector2(54, -8), Color("#1c1712"), 15, true)
-		draw_line(p + Vector2(-52, -8), p + Vector2(52, -8), Color("#7a5530"), 10, true)
-	Shade.disc(self, p + Vector2(5, 8), 30)
-	draw_circle(p, 30, Color("#1c1712"), true, -1, true)
-	draw_circle(p, 27.5, Color("#a67f45"), true, -1, true)
-	for i in 22:
-		var a := TAU * i / 22
-		draw_arc(p, 25, a, a + .17, 4, Color("#d2aa68"), 5, true)
-	draw_circle(p, 20, Color("#1c1712"), true, -1, true)
-	draw_circle(p + Vector2(1.5, 2), 18.5, Color("#6b4d28"), true, -1, true)
-	for i in 5: draw_line(p + Vector2(-15, -10 + i * 6), p + Vector2(15, -10 + i * 6), Color("#8a6535"), 2.4, true)
-	for i in 4:
-		var u := Vector2.from_angle(PI / 4 + i * PI / 2)
-		draw_line(p + u * 25, p, Color("#1c1712"), 4.4, true)
-		draw_line(p + u * 25, p, Color("#d8c59a"), 2.6, true)
-	draw_circle(p, 5, Color("#1c1712"), true, -1, true)
-	draw_circle(p, 3.4, Color("#8d9096"), true, -1, true)
+	if high: RopeArt.put(self, "ropewheel-frame", p, 0, Vector2.ONE, Color.WHITE, 4)
+	RopeArt.put(self, "lift-rigged" if high or lifted() else "lift-slack", p, 0, Vector2.ONE, Color.WHITE, 9)
 
 
 func _draw_over() -> void:

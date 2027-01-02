@@ -28,6 +28,8 @@ static func lay(zone: Zone) -> void:
 	w = {"zone": zone, "say": "", "say_t": 0.0, "said": {}, "steam": 0.0}
 	Deep._disc(zone, sq(KiteData.POT), 17, Storeys.walk(0))
 	for i in 3: Deep._disc(zone, sq(KiteData.WALL) + Vector2((i - 1) * 44, 0), 20, Storeys.walk(0))
+	for i in 9: Deep._disc(zone, sq(KiteData.ROPEWALK) + Vector2((i - 4) * 26, 0), 14, Storeys.walk(0))
+	for i in 3: Deep._disc(zone, sq(KiteData.YARN) + Vector2((i - 1) * 46, 0), 16, Storeys.walk(0))
 	var v := Calma.new()
 	v.name = "Calma"
 	v.z_as_relative = false
@@ -149,54 +151,30 @@ func _draw() -> void:
 	if not on() or get_parent() != Run.zone or Run.P == null or w.zone != get_parent(): return
 	for i in KiteData.NETS.size():
 		var q: Array = KiteData.NETS[i]
-		if not Prep.hoisted(i) and _sees(sq(q)): _net(sq(q), deg_to_rad(q[2]))
+		if not Prep.hoisted(i) and _sees(sq(q)): _net(i, sq(q), deg_to_rad(q[2]))
+	_trades()
 	if _sees(sq(KiteData.POT)): _pot(sq(KiteData.POT))
 	if _sees(sq(KiteData.WALL)): _wall(sq(KiteData.WALL))
 	if _sees(sq(KiteData.BASKETS)): _baskets(sq(KiteData.BASKETS))
 
 
+## What they work with: the strands stretched along the ropewalk, his coils, and yarn just dyed. Nobody leaves anything loose out in a storm.
+func _trades() -> void:
+	var at := sq(KiteData.ROPEWALK)
+	if _sees(at): RopeArt.put(self, "ropewalk", at, 0, Vector2(KiteData.ROPEWALK[2], .9))
+	if Storm.busy() or Storm.end() == "late": return
+	for q: Array in KiteData.COILS: if _sees(sq(q)): RopeArt.put(self, q[2], sq(q), 0, Vector2.ONE * .8, Color.WHITE, 3)
+	at = sq(KiteData.YARN)
+	if not _sees(at): return
+	RopeArt.put(self, "bench-short", at, 0, Vector2.ONE, Color.WHITE, 4)
+	for i in 3: RopeArt.put(self, KiteData.YARN[2][i], at + Vector2((i - 1) * 34, 0), PI / 4, Vector2.ONE * .9, Color.WHITE, 1)
+
+
 ## A windbreak net, down between two posts, with a cushion in it.
-func _net(p: Vector2, a: float) -> void:
-	draw_set_transform(p + Vector2(6, 9), a)
-	draw_colored_polygon(_sag(50, 21), Color(0, 0, 0, .22))
-	draw_set_transform(p, a)
-	draw_colored_polygon(_sag(50, 21), Color(.30, .24, .16, .35))
-	for i in range(-5, 6):
-		var x := i * 9.0
-		var h := 21.0 * (1 - .42 * pow(1 - absf(x) / 50, 2)) if absf(x) < 50 else 0.0
-		for c in [[Color("#33281a"), 4.0], [Color("#c2a670"), 2.2]]:
-			draw_line(Vector2(x - 5, -h), Vector2(x + 5, h), c[0], c[1], true)
-			draw_line(Vector2(x + 5, -h), Vector2(x - 5, h), c[0], c[1], true)
-	for s in [-1, 1]:
-		var edge := PackedVector2Array()
-		for i in 21:
-			var x := -50 + i * 5.0
-			edge.append(Vector2(x, s * 21.0 * (1 - .42 * pow(1 - absf(x) / 50, 2))))
-		draw_polyline(edge, Color("#33281a"), 6, true)
-		draw_polyline(edge, Color("#b59a68"), 3.6, true)
-		draw_line(Vector2(s * 50, -21), Vector2(s * 66, 0), Color("#33281a"), 5, true)
-		draw_line(Vector2(s * 50, 21), Vector2(s * 66, 0), Color("#33281a"), 5, true)
-		draw_line(Vector2(s * 50, -21), Vector2(s * 66, 0), Color("#b59a68"), 2.8, true)
-		draw_line(Vector2(s * 50, 21), Vector2(s * 66, 0), Color("#b59a68"), 2.8, true)
-		for c in [[8.5, "#33281a"], [7.0, "#7d5c38"], [3.6, "#a07c50"]]: draw_circle(Vector2(s * 68, 0), c[0], Color(c[1]), true, -1, true)
-		draw_arc(Vector2(s * 51, -20), 4.5, 0, TAU, 14, Color("#8f5a3a"), 2.4, true)
-		draw_arc(Vector2(s * 51, 20), 4.5, 0, TAU, 14, Color("#8f5a3a"), 2.4, true)
-	var cushion := StyleBoxFlat.new()
-	cushion.bg_color = Color(PeaksData.FLAGS[int(absf(p.x)) % 4]).lightened(.12)
-	cushion.border_color = Color("#2a2018")
-	cushion.set_border_width_all(2)
-	cushion.set_corner_radius_all(5)
-	draw_style_box(cushion, Rect2(22, -9, 15, 18))
-	draw_set_transform(Vector2.ZERO)
-
-
-static func _sag(half: float, h: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for s in [-1, 1]:
-		for i in 11:
-			var x: float = (-half + i * half / 5.0) * -s
-			out.append(Vector2(x, s * h * (1 - .42 * pow(1 - absf(x) / half, 2))))
-	return out
+func _net(i: int, p: Vector2, a: float) -> void:
+	var along := Vector2.from_angle(a) * 66
+	RopeArt.put(self, "windnet-bed%d" % [1, 0, 2, 3, 4][i], p, a, Vector2.ONE, Color.WHITE, 8)      # (the same dye as when it is up: StormData.NETS)
+	RopeArt.posts(self, p - along, p + along, .8)
 
 
 ## A pot over its fire, and bowls on a flat stone.

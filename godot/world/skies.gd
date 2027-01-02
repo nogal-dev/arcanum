@@ -295,14 +295,7 @@ func _draw() -> void:
 
 
 func _barrel(p: Vector2) -> void:
-	var r := SkiesData.BARREL
-	draw_circle(p + Vector2(4, 6), r, Color(0, 0, 0, .28), true, -1, true)
-	draw_circle(p, r, Color("#241a11"), true, -1, true)
-	draw_circle(p, r - 1.8, Color("#8a6640"), true, -1, true)
-	draw_arc(p, r - 3.4, 0, TAU, 28, Color("#55565a"), 1.8, true)
-	draw_circle(p, r - 5, Color("#1f2a33"), true, -1, true)
-	draw_circle(p, r - 6, Color("#5f8ba6"), true, -1, true)
-	draw_arc(p, r - 8.5, 3.6, 5.2, 10, Color(1, 1, 1, .55), 1.4, true)
+	RopeArt.put(self, "rainbarrel-full", p, p.x * .01, Vector2.ONE * .85, Color.WHITE, 5)
 	if rain() > 0 or Storm.mode() == "out":
 		var k := fmod(w.t * 1.7 + p.x, 1.0)
 		draw_arc(p + Vector2(sin(p.y) * 2, 1), 1 + 6 * k, 0, TAU, 14, Color(1, 1, 1, .6 * (1 - k)), 1.2, true)
@@ -311,11 +304,7 @@ func _barrel(p: Vector2) -> void:
 ## A string of flags between two poles.
 func _poles(a: Vector2, z: Vector2, ci: Node2D) -> void:
 	_flags(ci, a, z)
-	for p in [a, z]:
-		ci.draw_circle(p + Vector2(3, 4), 7, Color(0, 0, 0, .3), true, -1, true)
-		ci.draw_circle(p, 7, Color("#33281a"), true, -1, true)
-		ci.draw_circle(p, 5.4, Color("#8a6640"), true, -1, true)
-		ci.draw_circle(p, 2.6, Color("#b48a58"), true, -1, true)
+	for p in [a, z]: RopeArt.put(ci, "festpost", p, p.x * .1, Vector2.ONE * 1.1, Color.WHITE, 4)
 
 
 static func _flags(ci: Node2D, a: Vector2, z: Vector2) -> void:
@@ -325,16 +314,10 @@ static func _flags(ci: Node2D, a: Vector2, z: Vector2) -> void:
 	var L := a.distance_to(z)
 	var line := PackedVector2Array()
 	for i in 21: line.append(a.lerp(z, i / 20.0) + n * sin(PI * i / 20.0) * L * .05)
-	ci.draw_polyline(line, Color("#33281a"), 3.6, true)
-	ci.draw_polyline(line, Color("#b59a68"), 2.0, true)
-	for i in range(1, int(L / 25)):
-		var u := i * 25.0 / L
-		var p := a.lerp(z, u) + n * sin(PI * u) * L * .05
-		var c := Color(PeaksData.FLAGS[i % 5])
-		# (blown out to the east; or, with no wind, hanging: from above, little more than their edge)
-		var fly: Vector2 = n * 7.0 + d * .8 if still() else (Vector2.RIGHT * 17 + n * 7).rotated(.16 * sin(w.t * 6 + i))
-		ci.draw_colored_polygon(PackedVector2Array([p - d * 7, p + d * 7, p + fly + d * (4.5 if still() else 0.0)]), Color("#2a2018"))
-		ci.draw_colored_polygon(PackedVector2Array([p - d * 5.4, p + d * 5.4, p + fly * .84 + d * (3.0 if still() else 0.0)]), c.darkened(.12) if still() else c)
+	# (blown out to the east; or, with no wind, hanging: from above, little more than their edge)
+	var fly := PackedVector2Array()
+	for i in line.size(): fly.append(n * 7 if still() else RopeArt.blown(n, Vector2(13, 0), w.t, i * 1.3))
+	RopeArt.flags(ci, line, fly, still())
 
 
 func _box() -> Rect2: return (get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()).grow(40)
@@ -453,17 +436,8 @@ func _green(zone: Zone) -> void:
 static func _tuft(ci: Node2D, p: Vector2, big: float, mark: int) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = mark
-	var g := Color("#6f9a3e").lerp(Color("#9dbb55"), r.randf())
-	var R := 34.0 * big
-	ci.draw_texture_rect(soft(), Rect2(p - Vector2(R, R * .85), Vector2(R, R * .85) * 2), false, Color(g.darkened(.25), .42))
-	for i in 13:
-		# (they open outward from the middle, so it reads as a clump)
-		var a := TAU * i / 13 + r.randf_range(-.3, .3)
-		var root := p + Vector2.from_angle(a) * r.randf_range(1, 8) * big
-		var tip := root + Vector2.from_angle(a + r.randf_range(-.5, .5)) * r.randf_range(7, 14) * big
-		ci.draw_line(root + Vector2(1.5, 2), tip + Vector2(1.5, 2), Color(0, 0, 0, .18), 2.6 * big, true)
-		ci.draw_line(root, tip, g.darkened(.28), 3.2 * big, true)
-		ci.draw_line(root, tip, g.lightened(.08 * (i % 3)), 1.8 * big, true)
+	var size := clampi(roundi(big * 4.6), 1, 6)
+	RopeArt.put(ci, "tuft-%d%s" % [size, "abc"[mark % 3]], p, r.randf_range(-.25, .25), Vector2(1.25 if mark % 2 else -1.25, 1.25), Color.WHITE.lerp(Color(1.12, 1.1, .8), r.randf()))
 	if mark % 9 == 0:
 		for i in 5: ci.draw_circle(p + Vector2.from_angle(TAU * i / 5) * 3.2 * big, 2.2 * big, Color("#f4eec8") if mark % 2 else Color("#e8b0c8"), true, -1, true)
 		ci.draw_circle(p, 1.9 * big, Color("#e8a83a"), true, -1, true)

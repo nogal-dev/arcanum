@@ -873,7 +873,7 @@ static func _lights(dt: float) -> void:
 	var i := 0
 	for id in ["isa", "mirrie", "wren", "dagny", "tove", "brill", "corin", "ansgar", "hesper"]:
 		var m := Mates.by(id)
-		if m != null and w.t > 2.0 + i * (.8 if ready else 1.4) and (ready or i < 4): m.still_as = "push1"
+		if m != null and w.t > 2.0 + i * (.8 if ready else 1.4) and (ready or i < 4): m.still_as = "reach"
 		i += 1
 	var says := func(id: String, s: String) -> void: if Mates.by(id) != null: Mates.by(id).say(s, true)
 	if at.call(1.4): Run.toast(T(W.LIGHT), Color("#ffe9c0"))

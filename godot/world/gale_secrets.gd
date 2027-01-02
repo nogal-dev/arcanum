@@ -412,119 +412,36 @@ func _draw() -> void:
 
 
 ## Osk's notebook, shut on the crate, with a very short pencil on it.
-func _notebook(p: Vector2) -> void:
-	draw_set_transform(p, GaleSecretData.POST_TURN - .25)
-	draw_rect(Rect2(-9, -11, 21, 26), Color(0, 0, 0, .3))
-	draw_rect(Rect2(-11, -13, 21, 26), Color("#1c1712"))
-	draw_rect(Rect2(-9.5, -11.5, 18, 23), Color("#7a3a2c"))
-	draw_rect(Rect2(-9.5, -11.5, 4, 23), Color("#5a281e"))
-	draw_rect(Rect2(8.5, -10.5, 1.6, 21), Color("#efe4c4"))
-	draw_line(Vector2(-2, 4), Vector2(6, -3), Color("#1c1712"), 4.6, true)
-	draw_line(Vector2(-2, 4), Vector2(5, -2), Color("#d8a840"), 2.8, true)
-	draw_set_transform(Vector2.ZERO)
+func _notebook(p: Vector2) -> void: RopeArt.put(self, "logbook", p, GaleSecretData.POST_TURN - .25, Vector2.ONE * 1.1, Color.WHITE, 3)
 
 
 func _rope(a: Vector2, z: Vector2) -> void:
 	Kite._rope(self, a, z, 7 * sin(w.t * 1.3), 4, Color("#c9b088"))
-	for p in [a, z]:
-		Shade.disc(self, p + Vector2(3, 5), 8)
-		draw_circle(p, 8, Color("#241a11"), true, -1, true)
-		draw_circle(p, 6, Color("#80613c"), true, -1, true)
-		draw_arc(p, 6.5, 0, TAU, 18, Color("#d8c59a"), 2.6, true)
+	for p in [a, z]: RopeArt.put(self, "stake-wrapped", p, 0, Vector2.ONE * 1.2, Color.WHITE, 4)
 
 
-static func _blob(q: Array, off: Vector2, k := 1.0) -> PackedVector2Array:
-	var c := Vector2.ZERO
-	for p in q: c += sq(p)
-	c /= q.size()
-	var o := PackedVector2Array()
-	for p in q: o.append(c + (sq(p) - c) * k + off)
-	o.append(o[0])
-	o = NestArt._smooth(o)
-	if o[0].distance_to(o[-1]) < 2: o.remove_at(o.size() - 1)
-	return o
-
-
-## The drift: white on top, blue where it overhangs; its cracks before it goes, and it breaks up as it goes over.
+## The drift, that hangs out over the edge: its crack before it goes, and it breaks up as it goes over.
 func _drift() -> void:
 	var s: float = smoothstep(0, 1, w.slide)
-	var off := Vector2(330 * s * s, 26 * s)
 	var a := 1.0 - smoothstep(.55, 1.0, w.slide)
-	var q := _blob(GaleSecretData.SNOW, off + Vector2(8, 12), 1.0 - .2 * s)
-	draw_colored_polygon(q, Color(.16, .2, .32, .32 * a))
-	q = _blob(GaleSecretData.SNOW, off, 1.0 - .2 * s)
-	draw_colored_polygon(q, Color("#c3d6e8", a))
-	draw_colored_polygon(_blob(GaleSecretData.SNOW, off + Vector2(-5, -9), .95 - .2 * s), Color("#e6f0f8", a))
-	draw_colored_polygon(_blob(GaleSecretData.SNOW, off + Vector2(-14, -20), .74 - .2 * s), Color("#f7fbfe", a))
-	var r := RandomNumberGenerator.new()
-	r.seed = 5
-	for i in 9:
-		var p := sq([r.randf_range(98.2, 102.6), r.randf_range(2.4, 11.6)]) + off
-		draw_arc(p, r.randf_range(26, 60), .5, 2.1, 14, Color("#b9cee2", .7 * a), 3, true)
-	var k: float = clampf(w.crack / GaleSecretData.CRACKS, 0, 1) if w.crack >= 0 else .3 if _of("snow", "") == "loose" else .0
-	if k <= 0: return
-	for line in [[[97.4, 2.2], [98.6, 4.0], [98.2, 6.2], [99.4, 8.4], [98.9, 10.6], [99.6, 12.6]], [[98.2, 6.2], [100.2, 6.8], [101.6, 6.0], [103.8, 6.8]], [[99.4, 8.4], [101.4, 9.4], [102.8, 9.2]]]:
-		var pts := PackedVector2Array()
-		for i in line.size(): if i <= ceili(k * (line.size() - 1)): pts.append(sq(line[i]) + off)
-		if pts.size() < 2: continue
-		draw_polyline(pts, Color("#5f7d9e", a), 3 + 7 * k, true)
-		draw_polyline(pts, Color("#2f4560", a), 1.5 + 3 * k, true)
+	var k: float = 1.0 if s > 0 else clampf(w.crack / GaleSecretData.CRACKS, 0, 1) if w.crack >= 0 else .5 if _of("snow", "") == "loose" else .0
+	var p := sq(GaleSecretData.DRIFT) + Vector2(330 * s * s, 26 * s)
+	RopeArt.put(self, "cornice-whole", p, 0, GaleSecretData.DRIFT_SIZE * (1 - .2 * s), Color(1, 1, 1, a if k < 1 else 0.0))
+	if k > 0: RopeArt.put(self, "cornice-cracked", p, 0, GaleSecretData.DRIFT_SIZE * (1 - .2 * s), Color(1, 1, 1, a * k))
 
 
 ## The post of the old fence, that leans with the weight on it; it stirs as you pull.
 func _pole() -> void:
-	var p := sq(GaleSecretData.POLE)
 	var k: float = w.pull / GaleSecretData.PULL_FOR
-	var top := p + Vector2(-14 + 5 * sin(w.t * 40) * minf(1, k * 3), -64 - 20 * k)
-	var foot := p + Vector2(4, 6 - 10 * k)
-	draw_circle(foot + Vector2(2, 2), 15, Color("#c3d6e8"), true, -1, true)
-	draw_line(foot + Vector2(10, 6), top + Vector2(22, 16), Color(0, 0, 0, .18), 11, true)
-	draw_line(foot, top, Color("#241a11"), 15, true)
-	draw_line(foot, top, Color("#7a5a38"), 10.5, true)
-	draw_line(foot + Vector2(-2, 0), top + Vector2(-2, 0), Color("#a88456"), 3.5, true)
-	for u in [.35, .75]: draw_line(foot.lerp(top, u) + Vector2(-9, -3), foot.lerp(top, u) + Vector2(9, 1), Color("#5c6066"), 4, true)
+	RopeArt.put(self, "fence", sq(GaleSecretData.POLE) + Vector2(-4, -30 - 12 * k), -.16 + .07 * sin(w.t * 40) * minf(1, k * 3), Vector2.ONE, Color.WHITE, 4)
 
 
-## What was under it: a cart with ice on its boards, and a man on the ground by its shafts with snow on his shoulders.
+## What was under it: a cart locked in ice, and a man on the ground by its shafts with snow on his shoulders.
 func _cart() -> void:
-	var p := sq(GaleSecretData.CART)
-	draw_set_transform(p, .12)
-	draw_rect(Rect2(-40, -62, 92, 118), Color(0, 0, 0, .28))
-	for s in [-1, 1]:
-		draw_rect(Rect2(s * 48 - 8, -46, 16, 44), Color("#1c1712"))
-		draw_rect(Rect2(s * 48 - 5.5, -43, 11, 38), Color("#6b5236"))
-		draw_line(Vector2(s * 26, 52), Vector2(s * 20, 128), Color("#1c1712"), 10, true)
-		draw_line(Vector2(s * 26, 52), Vector2(s * 20, 128), Color("#7a5f40"), 6, true)
-	draw_rect(Rect2(-42, -66, 84, 122), Color("#1c1712"))
-	for i in 6: draw_rect(Rect2(-39 + i * 13, -63, 12, 116), Color("#80674a").lightened(.07 * (i % 3)))
-	draw_rect(Rect2(-42, -66, 84, 8), Color("#54412c"))
-	draw_rect(Rect2(-42, 48, 84, 8), Color("#54412c"))
-	# the mark of what it carried: a ring of rust as long as an anchor's shank
-	draw_arc(Vector2(-4, -8), 26, 0, TAU, 30, Color("#8a4a28", .55), 6, true)
-	draw_line(Vector2(-4, 18), Vector2(-4, 44), Color("#8a4a28", .45), 7, true)
-	for q in [[-24, -44, 15], [20, 30, 19], [28, -50, 10], [-30, 36, 12]]: draw_circle(Vector2(q[0], q[1]), q[2], Color("#e6f0f8", .92), true, -1, true)
-	draw_set_transform(Vector2.ZERO)
-	p = sq(GaleSecretData.CARTER) + Vector2(4, 8)
-	Shade.disc(self, p + Vector2(4, 6), 24)
-	for s in [-1, 1]:
-		draw_line(p + Vector2(s * 9, 6), p + Vector2(s * 11, 30), Color("#1c1712"), 14, true)
-		draw_line(p + Vector2(s * 9, 6), p + Vector2(s * 11, 29), Color("#4d5663"), 10, true)
-		draw_line(p + Vector2(s * 19, 0), p + Vector2(s * 9, 21), Color("#1c1712"), 11, true)
-		draw_line(p + Vector2(s * 19, 0), p + Vector2(s * 9, 20), Color("#75604a"), 7.4, true)
-	draw_circle(p, 0.1, Color.WHITE)
-	draw_set_transform(p, 0, Vector2(1.35, .8))
-	draw_circle(Vector2.ZERO, 18, Color("#1c1712"), true, -1, true)
-	draw_circle(Vector2.ZERO, 16, Color("#75604a"), true, -1, true)
-	draw_circle(Vector2(-3, -5), 12, Color("#e6f0f8"), true, -1, true)
-	draw_set_transform(Vector2.ZERO)
-	draw_circle(p + Vector2(0, 2), 11.5, Color("#1c1712"), true, -1, true)
-	draw_circle(p + Vector2(0, 2), 9.6, Color("#5a4836"), true, -1, true)
-	draw_circle(p + Vector2(-2, -1), 7, Color("#f2f7fb"), true, -1, true)
-	if not _of("carter", false):
-		draw_set_transform(p + Vector2(9, 21), .4)
-		draw_rect(Rect2(-6, -5, 13, 10), Color("#1c1712"))
-		draw_rect(Rect2(-5, -4, 11, 8), Color("#efe4c4"))
-		draw_set_transform(Vector2.ZERO)
+	RopeArt.put(self, "icecart", sq(GaleSecretData.CART), PI + .12, Vector2.ONE, Color.WHITE, 6)
+	var p := sq(GaleSecretData.CARTER) + Vector2(4, 8)
+	RopeArt.put(self, "icecarter", p, 0, Vector2.ONE, Color.WHITE, 5)
+	if not _of("carter", false): RopeArt.put(self, "letter", p + Vector2(.29, .12) * 48, .3)
 
 
 func _heap(p: Vector2) -> void:
@@ -533,17 +450,8 @@ func _heap(p: Vector2) -> void:
 	for q in [[-6, -8, 50], [-48, 20, 33], [42, 16, 30], [6, 36, 34], [-24, -40, 27]]: draw_circle(p + Vector2(q[0], q[1]), q[2], Color("#f2f8fc"), true, -1, true)
 
 
-## Forty winters of snow on her: only a shoulder's shape, and the tips of some fingers.
-func _lump(p: Vector2, k: float) -> void:
-	for q in [[5, 9, 1.05, "#8ea7c0"], [0, 0, 1.03, "#c6d8e8"], [-2, -4, .9, "#e4eef6"], [-5, -9, .66, "#f8fbfe"]]:
-		var o := PackedVector2Array()
-		for u in [[-50, -46], [-8, -56], [44, -50], [58, -10], [52, 42], [14, 56], [-40, 52], [-60, 8], [-50, -46]]: o.append(p + Vector2(q[0], q[1] + 26 * (1 - k)) + Vector2(u[0], u[1]) * q[2] * (.55 + .45 * k))
-		var s := NestArt._smooth(o)
-		if s[0].distance_to(s[-1]) < 2: s.remove_at(s.size() - 1)
-		draw_colored_polygon(s, Color(Color(q[3]), k * (.4 if q[2] == 1.05 else 1.0)))
-	for q in [[-16, -14, 20, "#ffffff"], [16, -12, 13, "#ffffff"]]:
-		draw_circle(p + Vector2(q[0], q[1]) + Vector2(0, 26 * (1 - k)), q[2] * (.55 + .45 * k), Color(Color(q[3]), k * (.45 if q[2] == 50 else 1.0)), true, -1, true)
-	for i in 3: draw_line(p + Vector2(-20 + i * 6, 30), p + Vector2(-21 + i * 6.5, 40), Color("#8d938f", k), 4.6, true)
+## Forty winters of snow on her: only a shoulder's shape, and the tips of some fingers. Brushed off, it goes to dust.
+func _lump(p: Vector2, k: float) -> void: RopeArt.put(self, "magesnow", p, 0, Vector2.ONE, Color(1, 1, 1, k))
 
 
 func _draw_roof() -> void:

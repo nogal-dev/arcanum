@@ -49,7 +49,11 @@ const GO_DOWN := ["wren", "mirrie"]
 const WREN_HOME := [59.6, 71.2]
 const ODO_UP := [48.6, 75.6]
 ## What there is to look at or use, and from how near. The nets that broke the wind, now hammocks; the pot; the wall; the baskets.
-const NETS := [[30.2, 68.7, 12], [65.6, 75.6, -8], [80.8, 72.4, 20], [41.4, 60.0, -14], [73.6, 60.4, 8]]
+const NETS := [[30.2, 68.7, 12], [66.3, 75.5, -8], [80.8, 72.4, 20], [41.4, 60.0, -14], [73.6, 60.4, 8]]
+## Corin's ropewalk, behind his house: its middle, and how long it is next to how it was drawn. His coils, and Tove's yarn on a bench.
+const ROPEWALK := [84.95, 73.3, .8]
+const COILS := [[82.9, 71.3, "coil-raw"], [82.2, 70.9, "coil-madder"]]
+const YARN := [48.3, 61.6, ["skein-madder", "skein-indigo", "skein-ochre"]]
 const POT := [57.6, 74.2]
 const WALL := [18.0, 56.6]
 const BASKETS := [66.6, 56.8]

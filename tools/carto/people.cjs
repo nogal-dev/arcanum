@@ -81,14 +81,13 @@ const FARM = [
   // the foreman, under the buried village (v0.135)
   ['aldous', { t: 'npcForgeForemanTop' }],
 ];
-// La Calma, over the Galecrag's cloud (v0.144), in calma/, with the farm's poses; stand-ins until the Cartographer has its rope-makers. 'calma' [name].
+// La Calma, over the Galecrag's cloud, in calma/, in the Cartographer's own art since v0.220 (v1158+), with the quarry's poses and their own. 'calma' [name].
 const CALMA = [
-  ['hesper', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'ochre' }], ['corin', { t: 'npcQuarrymanTop', age: 'mature', qcap: 'none', beard: 'short', hairc: 'brown', tcol: 'red' }],
-  ['mirrie', { t: 'npcGirlTop', col: 'red' }], ['isa', { t: 'npcGirlTop', col: 'green' }], ['wren', { t: 'npcQuarryApprenticeTop', sex: 'f', hairs: 'long', hairc: 'red', tcol: 'blue' }],
-  ['dagny', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['tove', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', qcap: 'scarfOchre', hairs: 'bun', tcol: 'blue' }],
-  ['ansgar', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'blond', tcol: 'ochre' }], ['brill', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'none', hairs: 'bun', hairc: 'black', tcol: 'green' }],
-  // the one who holds the chain, up in the nest (v0.145)
+  ['hesper', { t: 'npcCalmaElderTop' }], ['corin', { t: 'npcCalmaRoperTop' }], ['mirrie', { t: 'npcCalmaChildTop', sex: 'f', csize: 'nine', cdye: '0' }], ['isa', { t: 'npcCalmaChildTop', sex: 'f', csize: 'six', cdye: '5' }],
+  ['wren', { t: 'npcCalmaWrenTop' }], ['dagny', { t: 'npcCalmaOldestTop' }], ['tove', { t: 'npcCalmaFolkTop', sex: 'f', age: 'mature', hairs: 'bun', hairc: 'brown', cdye: '1' }],
+  ['ansgar', { t: 'npcCalmaFolkTop', age: 'mature', beard: 'big', hairc: 'blond', cdye: '2' }], ['brill', { t: 'npcCalmaFolkTop', sex: 'f', age: 'young', hairs: 'long', hairc: 'black', cdye: '5' }],
 ];
+const C_POSES = [['haul1', { wpose: 'haul', wvar: '1' }], ['haul2', { wpose: 'haul', wvar: '2' }], ['tie', { npose: 'kneel', wpose: 'tie' }], ['twist', { wpose: 'twist' }], ['reach', { wpose: 'reach' }], ['hug', { npose: 'sit', wpose: 'hug' }], ['lap', { npose: 'sit', wpose: 'lap' }], ['kite', { wpose: 'kite' }]];
 // Rimewater, at the foot of the frozen flood (v0.155), beside the others; stand-ins until the Cartographer has its people. 'rime' [name].
 const RIME = [
   ['eskil', { t: 'npcQuarrymanTop', age: 'old', qcap: 'none', beard: 'big', tcol: 'blue' }], ['leif', { t: 'npcQuarrymanTop', age: 'mature', qcap: 'none', beard: 'short', hairc: 'red', tcol: 'green' }],
@@ -205,8 +204,10 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
     if (GODOT && ['farm', 'calma', 'rime'].includes(ONLY)) {
       for (const [name, spec] of ({ calma: CALMA, rime: RIME }[ONLY] || FARM).filter(p => !NAME || p[0] === NAME)) {
         const more = ONLY === 'farm' ? [['bar1', { wpose: 'bar', wvar: '1' }], ['bar2', { wpose: 'bar', wvar: '2' }], ['hide', { ahide: 'yes' }], ['hidebar1', { ahide: 'yes', wpose: 'bar', wvar: '1' }], ['hidebar2', { ahide: 'yes', wpose: 'bar', wvar: '2' }]] : [];
-        if (ONLY !== 'rime') for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }], ...more]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
-        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
+        if (ONLY === 'calma') more.push(...C_POSES.filter(q => q[0] !== 'kite' || name === 'wren'));
+        const own = ONLY === 'calma' ? { held: 'none', cheld: 'none' } : { held: 'none' };
+        if (ONLY !== 'rime') for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }], ...more]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, ...own, ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...(name === 'hesper' ? own : {}) }), path.join(outDir, `${name}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on', ...(ONLY !== 'calma' ? { amask: 'neck' } : {}) }), path.join(outDir, 'portraits', `${name}.png`));
       }
       console.log('wrote them');

@@ -213,7 +213,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 - **140 × 224 casillas** (el plano decía 220), para que las piezas del mapa encajen justas.
 - El plano vale tal cual: entrada por el este, Rimewater al suroeste y el Alto por la calzada, sin subir la montaña.
 - Se muda lo que ya existe: Odo y su niebla, el cruce de la sima, el nido de los halcones con su dinero, y la puerta de la Aguja.
-- Rocas y grietas, con el dibujo nuevo del Cartógrafo (v1079). Lo demás, provisional hasta que lleguen sus piezas.
+- Rocas y grietas, con el dibujo nuevo del Cartógrafo (v1079). Lo demás, con sus piezas desde la v0.220, salvo la Aguja, los alerces y los pinos retorcidos.
 
 ### En qué orden
 

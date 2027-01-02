@@ -291,8 +291,7 @@ static func _help(dt: float) -> void:
 		var m := mate(id)
 		if m == null: continue
 		m.mind = "work"
-		m.still_as = "pick" + ("2" if w.pull and fmod(w.t + side * .3, .9) < .3 else "1")
-		if Mate.pic(id, m.still_as) == null: m.still_as = ""
+		m.still_as = "tie"
 		m.position = m.position.lerp(a.lerp(z, w.k) + Vector2(side * 15, -26 - 10 * side), 1 - exp(-3 * dt))
 		m.look = PI / 2
 		side = -1
@@ -450,24 +449,10 @@ func _draw() -> void:
 	var n := Vector2(q[2], q[3])
 	var sway := sin(w.t * 1.7) * 5
 	if state() != "boards":
-		# what is left of the old one: two ends of rope over the edge, and a few boards still on them
-		for x in [-1, 1]:
-			var a := n + Vector2(x * 37, 3)
-			_rope(self, a, a + Vector2(x * -9 + sway * .5, 62 + x * 12), 5 * x, 2.8, Color("#8f7d58"))
-			_rope(self, s + Vector2(x * 37, -3), s + Vector2(x * 34, -24 - x * 7), 3 * x, 2.8, Color("#8f7d58"))
-		for i in 3:
-			draw_set_transform(n + Vector2(sway * .1 * i, 13 + i * 15), [.05, -.16, .34][i])
-			draw_rect(Rect2(-31 + i * 4, -4.6, 60 - i * 9, 9.2), Color("#2c2117"))
-			draw_rect(Rect2(-30 + i * 4, -3.6, 58 - i * 9, 7.2), Color(PeaksData.WOOD[i % 4]).darkened(.25))
-		draw_set_transform(Vector2.ZERO)
-		# and the new ones, coiled and waiting for eleven years
-		for c in [[Vector2(66, -44), 17.0], [Vector2(98, -30), 14.0]]:
-			var o: Vector2 = n + c[0]
-			Shade.disc(self, o + Vector2(4, 5), c[1] + 2)
-			for r in range(int(c[1]), 3, -4):
-				draw_circle(o, r + 1.2, Color("#33281a"), true, -1, true)
-				draw_circle(o, r, Color("#c2a670") if (r / 4) % 2 else Color("#ab8f5c"), true, -1, true)
-			draw_circle(o, 3.2, Color("#33281a"), true, -1, true)
+		# what is left of the old one, hanging from both edges, and the new ropes, coiled and waiting for eleven years
+		RopeArt.put(self, "fallen-a", n + Vector2(sway * .3, 72))
+		RopeArt.put(self, "fallen-b", s + Vector2(sway * .3, -72), PI)
+		for c in [["raw", Vector2(66, -44), .9], ["madder", Vector2(104, -28), .75]]: RopeArt.put(self, "coil-" + c[0], n + c[1], .4, Vector2.ONE * c[2], Color.WHITE, 4)
 	var post := sq(KiteData.POST)
 	var far := sq(KiteData.WREN) + Vector2(18, 18)
 	if state() == "rope": 
@@ -479,8 +464,7 @@ func _draw() -> void:
 	if state() in ["rope", "hawser", "boards"]:
 		var hands: Vector2 = Run.P.position + Vector2(0, -20) if w.pull else post + Vector2(12, 34)
 		_rope(self, post, hands, 0 if w.pull else 10, 1.0 if state() == "rope" else 2.8, Color("#c2a670"))
-	# the old post
-	for c in [[Vector2(4, 5), 11.0, Color(0, 0, 0, .3)], [Vector2.ZERO, 11.0, Color("#33281a")], [Vector2.ZERO, 9.2, Color("#7d5c38")], [Vector2(-1.5, -1.5), 5.6, Color("#a07c50")]]: draw_circle(post + c[0], c[1], c[2], true, -1, true)
+	RopeArt.put(self, "stake-bare" if state() in ["", "asked"] else "stake-wrapped", post, .3, Vector2.ONE * 1.7, Color.WHITE, 5)
 
 
 func _draw_over() -> void:

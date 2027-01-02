@@ -30,6 +30,8 @@ const SLIDES := 1.15
 # ---------------------------------------------------------------- D: the snow on the old pass
 ## Its outline, and where a blow counts.
 const SNOW := [[96.7, 1.2], [99.2, .4], [101.8, 1.0], [104.4, 3.4], [104.1, 7.0], [103.3, 10.6], [101.6, 12.7], [99.2, 13.1], [97.6, 11.4], [96.9, 6.0]]
+const DRIFT := [100.6, 6.8]           # the middle of its drawing, and how much bigger than it was drawn
+const DRIFT_SIZE := Vector2(1.27, 1.16)
 const SNOW_HITS := [[99.4, 4.2], [100.6, 7.4], [100.2, 10.6]]
 const SNOW_R := 2.3
 const BLOWS := ["fire", "lightning", "earth"]

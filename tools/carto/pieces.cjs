@@ -87,6 +87,24 @@ const G = {
   // (v1105, v1107: Ivo, with his arms apart, and Hesper's ring)
   lord: ['stormLord', { ...each(['pull', 'brace'], 'stage', { px: 96, part: 'body', ...bare }), fallen: { stage: 'fallen', px: 96, ...bare } }],
   lordarm: ['stormLordArm', each(['right', 'left'], 'stage', { px: 96, ...bare })], ring: ['stormRing', one({ px: 200 })], ringclose: ['stormRingClose', one({ px: 200 })],
+  // (v0.220; v1144+: the rope bridges, one for each in the order of the map, in the two parts that sway, what hangs off a broken one and the posts that hold them; flags; the
+  // windbreaks, as long as StormData.NETS and KiteData.NETS; what the wind leaves of a roof, the size of a house: crag.py's)
+  bridge: ['ropeBridge', Object.fromEntries([9, 8, 7, 8, 8, 10, 8, 9, 7].flatMap((len, i) => ['deck', 'rails'].map(part => [i + '-' + part, { len, part, seed: 5 + i * 3, px: 64, ...bare }])))],
+  fallen: ['ropeBridgeFallen', each(['a', 'b'], 'stage', { px: 64, ...bare })], mooring: ['ropeMooring', { ...each(['firm', 'give'], 'stage', { px: 64, ...bare }), snow: { snow: 'some', px: 64, ...bare } }],
+  pennants: ['ropePennants', each(['new', 'faded'], 'stage', { len: 11, px: 64, ...bare })], festpost: ['festPost', one({ px: 96, ...bare })],
+  windnet: ['windNet', { ...Object.fromEntries(['up', 'slack', 'down'].flatMap(stage => [0, 1, 2, 3, 4].map(i => [stage + i, { stage, len: [11.2, 12.9, 12.9, 10.9, 8.3][i], seed: 2 + i, px: 64, ...bare }]))), ...Object.fromEntries([0, 1, 2, 3, 4].map(i => ['bed' + i, { stage: 'hammock', len: 3, seed: 2 + i, px: 64, ...bare }])) }],
+  windpost: ['windPost', one({ px: 96, ...bare })], postanchor: ['postAnchor', each(['steel', 'roots'], 'stage', { px: 96, ...bare })], stake: ['mooringStake', each(['bare', 'wrapped'], 'stage', { px: 96, ...bare })],
+  roofropes: ['roofRopes', Object.fromEntries([5.7, 6.7].flatMap(w => ['tight', 'loose'].map(stage => [Math.floor(w) + '-' + stage, { w, h: 4.7, stage, seed: 4, px: 64, ...bare }])))],
+  blown: ['roofBlown', Object.fromEntries([5.7, 6.7].flatMap(w => ['a', 'b'].map(stage => [Math.floor(w) + '-' + stage, { w, h: 4.7, stage, roof: 'slab', seed: 4, px: 64, ...bare }])))], roofbit: ['roofBit', each(['1', '2', '3', '4', '5', '6'], 'stage', { px: 96, ...bare })],
+  // (the night of the storm, and what is in the old cave)
+  table: ['longTable', one({ length: 3.5, px: 96, ...bare })], bench: ['longBench', { '': { length: 3, px: 96, ...bare }, short: { length: 2.6, seed: 8, px: 96, ...bare } }],
+  rail: ['capeRail', one({ px: 96, ...bare })], cape: ['childCape', { ...Object.fromEntries(['red', 'blue', 'ochre', 'green'].map(color => [color, { color, px: 96, ...bare }])), purple: { color: 'purple', stage: 'small', px: 96, ...bare } }],
+  // (after it, the sled, and the last secrets)
+  rainbarrel: ['rainBarrel', each(['full', 'empty'], 'stage', { px: 96, ...bare })], tuft: ['ashGrass', Object.fromEntries(['1', '2', '3', '4', '5', '6'].flatMap(stage => ['a', 'b', 'c'].map((v, i) => [stage + v, { stage, seed: 3 + i * 7, px: 64, ...bare }])))],
+  bump: ['snowBump', each(['1', '2'], 'stage', { px: 96, ...bare })], finish: ['finishPost', one({ px: 96, ...bare })], lift: ['liftBasket', each(['rigged', 'slack'], 'stage', { px: 96, ...bare })],
+  cornice: ['snowCornice', each(['whole', 'cracked'], 'stage', { px: 64, ...bare })], icecart: ['frozenCart', one({ px: 96, ...bare })], icecarter: ['frozenCarter', one({ px: 96, ...bare })], letter: ['sealedLetter', one({ px: 128, ...bare })],
+  fence: ['oldFencePost', one({ px: 96, ...bare })], magesnow: ['mageSnow', one({ px: 96, ...bare })], logbook: ['logbook', one({ px: 128, ...bare })],
+  coil: ['ropeCoil', Object.fromEntries(['madder', 'raw'].map(color => [color, { color, size: 1, px: 96, ...bare }]))], skein: ['skein', Object.fromEntries(['madder', 'indigo', 'ochre'].map(color => [color, { color, px: 96, ...bare }]))], ropewheel: ['ropeWheel', Object.fromEntries(['frame', 'wheel'].map(part => [part, { part, px: 96, ...bare }]))], ropewalk: ['ropeWalk', { '': { len: 6, stage: 'ropes', px: 64, ...bare } }],
 };
 // creatures of stone (v0.158; v1122+): facing north, all of one's postures on one frame with one middle
 const F = {
@@ -107,11 +125,13 @@ const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
 const S = {
   roots: ['ashRoots', { wet: { path: ROOTS, px: 48 } }],
   slant: ['ashBlackWall', { whole: { path: [[53.4, 46], [48.4, 54.6]] }, half: { path: [[53.4, 46], [48.4, 54.6]] } }],
+  finishcloth: ['finishCloth', { '': { path: [[0, 0], [6.2, 0]], dir: 'crag', trim: true } }],
   dry: ['ashDryWall', { whole: { path: [[46.6, 45.5], [46.6, 52.8]] }, half: { path: [[46.6, 45.5], [46.6, 52.8]] } }],
 };
 // and what the app already had, for what they carry out and what is hauled
 const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', haycart: 'trFarmCart' };
 const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
+const B = { 'bowl-full': ['soupBowl', { meal: 'full' }], 'bowl-empty': ['soupBowl', { meal: 'empty' }] };      // (La Calma's supper, v0.220)
 const W = { coach: 'trCoachTeam', cart: ['trFarmCart', { meal: 'empty' }], horse: 'trDraftHorse', barrel: 'barrel' };      // (Rusk's coaches, at their stops: v0.169; and the carts you go along with: v0.174)
 
 (async () => {
@@ -147,7 +167,7 @@ const W = { coach: 'trCoachTeam', cart: ['trFarmCart', { meal: 'empty' }], horse
       }
       console.log(name);
     }
-    for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q]), ...Object.entries(W).map(q => ['road', ...q])]) {
+    for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q]), ...Object.entries(W).map(q => ['road', ...q]), ...Object.entries(B).map(q => ['crag', ...q])]) {
       if (only.length && !only.includes(name)) continue;
       const s = await c.call(async (C, [t, o = {}]) => {
         const i = new Image(); i.src = await C.person({ t, bsh: 'no', ...o }, { px: 64 }); await i.decode();
@@ -162,11 +182,17 @@ const W = { coach: 'trCoachTeam', cart: ['trFarmCart', { meal: 'empty' }], horse
       if (only.length && !only.includes(name)) continue;
       for (const [state, o] of Object.entries(kinds)) {
         const [s, at] = await c.call(async (C, p, o) => {
-          const r = C.strip(p, o), i = new Image(); i.src = r.png; await i.decode();
+          const { trim, ...so } = o, r = C.strip(p, so), i = new Image(); i.src = r.png; await i.decode();
           const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; q.getContext('2d').drawImage(i, 0, 0);
+          if (o.trim) {      // (only what is drawn: the game lays it along a line of its own)
+            const d = q.getContext('2d').getImageData(0, 0, q.width, q.height).data; let b = [1e9, 1e9, 0, 0];
+            for (let y = 0; y < q.height; y++) for (let x = 0; x < q.width; x++) if (d[(y * q.width + x) * 4 + 3] > 8) b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x + 1), Math.max(b[3], y + 1)];
+            q.width = b[2] - b[0]; q.height = b[3] - b[1]; q.getContext('2d').drawImage(i, -b[0], -b[1]);
+          }
           return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], x: r.x, y: r.y }];
-        }, strip, { px: 64, seed: 3, state, ...o });
-        savePng(s, `godot/assets/ash/${name}-${state}.webp`); seen[`${name}-${state}`] = at; ash[`${name}-${state}`] = [o.px || 64, at.x, at.y];
+        }, strip, { px: 64, seed: 3, ...(state && { state }), path: o.path, ...(o.px && { px: o.px }), ...(o.trim && { trim: true }) });
+        const to = o.dir || 'ash', n = name + (state && '-' + state);
+        savePng(s, `godot/assets/${to}/${n}.webp`); seen[n] = at; sizes[to][n] = [o.px || 64, at.x, at.y];
       }
       console.log(name);
     }

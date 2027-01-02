@@ -316,6 +316,7 @@ func _process(_dt: float) -> void:
 
 
 ## Boards on two ropes, that sway by themselves, more when it blows, and give under your feet.
+const RAIL := 32.0      # how far from its middle each rope is, as it is drawn
 func _draw_bridges() -> void:
 	var seen_ := _box()
 	for i in w.map.bridges.size():
@@ -335,42 +336,39 @@ func _draw_bridges() -> void:
 			var s := sin(w.t * 1.7 + i * 2 + u * .014) * (1.6 + 4.5 * f) * k
 			return a + d * u + n * (side + s)
 		var dip := func(u: float) -> float: return exp(-pow((u - on_it) / 34.0, 2)) if on_it > -50 else 0.0
-		# its shadow, only where there is rock to fall on
 		var laid := Kite.laid(i)      # (one of them has been down for years: world/kite.gd)
-		var boards := int(L / 11.5)
-		for j in boards:
-			var u := (j + .5) * L / boards
-			if laid <= 1 - u / L and laid < 1: continue
-			var c := Color(PeaksData.WOOD[(j * 7 + i) % 4]).darkened(.24 * dip.call(u) + .05 * ((j * 5) % 3))
-			var w_ := half - 5 + ((j * 13) % 5) * .7
-			var t := (((j * 11) % 7) - 3) * .012
-			# (turned rectangles: a polygon of its own for each board cost more than all the rest of the mountain)
-			var m: Vector2 = at.call(u, 0.0)
-			_bridges.draw_set_transform(m, n.angle() + t)
-			_bridges.draw_rect(Rect2(-w_, -4.6, w_ * 2, 9.2), Color("#2c2117"))
-			_bridges.draw_rect(Rect2(-w_ * .97, -3.6, w_ * 1.94, 7.2), c)
-			_bridges.draw_rect(Rect2(-w_ * .92, -1.8, w_ * 1.84, 1.0), c.lightened(.16))
-		_bridges.draw_set_transform(Vector2.ZERO)
+		for end in [[a, d], [z, -d]]: RopeArt.put(_bridges, "mooring-" + ("give" if laid < 0 else "snow" if i == 7 and end[0] == z else "firm"), end[0] - end[1] * 23, (end[1] as Vector2).angle() - PI / 2)
+		if laid < 0: continue
+		var rows := ceili(L / 12)
+		var left := PackedVector2Array()
+		var right := PackedVector2Array()
+		var cols := PackedColorArray()
+		var first := 1.0 - laid
+		for k in rows + 1:
+			var u := L * lerpf(first, 1.0, float(k) / rows)
+			# (it gives under your feet: darker, and its two sides drawn in)
+			var low: float = dip.call(u)
+			left.append(at.call(u, half - 1.6 * low))
+			right.append(at.call(u, -half + 1.6 * low))
+			cols.append(Color(1, 1, 1).darkened(.26 * low))
+		if laid > 0: RopeArt.band(_bridges, "bridge-%d-deck" % i, left, right, first, 1, true, cols)
+		if first > 0:
+			left.clear()
+			right.clear()
+			for k in rows + 1:
+				left.append(at.call(L * k / rows, half))
+				right.append(at.call(L * k / rows, -half))
+		RopeArt.band(_bridges, "bridge-%d-rails" % i, left, right, 0, 1, true)
+		if laid < 1: continue
 		for side in [-1, 1]:
 			var rope := PackedVector2Array()
-			for k in 25: rope.append(at.call(L * k / 24.0, side * (half + 1.5)))
-			if laid >= 0:
-				_bridges.draw_polyline(rope, Color("#33281a"), 5.0, true)
-				_bridges.draw_polyline(rope, Color("#b59a68"), 2.8, true)
-			for k in range(1, int(L / 27) if laid >= 1 else 0):
-				var u := k * 27.0
-				var p: Vector2 = at.call(u, side * (half + 1.5))
-				var fly: Vector2 = (way(p) * (3 + 11 * f) + n * side * 7 + Vector2(sin(w.t * 5 + k), cos(w.t * 4 + k * 2)) * (1 + 2 * f))
+			var fly := PackedVector2Array()
+			for k in 25:
+				var p: Vector2 = at.call(L * k / 24.0, side * RAIL)
+				rope.append(p)
 				# (steady to the east once she is free; and with no wind left, they hang)
-				if Skies.flown(): fly = Vector2(SkiesData.EAST, 0) + n * side * 6 + Vector2(sin(w.t * 6 + k), cos(w.t * 5 + k * 2)) * 1.8
-				elif Skies.still(): fly = n * side * 5
-				if absf(fly.dot(n)) > 1.5: _bridges.draw_colored_polygon(PackedVector2Array([p - d * 4, p + d * 4, p + fly]), Color(PeaksData.FLAGS[(k + i) % 5]))
-			for end in [a - d * 5, z + d * 5]:
-				var p: Vector2 = end + n * side * (half + 2)
-				_bridges.draw_circle(p + Vector2(3, 3), 6.5, Color(0, 0, 0, .3), true, -1, true)
-				_bridges.draw_circle(p, 6.5, Color("#33281a"), true, -1, true)
-				_bridges.draw_circle(p, 5, Color("#7d5c38"), true, -1, true)
-				_bridges.draw_circle(p, 2.6, Color("#a07c50"), true, -1, true)
+				fly.append(n * side * 7 if Skies.still() else RopeArt.blown(n * side, Vector2(SkiesData.EAST, 0) if Skies.flown() else way(p) * (3 + 11 * f), w.t, k * 1.1))
+			RopeArt.flags(_bridges, rope, fly, i in [0, 7])
 
 
 ## The gust: a few faint lines that gather, and then the wind itself, with what it carries: leaves below, snow at the top.

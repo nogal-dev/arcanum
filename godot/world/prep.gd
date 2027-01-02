@@ -317,7 +317,7 @@ static func _crew(dt: float) -> void:
 		if m.mind == "stay" and m.has_meta("post"):
 			var at: Vector2 = m.get_meta("post")
 			m.look = lerp_angle(m.look, at.angle_to_point(sq(StormData.NETS[m.get_meta("net")].a if at.distance_to(sq(StormData.NETS[m.get_meta("net")].b)) < 90 else StormData.NETS[m.get_meta("net")].b)), .1)
-			m.still_as = "push%d" % (1 + int(Run.time * 2.4) % 3) if w.do.get("kind", "") == "net" and w.do.i == m.get_meta("net") else ""
+			m.still_as = "haul%d" % (1 + int(Run.time * 2.4) % 2) if w.do.get("kind", "") == "net" and w.do.i == m.get_meta("net") else ""
 		else: m.still_as = ""
 	if w.crew > 0: return
 	w.crew = .5
