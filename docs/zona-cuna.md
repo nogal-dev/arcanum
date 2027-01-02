@@ -22,8 +22,8 @@ Desde la cubierta de la ciudad de verdad, que pasa por la esquina, parece un mon
 1. **La segunda ciudad.** La mazmorra. Llena dos tercios del foso.
 2. **El foso.** 52 × 80, tres niveles de hondo, con un hueco para cada una de las seis orugas.
 3. **La rampa.** Por aquí salió la primera. Hay hierba: no ha vuelto a pasar nadie.
-4. **El balcón del capataz.** La vista de frente: la segunda ciudad entera, con las grúas poniéndole trozos. Sirve también para que entiendas qué estás viendo antes de entrar.
-5. **El silbato de fin de turno.** Nadie lo tocó.
+4. **La torre de control** (idea del dueño, 2 de enero). Junto al camino del sur, en alto sobre cuatro patas. Desde aquí se dirigió la salida de la primera ciudad. **La vista de frente, a los dos lados:** al norte, la segunda ciudad de cara, con las calderas a la izquierda, los hornos a la derecha y el barrio a lo lejos; al sur, los surcos, la ciudad de verdad cuando llega y el humo de la del fuego. En el techo, **el silbato de fin de turno,** que nadie tocó.
+5. **El balcón del capataz.** Da encima del foso. Sin vista de frente: desde ahí el barrio quedaría a la espalda.
 6. **El barrio de los dos.** Las casas de quienes la hicieron, enanos y gnomos mezclados, sin raya en medio. En la ciudad de ahora viven separados. Vacías, y algunas con el techo hundido.
 7. **La mesa larga.** Los autómatas la ponen cada día para veintiséis, y cada noche la recogen sin tocar. Por eso sigue puesta.
 8. **Las calderas.** Tres, con tuberías que van al foso por encima del camino.
