@@ -20,8 +20,13 @@ def v2(c):
     c.foe(186,84); c.foe(190,172); c.arrow([(202,92),(246,112)],SHOT); c.arrow([(206,166),(268,146)],SHOT); c.me(236,122,True); c.me(280,138,True) ; c.line(c.curve((238,120),(262,96),(284,134)),COL['Viento'],2); c.arrow(c.curve((288,128),(300,92),(318,90)),COL['Viento'],2.5); c.me(332,84); leaf(c,262,90,.4); leaf(c,310,118,-.7,(206,176,90)); leaf(c,300,170,.9,COL['Planta'],.8)
 def r1(c): c.me(*A,True); q=[(36,140),(70,150),(62,112),(98,122),(92,86),(122,90)]; c.line(q,(255,246,190),6); c.line(q,COL['Rayo'],3); c.me(126,86)
 def r2(c): q=[(222,52),(206,88),(226,90),(208,126)]; c.line(q,(255,250,210),11); c.line(q,COL['Rayo'],6); c.foe(208,138); c.pow(208,138,19,COL['Rayo'],9,10); q=[(236,150),(262,160),(266,138),(300,140)]; c.line(q,COL['Rayo'],2.5); c.me(324,136)
-def s1(c): ring2(c,38,142,25); c.me(38,142,True); ring2(c,120,92,25); c.me(120,92)
-def s2(c): ring2(c,304,126,20); c.me(334,126); c.foe(246,126); c.line([(260,126),(302,126)],(226,230,240),6); ring2(c,190,126,20); c.line([(192,126),(226,126)],(226,230,240),6); c.poly([(226,119),(238,126),(226,133)],(226,230,240)); c.pow(246,126,17,HIT,8,7)
+S=(206,212,226)
+def rider(c,x,y,k=1.,ghost=False):                                          # you from the side, standing on the blade, arms out
+    a=100 if ghost else 255; u=lambda a_,b:(x+a_*k,y+b*k); c.oval(x+4*k,y+15*k,34*k,4*k,(18,18,22,130)); c.poly([u(-22,-3),u(32,-4),u(46,0),u(32,4),u(-22,3)],S+(a,),HIT+(a,),1.5); c.line([u(-22,-8),u(-22,8)],(214,176,92,a),3.6*k); c.line([u(-32,0),u(-24,0)],(120,84,54,a),4*k)
+    c.poly([u(-12,-5),u(-7,-31),u(4,-33),u(11,-5)],ME+(a,),HIT+(a,),1.6); c.line([u(-4,-27),u(-17,-21)],ME+(a,),5*k); c.line([u(2,-28),u(16,-32)],ME+(a,),5*k); c.circ(*u(-1,-40),7.5*k,(244,206,170,a),HIT+(a,),1.5)
+def fast(c,x,y,n=3,w=24): [c.line([(x-w+6*(i%2),y+i*9),(x,y+i*9)],(230,230,236,170),2) for i in range(n)]
+def s1(c): fast(c,48,112); rider(c,90,132,1.05); c.arrow([(146,172),(108,152)],SHOT); c.arrow([(106,152),(84,178)],SHOT)
+def s2(c): c.line([(178,128),(290,128)],(226,232,246,110),10); c.foe(224,126); c.line([(208,92),(242,160)],HIT,4.5); c.pow(224,126,20,HIT,8,8); rider(c,302,128,.95)
 def p1(c): q=c.curve((40,146),(70,80),(130,76)); c.line(q,(86,150,66),5); [leaf(c,x,y,t,COL['Planta'],.8) for x,y,t in((66,98,-1),(92,86,.3))]; c.star(136,72,6,12,6,(244,166,200)); c.me(*A,True); c.me(116,104); c.arrow([(56,142),(92,118)],(230,230,236))
 def p2(c): c.foe(214,124); [c.line(c.curve((214+22*math.cos(a),124+22*math.sin(a)),(214+30*math.cos(a+1),124+30*math.sin(a+1)),(214+17*math.cos(a+2.1),124+17*math.sin(a+2.1))),(86,150,66),5) for a in(0,1.57,3.14,4.71)]; [c.line([(214+22*math.cos(a),124+22*math.sin(a)),(214+46*math.cos(a+.3),124+46*math.sin(a+.3))],(86,150,66),4) for a in(.8,2.4,3.9,5.5)]; [leaf(c,214+40*math.cos(a),124+40*math.sin(a),a,COL['Planta'],.8) for a in(1.3,2.9,4.4,6)]; c.me(326,92); c.arrow([(264,116),(304,100)],(230,230,236))
 def h1(c): q=c.curve((20,168),(60,160),(134,76)); c.line(q,(120,176,206),20); c.line(q,(226,246,255),2); c.me(24,166,True); c.me(132,78)
@@ -50,7 +55,7 @@ def castle(c,x,y): c.oval(x,y+2,84,10,(20,18,16,110)); wall(c,x,y-34,58,40,4,(22
 def sunk(c,x,y): c.foe(x,y-9); c.oval(x,y+4,22,8,(176,134,70),D,1.6)
 def sand():
     a=Card(); a.txt(16,13,'Te encierras',16,COL['Arena'],True); castle(a,179,180); a.arrow([(198,122),(286,88)],(245,150,70)); a.circ(294,85,6,(245,150,70),HIT); a.said(208,'Un castillo de arena mojada, tú dentro. Disparas desde ahí.')
-    b=Card(); b.txt(16,13,'Una torre por golpe',16,COL['Arena'],True); tower(b,179,136,70); castle(b,179,180); tower(b,106,182,92); tower(b,252,182,92); sunk(b,58,180); sunk(b,302,180); b.foe(292,62); b.arrow([(276,64),(206,66)],SHOT); b.arrow([(74,160),(88,148)],SHOT); b.arrow([(286,160),(272,148)],SHOT)
+    b=Card(); b.txt(16,13,'Una torre por golpe',16,COL['Arena'],True); castle(b,179,180); tower(b,106,182,92); tower(b,226,182,104); tower(b,254,182,92); sunk(b,58,180); sunk(b,302,180); b.foe(312,58); b.arrow([(298,66),(246,92)],SHOT); b.arrow([(74,160),(88,148)],SHOT); b.arrow([(286,160),(272,148)],SHOT)
     b.said(208,'Sale por donde le pegan, y quien pega se hunde hasta las rodillas.')
     d=Card(); d.txt(16,13,'Al abrirlo, caen',16,COL['Arena'],True); d.oval(179,176,92,15,(176,134,70),D,1.6); d.oval(179,170,52,11,W); d.me(179,152)
     for s in(-1,1):
@@ -58,7 +63,7 @@ def sand():
     d.arrow([(179,126),(179,92)],COL['Arena']); d.said(208,'La arena los barre a todos, y cada torre aplasta al que la levantó.'); return [a,b,d]
 E=[element(*q) for q in(
  ('Fuego','Un estallido en los pies','Te lanza por los aires.','Revienta donde estabas.',f1,f2),('Agua','Te haces charco','Te cuelas entre ellos.','Te lo llevas y lo estampas.',a1,a2),('Tierra','La roca te empuja','Se queda, y para un disparo.','Otra sale debajo de él.',t1,t2),
- ('Viento','Como una hoja','Giras mientras vas.','Los dos siguientes te apartan.',v1,v2),('Rayo','En zigzag','Llegas una casilla más lejos.','Cae un rayo donde estabas.',r1,r2),('Acero','Dos círculos de alquimia','Entras por uno y sales por otro.','Su golpe le sale por detrás.',s1,s2),
+ ('Viento','Como una hoja','Giras mientras vas.','Los dos siguientes te apartan.',v1,v2),('Rayo','En zigzag','Llegas una casilla más lejos.','Cae un rayo donde estabas.',r1,r2),('Acero','Surfeas una espada','La hoja desvía los disparos.','Lo cruzas, y el corte llega tarde.',s1,s2),
  ('Planta','Una liana','Tira de ti y te saca.','Otra lo deja atado.',p1,p2),('Hielo','Patinas','Llegas mucho más lejos.','Dejas una estatua que congela.',h1,h2),('Arena','Te hundes','Asomas más allá.','Buceas, y sales entre pinchos.',e1,e2),
  ('Vapor','Te haces nube','Los atraviesas.','Dura más, y los escalda.',w1,w2),('Luz','Recto y al instante','Estás allí antes que el golpe.','Lo ciegas, y dejas una llama.',l1,l2),('Oscuridad','Por tu sombra','Entras, y sales más allá.','Sales de la suya, detrás de él.',o1,o2))]
 if __name__=='__main__': sheet(['Las esquivas: una por elemento',top(),'A la izquierda, la normal. A la derecha, la perfecta']+[E[i:i+3] for i in range(0,12,3)]+['La barrera de arena nueva: un castillo',sand()],sys.argv[1])

@@ -4,7 +4,7 @@
 
 ![Boceto](barreras.png)
 
-**La de arena cambió** (dueño, 2 de enero de 2027): la duna del boceto no paraba nada, te escondía, así que pasa a ser la esquiva de arena (por aprobar). La barrera es ahora un castillo, abajo en `esquivas.png`. Su nombre, «Emboscada de arena», se queda con la esquiva; **el del castillo, por poner.**
+**La de arena cambió** (dueño, 2 de enero de 2027): la duna del boceto no paraba nada, te escondía, así que pasa a ser la esquiva de arena (`esquivas.md`). La barrera es ahora un castillo, abajo en `esquivas.png`. Su nombre, «Emboscada de arena», se queda con la esquiva; **el del castillo, por poner.**
 
 ## La idea
 
@@ -29,7 +29,7 @@ Daños sobre un golpe normal de 100.
 | **Acero** | Una campana enorme | Quien le pega, se aturde. | Medio segundo aturdido, él y los que tenga pegados | Tañe, y los aturde a todos. | 80, y 30 por golpe parado; un segundo aturdidos en cinco casillas |
 | **Planta** | Un roble hueco | Dentro te curas. | Te cura un 3 % por segundo | Despierta, y barre con las ramas. | 80, y 30 por golpe parado, de un barrido que los tira dos casillas. Se queda seis segundos plantado y pega a quien se le acerque: 40 por segundo |
 | **Hielo** | Un iglú, cerrado, sin puerta ni túnel | Devuelve un bloque por golpe. | 40 al que ha pegado, y un paso atrás | Salen todos los bloques. | Doce bloques, menos los que ya hayan salido, resbalando seis casillas: 60 cada uno, dos por enemigo como mucho; el suelo queda helado tres segundos |
-| **Arena** | Un castillo de arena mojada | Cada golpe le levanta una torre. | Sale por el lado del golpe; quien pega se hunde hasta las rodillas, un segundo sin andar. Un golpe de arriba levanta la del centro | Las torres caen sobre quien las levantó. | 70 a todos, y cada torre, 40 más y enterrado un segundo. La del centro cae alrededor |
+| **Arena** | Un castillo de arena mojada | Cada golpe le levanta una torre. | Sale en la muralla, por el lado de quien da el golpe, también si viene de arriba: para quien vuela, el lado en que acaba tras rebotar. Dos del mismo lado, pegadas. Quien pega se hunde hasta las rodillas, un segundo sin andar | Las torres caen sobre quien las levantó. | 70 a todos, y cada torre, 40 más y enterrado un segundo, voladores incluidos: luego salen de la arena y se van volando |
 | **Vapor** | Un globo de tela cosida, atado con cuerda | Rebotan contra él. | Un paso atrás, y no pueden acercarse | Se desinfla y sale zumbando. | Sale el globo solo y tú te quedas donde estabas. 70 a cada uno que toque, y escalda; rebota ocho veces entre ellos y las paredes, cada vez más pequeño. Dos rebotes más por golpe parado |
 | **Luz** | Un diamante | Parte el golpe en colores. | Un golpe o un hechizo, da igual: entra por un lado y sale por el otro en tres rayos de colores, a los tres enemigos más cercanos. Entre los tres, la mitad de lo que te iban a dar | Siete rayos, uno por color. | Cada rayo va a un enemigo, hasta siete: 80, y 30 por golpe parado; una llama a los pies de cada uno |
 | **Oscuridad** | Mil murciélagos | Los golpes te atraviesan. | No te dan, y a quien pega se le oscurece la sombra | Van a morderles y te traen vida. | 60 en tres segundos a cada uno, hasta seis; cada mordisco te cura, un 2 % por enemigo, y 1 % más por golpe parado. Les oscurecen la sombra |
