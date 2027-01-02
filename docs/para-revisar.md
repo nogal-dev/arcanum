@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.218: comprender una criatura cuesta más
+
+**Qué trae:** tu encargo del 30 de diciembre: barras más largas, victorias según cuántas hay, una sin un rasguño, el dibujo que se gana y la nota de después de muchas.
+
+**Lo que decidí yo:** la nota sale a las 100, 60, 30 o 15 victorias, según cuántas hay; los forajidos, a las 15. Las 44 notas son mías. En partidas de antes, media barra sigue siendo media barra. El chotacabras cuenta si abrió las alas y no te dio. La página enseña qué te falta.
+
+**Por mirar jugando:** si las barras y las victorias se llenan más o menos a la vez, y si a mitad de la zona tienes ya las básicas.
+
+**Duda:** comprender una sigue dando 20 puntos de maestría a sus elementos y 20 a sus formas, y ahora cuesta mucho más.
+
 ## v0.217: los doce escudos giratorios
 
 **Qué trae:** lo aprobado en `escudos-giratorios.md`, con sus nombres, iconos, maestrías y las siete runas.

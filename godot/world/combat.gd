@@ -728,6 +728,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Shields.streak = 0
 		Bestiary.last_foe = from.get("who", "")
 		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
+		Bestiary.touched(from)
 		Artifacts.chill(from)
 		Adventurers.struck()
 		Rest.struck()

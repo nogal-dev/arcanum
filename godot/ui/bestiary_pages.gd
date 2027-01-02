@@ -214,7 +214,8 @@ static func _plate(id: String, k: int) -> Control:
 		c.draw_rect(r, PAPER)
 		c.draw_rect(r, LINE, false, 1)
 		# (the tape stays above the drawing, never over a head)
-		portrait(c, id, Rect2(r.position + Vector2(Kit.px(12), Kit.px(16)), r.size - Vector2(Kit.px(24), Kit.px(26))), k)
+		# (close up while you only know its blows; whole once you understand it)
+		portrait(c, id, Rect2(r.position + Vector2(Kit.px(12), Kit.px(16)), r.size - Vector2(Kit.px(24), Kit.px(26))), k, k == Bestiary.FACED)
 		if k == Bestiary.UNDERSTOOD: _seal(c, r.end - Vector2(9, 9))
 		HuntArt.askew = Transform2D()
 		c.draw_set_transform(Vector2(Kit.px(95), Kit.px(9)), deg_to_rad(-5))
@@ -286,8 +287,10 @@ static func _beast_page(b: Book, id: String) -> Control:
 		elif int(r.elite) > 0: v.add_child(_fact(T("Elite"), T("Three times the health, blows 40% harder, and it resists being stunned, frozen, rooted or shoved.")))
 
 	if k != Bestiary.GLIMPSED: _size(b, id, v)
+	if not Bestiary.only(id) and (k == Bestiary.FACED or r.get("clean", false)): _whole(id, k, v)
 	v.add_child(BookPages.h3(T("In your own hand")))
 	for i in (2 if k == Bestiary.UNDERSTOOD else 1): v.add_child(Kit.label(T(BestiaryData.NOTES[id][i]), 16, Color("#4a3420"), Look.BODY_ITALIC, true))
+	if Bestiary.worn(id): v.add_child(Kit.label(T(BestiaryData.WORN[id]), 16, Color("#4a3420"), Look.BODY_ITALIC, true))
 	if k == Bestiary.UNDERSTOOD:
 		v.add_child(Kit.gap(2))
 		var got := Bestiary.lessons(id)
@@ -295,6 +298,33 @@ static func _beast_page(b: Book, id: String) -> Control:
 		elif got.is_empty() or Bestiary.gain_of(id) <= 0: v.add_child(BookPages.hint(T("Now you see its attacks coming.")))
 		else: v.add_child(BookPages.hint(T("It taught you {what}, and now you see its attacks coming.").format({"what": Bestiary.names_of(got)})))
 	return v
+
+
+## What is left to know it whole (v0.218): its attacks, victories, and one without a scratch. Once understood, only that last one stays.
+static func _whole(id: String, k: int, v: Control) -> void:
+	var suf := "~p" if Bestiary.def_of(id).has("person") else ""
+	v.add_child(BookPages.h3(T("To know it whole" + suf)))
+	if k != Bestiary.UNDERSTOOD:
+		var all := Bestiary.attacks(id)
+		var got := all.filter(func(a): return Bestiary.reads(id, a.el, a.form)).size()
+		var must: int = Bestiary.know(id).n
+		v.add_child(_mark(got == all.size(), T("Its attacks understood" + suf), "" if got == all.size() else T("{a} of {b}").format({"a": got, "b": all.size()})))
+		v.add_child(_mark(Bestiary.downed(id) >= must, T("Victories"), "" if Bestiary.downed(id) >= must else T("{a} of {b}").format({"a": Bestiary.downed(id), "b": must})))
+	v.add_child(_mark(Bestiary.clean(id), T("Beaten without a scratch" + suf), "" if Bestiary.clean(id) else T("one that goes for you and never touches you" + suf)))
+
+
+## A small box, ticked in gold once it is done.
+static func _mark(done: bool, name: String, what: String) -> Control:
+	var row := Kit.hbox(8)
+	row.add_child(_sign(15, func(g: Control):
+		var s := g.size.x
+		g.draw_rect(Rect2(1, 1, s - 2, s - 2), INKC if done else FAINT, false, 1.3, true)
+		if done: g.draw_polyline(PackedVector2Array([Vector2(.2, .5) * s, Vector2(.44, .76) * s, Vector2(.95, .02) * s]), SEAL, s * .17, true)))
+	var t := _fact(name, what)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not done: t.modulate.a = .8
+	row.add_child(t)
+	return row
 
 
 ## Its size (the owner's idea, v0.159): by eye at first, and in metres once you have had a few of them lying still.
@@ -361,6 +391,7 @@ static func _head(id: String, k: int) -> Control:
 	var h := Kit.hbox(18)
 	h.add_child(_plate(id, k))
 	var rows := [[T("Your victories"), T("{n} · {e} over elites").format({"n": n, "e": int(r.elite)}) if int(r.elite) > 0 else str(n)]]
+	if int(r.get("held", 0)) > 0: rows.append([T("Gave up"), str(int(r.held))])
 	if int(r.lost) > 0: rows.append([T("Has beaten you"), T("once") if int(r.lost) == 1 else T("{n} times").format({"n": int(r.lost)})])
 	# its strength, at the highest level you have beaten (a chief is always an elite)
 	var lv := int(r.lv)
@@ -405,7 +436,7 @@ static func _distance(all: Array) -> String:
 ## One of its attacks: its sign, what it does, and under it the bar with how well you know it, at the bar's own height.
 static func _attack(id: String, a: Dictionary) -> Control:
 	var el: String = Bestiary.rec(id).get("el", a.el) if a.el != "" else ""
-	var f := Bestiary.points(id, a.el, a.form) / float(BestiaryData.NEED)
+	var f := Bestiary.points(id, a.el, a.form) / float(Bestiary.need(id))
 	var row := Kit.hbox(10)
 	var arm: bool = el == "" or BestiaryData.BLOWS.has(a.form)      # (a claw with wind on it is still a claw)
 	row.add_child(_blade(a.form, 34) if arm else BookPages._glyph(a.form, Magic.color(el), true, 34))

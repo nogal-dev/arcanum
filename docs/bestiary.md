@@ -1,5 +1,7 @@
 # El bestiario
 
+**Desde la v0.218, comprender una cuesta más** (encargo del dueño, 30 de diciembre): abajo, «Comprender una criatura».
+
 **Versión 0.1, construida** el 23 de diciembre sobre la v0.95, con el visto bueno del dueño y sus cambios. Los números son bases para probar.
 
 ![Una criatura comprendida](bestiary/understood.jpg)
@@ -17,11 +19,23 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 | Sin descubrir | No la has visto | Hueco de puntos con «?» | Nada. Los huecos solo salen en sitios que ya has pisado |
 | Vislumbrada | La has tenido a la vista (6 casillas) | Carboncillo, una mancha con su forma | Nombre, dónde estaba, cómo se mueve |
 | Enfrentada | Te ha lanzado algo o la has vencido | A tinta | Cada hechizo que te ha lanzado; vida y daño, tras vencerla |
-| Comprendida | Has comprendido todos sus ataques y la has vencido una vez | A color, con sello dorado | Todo, y una última nota de tu puño y letra |
+| Comprendida | Todos sus ataques, sus victorias y una sin un rasguño (v0.218) | A color, con sello dorado | Todo, y una última nota de tu puño y letra |
 
 ![Una criatura solo vislumbrada](bestiary/glimpsed.jpg)
 
-**Comprender un ataque.** Cada ataque de cada criatura tiene una barra de 10 puntos. Recibirlo da 1, esquivarlo o pararlo 2, y la esquiva perfecta 3: la misma proporción con la que hoy enseñan maestría. Son unas cinco esquivas por hechizo, sin contar muertes, así que no hay que matar cien salamandras. Quien no esquiva bien también llega, más despacio. Junto a la barra, a su misma altura, pone «Visto», «Casi» o «Comprendido».
+**Comprender una criatura (v0.218).** Hacen falta tres cosas: las barras de todos sus ataques, unas cuantas victorias y haber vencido a una que te atacó y no llegó a tocarte (pararla con el escudo vale). Cuántas, según las que hay en su zona cada vez que entras:
+
+| Cuántas hay | Victorias | Barra de cada ataque | Alto y ancho | Nota de después de muchas |
+|---|---|---|---|---|
+| 25 o más | 15 | 30 | con 5 | 100 |
+| 15 a 24 | 10 | 30 | con 4 | 60 |
+| 8 a 14 | 5 | 20 | con 3 | 30 |
+| Menos de 8, y forajidos (cuentan los que se rinden) | 3 | 15 | con 2 | 15 |
+| Jefes, bestias de las cacerías y sorbos | 1, sin lo del rasguño | 10 | con 1 | no tienen |
+
+Hasta comprenderla, su retrato es un primer plano a tinta; después, entera y a color. El aviso rojo de un ataque sale al llenar su barra, sin esperar a lo demás.
+
+**Comprender un ataque.** Cada ataque de cada criatura tiene una barra (hasta la v0.217, de 10 puntos para todas). Recibirlo da 1, esquivarlo o pararlo 2, y la esquiva perfecta 3: la misma proporción con la que hoy enseñan maestría. Quien no esquiva bien también llega, más despacio. Junto a la barra, a su misma altura, pone «Visto», «Casi» o «Comprendido».
 
 ## Qué hay en una página
 
@@ -35,7 +49,7 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 
 - **Las tarjetas y el retrato grande:** cada criatura llena su sitio, sin escala común.
 - **Su tamaño,** una sección de su página, en tres pasos (dueño, 28 de diciembre): a ojo; alto y ancho en metros; y al final cuánto varían y el dibujo. Con el dibujo ya se ve el ancho, así que nunca va antes que las medidas.
-- **Cuántas hacen falta depende de cuántas hay** (dueño): 5 y 20 las corrientes; 3 y 10 las que son entre 10 y 24 en el mundo; 2 y 5 las que son menos de 10, y los forajidos; 2 y 3 las muy raras. Los jefes, con una. Un forajido que se rinde también cuenta.
+- **Cuántas hacen falta depende de cuántas hay** (dueño): la tabla de arriba. Los jefes, con una. Un forajido que se rinde también cuenta.
 - **El dibujo:** la hoja siguiente. Un lápiz os dibuja deprisa la primera vez; después ya está. La persona eres tú, con tu raza y tu ropa, a tu altura (humano 1,75 m; elfo 1,85; enano 1,35; mediano 1,10; orco 1,95: propuesta de Claude), y debajo una frase tuya que depende de ella.
 - Las medidas salen de la tabla de tamaños (`tamanos.md`), que sigue abierta: si cambia, cambian solas. Hasta que se aplique, el libro dice más ancho del que tienen en el mundo.
 - **Falta del Cartógrafo:** gente de frente y de cuerpo entero (dueño: «tampoco hace falta currárselo muchísimo, pero sí medio decente»; servirá para todas las escenas de frente; pedido el 28 de diciembre, `para-cartografo-gente-de-frente.md`, con tantas rondas de revisor como hagan falta: no puede quedar raro), y los retratos de las demás criaturas. Tu mitad de abajo es de prestado.

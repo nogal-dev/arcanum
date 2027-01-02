@@ -1,8 +1,18 @@
 class_name BestiaryData
 ## The bestiary's words and numbers (docs/bestiary.md). Everything else on a page comes from the creature itself.
 
-## Points to understand an attack, and what each meeting with it gives: the same proportion as the mastery it teaches.
-const NEED := 10
+## What it takes to know one whole (the owner, 30 December; v0.218): how many victories, how many points for each of its attacks, with how many
+## you can say how big it is, and after how many your mage adds something (WORN). It goes by how many of them there are wherever there are most,
+## each time you come in: 25 or more, 15 to 24, 8 to 14, fewer. Of those there is only one of, one victory and short bars.
+const KNOW := [{"n": 15, "bar": 30, "size": 5, "worn": 100}, {"n": 10, "bar": 30, "size": 4, "worn": 60}, {"n": 5, "bar": 20, "size": 3, "worn": 30}, {"n": 3, "bar": 15, "size": 2, "worn": 15}]
+const ONLY := {"n": 1, "bar": 10, "size": 1, "worn": 0}
+const LIVES := {
+	"tide": 0, "hawk": 0, "rimeling": 0, "imp": 0, "pebble": 0, "cinderling": 0, "zephyr": 0,
+	"brute": 1, "devil": 1, "spiker": 1, "shaman": 1, "lurker": 1, "inkling": 1, "windweasel": 1,
+	"archer": 2, "wisp": 2, "glacier": 2, "forgegolem": 2, "emberlancer": 2, "flarecaller": 2, "galecaller": 2, "frostworm": 2,
+	"inkcrab": 3, "droplet": 3, "quaker": 3, "scrollsnake": 3, "eelstrike": 3, "sentinel": 3, "skylancer": 3, "paperfrog": 3, "jelly": 3,
+	"stormsentry": 3, "penfish": 3, "octoreader": 3, "nightjar": 3, "icespider": 3, "minegolem": 3, "warden2": 3}
+## Points for meeting an attack: the same proportion as the mastery it teaches.
 const HIT := 1
 const DODGE := 2
 const PERFECT := 3
@@ -221,4 +231,52 @@ const FACTS := {
 		["drinking", "While it drinks", "It takes twice the damage.", "What if I strike while it drinks?"],
 		["burst", "Too full", "When it drinks a lamp dry, it bursts all around with that element.", "What happens when it finishes a lamp?"],
 	],
+}
+
+## After a great many of them, one thing more, in your own hand. It gives nothing.
+const WORN := {
+	"imp": "I have stopped counting the burns on this sleeve. I count the sleeves.",
+	"devil": "I have sand in places where I had no places.",
+	"brute": "I greet the big rocks on the road now, just in case.",
+	"tide": "I have been soaked so often that my boots have stopped complaining.",
+	"wisp": "I had nothing left to read by last night, and I missed them.",
+	"lurker": "I step round every plant I meet. I have offended a few cabbages.",
+	"archer": "I have kept so many of her arrows that I could open a shop, if they didn't melt on the way.",
+	"shaman": "We have met so often that by now the storm and I are on first-name terms.",
+	"hawk": "I can tell a hawk from a cloud by the back of my neck.",
+	"sentinel": "One of them had a nest in its helmet. I put it back where it was.",
+	"rimeling": "Put them in a drink, somebody told me. I did. It bit the glass.",
+	"glacier": "I sat down to rest on one. We were both very embarrassed.",
+	"pebble": "I keep a stone in my pocket that looks at me. I don't dare to throw it away.",
+	"spiker": "My soles have more holes than my stockings, and that is saying something.",
+	"quaker": "I have slept beside one. It snores less than people do.",
+	"minegolem": "If there were still a mine, I would ask for its wages.",
+	"cinderling": "The cobbler no longer asks. He just holds out his hand for the boots.",
+	"flarecaller": "I can no longer hear a lid rattle without throwing myself on the floor. At the inn they know me for it.",
+	"emberlancer": "It would be a great help with a roast, if somebody explained it to it.",
+	"forgegolem": "By the tenth I was giddy. By the fifteenth I was the one spinning.",
+	"droplet": "I have thought about the fish a good deal. I think it drives.",
+	"eelstrike": "So many lights, and not one of them has ever helped me find my boat.",
+	"jelly": "I did put my hand in, in the end. I don't wish to talk about it.",
+	"inkling": "I have enough ink for another three bestiaries. They don't know it, but they wrote this one.",
+	"paperfrog": "I tried to fold one. Mine doesn't jump, but it doesn't spit either.",
+	"penfish": "I have read what one wrote at last. All it said was: water.",
+	"scrollsnake": "I no longer unroll a map without holding it by the neck.",
+	"octoreader": "I lent it a book. It gave it back with notes in the margin, and it was right.",
+	"inkcrab": "It has walked off with the tank, the pen and my good quill.",
+	"warden2": "I have returned a book to it. Two hundred years late. It looked at me for a long time.",
+	"zephyr": "I have been left without a hat eleven times. I don't wear a hat.",
+	"galecaller": "I hold on to the furniture before I go into a room. Even at home.",
+	"skylancer": "I have learned to look up. I have also learned where all the lamp posts are.",
+	"stormsentry": "We have a routine by now. It shoots, I jump, it bursts. It never tires of it.",
+	"frostworm": "I walk on tiptoe over ice. I walk on tiptoe over everything.",
+	"icespider": "I knock the icicles off the eaves now, every one, with a broom. The neighbours thank me.",
+	"windweasel": "I have been barbered by them more often than by anybody. They take too much off the left.",
+	"nightjar": "I begged its pardon, and it blinked at me. I think we are friends.",
+	"bandit": "They ask for the purse out of politeness now. We all know how it goes.",
+	"thug": "I had time to eat an apple while he lifted it. He waited for me to finish.",
+	"bandit_archer": "Somebody ought to tell them about campfires and being seen against them. It won't be me.",
+	"assassin": "I have looked behind me so often that I walk straighter backwards.",
+	"chief": "They are all called the chief. Nobody has ever seen them chosen.",
+	"cultist": "One of them asked me how I hold my book. I told him. He was very grateful, until he cast.",
 }

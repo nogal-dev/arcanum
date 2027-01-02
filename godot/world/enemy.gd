@@ -69,7 +69,16 @@ var rotation_face := PI / 2
 ## Held by the roots of a trap until then: it can't walk, but it does attack (Traps).
 var clutched := -9.0
 ## Its last attack: when, for how long it warns, and which way (StoneArt).
-var cast_at := -9.0
+var cast_at := -9.0:
+	set(v):
+		if cast_at > 0 and _at_you: _went = true
+		cast_at = v
+		_at_you = prey == null or prey == Run.P
+## Has it gone for you, all the way through? And has any of it reached you? (Bestiary: beaten without a scratch.)
+var _at_you := false
+var _went := false
+var touched := false
+func tried() -> bool: return _went or cast_at > 0 and _at_you and Run.time > cast_at + cast_len
 var cast_len := 0.0
 var cast_ang := 0.0
 var cast_lead := 0.0      # (how long before it lands the archer lets go: MarshArt.nock)

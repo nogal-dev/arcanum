@@ -110,7 +110,7 @@ func _book() -> void:
 	for id in Dress.TWO + ["inkling", "octoreader", "inkcrab", "ironimp", "sickles", "frostworm", "icespider"]:
 		var r := Bestiary._open(id, ["marsh", "crag", "cinder"][n / 9])
 		r.merge({"n": 30 if n % 3 != 0 else 0, "lv": 5, "done": n % 3 == 1, "looks": ["", "_b"], "look": "_b" if n % 2 else ""}, true)
-		if n % 3 != 2: for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED if n % 3 == 1 else 2
+		if n % 3 != 2: for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id) if n % 3 == 1 else 2
 		n += 1
 	Run.quiet = false
 	t.main.hud.visible = true
@@ -119,7 +119,7 @@ func _book() -> void:
 	await t.shot("dress-book.png")
 	for id in ["cinderling", "emberlancer", "icespider", "frostworm"]:
 		Save.d.beasts[id].merge({"n": 30, "done": true}, true)
-		for a in Bestiary.attacks(id): Save.d.beasts[id].atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED
+		for a in Bestiary.attacks(id): Save.d.beasts[id].atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id)
 		await _press("beast:" + id)
 		await t.shot("dress-page-%s.png" % id)
 		if not Dress.TWO.has(id): continue

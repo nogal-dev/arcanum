@@ -316,7 +316,7 @@ func _looks() -> void:
 	Save.d.been = ["quarry"]
 	Bestiary.complete("deaf")
 	var r: Dictionary = Bestiary._open("deaf", "quarry")
-	for a in Bestiary.attacks("deaf"): r.atk[Bestiary.key("deaf", a.el, a.form)] = BestiaryData.NEED
+	for a in Bestiary.attacks("deaf"): r.atk[Bestiary.key("deaf", a.el, a.form)] = Bestiary.need("deaf")
 	r.facts = BestiaryData.FACTS.deaf.map(func(f): return f[0])
 	t.main.book.open_section("journal", "beasts")
 	t.main.book.gsel = "deaf"

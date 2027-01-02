@@ -53,7 +53,7 @@ func _foe(id: String, off: Vector2, tier := "normal") -> Enemy:
 func _bar() -> void:
 	await _start()
 	t.check(MagicData.ELS.all(func(el): return Icons.of_spell(el, "orb") != null and Icons.of_spell(el, "lance") != null), "every orb and lance has its picture")
-	t.check(Icons.of_spell("fire", "beam") == null, "the other forms, not yet")
+	t.check(MagicData.ELS.all(func(el): return Icons.of_spell(el, "beam") != null), "and every beam")
 	t.check(Icons.of_spell("fire", "orb").get_image().has_mipmaps(), "and they shrink well")
 	for i in 3:
 		var set_: Array = [[["fire", "orb"], ["water", "lance"], ["earth", "orb"], ["wind", "lance"]], [["lightning", "orb"], ["steel", "lance"], ["plant", "orb"], ["frost", "lance"]], [["sand", "orb"], ["steam", "lance"], ["fire", "nova"], ["water", "channel"]]][i]
@@ -188,7 +188,7 @@ func _fronts() -> void:
 		var r := Bestiary._open(id, "quarry")
 		r.n = 12
 		r.lv = 5
-		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED if i > 0 else 3
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id) if i > 0 else 3
 		r.done = i > 0
 	var tall := []
 	for id in ids:
@@ -230,7 +230,7 @@ func _size() -> void:
 	var r := Bestiary._open("brute", "quarry")
 	Bestiary._open("quaker", "quarry").n = 5
 	Bestiary._open("colossus", "quarry").n = 1
-	for q in [[0, 0], [1, 1], [4, 1], [5, 2], [19, 2], [20, 3]]:
+	for q in [[0, 0], [1, 1], [3, 1], [4, 2], [9, 2], [10, 3]]:
 		r.n = q[0]
 		t.check(Bestiary.sized("brute") == q[1], "%d brutes: %d" % q)
 	t.check(Bestiary.sized("quaker") == 3 and Bestiary.sized("colossus") == 3, "five toads are enough, and one Colossus")
@@ -245,7 +245,7 @@ func _size() -> void:
 	t.check(Bestiary.sized("bandit") == 3 and int(o.n) == 1, "those who gave up can be measured, and are no victories")
 	t.main.book.open_section("journal", "beasts")
 	await _press("beast:brute")
-	for q in [[1, "A few more, and I will be able to measure it."], [5, "Are they all like this one?"], [20, "Draw it beside me"]]:
+	for q in [[1, "A few more, and I will be able to measure it."], [5, "Are they all like this one?"], [10, "Draw it beside me"]]:
 		r.n = q[0]
 		t.main.book.refresh()
 		await t.step(20)
@@ -261,7 +261,7 @@ func _beside() -> void:
 	for id in ["pebble", "spiker", "quaker", "brute"]:
 		var r := Bestiary._open(id, "quarry")
 		r.n = 20
-		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id)
 		r.done = true
 	t.main.book.open_section("journal", "beasts")
 	await _press("beast:brute")

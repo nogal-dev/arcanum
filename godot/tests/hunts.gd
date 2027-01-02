@@ -389,7 +389,7 @@ func _book() -> void:
 		var r := Bestiary._open(id, Run.zone.id)
 		r.n = 1
 		r.lv = 5
-		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id)
 		r.facts = BestiaryData.FACTS[id].map(func(f): return f[0])
 		r.done = true
 		t.main.book.open_section("journal", "beasts")

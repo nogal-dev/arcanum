@@ -270,7 +270,7 @@ func _book() -> void:
 	for id in NINE:
 		var r := Bestiary._open(id, "archive" if not id in ["droplet", "eelstrike", "jelly"] else "marsh")
 		r.merge({"n": 30, "lv": 5, "done": true}, true)
-		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = Bestiary.need(id)
 	Save.d.been = ["marsh", "archive"]
 	t.main.book.open_section("journal", "beasts")
 	await t.step(25)

@@ -343,7 +343,7 @@ func _rename() -> void:
 	Save.d.been = ["cinder"]
 	Save.d.beasts = {}
 	Bestiary.met("imp")
-	for i in 4: Bestiary.faced("imp", "fire", "orb", 3)
+	for i in 10: Bestiary.faced("imp", "fire", "orb", 3)
 	Bestiary.rec("imp").n = 12
 	_book().open_section("journal", "beasts")
 	_book().gsel = "imp"

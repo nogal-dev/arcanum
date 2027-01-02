@@ -3,7 +3,7 @@ extends RefCounted
 ## understanding gives, the red signs before an attack you understand, old saves, and the pages in the Journal.
 ## Run one part alone: node tools/godot/test.mjs bestiary <part>
 
-const PARTS := ["data", "live", "learn", "masters", "signs", "old", "pages"]
+const PARTS := ["data", "counts", "live", "learn", "clean", "worn", "masters", "signs", "old", "pages"]
 var t
 var main
 
@@ -103,27 +103,35 @@ func _learn() -> void:
 	t.check(Bestiary.points("imp", "fire", "orb") == 6, "a hit, a dodge and a perfect dodge: 1 + 2 + 3 = %d" % Bestiary.points("imp", "fire", "orb"))
 	Bestiary.faced("imp", "frost", "orb", 5)
 	t.check(Bestiary.rec("imp").atk.size() == 1, "an attack it doesn't have is not written")
-	Combat.dodged("fire", "orb", true, "imp")
+	for i in 7: Combat.dodged("fire", "orb", true, "imp")
+	t.check(not Bestiary.reads("imp", "fire", "orb"), "27 points of 30: not yet")
 	Combat.dodged("fire", "orb", true, "imp")
 	t.check(Bestiary.reads("imp", "fire", "orb") and Bestiary.stage("imp") == Bestiary.FACED, "its attack understood, but it hasn't been defeated")
 	var f0: float = Save.d.xp.fire
 	var b0: float = Save.d.xp.orb
-	Bestiary.fell(Enemy.make("imp", Vector2.ZERO, 4))
-	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD, "defeated: understood")
+	for i in 14: _beat("imp", 4, i == 3)
+	t.check(Bestiary.stage("imp") == Bestiary.FACED and Bestiary.sized("imp") == 2, "fourteen victories are not enough")
+	_beat("imp", 4)
+	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.sized("imp") == 3, "fifteen, one of them without a scratch: understood, its size as well")
 	t.check(Save.d.xp.fire - f0 >= BestiaryData.GAIN and Save.d.xp.orb - b0 >= BestiaryData.GAIN, "it taught fire (+%.0f) and orb (+%.0f)" % [Save.d.xp.fire - f0, Save.d.xp.orb - b0])
 	f0 = Save.d.xp.fire
 	Bestiary.fell(Enemy.make("imp", Vector2.ZERO, 5, "elite"))
-	t.check(Save.d.xp.fire == f0 and Bestiary.rec("imp").elite == 1 and Bestiary.beaten("imp") == 2, "only once; the elite is counted apart")
+	t.check(Save.d.xp.fire == f0 and Bestiary.rec("imp").elite == 1 and Bestiary.beaten("imp") == 16, "only once; the elite is counted apart")
 	# outlaws: their blows can be understood and teach nothing; the cultist's magic does, whatever its element
 	var x0: float = Save.d.xp.values().reduce(func(a, b): return a + b, 0.0)
-	for i in 4: Combat.dodged("", "strike", true, "thug")
-	Bestiary.fell(Enemy.make("thug", Vector2.ZERO, 4))
+	for i in 5: Combat.dodged("", "strike", true, "thug")
+	_beat("thug", 4, true)
+	_beat("thug", 4)
+	var g := Enemy.make("thug", Vector2.ZERO, 4)
+	t.check(Bestiary.stage("thug") == Bestiary.FACED, "two thugs are not enough")
+	g.yielded = "asking"
+	g.free()
 	t.check(Bestiary.stage("thug") == Bestiary.UNDERSTOOD and is_equal_approx(x0, Save.d.xp.values().reduce(func(a, b): return a + b, 0.0)), "a thug understood teaches no magic")
 	f0 = Save.d.xp.fire
-	for i in 4:
+	for i in 5:
 		Bestiary.faced("cultist", "fire", "orb", 3)
 		Bestiary.faced("cultist", "fire", "lance", 3)
-	Bestiary.fell(Enemy.make("cultist", Vector2.ZERO, 4))
+	for i in 3: _beat("cultist", 4, i == 2)
 	t.check(Bestiary.stage("cultist") == Bestiary.UNDERSTOOD and Save.d.xp.fire > f0, "a cultist of fire teaches fire")
 	# derived magic you haven't opened stops at the cap of facing it
 	for a in Bestiary.attacks("rimeheart"):
@@ -134,7 +142,135 @@ func _learn() -> void:
 	Save.save()
 	Save.load_slot(3)
 	Rules.invalidate()
-	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.reads("imp", "fire", "orb") and Bestiary.beaten("imp") == 2, "the pages are in the save")
+	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.reads("imp", "fire", "orb") and Bestiary.beaten("imp") == 16, "the pages are in the save")
+
+
+## One of them, beaten; clean: having gone for you without touching you.
+func _beat(id: String, lv: int, clean := false) -> void:
+	var e := Enemy.make(id, Vector2.ZERO, lv)
+	if clean: e.cast_at = .001
+	Bestiary.fell(e)
+	e.free()
+
+
+## The table of how many live where (BestiaryData.LIVES) against the world's own packs.
+func _counts() -> void:
+	var most := {}
+	for z in WorldData.ZONES:
+		if BestiaryData.CLOSED.has(z): continue
+		var here := {}
+		var def: Dictionary = WorldData.ZONES[z]
+		for i in def.get("spawns", []).size():
+			if BanditData.CAMPS.has(z) and BanditData.CAMPS[z].pack == i: continue
+			var sp: Dictionary = def.spawns[i]
+			for k in int(sp.n):
+				var id: String = sp.types[k % sp.types.size()]
+				here[id] = here.get(id, 0) + 1
+		for id in here:
+			var at := most.get_or_add(id, {}) as Dictionary
+			at[Bestiary.place_of(z)] = int(at.get(Bestiary.place_of(z), 0)) + here[id]
+	var off := []
+	for id in most:
+		if not Bestiary.has(id): continue
+		var n: int = most[id].values().max()
+		var band := 0 if n >= 25 else 1 if n >= 15 else 2 if n >= 8 else 3
+		if BestiaryData.LIVES.get(id, -1) != band: off.append("%s %d, not %s" % [id, n, BestiaryData.LIVES.get(id, "-")])
+	t.check(off.is_empty(), "each creature asks for as many as there are of it %s" % [off])
+	var lost := BestiaryData.NOTES.keys().filter(func(id): return not Bestiary.only(id) and not BestiaryData.LIVES.has(id) and not BanditData.KINDS.has(id))
+	t.check(lost.is_empty(), "and all are in the table %s" % [lost])
+	lost = BestiaryData.NOTES.keys().filter(func(id): return Bestiary.only(id) == BestiaryData.WORN.has(id))
+	t.check(lost.is_empty(), "each has its last note, but those there is only one of %s" % [lost])
+	# and those that come out at night, in the world itself
+	await t.from_save("mid", "crag")
+	for q in [["crag", "windweasel", 2], ["rime", "frostworm", 1]]:
+		t.main.world.enter_zone(q[0], Vector2.ZERO)
+		await t.step(5)
+		var n := 0
+		for s in Nightlife.w.spots: if s[2].has(q[1]): n += int(s[3])
+		t.check(BestiaryData.LIVES[q[1]] == (0 if n >= 25 else 1 if n >= 15 else 2 if n >= 8 else 3), "%d of %s in a night" % [n, q[1]])
+
+
+## Without a scratch: in the game itself, one that hits you, one that misses, one that never got to try, and who it was that hit you.
+func _clean() -> void:
+	await t.from_save("mid", "quarry")
+	Save.d.beasts = {}
+	var P: Player = t.player()
+	var kill := func(e: Enemy) -> void:
+		e.hp = 1
+		Combat.hit_enemy(e, 50, "water", Rules.mods_for("water", "orb"))
+		await t.step(3)
+	var e := _lone("imp")
+	await t.step(2)
+	e.cd = 99
+	await kill.call(e)
+	t.check(Bestiary.beaten("imp") == 1 and not Bestiary.clean("imp"), "one that never went for you doesn't count")
+	e = _lone("imp")
+	e.cd = 0
+	e.aggro = true
+	for i in 60:
+		await t.step(5)
+		P.hp = 100
+		if e.touched: break
+	t.check(e.touched, "its orb got to you")
+	var b := Enemy.make("imp", P.position + Vector2(-200, 0), 3)
+	main.world.add_creature(b)
+	await t.step(2)
+	e.cd = 99
+	await kill.call(e)
+	t.check(not Bestiary.clean("imp"), "so that one doesn't count either")
+	b.aggro = true
+	b.cd = 0
+	for i in 40:
+		await t.step(2)
+		P.iframes = .5
+		if b.tried(): break
+	t.check(b.tried() and not b.touched, "the other went for you and missed")
+	await kill.call(b)
+	t.check(Bestiary.clean("imp"), "and that one does, whatever the first had done to you")
+	# the shield serves; and a blow that only says its kind is the nearest one's
+	var near := _lone("brute", Vector2(60, 0))
+	var far := Enemy.make("brute", P.position + Vector2(400, 0), 3)
+	main.world.add_creature(far)
+	await t.step(1)
+	near.cd = 99
+	far.cd = 99
+	P.iframes = 0
+	Combat.hit_player(1, "earth", "nova", {"x": near.x, "y": near.y, "who": "brute"})
+	t.check(near.touched and not far.touched, "a blow with only its kind written is the nearest one's")
+	# one that goes for somebody else is not going for you
+	var m := Enemy.make("imp", Vector2.ZERO, 3)
+	m.prey = near
+	m.cast_at = Run.time - 5
+	m.cast_at = Run.time
+	t.check(not m.tried(), "nor one that went for who was with you")
+	m.free()
+
+
+## The note after a great many, and the page before and after understanding it.
+func _worn() -> void:
+	await t.from_save("mid", "quarry")
+	Save.d.beasts = {}
+	Bestiary.rehearse("near")
+	t.check(Bestiary.stage("pebble") == Bestiary.FACED and Bestiary.rec("pebble").n == 14, "one victory short")
+	Save.d.beasts.pebble.erase("clean")
+	Save.d.beasts.pebble.atk["earth:orb"] = 17
+	Save.d.beasts.thug.held = 1
+	for q in [["pebble", "near"], ["thug", "near"], ["pebble", "worn"], ["thug", "worn"]]:
+		if q[1] == "worn" and q[0] == "pebble": Bestiary.rehearse("worn")
+		main.book.open_section("journal", "beasts")
+		main.book.gsel = q[0]
+		main.book.refresh()
+		await t.step(25)
+		await t.shot("bestiary-whole-%s-%s.png" % q)
+		for s in main.book.find_children("*", "ScrollContainer", true, false): s.scroll_vertical = 9999
+		await t.step(3)
+		await t.shot("bestiary-whole-%s-%s-2.png" % q)
+		main.book.close()
+	Save.d.beasts.pebble.n = 98
+	_beat("pebble", 3)
+	t.check(not Bestiary.worn("pebble"), "ninety-nine: nothing yet")
+	_beat("pebble", 3)
+	t.check(Bestiary.worn("pebble") and Save.d.beasts.pebble.new, "a hundred: one note more")
 
 
 ## The masters' own mechanics are written down when your magic shows them; dying to one counts.
@@ -163,7 +299,7 @@ func _signs() -> void:
 	e.aggro = true
 	e.cd = .3
 	t.check(Foretell.near(e) == 0, "no sign for an attack you don't understand")
-	for i in 4: Bestiary.faced("imp", "fire", "orb", 3)
+	for i in 10: Bestiary.faced("imp", "fire", "orb", 3)
 	t.check(Foretell.near(e) > .3, "once understood, its sign comes before the attack (%.2f)" % Foretell.near(e))
 	e.cd = 1.5
 	t.check(Foretell.near(e) == 0, "not too soon")
@@ -179,7 +315,7 @@ func _signs() -> void:
 		var b := _lone(q[0], q[1])
 		await t.step(2)
 		for a in Bestiary.attacks(q[0]):
-			for i in 4: Bestiary.faced(q[0], a.el, a.form, 3)
+			for i in 10: Bestiary.faced(q[0], a.el, a.form, 3)
 		b.aggro = true
 		b.cd = .22
 		b.sp = 0
@@ -217,7 +353,13 @@ func _old() -> void:
 	t.check(Save.d.kills == 210 and Save.d.beasts.size() >= 1, "the old total stays (%d pages)" % Save.d.beasts.size())
 	var n: int = Save.d.beasts.size()
 	Bestiary.fell(Enemy.make("stoneheart", Vector2.ZERO, 7, "boss"))
+	Save.d.beasts.imp = {"at": "cinder", "n": 2, "elite": 0, "lv": 3, "atk": {"fire:orb": 10}, "facts": [], "lost": 0, "new": false, "done": true}
+	Save.d.beasts.brute = {"at": "cinder", "n": 2, "elite": 0, "lv": 3, "atk": {"earth:nova": 5}, "facts": [], "lost": 0, "new": false, "done": false}
+	n += 2
 	Bestiary.adopt()
+	Bestiary.adopt()
+	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.reads("imp", "fire", "orb") and Bestiary.sized("imp") == 3, "what was understood stays understood")
+	t.check(Bestiary.points("brute", "earth", "nova") == 15 and Bestiary.stage("brute") == Bestiary.FACED, "and half a bar is still half a bar")
 	t.check(Bestiary.beaten("stoneheart") == 2 and Save.d.beasts.size() == n, "and it is not adopted twice")
 
 
@@ -274,5 +416,5 @@ func _write(id: String, place: String, pts: int, n: int) -> void:
 	var r := Bestiary._open(id, place)
 	r.n = n
 	r.lv = 5 if n else 0
-	if pts: for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = mini(pts, BestiaryData.NEED)
-	r.done = pts >= BestiaryData.NEED and n > 0
+	if pts: for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = mini(roundi(pts / 10.0 * Bestiary.need(id)), Bestiary.need(id))
+	r.done = pts >= 10 and n > 0

@@ -17,10 +17,23 @@ static func def_of(id: String) -> Dictionary: return Bandits.kind(id)
 static func rec(id: String) -> Dictionary: return Save.d.beasts.get(id, {})
 ## What you know of its size (SizeData): 0 nothing, 1 by eye, 2 how tall and wide, 3 all of it. Of those there is only one of, one is enough.
 static func sized(id: String) -> int:
-	var n := int(rec(id).get("n", 0)) + int(rec(id).get("held", 0))
-	if n > 0 and (tier(id) == "boss" or BestiaryData.ONCE.has(id) or BestiaryData.HUNTED.has(id)): return 3
-	var need: Array = SizeData.TIMES_FEWER.get(id, SizeData.TIMES)
-	return 0 if n <= 0 else 1 if n < need[0] else 2 if n < need[1] else 3
+	var n := downed(id)
+	if n <= 0: return 0
+	var k := know(id)
+	return 3 if rec(id).get("done", false) or n >= k.n else 2 if n >= k.size else 1
+
+
+# ---------- what it takes (v0.218) ----------
+## Of those there is only one of, ever: masters, guardians, hunts and the sips.
+static func only(id: String) -> bool: return tier(id) == "boss" or BestiaryData.ONCE.has(id) or BestiaryData.HUNTED.has(id)
+static func know(id: String) -> Dictionary: return BestiaryData.ONLY if only(id) else BestiaryData.KNOW[BestiaryData.LIVES.get(id, 3)]
+static func need(id: String) -> int: return know(id).bar
+## Beaten, and outlaws who gave up.
+static func downed(id: String) -> int: return int(rec(id).get("n", 0)) + int(rec(id).get("held", 0))
+## Have you beaten one that never touched you? Nobody asks it of those you meet only once.
+static func clean(id: String) -> bool: return only(id) or rec(id).get("clean", false)
+## Something more to say of them, after so many.
+static func worn(id: String) -> bool: return BestiaryData.WORN.has(id) and downed(id) >= know(id).worn
 
 
 ## "boss" for the masters and guardians, "elite" for a camp's chief (always one), else "normal".
@@ -87,6 +100,12 @@ static func adopt() -> void:
 		if WorldData.SEALS.has(s): ids.append(WorldData.SEALS[s].boss)
 	for q in Save.d.quests.values():
 		if q is Dictionary: ids += q.get("got", [])
+	# (until v0.218 every bar was ten points: what was learnt then counts for as much of the new ones, and what was understood stays so)
+	for id in Save.d.beasts:
+		var r: Dictionary = Save.d.beasts[id]
+		if int(r.get("v", 1)) >= 2: continue
+		for k in r.atk: r.atk[k] = mini(need(id), ceili(float(r.atk[k]) * need(id) / 10.0))
+		r.v = 2
 	for id in ids:
 		if not has(id) or Save.d.beasts.has(id): continue
 		var p := home(id)
@@ -102,7 +121,7 @@ static func complete(id: String) -> bool:
 	var r: Dictionary = rec(id) if Save.d.beasts.has(id) else _open(id, home(id))
 	r.n = maxi(1, int(r.n))
 	r.lv = maxi(r.lv, int(Rules.zone_levels(home(id))[1]) + 1)
-	for a in attacks(id): r.atk[key(id, a.el, a.form)] = BestiaryData.NEED
+	for a in attacks(id): r.atk[key(id, a.el, a.form)] = need(id)
 	r.facts = BestiaryData.FACTS.get(id, []).map(func(f): return f[0])
 	r.done = true
 	r.new = true
@@ -119,7 +138,7 @@ static func complete_once() -> bool:
 		var r: Dictionary = rec(id) if Save.d.beasts.has(id) else _open(id, home(id))
 		if r.n < 1: r.n = 1 if id == "gulp" else LampData.WAVES[0] + LampData.WAVES[1]
 		if r.lv < 1: r.lv = Lamps.foe_level(id == "gulp")
-		for a in attacks(id): r.atk[key(id, a.el, a.form)] = BestiaryData.NEED
+		for a in attacks(id): r.atk[key(id, a.el, a.form)] = need(id)
 		r.facts = BestiaryData.FACTS[id].map(func(f): return f[0])
 		r.done = true
 		r.new = true
@@ -141,7 +160,7 @@ static func attacks(id: String) -> Array:
 ## An attack's name in a page. A cultist's magic changes with its camp and a sip's with its light: only the form counts.
 static func key(id: String, el: String, form: String) -> String: return ("" if BestiaryData.CHANGING.has(id) else el) + ":" + form
 static func points(id: String, el: String, form: String) -> int: return int(rec(id).get("atk", {}).get(key(id, el, form), 0))
-static func reads(id: String, el: String, form: String) -> bool: return points(id, el, form) >= BestiaryData.NEED
+static func reads(id: String, el: String, form: String) -> bool: return points(id, el, form) >= need(id)
 static func beaten(id: String) -> int: return int(rec(id).get("n", 0))
 
 
@@ -156,7 +175,7 @@ static func unread() -> int: return Save.d.beasts.values().filter(func(r): retur
 
 
 static func _open(id: String, place: String) -> Dictionary:
-	Save.d.beasts[id] = {"at": place, "n": 0, "elite": 0, "lv": 0, "atk": {}, "facts": [], "lost": 0, "new": true, "done": false}
+	Save.d.beasts[id] = {"at": place, "n": 0, "elite": 0, "lv": 0, "atk": {}, "facts": [], "lost": 0, "new": true, "done": false, "v": 2}
 	return Save.d.beasts[id]
 
 
@@ -177,10 +196,10 @@ static func faced(id: String, el: String, form, pts: int) -> void:
 	if BestiaryData.CHANGING.has(id): r.el = el
 	Dress.faced(id, r)
 	var was := int(r.atk.get(k, 0))
-	if was >= BestiaryData.NEED: return
-	r.atk[k] = mini(BestiaryData.NEED, was + pts)
+	if was >= need(id): return
+	r.atk[k] = mini(need(id), was + pts)
 	if was == 0: r.new = true
-	if r.atk[k] >= BestiaryData.NEED:
+	if r.atk[k] >= need(id):
 		r.new = true
 		Run.txt(Run.P.x, Run.P.y - 44, "Attack understood", BestiaryData.GOLD, true)
 		_check(id)
@@ -198,6 +217,10 @@ static func fell(e: Enemy) -> void:
 		r.elite = int(r.elite) + 1
 		if r.elite == 1: r.new = true
 	r.lv = maxi(int(r.lv), e.lvl)
+	_unhurt(e)
+	if not only(id) and BestiaryData.WORN.has(id) and downed(id) == know(id).worn:
+		r.new = true
+		Run.txt(Run.P.x, Run.P.y - 60, "A new note", BestiaryData.INK)
 	_check(id)
 
 
@@ -208,6 +231,29 @@ static func gave_up(e: Enemy) -> void:
 	var was := sized(e.def.id)
 	r.held = int(r.get("held", 0)) + 1
 	if sized(e.def.id) != was: r.new = true
+	_unhurt(e)
+	_check(e.def.id)
+
+
+## Its blow got to you: this one no longer counts as beaten without a scratch. Whoever cast it is in the blow, or is the nearest of its kind.
+static func touched(from: Dictionary) -> void:
+	var by = from.get("by", from.get("owner"))
+	if not (is_instance_valid(by) and by is Enemy):
+		by = null
+		var who := String(from.get("who", ""))
+		if who == "": return
+		for e: Enemy in Run.E:
+			if e.def.id == who and (by == null or e.position.distance_to(Run.P.position) < by.position.distance_to(Run.P.position)): by = e
+	if by != null: by.touched = true
+
+
+## Beaten, or given up, having gone for you and never touched you: what you know by heart (the owner's idea).
+static func _unhurt(e: Enemy) -> void:
+	var id: String = e.def.id
+	if only(id) or clean(id) or e.touched or not e.tried(): return
+	rec(id).clean = true
+	rec(id).new = true
+	Run.txt(Run.P.x, Run.P.y - 44, "Not a scratch", BestiaryData.GOLD, true)
 
 
 ## You fell: whoever hurt you last is remembered for it.
@@ -240,10 +286,10 @@ static func name_of(id: String) -> String:
 	return WitchWords.NAME if id == WitchData.WHO and Witch.named() else NestWords.NAME if id == NestData.WHO and Nest.named() else def_of(id).name
 
 
-## Every attack understood and defeated once: the creature is understood, and its magic teaches you, once.
+## Every attack understood, beaten as many times as it asks and once without a scratch: the creature is understood, and its magic teaches you, once.
 static func _check(id: String) -> void:
 	var r := rec(id)
-	if r.done or r.n < 1 or attacks(id).any(func(a): return not reads(id, a.el, a.form)): return
+	if r.done or downed(id) < know(id).n or not clean(id) or attacks(id).any(func(a): return not reads(id, a.el, a.form)): return
 	r.done = true
 	r.new = true
 	Sound.play("learn")
@@ -283,3 +329,15 @@ static func _teach(id: String, n: float) -> void:
 	Rules.reveal(id)
 	if Magic.def(id).kind == "derived" and not Rules.unlocked(id): n = minf(n, Rules.xp_for_level(id, Combat.FACING_CAP) - Save.d.xp[id])
 	if n > 0: Rules.gain(id, n)
+
+
+## (F1) Every page of the place you are in, and the outlaws': "near" one victory short of understood, "done" or "worn" past that.
+static func rehearse(how: String) -> void:
+	var p := place_of(Save.d.zone)
+	for id in natives(p) + natives(BestiaryData.OUTLAWS):
+		if not has(id) or only(id): continue
+		Save.d.beasts.erase(id)
+		var r := _open(id, BestiaryData.OUTLAWS if BanditData.KINDS.has(id) else p)
+		for a in attacks(id): r.atk[key(id, a.el, a.form)] = need(id)
+		r.merge({"n": int(know(id).n) - 1 if how == "near" else int(know(id).worn) if how == "worn" else int(know(id).n), "clean": true, "done": how != "near", "lv": Rules.zone_levels(Save.d.zone)[1]}, true)
+	if not Save.d.been.has(p): Save.d.been.append(p)

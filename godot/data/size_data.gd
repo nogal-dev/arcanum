@@ -22,13 +22,7 @@ const FLOATS := {"wisp": .25, "jelly": .15, "nightjar": .2}
 const VARIES := .05
 const PEOPLE_VARY := .1
 
-## How many you have to beat to know how tall and wide it is, and then to draw it beside you and know how much they differ (owner: fewer where
-## few of them live). Before that, by eye. Those there is only one of, at once.
-const TIMES := [5, 20]
-const TIMES_FEWER := {"icespider": [2, 5], "nightjar": [3, 10], "shaman": [3, 10], "lurker": [3, 10], "archer": [3, 10], "eelstrike": [2, 3], "penfish": [3, 10], "scrollsnake": [3, 10], "octoreader": [2, 3], "inkcrab": [2, 5], "flarecaller": [3, 10], "emberlancer": [3, 10], "forgegolem": [3, 10],
-	"glacier": [2, 5], "galecaller": [2, 5], "sentinel": [2, 5], "quaker": [2, 5], "skylancer": [2, 5], "stormsentry": [2, 5],
-	"bandit": [2, 5], "bandit_archer": [2, 5], "thug": [2, 5], "assassin": [2, 5], "cultist": [2, 5], "chief": [2, 3],
-	"jelly": [2, 3], "warden2": [2, 3], "minegolem": [2, 3]}
+## (How many you have to beat to measure it is in BestiaryData.KNOW.)
 
 ## By eye, and what you write under the drawing: up to this many times your height.
 const BY_EYE := [[.38, "It doesn't come up to my knee.~size"], [.62, "It comes up to my waist.~size"], [.88, "It comes up to my chin.~size"], [1.12, "About as tall as me.~size"],

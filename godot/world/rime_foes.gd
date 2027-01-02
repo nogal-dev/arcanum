@@ -352,6 +352,7 @@ static func _catch(h: Dictionary) -> void:
 	Sound.play("hit_frost", Run.P.position, 0, 1.3)
 	Run.txt(Run.P.x, Run.P.y - 30, "Caught", MagicData.ELEMENTS.frost.c, true)
 	Bestiary.faced("icespider", "frost", "trap", BestiaryData.HIT)
+	Bestiary.touched({"by": h.by, "who": "icespider"})
 	var k := 1.5 * (1 + Rules.race_fx("hitLearn"))
 	for id in ["frost", "trap"]: Combat.learn_by_facing(id, k)
 	if is_instance_valid(h.by) and h.by.hp > 0:
