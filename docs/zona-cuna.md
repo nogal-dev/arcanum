@@ -1,0 +1,58 @@
+# La Cuna
+
+En medio de las tierras del acero, entre Los surcos del mar (norte), La curva (este) y la ciudad del fuego (sur). 296 × 296 casillas. Es la zona importante del acero **y del vapor:** tiene la mazmorra y la misión principal. Idea aprobada por el dueño (2 de enero de 2027); **que la mazmorra sea su propio jefe es cosa suya**, y que seas tú quien la termina sin saberlo, de Claude con su sí. El plano, propuesto.
+
+![El plano](zonas/cuna.jpg)
+![Cuando se levanta](zonas/cuna-despierta.jpg)
+
+Programa: `tools/planos/zonas/cuna.py <before | up>`.
+
+## Qué es este sitio
+
+**El astillero donde se construyó la ciudad que anda.** Un foso con su forma exacta, hornos a un lado y calderas al otro. Lo hicieron aquí porque el suelo ya echaba vapor: fuego debajo, por el volcán, y el agua del golfo al lado. Cuando la ciudad salió andando, todos se fueron a bordo, y **nadie les dijo a los autómatas que habían terminado.** Siguen trabajando: recogen lo que la ciudad va soltando por el camino y con eso construyen otra en el mismo foso, a medias y mal. Casas tumbadas con la puerta hacia el cielo, chimeneas que no salen de ningún sitio, un campanario caído.
+
+Desde la cubierta de la ciudad de verdad, que pasa por la esquina, parece un montón de chatarra. Nadie de a bordo ha bajado a mirar.
+
+**Los autómatas no defienden nada.** Te atacan porque llevas metal encima y les sirve para la obra.
+
+**Cuándo fue:** antes del primer túnel, que es de hace sesenta años. Propuesta: unos ochenta.
+
+## Los sitios
+
+1. **La segunda ciudad.** La mazmorra. Llena dos tercios del foso.
+2. **El foso.** 52 × 80, tres niveles de hondo, con un hueco para cada una de las seis orugas.
+3. **La rampa.** Por aquí salió la primera. Hay hierba: no ha vuelto a pasar nadie.
+4. **El balcón del capataz.** La vista de frente: la segunda ciudad entera, con las grúas poniéndole trozos. Sirve también para que entiendas qué estás viendo antes de entrar.
+5. **El silbato de fin de turno.** Nadie lo tocó.
+6. **El barrio de los dos.** Las casas de quienes la hicieron, enanos y gnomos mezclados, sin raya en medio. En la ciudad de ahora viven separados. Vacías, y algunas con el techo hundido.
+7. **La mesa larga.** Los autómatas la ponen cada día para veintiséis, y cada noche la recogen sin tocar. Por eso sigue puesta.
+8. **Las calderas.** Tres, con tuberías que van al foso por encima del camino.
+9. **El suelo que humea.** Agua que hierve sola. De aquí beben las calderas.
+10. **El canal seco.** Traía el agua del golfo. Lo partió la propia ciudad al irse, en Los surcos del mar. Se cruza por donde se ha derrumbado.
+11. **Los hornos.** Cuatro, y uno apagado: es una de las cosas que enciendes tú.
+12. **Los martillos.** Cinco, y marcan el paso de todos.
+13. **El montón de las puertas,** y otros de ollas, chapas y sillas. Lo ordenan todo por clases.
+14. **El montón de las ruedas.**
+15. **La casa de los planos.** Con una maqueta de la ciudad sobre la mesa. Candidata a secreto.
+16. **Los que esperan turno.** Autómatas rotos, sentados en fila delante de un taller donde ya no queda nadie que arregle.
+17. **El montacargas.** El atajo, desde el fondo del foso.
+18. **El campo de los viajeros.** Junto al camino del norte, lejos del foso.
+19. **Los surcos** de la ciudad de verdad.
+
+Cinco rastros de pisadas llegan de todas partes y acaban en el mismo sitio. El límite del oeste es montaña que no se sube.
+
+## La mazmorra, y su jefe (aprobado en general)
+
+Pequeña por dentro, cinco o seis salas. Para abrirte paso enciendes una caldera, abres una válvula o encajas un engranaje, y **cada cosa que arreglas es una de las que les faltaban.** En la última sala está todo encendido, tocan la campana y se levanta.
+
+1. **Dentro.** Las salas que ya conoces se vuelven contra ti, solo con cosas que has visto. Sales despedido por una chimenea.
+2. **Fuera,** en la rampa. Está de pie en su foso, metida hasta la cintura: dos grúas son los brazos, el campanario se levanta y es la cabeza, con dos faroles por ojos y la campana por boca. Los autómatas corren a arreglarla.
+3. **Encima.** Subes por un brazo que se ha quedado clavado y tapas las chimeneas. La presión le revienta el pecho: ese es su momento de quedar vendida.
+
+Nunca sale a andar por el mapa durante la pelea.
+
+**Los finales, en su corazón:** darles otro trabajo, carros pequeños (bueno para todos: son los convoyes que dejan que la ciudad grande pueda parar un día); tocar el fin de turno (se sientan y no se levantan más); o dejarla ir (sale detrás de la otra, vacía y torcida, y vuelve a estropear el suelo).
+
+## Lo que falta
+
+La misión paso a paso, las salas, el secreto, las criaturas, los apuntes, los rumores y el pedido de piezas.

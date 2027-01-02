@@ -44,6 +44,9 @@
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
 | El camino de la piedra | Con tu pueblo de la luz (`zona-camino.md`) |
 | La orilla del golfo | Donde la ciudad de acero y vapor para a beber, con un pueblo que vive de la cala que ella seca, y el paso a la ciudad de la tierra (`zona-golfo.md`) |
+| Los surcos del mar | El trozo norte de las tierras del acero, junto a la costa. De paso, solo acero. Sin diseñar |
+| La curva | El trozo este, donde la ciudad gira hacia el desierto. De paso, solo acero. Sin diseñar |
+| La Cuna | El astillero donde se hizo la ciudad que anda, con la mazmorra del acero y del vapor (`zona-cuna.md`). El vapor sale también aquí, domado; en la costa del sur sigue salvaje |
 | La carretera vieja | El trozo cerrado entre la cantera y el camino de la piedra: la cabeza del rey y una mina de la ciudad de acero (`zona-carretera.md`) |
 | El Colegio y su orilla | La mitad oeste de la costa del norte: la torre de los magos, al otro lado del río (dueño, 30 de diciembre; `zona-colegio.md`) |
 | La costa del norte | La mitad este: acantilados y mar, hasta el bosque. Los barcos la cruzan por tierra hasta el golfo, y la costa se cae (`zona-costa-norte.md`) |
