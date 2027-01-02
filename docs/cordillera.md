@@ -10,7 +10,7 @@ Es una sola montaña con sus alturas de verdad, y las zonas que se apoyan en ell
 | El valle de la riada | de 12 (ciudad del hielo) a 9 (cascada) | Se anda por el fondo |
 | La espalda del Risco | 20 a 30 | Nunca. Es lo que se ve a la izquierda del Risco |
 | El Risco | 3 el prado, 9 La Calma, 12 la nieve | Como ahora |
-| El monte del trineo | 18 arriba, baja hacia el sur | Solo por el barranco, desde la nieve |
+| La ladera del trineo | de 9 arriba a 0 en el prado | Nunca a pie. Se baja en trineo |
 | El monte del este | 15 a 20 | No. Es el mismo del puerto y de Las cuestas |
 | El monte de la cueva | 13 a 23 | Solo por dentro (`sierra.md`) |
 | El paso del Risco a Rimewater | 3 | Por él va el camino |
@@ -27,16 +27,17 @@ Del dueño (2 de enero): una montaña no baja como una pared recta, baja en cues
 
 ## Lo que cambia en las zonas
 
-- **El Risco:** se alarga 33 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio pasa a ser un monte ancho.
+- **El Risco:** se alarga 33 casillas por abajo, para que el paso a Rimewater quepa entre los dos montes. Su pared de en medio desaparece: es la ladera de la propia montaña.
 - **Rimewater:** se alarga 50 casillas. En el continente crece hacia la izquierda, debajo de la cordillera, hasta la cascada; en su propio mapa crece por la derecha, y lo construido no se mueve. El lago queda entero en la nieve.
 
 ## El Risco nuevo
 
-Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 257 casillas. **Al dueño le gusta el plano** (2 de enero); falta que vea la cresta junto al trineo. Dibujado de cero, no estirado; sustituye al ancho de `zona-puerto.md`. Cuando se rehaga en el juego:
+Lámina: `zonas/risco-nuevo.jpg` (`python tools/planos/zonas/risco.py`). 210 × 257 casillas. **Al dueño le gusta el plano** (2 de enero); falta que vea el trineo por la ladera. Dibujado de cero, no estirado; sustituye al ancho de `zona-puerto.md`. Cuando se rehaga en el juego:
 
 - **Se sube en el mismo orden:** prado, dos escalones de pinar con la sima en el segundo, dos de roca dentro de la nube, la repisa, La Calma y la nieve alta. Cada escalón es más claro que el de abajo y se le ve la pared. La nube es blanca, nunca un hueco oscuro.
 - **El nido pasa a la izquierda** (dueño): en (76, 18), pegado a la montaña. La Aguja queda a su derecha, en (116, 16), porque le quitaba el sitio. Las dos siguen en la nieve alta, así que las misiones no cambian.
-- **La Calma entera** se corre 12 casillas a la izquierda respecto a lo demás, con las mismas peñas y los mismos puentes, para dejar sitio al monte del trineo.
-- **El monte del trineo** ocupa de x 138 a 170: el barranco baja por su ladera, del borde de la nieve al prado, y al otro lado está el valle del camino. **A la izquierda del barranco, una cresta baja de roca,** más alta en unos sitios que en otros (del dueño, que el trineo pase entre montañas; baja, para que los escalones no parezcan hundidos). Cierra el lado que daba al vacío de la nube, y nadie se salta los escalones subiendo por ahí.
+- **La Calma entera** se corre 12 casillas a la izquierda respecto a lo demás, con las mismas peñas y los mismos puentes, para dejar sitio a la ladera del trineo.
+- **El trineo baja por la ladera** (idea del dueño, 2 de enero): no hay monte suelto ni cresta. El Risco es una sola montaña, y su costado este baja al valle del camino. De abajo arriba: el valle, la ladera, una repisa por la que va el trineo (del borde de la nieve al prado), más ladera, y encima los escalones. Junto a La Calma, la ladera acaba arriba en un borde de roca con la nube detrás. Es empinada y no se sube a pie.
+- **Sin rachas en el trineo** (dueño): el viento pasa por encima de la montaña y ese costado queda resguardado. Hoy el juego sí las tiene (`sled.gd`, `sled_data.gd`): quitarlas al rehacerlo. Si la carrera se queda sosa, propuesta de Claude: nieve suelta que cae de arriba en un par de sitios, avisada.
 - **Las salidas:** a Las cuestas por el este (y 196), a La bajada por arriba (x 169,6), al puerto por el derrumbe (y 24), a Rimewater por abajo (x 40).
 - **Los montes de los lados no se suben.**

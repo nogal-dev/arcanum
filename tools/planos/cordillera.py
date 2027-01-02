@@ -13,7 +13,6 @@ MID=[(96,560,22),(112,640,21),(104,700,20),(110,790,21),(104,860,23),(92,920,20)
 SIDE=[(226,836,22),(244,880,19),(246,960,18),(238,1030,18),(246,1072,15)]                # the spur behind La bajada
 SUR=[(60,1510,23),(110,1452,21),(150,1430,20),(200,1432,18),(244,1470,16),(262,1520,14)]   # the south side of Rimewater, down to the river's valley
 CAVE=[(204,1300,9),(224,1290,14),(250,1288,19),(278,1294,23),(302,1292,20),(326,1292,15)]; CAVE2=[(278,1294,23),(290,1316,18),(306,1330,13)]           # the mountain with the caves: between the Galecrag, Rimewater, Las cuestas and the river's valley
-RIDGE=[(262,1078,21),(264,1106,20),(260,1134,19),(265,1162,17),(260,1190,16),(263,1212,13),(260,1230,7)]                  # the Galecrag's own, with the frozen gully down it
 EAST=[(324,1128,15),(312,1142,19),(308,1166,20),(314,1190,18),(320,1212,13)]; EASTN=[(322,1066,14),(312,1086,12)]; BACK=[(226,1020,20),(210,1052,21),(222,1078,17)]
 VALE=[(206,560,8),(200,620,9.5),(190,676,11.6),(186,740,12.4),(188,796,12.4),(186,842,12),(168,900,11.6),(140,960,11.2),(108,1020,10.8),(84,1080,10.5),(76,1140,10.2),(70,1200,9.9),(58,1260,9.5),(46,1304,9.2),(50,1334,9),(72,1338,8.6)]
 def sm(p,n=12):
@@ -44,7 +43,7 @@ def relief(box=(X0,Y0,X1,Y1),u=U,seed=7):
     fw,fh=int((X1+200-X0)*u),int((Y1+200-Y0)*u); oy,ox=int((box[1]-Y0)*u),int((box[0]-X0)*u); cut=lambda c,s:noise(fw,fh,c*u,s)[oy:oy+h,ox:ox+w]
     wx=X+(cut(26,1)-.5)*17+(cut(9,2)-.5)*7+(cut(3.4,3)-.5)*2.6; wy=Y+(cut(26,4)-.5)*17+(cut(9,5)-.5)*7+(cut(3.4,6)-.5)*2.6
     H=np.zeros((h,w),'float32'); g=random.Random(seed)
-    for R,s,sp in((OUT,.5,50),(IN,.62,40),(MID,.6,36),(MID2,.6,30),(SIDE,.72,24),(SUR,.55,32),(CAVE,.72,20),(CAVE2,.8,12),(BACK,.7,18),(RIDGE,.78,13),(EAST,.74,15),(EASTN,.8,9)):
+    for R,s,sp in((OUT,.5,50),(IN,.62,40),(MID,.6,36),(MID2,.6,30),(SIDE,.72,24),(SUR,.55,32),(CAVE,.72,20),(CAVE2,.8,12),(BACK,.7,18),(EAST,.74,15),(EASTN,.8,9)):
         P=sm(R,8 if R in(OUT,IN,SUR,MID) else 5); P=[(x+g.uniform(-3,3)*(z>16),y,z*((1.06,.9,.78,.9)[i%4]+g.uniform(-.06,.06))) for i,(x,y,z) in enumerate(P)]   # a peak, and the saddle to the next
         for a,b in zip(P,P[1:]): seg(H,wx,wy,a,b,s,u,box)
         for i in range(1,len(P)-1,2):                                      # spurs, by turns to one side and the other
@@ -65,11 +64,11 @@ def light(H,u=U,low=None):                                                 # col
     o+=np.clip(.62-sh,0,1)[...,None]*c(6,14,34); return np.clip(o,0,255)
 STEPS=[(1236,4),(1222,5),(1200,6),(1186,7),(1172,8),(1158,9)]                # where each step of the Galecrag begins, and its level; above the last, the sea of cloud and the snow
 def galecrag(H,X,Y,u):                                                     # its steps, the cloud, and the snow at the top: only the range's side of it, for its own plan to go on from
-    n=random.Random(3); wy=Y+np.sin(X/9+1)*2+np.sin(X/4.3)*.9+np.sin(X/23)*2.4; k=(X>138)&(X<258)&(Y>1080)&(Y<1262); T=np.full(H.shape,3.,'float32')
+    n=random.Random(3); wy=Y+np.sin(X/9+1)*2+np.sin(X/4.3)*.9+np.sin(X/23)*2.4; k=(X>138)&(X<250)&(Y>1080)&(Y<1262); T=np.full(H.shape,3.,'float32')
     for y,l in STEPS: T+=np.clip((y-wy)/1.6,0,1)
     T[:]=np.where(wy<1146,7.2,T); top=((X-226)/27)**2+((wy-1106)/25)**2<1; T=np.where(top,11.5,T)
     for x,y,a in((176,1126,8),(194,1132,9),(212,1137,9),(184,1139,7),(160,1120,6),(232,1138,7),(170,1100,6)): T=np.maximum(T,np.where(((X-x)/a)**2+((Y-y)/(a*.62))**2<1,9.,0))
-    rock=np.maximum(H,0); out=np.where(k,np.maximum(T,np.where(H>T+1.2,H,0)),H); cloud=k&(out<7.4)&(wy<1146); return out,cloud,k&(out<=T+.01)
+    rock=np.maximum(H,0); f=(X>=249)&(X<273)&(Y>1080)&(Y<1236); s=np.clip((273-X)/24,0,1); s=np.where(s>.62,s,np.where(s>.46,.46,s)); H=np.where(f,np.maximum(H,3+np.interp(Y,[1080,1122,1160,1190,1236],[9,8.4,6,3.4,0])*s),H); out=np.where(k,np.maximum(T,np.where(H>T+1.2,H,0)),H); cloud=k&(out<7.4)&(wy<1146); return out,cloud,k&(out<=T+.01)
 def paint(H,X,Y,ice,u=U):
     H,cloud,mine=galecrag(H,X,Y,u); m=light(H,u); L=lambda *v:np.array(v,'float32'); r=np.random.default_rng(2); c0=(noise(H.shape[1],H.shape[0],16*u,19)-.5)*5; fine=(noise(H.shape[1],H.shape[0],3*u,5)-.5)[...,None]; gy,gx=np.gradient(H,1/u); wall=np.hypot(gx,gy)>.35
     def over(k,c,a=1.): k=k[...,None]*a; m[:]=m*(1-k)+(L(*c)*(1+fine*.14))*k
@@ -97,7 +96,7 @@ def leaning(m):                                                            # the
 WALK=[(212,1352),(186,1342),(168,1330),(152,1312),(132,1302),(108,1306),(86,1316),(64,1306),(54,1278),(62,1230),(72,1180),(78,1130),(88,1080),(112,1016),(144,956),(172,896),(188,842),(186,806)]   # the way that is walked, from Rimewater up to the glacier
 WALK2=[(76,1142),(96,1134),(118,1130),(142,1132),(158,1122)]                 # from the Galecrag's last crag, through the cave
 ROAD=[(262,1338),(236,1338),(206,1336),(182,1324),(174,1302),(174,1288),(182,1268),(198,1254),(226,1243),(262,1240),(306,1240)]
-SIGNS=(('La ciudad del hielo','De su lago bajó la riada',(232,742)),('El valle de la riada','Nuevo. El hielo llenó todo el fondo',(150,920)),('La cascada parada','Por aquí se sube desde Rimewater',(58,1338)),('La espalda del Risco','Altísima. No se sube nunca',(118,1206)),('La boca de la cordillera','Una cueva une el Risco con el valle',(132,1118)),('El barranco del trineo','Ya no es una pared: baja por un monte',(266,1172)),('El monte del este','El mismo que el del puerto',(296,1150)),('El monte de la cueva','Lo comparten cuatro zonas',(276,1304)),('El paso','Del Risco a Rimewater, entre dos montes',(190,1282)),('La cresta de fuera','El final del mapa. No se cruza',(22,1040)))
+SIGNS=(('La ciudad del hielo','De su lago bajó la riada',(232,742)),('El valle de la riada','Nuevo. El hielo llenó todo el fondo',(150,920)),('La cascada parada','Por aquí se sube desde Rimewater',(58,1338)),('La espalda del Risco','Altísima. No se sube nunca',(118,1206)),('La boca de la cordillera','Una cueva une el Risco con el valle',(132,1118)),('El barranco del trineo','Baja por la ladera del Risco',(264,1172)),('El monte del este','El mismo que el del puerto',(296,1150)),('El monte de la cueva','Lo comparten cuatro zonas',(276,1304)),('El paso','Del Risco a Rimewater, entre dos montes',(190,1282)),('La cresta de fuera','El final del mapa. No se cruza',(22,1040)))
 def cuts(d,x,y,w,H):                                                       # the range seen from the side, twice, with the heights of the map itself
     def one(y,t,pts,back,low,tags):
         d.text((x,y),t,font=F(42),fill=(44,34,30)); b=y+540; q=lambda a,l:(x+a*w,b-l*14.2)
@@ -108,8 +107,8 @@ def cuts(d,x,y,w,H):                                                       # the
         for a,z,c,wd in low: d.rectangle([q(a,z),q(a+wd,z-1)],fill=c)
         for a,z,t in tags:
             for k,line in enumerate(t.split('|')): d.text((q(a,z)[0],q(a,z)[1]+k*38),line,font=F(34),fill=(44,34,30),stroke_width=5,stroke_fill=(238,243,246),anchor='mm')
-    row=H[int((1130-Y0)*U),:int(300*U):6]; E=[(i*6/U/380,float(v)) for i,v in enumerate(row)]+[(308/380,19),(316/380,16),(326/380,12),(334/380,8),(348/380,7),(362/380,8),(1,7)]
-    one(y,'De oeste a este, a la altura de La Calma',E,None,[],[(.06,11,'La cresta|de fuera'),(.2,14.6,'El valle|de la riada'),(.33,11,'La espalda|del Risco'),(.51,13,'La Calma'),(.655,22.5,'El trineo'),(.735,1.2,'El camino'),(.82,22.5,'El monte|del este'),(.94,12.5,'El puerto')])
+    row=H[int((1130-Y0)*U),:int(300*U):6]; E=[(i*6/U/380,float(v)) for i,v in enumerate(row)]+[(302/380,5),(308/380,19),(316/380,16),(326/380,12),(334/380,8),(348/380,7),(362/380,8),(1,7)]
+    one(y,'De oeste a este, a la altura de La Calma',E,None,[],[(.06,11,'La cresta|de fuera'),(.2,14.6,'El valle|de la riada'),(.33,11,'La espalda|del Risco'),(.51,13,'La Calma'),(.69,14,'El trineo'),(.735,1.2,'El camino'),(.82,22.5,'El monte|del este'),(.94,12.5,'El puerto')])
     ys=range(810,1516,4); f=lambda v:(v-810)/706; v=sm(VALE,10); fl=[(f(a),float(np.interp(a,[p[1] for p in v if p[1]<1330],[p[2] for p in v if p[1]<1330]))) for a in range(810,1318,8)]
     fl+=[(f(1322),9.1),(f(1332),8.2),(f(1344),7.4),(f(1350),7.2),(f(1351),3),(f(1400),3),(f(1430),2.6),(f(1470),1.6),(f(1516),.6)]; bk=[(f(a),float(H[int((a-Y0)*U),:int(70*U)].max())) for a in ys]
     one(y+640,'De norte a sur, bajando por el valle',fl,bk,[],[(.09,8,'La ciudad|del hielo'),(.4,12.6,'El valle de la riada'),(.72,14,'La cascada|parada'),(.83,5,'Rimewater'),(.95,4.4,'El río')])
