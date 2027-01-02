@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.217: los doce escudos giratorios
+
+**Qué trae:** lo aprobado en `escudos-giratorios.md`, con sus nombres, iconos, maestrías y las siete runas.
+
+**Lo que decidí yo:** está en `escudos-giratorios.md` («Al montarlos») y las runas en `runas-formas.md`.
+
+**Por mirar jugando:** si se entiende que pulsar otra vez lanza uno; si con una manada se gastan demasiado pronto; si la última llama, que revienta a dos casillas, tapa demasiado; si da tiempo a lanzar la marmita al rojo; y si distingues de un vistazo cuándo está madura la fruta.
+
 ## v0.216: el rayo se rompe al azar
 
 **Qué trae:** el trazo nuevo del rayo en todos los hechizos, también con Búsqueda, y en los problemas; el icono nuevo de la nova. En el río, la lava, la sima y el derrumbe de Dunstan cae un rayo del cielo en medio. Las barreras, las trampas y los artefactos siguen con el de antes, como estaba acordado.

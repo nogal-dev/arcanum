@@ -118,6 +118,7 @@ const FORMS := {
 	"beam": {"id":"beam","name":"Beam","kind":"derived","parents":["lance","channel"],"ang":0,"desc":"Hold to fire a continuous ray toward your aim that pierces everything in its path.","miles":[[3,"Focus","The beam deals 20% more damage.","Wide beam","The beam is 50% wider.","The beam is 50% wider and 20% stronger."],[8,"Long beam","The beam is 30% longer.","Ignite","The beam applies its status twice as long.","A longer beam that leaves long-lasting statuses."],[14,"Prism","The beam splits in two at its end.","Twin rays","Two parallel rays at 60% damage.","Two parallel rays at full damage, each splitting at its end."],[21,"Burn-in","Enemies kept in the beam take more damage the longer they stay, up to double.","Overheat","Every 2 seconds held, the beam flares along its whole line for 200%.","The beam builds up on its targets and flares every 2 seconds."],[30,"Sunbeam","The beam is three times as wide.","Lens","Beam hits have +25% critical chance.","A beam three times as wide that crits 25% more often."]]},
 	"aura": {"id":"aura","name":"Aura","kind":"derived","parents":["nova","channel"],"ang":0,"desc":"Hold to make the ground round you follow your rules, wherever you walk. Running puts it out.","miles":[[3,"Wider aura","The aura is 25% larger.","Potent","The aura deals 25% more damage.","The aura is 25% larger and 25% stronger."],[8,"Fast pulse","What your aura does takes 20% less time.","Mana well","Each enemy inside gives you 1 mana a second, up to 5.","A faster aura that feeds your mana."],[14,"Repel","The aura pushes enemies out.","Gravity well","The aura pulls enemies in.","The aura pushes them out for a second and pulls them in the next."],[21,"Ward","You take 15% less damage while holding an aura.","Swiftness","You move 20% faster while holding an aura.","While holding an aura you take 15% less damage and move 20% faster."],[30,"Sanctum","The aura heals you for 1% of your health a second.","Release","Letting go strikes everyone inside, and a little beyond, for 150%.","The aura heals you, and letting go of it strikes them all."]]},
 	"barrier": {"id":"barrier","name":"Barrier","kind":"derived","parents":["shield","nova"],"ang":150,"desc":"Shuts you in. It stands three blows, each makes it stronger, and when you open it, it bursts. Press again to open it.","miles":[[3,"Lasting walls","Barriers last 2 seconds longer.","Pent-up","What barriers do when they open is 25% stronger.","Barriers last 2 seconds longer and open 25% stronger."],[8,"Primed","Barriers rise with one blow already stored.","Wide burst","Barriers reach 25% farther when they open.","Barriers rise with one blow stored, and reach 25% farther when they open."],[14,"Haven","Inside your barrier your mana comes back twice as fast.","Thorned walls","What a barrier does while it is closed is 50% stronger.","Your mana comes back twice as fast inside, and a closed barrier does 50% more."],[21,"Fourth blow","Barriers stand one more blow, and it counts.","Ready again","Each blow a barrier stops takes a second and a half off its cooldown.","Barriers stand one more blow, and each one takes a second and a half off the cooldown."],[30,"Aftershock","Half a second after opening, a barrier strikes everyone within 4 squares again for 40%.","Last wall","Below 30% health your barrier rises by itself and costs nothing. Once a minute.","Barriers strike twice when they open, and rise by themselves once a minute when you are badly hurt."]]},
+	"ring": {"id":"ring","name":"Circling shields","kind":"derived","parents":["shield","orb"],"ang":150,"desc":"Three shields go round you for 12 seconds by themselves. Each one stops a blow, wherever it comes from. Press again to throw them, one at a time.","miles":[[3,"Long dance","Your shields go round you 5 seconds longer.","Heavy hand","Thrown, they do 25% more damage.","Your shields last 5 seconds longer, and thrown they do 25% more damage."],[8,"Spoils","Each blow they stop gives you 8 mana.","Long arm","Thrown, they go 40% faster and farther.","Each blow they stop gives you 8 mana, and thrown they go 40% faster and farther."],[14,"Sharp edge","What they do to whoever strikes you, and what they heal, is 40% stronger.","Breather","For half a second after they stop a blow, nothing else reaches you.","What they do on stopping a blow is 40% stronger, and for half a second nothing else reaches you."],[21,"Ready again","Each blow they stop takes a second off their cooldown.","Parting shot","When their time is up, those left throw themselves at the nearest enemies.","Each blow takes a second off the cooldown, and those left at the end throw themselves at the nearest enemies."],[30,"Fourth shield","You have one more.","Second round","When the last one goes, three more come out at once. Every 30 seconds.","You have one more, and every 30 seconds they all come out again when the last one goes."]]},
 	"trap": {"id":"trap","name":"Trap","kind":"derived","parents":["orb","nova"],"ang":210,"desc":"Marks the ground at your aim; it erupts after a short delay.","miles":[[3,"Quick","Traps erupt 40% sooner.","Wide trap","Traps are 30% larger.","Traps erupt sooner and cover 30% more ground."],[8,"Lie in wait","Traps wait up to 8 seconds for an enemy to step on them.","Afterburst","Traps erupt a second time for half damage.","Traps wait up to 8 seconds for an enemy to step on them, and erupt twice."],[14,"Pair","Place two traps per cast.","Triad","Place three traps around your aim at 60% damage.","Place three traps per cast at full damage."],[21,"Chain reaction","An eruption sets off nearby traps.","Imprinted","Trap eruptions apply their status twice as long.","Eruptions set off nearby traps and leave long-lasting statuses."],[30,"Minefield","Up to five traps wait for enemies, for up to a minute.","Trap storm","Every fourth trap cast also places traps under up to three enemies.","Traps wait up to a minute, and every fourth cast seeds traps under enemies."]]},
 }
 
@@ -134,11 +135,12 @@ const FORM_BASE := {
 	"beam": {"dmg":7,"cd":0,"mana":20},
 	"aura": {"dmg":7,"cd":0,"mana":17},
 	"barrier": {"dmg":16,"cd":12,"mana":26},
+	"ring": {"dmg":14,"cd":8,"mana":24},
 }
 
 const FORM_FIRST := 3
 
-const FORM_IDS := ["orb","chain","lance","wave","nova","channel","shield","orbit","beam","aura","trap","barrier"]
+const FORM_IDS := ["orb","chain","lance","wave","nova","channel","shield","orbit","beam","aura","trap","barrier","ring"]
 
 const FORM_POOL := [
 	[[0.1,"dmg","{n} damage"],[0.08,"cdr","{n} cooldown recovery"]],
@@ -153,17 +155,18 @@ const HELD := ["channel","orbit","beam","aura"]
 ## How much of your critical chance each form keeps (owner, 21 December): forms that strike many at once crit less
 ## often, because when they do, every enemy they reach takes it. Held forms roll on every pulse, each small.
 const CRIT_COEF := {"orb": 1.0, "lance": .8, "chain": .8, "trap": .8, "wave": .7, "nova": .6, "shield": 1.0,
-	"channel": 1.0, "orbit": 1.0, "beam": 1.0, "aura": 1.0, "barrier": .6}
+	"channel": 1.0, "orbit": 1.0, "beam": 1.0, "aura": 1.0, "barrier": .6, "ring": .8}
 ## Critical tiers (owner, 21 December): chance past 100% is the chance of an overcrit, past 200% of a double
 ## overcrit. Each tier multiplies the hit by this again (1.5, 2.25, 3.4): reaching them takes a late-game build.
 const CRIT_MULT := 1.5
 
 const NEIGH := {
-	"orb": ["lance","nova","chain","trap","orbit"],
+	"orb": ["lance","nova","chain","trap","orbit","ring"],
 	"lance": ["orb","nova","chain","wave","beam"],
 	"nova": ["orb","lance","trap","wave","aura","barrier"],
 	"channel": ["orbit","beam","aura"],
-	"shield": ["nova","channel","barrier"],
+	"shield": ["nova","channel","barrier","ring"],
+	"ring": ["shield","orb"],
 	"barrier": ["shield","nova"],
 	"chain": ["orb","lance"],
 	"trap": ["orb","nova"],

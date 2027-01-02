@@ -315,6 +315,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if not Beams.on.is_empty() and Beams.dozes(e, dt, zone): continue
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
 		if e.has_meta("hooked") and Channels.hooked(e, dt, zone): continue
+		if e.has_meta("masked") and Rings.masked(e, dt, zone): continue
 		if e.has_meta("spun") and Shields.spun(e, dt, zone): continue
 		if e.has_meta("moth") and Traps.moth(e, dt, zone): continue
 		if e.has_meta("scared") and not e.has_meta("aloft") and Waves.scared(e, dt, zone): continue

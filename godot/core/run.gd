@@ -49,6 +49,7 @@ var counters := {}
 var pulse_t := 0.0
 var orbs: Array = []
 var BEAMS := []      # (your beams: Beams)
+var RINGS := []         # (your circling shields, and those you have thrown: Rings)
 var BARRIERS := []      # (your barriers, shut and as they burst: Barriers)
 var AURAS := []         # (your auras, and what is left of them: Auras)
 ## Seconds left in which hits carry an extra element (Convergence).
@@ -164,7 +165,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); Beams.wipe(BEAMS); BEAMS = []; Barriers.wipe(); BARRIERS = []; Auras.wipe(); AURAS = []; ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); Beams.wipe(BEAMS); BEAMS = []; Barriers.wipe(); BARRIERS = []; Rings.wipe(); RINGS = []; Auras.wipe(); AURAS = []; ORBITS = []; Orbits.wipe(); Waves.wipe(WAVES); WAVES = []; HeldRunes.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})

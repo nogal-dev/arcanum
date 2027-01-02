@@ -31,6 +31,7 @@ func _draw() -> void:
 			if not Artifacts.acts.is_empty(): ArtifactFX.over(OrbFX.on(self))
 			if not Run.BARRIERS.is_empty(): BarrierFX.over(OrbFX.on(self), Run.time)
 			elif has_meta("orbs"): BarrierFX.bare(get_meta("orbs"))
+			if not Run.RINGS.is_empty(): RingFX.over(OrbFX.on(self), Run.time)
 			if not Run.AURAS.is_empty(): AuraFX.over(OrbFX.on(self), Run.time)
 			RimeFoes.bound(self)
 		Layer.TEXT: _text()
@@ -86,6 +87,7 @@ func _ground() -> void:
 	for w in Run.CHANS: ChannelFX.ground(fx, w, t_now)
 	BeamFX.ground(fx, t_now)
 	if not Run.BARRIERS.is_empty(): BarrierFX.ground(fx, t_now)
+	RingFX.ground(fx, t_now)
 	AuraFX.ground(fx, t_now)
 	ShieldFX.ground(fx, t_now)
 	ChainFX.ground(fx, t_now)
@@ -180,6 +182,7 @@ func _air() -> void:
 	if not Run.BARRIERS.is_empty():
 		BarrierFX.top(fx, Run.time)
 		BarrierFX.back(fx)
+	RingFX.top(fx, Run.time)
 	AuraFX.top(fx, Run.time)
 	ShieldFX.top(fx, Run.time)
 	ChainFX.top(fx, Run.time)

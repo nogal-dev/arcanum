@@ -25,6 +25,8 @@ const NAMES := {
 		"light": "Inner Radiance", "dark": "Hands of the Abyss"},
 	"barrier": {"fire": "Cradle of the Phoenix", "water": "Jellyfish Embrace", "earth": "Ancient Tortoise", "wind": "Vacuum Bell", "lightning": "Plasma Sphere", "steel": "Thundering Toll", "plant": "Guardian of the Forest", "frost": "Polar Refuge",
 		"sand": "Alcazar of Sand", "steam": "Maddened Balloon", "light": "Iridescent Prism", "dark": "Cloak of Bats"},
+	"ring": {"fire": "Heirs of the Sun", "water": "Jailer Bubbles", "earth": "Lunar Gravity", "wind": "Whirls of Escape", "lightning": "Galvanic Trinity", "steel": "Dancing Shields", "plant": "Fleeting Orchard", "frost": "Razor Flakes",
+		"sand": "Claws of the Oasis", "steam": "Furious Cauldrons", "light": "Halos of Mercy", "dark": "Masks of Discord"},
 	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
 		"light": "False Dawn", "dark": "Wolf's Maw"},
 	"aura": {"fire": "Soul of the Hearth", "water": "Leviathan", "earth": "Weight of the World", "wind": "Eye of the Typhoon", "lightning": "Ionized Cage", "steel": "Iron Urchin", "plant": "Poison Garden", "frost": "Frost Retinue", "sand": "Drought", "steam": "Overpressure",
@@ -53,7 +55,7 @@ const CHANGE_H := "Change spell"
 const CHOOSE_H := "Choose a spell"
 const CHANGE_HINT := "The spells you have made. You can carry the same one on several keys."
 const MANY := {"": "All of them", "orb": "Orbs", "chain": "Chains", "lance": "Lances", "wave": "Waves", "nova": "Novas", "channel": "Streams",
-	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps", "barrier": "Barriers"}
+	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps", "barrier": "Barriers", "ring": "Circling shields"}
 const NO_KEY := "On no key"
 const WHERE := "Which one does it replace?"
 const KEEP := "None for now"

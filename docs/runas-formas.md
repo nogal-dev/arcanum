@@ -48,6 +48,18 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 | | Órbita y aura | Al encenderla, junto a quien apuntes, hasta a 6 casillas |
 | **Géminis** | Nova y aura | Una en ti y otra a 3 casillas, hacia donde apuntas, al 60 %. A quien coja el cruce le dan las dos |
 
+## Los escudos giratorios (v0.217, decidido por Claude)
+
+| Runa | Qué hace |
+|---|---|
+| **Inversión** | Cambia el ritmo al que giran, vuelan y maduran |
+| **Búsqueda** | Lanzados, giran hacia el más cercano |
+| **Lejanía** | Giran alrededor del enemigo al que apuntas y paran sus golpes al salir. De los demás no te cubren |
+| **Resonancia** | Un segundo después del último sale otro solo, 4 segundos y a media fuerza. Su espera es la mitad más larga |
+| **Estela** | Su elemento, donde se rompe uno. Tres manchas como mucho |
+| **Paso** | Si da a alguien, apareces a su lado, cada 3 segundos. El viento te lanza hacia donde apuntas, la mitad más lejos |
+| **Géminis** | Cada uno que lanzas sale doble, al 60 % cada uno |
+
 ## Lo que hay que vigilar
 
 - **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.

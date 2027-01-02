@@ -267,7 +267,7 @@ func _physics_process(dt: float) -> void:
 	# casting: one action per slot; held forms run while their button is down
 	var out := [false, false, false, false]      # (a chain already out answers to its own key: caught, or torn off)
 	if not Conjure.is_open() and not Run.eat_click:
-		for i in 4: out[i] = (Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])) or (Save.d.slots[i].form == "wave" and Waves.button(i, slots[i])) or (Save.d.slots[i].form == "barrier" and Barriers.button(i, slots[i]))
+		for i in 4: out[i] = (Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])) or (Save.d.slots[i].form == "wave" and Waves.button(i, slots[i])) or (Save.d.slots[i].form == "barrier" and Barriers.button(i, slots[i])) or (Save.d.slots[i].form == "ring" and Rings.button(i, slots[i]))
 	var unbroken := 1.0
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3

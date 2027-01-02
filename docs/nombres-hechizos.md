@@ -245,7 +245,7 @@ Efectos en `muros.md`, aprobados. Los doce nombres, elegidos por el dueño el 28
 
 ### Escudos giratorios: escudo y orbe
 
-Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
+Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre. Montados en la v0.217.
 
 | Elemento | Español | Inglés |
 |---|---|---|

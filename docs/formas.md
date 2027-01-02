@@ -45,7 +45,7 @@ De las cuatro, en el juego está la barrera. La idea es de `design.md`. Las cuat
 | Forma | De qué sale | Qué es | Efectos | Nombres | Montada |
 |---|---|---|---|---|---|
 | Muro | Escudo + lanza | Una pared que se queda donde la pones; reacciona con tus hechizos, y sirve para estrellarlos contra ella (`choques.md`) | Sí (`muros.md`) | Sí | No |
-| Escudos giratorios | Escudo + orbe | Tres que dan vueltas a tu alrededor: cada uno lo gastas en parar un golpe o en lanzarlo | Sí (`escudos-giratorios.md`) | Sí | No |
+| Escudos giratorios | Escudo + orbe | Tres que dan vueltas a tu alrededor: cada uno lo gastas en parar un golpe o en lanzarlo | Sí (`escudos-giratorios.md`) | Sí | Sí (v0.217) |
 | Barrera | Escudo + nova | Te encierras, aguantas hasta tres golpes, y al abrirla revienta | Sí (`barreras.md`) | Sí | Sí (v0.214) |
 | Armadura | Escudo + canalización | La enciendes y la apagas, va contigo, y los golpes te quitan maná en vez de vida | Sí (`armaduras.md`) | Sí | No |
 

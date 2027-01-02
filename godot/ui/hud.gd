@@ -156,6 +156,11 @@ func _draw() -> void:
 			var low: bool = P.mana < MagicData.FORM_BASE[s.form].mana * (.2 if held else 1.0)
 			Icons.spell(self, s.el, s.form, box.get_center() - Vector2(0, 7 if held else 0), 40 if held else 48, (.35 if low else 1.0) * dim)
 			if cd > 0: _sweep(box, cd)
+			# (how many are left round you)
+			if s.form == "ring":
+				for w in Run.RINGS: if w.slot == i:
+					var n: int = w.ones.size()
+					for k in n: if w.ones[k].on != "gone": draw_circle(Vector2(x + SZ / 2 + (k - (n - 1) / 2.0) * 11, y0 + SZ - 6), 3.4, Color(Color.WHITE if w.ones[k].on == "on" else c, dim), true, -1.0, true)
 			if on:
 				Look.rrect_line(self, box.grow(3), 11, Color(1, 1, 1, (.5 + .5 * sin(Run.time * 10)) * dim), 2)
 			var inf = Rules.slot_infusion(i)

@@ -707,6 +707,10 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 			dodged(el, form, true, from.get("who", ""))
 		return
 	if Shields.guarded(from): return
+	# (those that go round you; of a master's great blow, half)
+	if not Run.RINGS.is_empty():
+		dmg *= Rings.takes(dmg, form, from)
+		if dmg <= 0: return
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
 	# from higher ground, harder (v0.68)

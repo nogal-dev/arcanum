@@ -1,6 +1,6 @@
 # Los escudos giratorios, elemento por elemento (escudo + orbe, 28 de diciembre)
 
-**Los doce, aprobados por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. La idea de varios escudos girando a tu alrededor es de `design.md`.
+**Los doce, aprobados por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Montados en la v0.217.** Los nombres, en `nombres-hechizos.md`. La idea de varios escudos girando a tu alrededor es de `design.md`.
 
 ![Boceto](escudos-giratorios.png)
 
@@ -41,6 +41,16 @@ Daños sobre un golpe normal de 100.
 - **Vapor** (cambiado por el dueño, 2 de enero de 2027: antes eran tres golpes cada una, nueve en total, y hasta 720 de daño): con la caldera al rojo, las otras dos ya no paran, solo se lanzan. Si lanzas una antes de tiempo, se lleva uno de los golpes que quedaban por parar. Como mucho, 320 entre las tres.
 - **Luz:** cuanto más fuerte es el golpe que te iban a dar, más te cura; la fruta madura cura siempre lo mismo. Al lanzarlo no cura (dueño: que no sea todo curar): el halo se abre encima de ellos, baja y se cierra. Si alguien lucha contigo, un halo tuyo también le para un golpe a él.
 - **Oscuridad:** la máscara abre la boca y se traga el golpe, y de la sombra de otro enemigo sale lo mismo que te iba a dar, en negro: el brazo, la espada o la flecha (de la idea del dueño). A élites la máscara les dura la mitad. A jefes no se les queda puesta: solo el daño.
+
+## Al montarlos (v0.217, decidido por Claude)
+
+- **Maná 24.** Los 8 segundos de espera cuentan desde que se va el último.
+- **Dónde se ve cuántos quedan:** unos puntos en el hechizo de la barra.
+- **Hielo:** si solo quedan esquirlas, al pulsar salen ellas solas.
+- **Si tienes una roca pegada,** el que lanzas sale de ti y no se estrella contra ella.
+- **Una ráfaga de la misma mano** (menos de 0,2 s) cuenta como un golpe.
+- **Maestrías:** nivel 3, Danza larga (5 segundos más) o Mano pesada (lanzados, 25 % más); nivel 8, Botín (8 de maná por golpe parado) o Brazo largo (lanzados, 40 % más rápido y lejos); nivel 14, Canto afilado (40 % más de daño y de cura al parar) o Respiro (medio segundo intocable tras parar); nivel 21, la espera baja un segundo por golpe parado, o Despedida (al acabar el tiempo, los que quedan se lanzan solos); nivel 30, Cuarto escudo (en vapor, un golpe más) o Segunda ronda (salen tres más al momento, cada 30 segundos).
+- **Runas:** en `runas-formas.md`.
 
 ## Lo que hay que vigilar
 

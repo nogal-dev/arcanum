@@ -172,7 +172,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		mods.born = _free_point(far_point(Vector2(tx, ty), mods))
 		for r in [22, 13]: Run.ring(mods.born.x, mods.born.y, r, C(el), .28)
 	var cast := func(b: float):
-		if rn.has("gemini") and not form in ["shield", "barrier"] and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
+		if rn.has("gemini") and not form in ["shield", "barrier", "ring"] and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
 	if el == "light": Flames.fire(base, mods)
@@ -180,7 +180,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if not Run.ORBITS.is_empty(): Orbits.copy(form, el, base, mods, Vector2(tx, ty))
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and form == "shield": Run.after(RuneData.ECHO_T, func(): _shield(el, base, mods, Run.P.aim.x, Run.P.aim.y, true))
-	elif rn.has("resonance") and form != "barrier" and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+	elif rn.has("resonance") and not form in ["barrier", "ring"] and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
 	Run.fx_ctx = {}
 
 
@@ -194,6 +194,7 @@ static func _form(form: String, el: String, base: float, mods: Dictionary, tx: f
 		"trap": _trap(el, base, mods, tx, ty)
 		"wave": _wave(el, base, mods, tx, ty)
 		"barrier": Barriers.cast(el, base, mods, Vector2(tx, ty))
+		"ring": Rings.cast(el, base, mods, Vector2(tx, ty))
 
 
 # ---------- runes (v0.69) ----------
@@ -781,6 +782,7 @@ static func update_spells(dt: float) -> void:
 				p.life = 0.0
 				p.hit.append(P)
 				continue
+			if not Run.RINGS.is_empty() and Rings.meets(p): continue
 			if not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
 				# Blocked by your shield; with Reflect it flies back as yours.
 				var w: Dictionary = Shields.struck
@@ -925,6 +927,7 @@ static func update_spells(dt: float) -> void:
 	Orbits.update(dt)
 	Waves.update(dt)
 	Barriers.update(dt)
+	Rings.update(dt)
 	Auras.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
