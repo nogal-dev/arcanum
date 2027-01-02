@@ -21,7 +21,12 @@ def paint():
     sn=soft((94-Xp+wide*46+big*34+mid*9)/16)*soft((Yp-128+big*20)/12); lay(sn,blend((236,240,246),(206,218,234),soft((nz(9,8)-.45)*3))*(.5+lit*.5+fine*.05)[...,None])
     # the salt flat ends here, a level or two above the river, and runs over in terraces that the water builds by itself
     sm_=mask(rough(SALT_,5,.8,4)); ds=far(np.asarray(Image.fromarray((sm_*255).astype('uint8')).resize((w//4,h//4)))>127); ds=np.asarray(Image.fromarray(ds).resize((w,h),Image.BICUBIC))*4/S; span=soft((Xp-34+big*16)/10)*soft((118-Xp+big*16)/10); reach=ds+(nz(13,41)-.5)*9+mid*1.2
-    lay(soft((9+big*14-ds)/8)*.7,(214,212,214)); T=(reach>0)&(reach<36)&(span>.4)&~sm_; f=(reach/5.2)%1; lv=reach//5.2; lay(blur(T,5)*.95,(228,226,230)); pool=T&(f>.16)&(f<.84); lay(blur(pool,2),blend((120,186,204),(214,206,222),soft(reach/36+big*.6))*(1+soft((nz(1.6,44)-.7)*6)*.25)[...,None]); rim=T&(f>=.84); lay(blur(rim,1.2),(250,249,250)); lay(blur(T&(f<.16),1.5)*.75,(134,126,142))
+    T=(reach>0)&(reach<36)&(span>.4)&~sm_; f=(reach/5.2)%1; lv=reach//5.2
+    # nothing green by the salt: a white crust, cracked mud, red plants that bear it, and only then dry grass
+    u=np.asarray(Image.fromarray(((T|sm_)*255).astype('uint8')).resize((w//4,h//4)))>127; du=np.asarray(Image.fromarray(far(u)).resize((w,h),Image.BICUBIC))*4/S+big*7+mid*1.6; global SALTY; SALTY=du
+    lay(soft((27-du)/12)*.85,blend((186,172,120),(170,156,106),soft((nz(4,45)-.4)*4))); lay(soft((15-du)/4),blend((166,148,126),(186,172,154),soft((nz(6,46)-.42)*4)))
+    c1,c2=nz(2.6,47),nz(2.2,48); crack=np.maximum(np.abs(c1-.5)<.022,np.abs(c2-.5)<.022); lay(blur(crack,.8)*soft((13-du)/3)*.6,(112,94,80)); lay(soft((nz(3,49)-.5+(6-du)*.07)*7)*soft((11-du)/3)*.9,(236,233,236)); LV=np.where(du<19,97,LV)
+    lay(blur(T,5)*.95,(228,226,230)); pool=T&(f>.16)&(f<.84); lay(blur(pool,2),blend((120,186,204),(214,206,222),soft(reach/36+big*.6))*(1+soft((nz(1.6,44)-.7)*6)*.25)[...,None]); rim=T&(f>=.84); lay(blur(rim,1.2),(250,249,250)); lay(blur(T&(f<.16),1.5)*.75,(134,126,142))
     a=blur(sm_,2); hexa=soft((np.abs(np.sin(Xp*.42+mid*.5)*np.sin((Xp*.5+Yp*.87)*.42)*np.sin((Xp*.5-Yp*.87)*.42))<.03)*1.); lay(a,blend((196,196,222),(160,162,200),soft((nz(26,42)-.38)*3))*(1+soft((nz(18,43)-.6)*5)*.16+fine*.03)[...,None]); lay(a*hexa*.3,(226,226,240)); LV=np.where(T,98,LV)
     # the river, from the gorge; its slack water by the village, and the corner where what nobody wants ends up
     d,sd,al=along(sm(RIVER,26)); hw=np.interp(Xp,*HALF).astype('float32'); cove=np.hypot((Xp-84)/12,(Yp-146)/9)*9-9; r=np.minimum(d-hw,cove)+mid*.7; LV=np.where(r<1,98,LV); lay(soft((3.2-r+big*2)/2.4)*.8,blend((122,112,84),(150,150,146),soft((110-Xp)/50))); lay(soft((1.1-r)*2),(70,88,98)); dep=soft(-r/6); lay(soft((.4-r)*3),blend((112,160,180),(52,104,140),dep)*(1+fine*.06)[...,None]); fl=soft((nz(7,13,.55)-.66)*9); lay(soft(-r)*fl*.5,(196,220,230)); lay(soft(-r)*soft((54-Xp)/20)*soft((nz(3,17,.8)-.42)*5)*.75,(232,242,248))
@@ -86,6 +91,12 @@ def things(LV,r,sn):
             if k>=n: return
             x,y,z=g.uniform(box[0],box[2]),g.uniform(box[1],box[3]),g.uniform(r0,r1)
             if (test is None or test(x,y)) and free(x,y,z): f(x,y,z); spots.append((x,y,z*.6)); k+=1
+    k=0
+    for _ in range(9000):                                                  # the red plants
+        x,y=g.uniform(0,160),g.uniform(0,125); q=px(SALTY,x,y)
+        if k>520: break
+        if at(x,y)!=97 or not 5<q<18 or math.sin(x*.35)+math.sin(y*.42+x*.1)<-.3 or any(min(math.dist((x,y),p) for p in l[::4])<wd/2+.8 for l,wd in lines): continue
+        k+=1; z=g.uniform(.5,1.1); c=g.choice(((150,74,66),(166,92,74),(132,64,70),(170,124,88),(146,112,78))); i.shade(ring(x+.1,y+.1,z*.6,7),.25); [i.line([(x+o*z*.16,y+z*.3),(x+o*z*.42,y-z*g.uniform(.35,.8))],mix(c,(206,120,96),g.random()*.35),2.2) for o in(-2,-1,0,1,2)]
     def leafy(x,y,z): c=g.choice(((116,142,78),(128,146,82),(104,134,76))); i.shade(ring(x+z*.3,y,z*.8,9),z*1.6); q=[(x+(u-x)*1.15+z*.2,y+(v-y)*.86) for u,v in ring(x,y,z,9)]; i.poly(rough(q,g.randrange(999),z*.16,2),mix(c,(30,46,24),.35)); i.poly(rough([(x+(u-x)*.76,y+(v-y)*.74-z*.1) for u,v in q],g.randrange(999),z*.14,2),c)
     R1=lambda x,y,z:i.stone(x,y,z,g,mix((168,162,148),(196,200,208),float(px(sn,x,y)))); P_=lambda x,y,z:i.pine(x,y,z,g,.6*float(px(sn,x,y))); al_=(0,0,272,269)
     grow(60,P_,1.1,2.2,(40,140,130,269)); grow(70,leafy,1.2,2.5,(190,0,272,210),lambda x,y:math.sin(x*.11)+math.sin(y*.09+1)>-.2); grow(40,leafy,1.1,2.2,(110,170,240,269),lambda x,y:math.sin(x*.1+1)+math.sin(y*.12)>.2); grow(26,leafy,1.1,2.1,(120,40,200,100)); grow(9,R1,2,3.4,al_); grow(80,R1,.4,1.3,al_)

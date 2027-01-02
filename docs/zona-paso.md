@@ -1,6 +1,6 @@
 # El paso del río
 
-Entre Los llanos altos, la ciudad del rayo y el campo de batalla. 272 × 269 casillas. **La idea, aprobada por el dueño** (2 de enero de 2027): el hueco del salar se parte en dos zonas, esta y El tendido. **El plano y los sitios, propuesta de Claude, pendiente de su sí.**
+Entre Los llanos altos, la ciudad del rayo y el campo de batalla. 272 × 269 casillas. **La idea, aprobada por el dueño** (2 de enero de 2027): el hueco del salar se parte en dos zonas, esta y El tendido. **El plano y los sitios, de Claude, aprobados** (mismo día).
 
 ![El plano](zonas/paso-del-rio.jpg)
 
@@ -23,7 +23,7 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 3. **La barrera.** Troncos atados y cuatro hombres con ganchos.
 4. **El muelle.** Una mesa de gigante. De aquí salen las barcazas.
 5. **La nevera.** Bajo la loma: hielo, paja y sal.
-6. **Las terrazas de sal.** El salar está más alto y rebosa. El agua deja la sal en bordes blancos que se hacen solos.
+6. **Las terrazas de sal.** El salar está más alto y rebosa. El agua deja la sal en bordes blancos que se hacen solos. **La orilla del salar nunca linda con hierba** (dueño): primero costra blanca, luego barro agrietado, matas rojas que aguantan la sal, y solo después pasto seco. Unas veinte casillas en total. Vale igual para la ciudad del rayo y El tendido.
 7. **La torre de la campana.** Avisa cuando baja un trozo grande, para que se aparten los de la barrera. Desde arriba, la vista de frente de la zona: la garganta, y el hielo que viene.
 8. **La habitación.** Un cuarto entero, encallado en la orilla. Ningún gancho puede con él. Qué hay dentro, por decidir.
 9. **El remanso.** Donde acaba lo que nadie quiere: cartas, juguetes, retratos.
@@ -43,4 +43,4 @@ Dentro de algunos trozos viene media habitación, y el pueblo está hecho con es
 
 ## Lo que falta
 
-El sí al plano. La misión y las criaturas, sin pensar. En el río ya había gansos de fuelle (`zona-batalla.md`), y en la nieve puede salir el gusano de escarcha.
+La misión y las criaturas, sin pensar. En el río ya había gansos de fuelle (`zona-batalla.md`), y en la nieve puede salir el gusano de escarcha.
