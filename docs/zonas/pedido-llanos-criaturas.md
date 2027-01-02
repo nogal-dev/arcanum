@@ -102,7 +102,7 @@ El haz lo pinta el juego.
 
 **Piezas sueltas:** los dos brazos, aparte. Cuatro jirones sueltos.
 
-**Variantes:** tres, por lo que llevan en la cabeza: casco redondo, casco con cresta y capucha de mago.
+**Variantes:** dos, elegidas por el dueño sobre los bocetos: casco con cresta y capucha de mago. Una por cada bando (idea suya): la cresta, la Orden; la capucha, el Círculo. Se distinguen por la silueta, sin emblema.
 
 Aquí la sombra es el dibujo: sin otra debajo. El juego pone el temblor del borde.
 
