@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.221: lo que queda en el suelo hace lo que parece
+
+**Qué trae:** tu regla del 2 de enero. Las brasas que deja la trampa de una criatura queman, en el hielo resbalas, las raíces y las chispas te sujetan medio segundo, la arena te frena y el vapor te debilita. Las gotas de escoria queman mientras están al rojo.
+
+**Lo que decidí yo:** el hielo se queda segundo y medio en vez de 0,9, para que se note. Una esquiva pasa por encima de todo sin que te haga nada. Estas quemaduras no las para el escudo ni enseñan, pero sí cuentan como que te ha tocado. También queman a quien va contigo.
+
+**Lo que me deja dudas:** si el hielo de la Bruja de la Escarcha molesta demasiado junto con sus otros ataques.
+
 ## v0.220.1: la comadreja y el gusano enseñan una forma
 
 **Qué trae:** la comadreja de viento enseña también órbita y el gusano de hielo también lanza, como acordaste el 2 de enero.

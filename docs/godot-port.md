@@ -658,3 +658,5 @@ v0.219: natures by the body (`NatureData.NATURES`, more of them; "each" keeps wh
 v0.220: the Galecrag's pieces (`assets/crag`, by `pieces.cjs`, sizes in `pieces.json`). `RopeArt.band` lays a picture along a strip that bends (bridge decks and rails, nets, flags, the finish cloth); `put` lays one piece with its turn and shade. A texture that is only loaded inside `_draw` and held by nobody is gone before it is painted, and what it covered comes out white: keep it in a variable. `Window.face` in `land.py` takes `fade` (a wall that comes undone in the cloud) and `till` (how far south it goes). Big things placed by hand in a zone's script need their `w` and `h`, or `rocks.py` lays the new rock half a square off.
 
 v0.220.1: an attack made with the body may say `like: <form>` (`WorldData.ENEMIES`): `Combat._face_form` and `Bestiary._teach` give `BestiaryData.LIKE` of that form.
+
+v0.221: what lies on the ground works on you while it is seen: `Traps._left` (creatures' traps, numbers in `TrapData.LEFT`, state in `Traps.yours`) and `ForgeFoes.tread` (the slag's drops). `Traps.treads` says if the ground can reach you at all.

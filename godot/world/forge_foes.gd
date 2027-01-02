@@ -188,6 +188,7 @@ static func blast(p: Vector2, r: float) -> void:
 # ---------------------------------------------------------------- the slag's drops
 
 const DRIP := 3.2
+const RED := 1.5      # it glows this long, and burns
 
 ## Now and then, as it crawls, it leaves a drop that goes cold.
 static func _drips(e: Enemy, dt: float) -> void:
@@ -196,12 +197,21 @@ static func _drips(e: Enemy, dt: float) -> void:
 	if e.act.drip > 0: return
 	e.act.drip = .8 + randf() * .9
 	var p := e.position - e.velocity.normalized() * 13 * StoneArt.big(e) + Vector2(randf_range(-4, 4), randf_range(-4, 4))
-	Run.FX.append({"type": "drip", "x": p.x, "y": p.y, "t": DRIP, "life": DRIP, "c": Color.WHITE, "turn": randf() * TAU, "k": StoneArt.big(e) * randf_range(.8, 1.15), "tr": {"x": p.x, "y": p.y, "storey": e.storey}})
+	Run.FX.append({"type": "drip", "x": p.x, "y": p.y, "t": DRIP, "life": DRIP, "c": Color.WHITE, "turn": randf() * TAU, "k": StoneArt.big(e) * randf_range(.8, 1.15), "burns": e.dmg * ForgeFoeData.DROP, "by": e, "who": e.def.id, "tr": {"x": p.x, "y": p.y, "storey": e.storey}})
+
+
+## Trodden on while it glows, a drop burns you, once.
+static func tread() -> void:
+	for f in Run.FX:
+		if f.type != "drip" or f.burns <= 0 or f.life - f.t >= RED: continue
+		if Run.P.position.distance_to(Vector2(f.x, f.y)) > Run.P.r + 4 * f.k or not Storeys.reaches(f.tr.storey, Run.P) or not Traps.treads(): continue
+		Traps.scald(f.burns, {"who": f.who, "by": f.by})
+		f.burns = 0.0
 
 
 static func drip(ci: CanvasItem, f: Dictionary) -> void:
 	var age: float = f.life - f.t
-	var t := pic("fresh" if age < .7 else ("warm" if age < 1.5 else "cold"))
+	var t := pic("fresh" if age < .7 else ("warm" if age < RED else "cold"))
 	ci.draw_set_transform(Vector2(f.x, f.y), f.turn, Vector2.ONE * T / px("cinderling") * f.k * minf(1, .4 + age * 4))
 	ci.draw_texture(t, -t.get_size() / 2, Color(1, 1, 1, clampf(f.t / .7, 0, 1)))
 	ci.draw_set_transform(Vector2.ZERO)

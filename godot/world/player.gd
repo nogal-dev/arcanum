@@ -224,7 +224,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	if Artifacts.braced(Vector2(kx, ky) - _own):
 		kx = _own.x
 		ky = _own.y
-	var ice := zone.on_ice(position)
+	var ice: bool = zone.on_ice(position) or Traps.yours.has("ice")
 	var want := mv * speed
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want

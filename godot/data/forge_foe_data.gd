@@ -47,3 +47,5 @@ const RUB_STOP := 9.0
 const RUB_FLOOR := 15.0
 const HURTS := 3.0
 const POT_R := .15          # a crucible
+## What a drop of the slag burns, of its damage, if you tread on it while it glows.
+const DROP := .2

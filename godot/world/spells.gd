@@ -919,6 +919,7 @@ static func update_spells(dt: float) -> void:
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
 	Traps.update(dt)
+	ForgeFoes.tread()
 	Novas.update(dt)
 	Lances.update(dt)
 	HeldRunes.update(dt)

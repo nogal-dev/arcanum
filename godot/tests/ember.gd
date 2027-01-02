@@ -6,7 +6,7 @@ const FIVE := ["imp", "cinderling", "flarecaller", "emberlancer", "forgegolem"]
 
 func run(runner) -> void:
 	t = runner
-	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "size", "room", "stray", "film"]
+	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "size", "room", "stray", "film", "drops"]
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a.get_slice("-", 0) in parts)
 	for part in parts:
 		for a in only: if a.get_slice("-", 0) == part:
@@ -356,3 +356,18 @@ func _film(id: String) -> void:
 		cam.global_position = mid
 		await t.step(1)
 		if i % 2 == 0: await t.shot("look/film-%s-%03d.jpg" % [id, i / 2])
+
+
+## A drop of slag burns whoever treads on it while it glows, once; cold, or dashed over, nothing.
+func _drops() -> void:
+	var e := await _alone("cinderling", Vector2(300, 0), 99.0)
+	var P: Player = t.player()
+	for q in [[.2, 0.0, true], [.9, 0.0, true], [1.7, 0.0, false], [.2, 2.0, false]]:
+		Run.FX.clear()
+		P.hp = P.max
+		P.iframes = q[1]
+		Run.FX.append({"type": "drip", "x": P.position.x, "y": P.position.y, "t": ForgeFoes.DRIP - q[0], "life": ForgeFoes.DRIP, "c": Color.WHITE, "turn": 0.0, "k": 1.0, "burns": e.dmg * ForgeFoeData.DROP, "by": e, "who": "cinderling", "tr": {"x": P.position.x, "y": P.position.y, "storey": e.storey}})
+		await t.step(20)
+		var lost: float = P.max - P.hp
+		print("      %.1f s old: %.1f" % [q[0], lost])
+		t.check((lost > 1 and lost < 4) if q[2] else lost < .01, "a drop %.1f s old %s" % [q[0], "burns" if q[2] else "doesn't (dashing: %s)" % (q[1] > 0)])

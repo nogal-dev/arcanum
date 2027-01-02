@@ -129,6 +129,7 @@ static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	# (wading a ford or a flood, or carried by a wind you conjured)
 	var f := Crossing.pace(e.position) * Sinking.pace(e.position) * Pulse.pace(e.position) * Artifacts.winds(e)
 	if e.held > 0: f *= .25
+	if e == Run.P: f *= Traps.yours.get("pace", 1.0)
 	if e.has_meta("paced"): f *= Channels.pace(e)
 	if not Run.WAVES.is_empty(): f *= Waves.pace(e)
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
@@ -487,7 +488,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.yielded == "": e.aggro = true
 	Sight.noise(e.position, el)
 	if el != "": Sound.play("hit_" + el, e.position)
-	var d: float = base * (1 + mods.dmg)
+	var d: float = base * (1 + mods.dmg) * Traps.yours.get("weak", 1.0)
 	if el == "earth": d *= 1.3
 	# "+X% damage to Burning enemies": only the status of this spell's own element
 	if e.st[el] > 0: d *= 1 + mods.vsStatus

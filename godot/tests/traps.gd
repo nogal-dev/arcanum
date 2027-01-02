@@ -3,7 +3,7 @@ extends "res://tests/stone.gd"
 ## cast: thrown for real, with what mastery changes in them; harm: what each does to whoever it catches; hold: who can walk and attack; wait: those that lie in wait; again: Afterburst; theirs: a creature's;
 ## solo-<element>: that one alone, from close, for a video (the owner wants them one at a time);
 ## one, two: five elements each, frames to test/look; many: how long a frame takes.
-const ALL := ["cast", "harm", "hold", "wait", "again", "theirs", "strong", "one", "two", "red", "many", "lantern", "pit"]
+const ALL := ["cast", "harm", "hold", "wait", "again", "theirs", "strong", "one", "two", "red", "many", "lantern", "pit", "left"]
 const HALF := {"one": ["fire", "water", "earth", "wind", "lightning"], "two": ["steel", "plant", "frost", "sand", "steam"]}
 const LOOK := "C:/Users/Nogal/Documents/ClaudeCode/Arcanum/test/look"
 
@@ -265,11 +265,11 @@ func _strong() -> void:
 		if el != "lightning": t.check(top[2] == 0.0 and top[1] > 0, "%s: a master doesn't leave the ground" % el)
 
 
-## A creature's: it hurts you once, and what is left of it does nothing.
+## A creature's: its blow hurts you once (what it leaves: left).
 func _theirs() -> void:
 	await _open()
 	var P: Player = t.player()
-	for el in ["fire", "frost", "earth"]:
+	for el in ["frost", "earth"]:
 		_clean()
 		await t.step(3)
 		P.hp = P.max
@@ -285,6 +285,65 @@ func _theirs() -> void:
 		hp = P.hp
 		await t.step(60)
 		t.check(P.hp >= hp - .01, "%s: and only once" % el)
+
+
+## What a creature's trap leaves does what it looks like, to whoever treads on it once it has struck; out of it, nothing.
+func _left() -> void:
+	await _open()
+	var P: Player = t.player()
+	var at := P.position
+	for el in ["fire", "frost", "plant", "lightning", "sand", "steam", "earth"]:
+		for way in ["in", "out", "late"]:
+			_clean()
+			Traps.yours = {}
+			P.position = at + Vector2(400, 0)
+			await t.step(3)
+			var r := {"team": "enemy", "x": at.x, "y": at.y, "t": .02, "arm": 1.15, "age": 0.0, "trap": false, "life": 0.0, "el": el, "dmg": 25.0, "r": 62.0, "mods": null}
+			Run.TR.append(r)
+			await t.step(4)
+			P.hp = P.max
+			P.iframes = 0
+			P.stun = 0.0
+			P.kx = 0.0
+			P.ky = 0.0
+			P.slide = Vector2.ZERO
+			for k in P.st: P.st[k] = 0.0
+			var w: Dictionary = Run.SPRUNG[0]
+			if way == "late": await t.step(ceili(w.life * 60) + 2)
+			P.position = at + (Vector2(w.R + 30, 0) if way == "out" else Vector2(-20, 0))
+			var ice := 0
+			var pace := 1.0
+			var held := 0
+			var weak := 1.0
+			for i in 90:
+				await t.step(1)
+				P.hp = minf(P.hp, P.max)
+				if Traps.yours.has("ice"): ice += 1
+				pace = minf(pace, Traps.yours.get("pace", 1.0))
+				weak = minf(weak, Traps.yours.get("weak", 1.0))
+				if P.stun > 0 or P.st.plant > 0: held += 1
+			var lost: float = P.max - P.hp
+			if way != "in":
+				t.check(lost < .01 and ice == 0 and held == 0 and pace == 1 and weak == 1, "%s, %s: nothing" % [el, way])
+				continue
+			print("      %s: lost %.1f, ice %d, held %d, pace %.2f, weak %.2f" % [el, lost, ice, held, pace, weak])
+			match el:
+				"fire": t.check(lost > 2 and lost < 7, "its embers burn")
+				"frost": t.check(ice > 50 and lost < .01, "you slide on its ice")
+				"plant", "lightning": t.check(held >= 25 and held <= 33, "%s holds you half a second, once" % el)
+				"sand": t.check(pace == .5, "sand slows you")
+				"steam": t.check(weak == .75, "in steam you hit less hard")
+				"earth": t.check(lost < .01 and held == 0, "broken stone does nothing")
+	# on that ice you go on the way you were going
+	_clean()
+	P.position = at
+	Run.TR.append({"team": "enemy", "x": at.x, "y": at.y, "t": .02, "arm": 1.15, "age": 0.0, "trap": false, "life": 0.0, "el": "frost", "dmg": 0.0, "r": 200.0, "mods": null})
+	await t.step(30)
+	P.st.frost = 0.0
+	P.slide = Vector2(180, 0)
+	await t.step(12)
+	t.check(P.slide.x > 100, "without moving a foot you go on (%.0f)" % P.slide.x)
+	_clean()
 
 
 func _one() -> void: await _film("one")

@@ -1,6 +1,7 @@
 class_name Traps
 ## Traps that have sprung (v0.162, docs/trampas.md, numbers in TrapData): each element does something of its own to whoever it catches.
-## Run.SPRUNG holds them while they unfold: {r: the trap, el, x, y, R, t, k (1, or .5 the second time), got, ...}. A creature's only strikes; its
+## Run.SPRUNG holds them while they unfold: {r: the trap, el, x, y, R, t, k (1, or .5 the second time), got, ...}. A creature's strikes, and what it leaves
+## works on you while it is seen (_left); its
 ## drawing is the same (TrapFX).
 ## What a hit does "per hit" happens once per trap: all but the first strike are marked `again`.
 
@@ -77,16 +78,57 @@ static func _toss(w: Dictionary, e: Enemy, secs: float, high: float) -> void:
 
 
 static func update(dt: float) -> void:
+	yours = {}
 	for w in Run.SPRUNG:
 		var was: float = w.t
 		w.t += dt
-		if not w.mine: continue
+		if not w.mine:
+			_left(w)
+			continue
 		Storeys.acting = w.storey
 		Run.fx_ctx = Spells.ctx_of(w.r)
 		_go(w, was)
 	Storeys.acting = -1
 	Run.fx_ctx = {}
 	Run.SPRUNG = Run.SPRUNG.filter(func(w): return w.t < w.life)
+
+
+## What a creature's trap does under your feet right now: {ice, pace, weak}.
+static var yours := {}
+
+## Can what lies on the ground reach you? (not in the air, dashing, nor shut in)
+static func treads() -> bool:
+	var P := Run.P
+	return P.hp > 0 and P.iframes <= 0 and P.hop.is_empty() and P.ride.is_empty() and Barriers.round_you().is_empty() and not Rest.walled()
+
+
+static func _left(w: Dictionary) -> void:
+	if not TrapData.LEFT.has(w.el): return
+	var d: Dictionary = TrapData.LEFT[w.el]
+	if w.t < d.from or w.t > w.life - d.until: return
+	var at := Vector2(w.x, w.y)
+	var tick: bool = d.has("burn") and w.t >= w.get("next", d.from)
+	if tick:
+		w.next = w.t + d.every
+		for m in Mates.list: if m.standing() and m.position.distance_to(at) < w.R: Mates.hurt(m, w.r.dmg * d.burn, w.el, at)
+	var P := Run.P
+	if P.position.distance_to(at) > w.R or not Storeys.reaches(w.storey, P) or not treads(): return
+	if tick: scald(w.r.dmg * d.burn, w.r)
+	if d.has("hold") and not w.get("caught", false):
+		w.caught = true
+		if not w.r.get("got", false):      # (its blow has held you already)
+			if w.el == "plant": Combat.root_e(P, d.hold)
+			else: Combat.stun_e(P, d.hold)
+	if w.el == "frost": yours.ice = true
+	if d.has("pace"): yours.pace = d.pace
+	if d.has("weak"): yours.weak = d.weak
+
+
+## Burnt by what you tread on: no blow, so it teaches nothing and no shield stops it.
+static func scald(dmg: float, from: Dictionary) -> void:
+	if Combat.deal(Run.P, dmg, Combat.C("fire"), false) <= 0: return
+	Sound.play("hit_fire", Run.P.position, -8)
+	Bestiary.touched(from)
 
 
 static func _go(w: Dictionary, was: float) -> void:

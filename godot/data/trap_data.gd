@@ -37,5 +37,15 @@ const KINDS := {
 	"dark": {"hit": .8, "holds": {"normal": 1.0, "elite": .6}, "falls": .42, "comes": .5, "jumps": .16, "far": 8 * 48.0, "throws": 260.0, "again": 2.0, "life": 1.9,
 		"desc": "A pit of shadow. They fall in, are gone for a second and come out through the shadow of another, crashing into them. With nobody else there, they come out where they fell and their own shadow rises. Masters don't fall in: it counts as three blows for their shadow."},
 }
-## A creature's is only its blow: what stays of it is seen for a moment and does nothing.
-const THEIRS := {"earth": 1.1, "frost": .9, "plant": 1.1, "steam": .7, "sand": .7, "lightning": .45}
+## A creature's strikes once, and what stays of it does what it looks like for as long as it is seen (v0.221, the owner's rule). This long:
+const THEIRS := {"earth": 1.1, "frost": 1.5, "plant": 1.1, "steam": .7, "sand": .7, "lightning": .45}
+## Under your feet. from: once it is there; until: how long before its end it is no longer much to look at. burn: of the trap's damage, every so often;
+## hold: seconds, once; pace: how fast you walk in it; weak: what your hits do from inside; frost: you slide.
+const LEFT := {
+	"fire": {"from": .35, "until": .5, "burn": .12, "every": .5},
+	"frost": {"from": .16, "until": .2},
+	"plant": {"from": .3, "until": .25, "hold": .5},
+	"lightning": {"from": .1, "until": .1, "hold": .5},
+	"sand": {"from": .1, "until": .2, "pace": .5},
+	"steam": {"from": .1, "until": .2, "weak": .75},
+}

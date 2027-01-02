@@ -22,7 +22,7 @@ Ermitaño de tintero
 [pensadas] con el diseño elegido y sin montar: nombre | elemento forma, elemento forma ("solo": su elemento, sin forma) | dónde
 Murciélago de pizarra | earth lance | cantera, noche
 Escarabajo pelotero | earth orb | cantera, noche
-Escorpión de rescoldo | fire lance | ceniza, noche
+Escorpión de rescoldo | fire beam | ceniza, noche
 Polilla de fuego | fire orbit | ceniza, noche
 Garza nocturna | water lance | marisma, noche
 Coro de sapos | water wave | marisma, noche
