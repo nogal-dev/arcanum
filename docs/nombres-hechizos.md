@@ -283,7 +283,7 @@ Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el
 
 ### Armaduras: escudo y canalización
 
-Efectos en `armaduras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
+Efectos en `armaduras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre. Montadas en la v0.224.
 
 | Elemento | Español | Inglés |
 |---|---|---|

@@ -152,10 +152,16 @@ func _draw() -> void:
 		if ok:
 			var held: bool = MagicData.HELD.has(s.form)
 			var on: bool = held and Run.chan[i].on
-			var cd := 0.0 if held else clampf(Run.cds[i] / Spells.cooldown_of(s.el, s.form), 0, 1)
+			var cd := 0.0 if held else clampf(Run.cds[i] / maxf(Spells.cooldown_of(s.el, s.form), (ArmourData.BROKEN if Run.cds[i] > ArmourData.BREATH_CD else ArmourData.BREATH_CD) if s.form == "armour" and Run.cds[i] > ArmourData.OFF else 0.0), 0, 1)
 			var low: bool = P.mana < MagicData.FORM_BASE[s.form].mana * (.2 if held else 1.0)
 			Icons.spell(self, s.el, s.form, box.get_center() - Vector2(0, 7 if held else 0), 40 if held else 48, (.35 if low else 1.0) * dim)
 			if cd > 0: _sweep(box, cd)
+			# (on you: how far it has come toward complete)
+			if s.form == "armour":
+				for w in Run.ARMS: if w.slot == i and w.off < 0 and not w.has("echo"):
+					var full: bool = w.full >= 0
+					Look.rrect_line(self, box.grow(3), 11, Color(Color.WHITE if full else c, (.65 + .35 * sin(Run.time * 4) if full else .8) * dim), 2)
+					if not full: draw_line(Vector2(x + 8, y0 + SZ - 5), Vector2(x + 8 + (SZ - 16) * clampf(w.grown / Armours.whole(), 0, 1), y0 + SZ - 5), Color(Color.WHITE, dim), 3, true)
 			# (how many are left round you)
 			if s.form == "ring":
 				for w in Run.RINGS: if w.slot == i:

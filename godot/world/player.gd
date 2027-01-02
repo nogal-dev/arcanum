@@ -217,14 +217,14 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else SlideData.CLIMB if SlideScene.slows(position) else 1.0) * Grip.slow()
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else SlideData.CLIMB if SlideScene.slows(position) else 1.0) * Grip.slow() * Armours.pace()
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	# (the plumb line: what pushes you doesn't; your own dash is another matter)
 	if kx == 0 and ky == 0: _own = Vector2.ZERO
-	if Artifacts.braced(Vector2(kx, ky) - _own):
+	if Armours.firm() or Artifacts.braced(Vector2(kx, ky) - _own):
 		kx = _own.x
 		ky = _own.y
-	var ice: bool = zone.on_ice(position) or Traps.yours.has("ice")
+	var ice: bool = (zone.on_ice(position) and not Armours.floats()) or Traps.yours.has("ice")
 	var want := mv * speed
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want
@@ -270,16 +270,17 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	speed_buff = maxf(0, speed_buff - dt)
 	if dash_held and dash_cd <= 0 and moving and not rowed:
 		var f := 900 * (1 + .4 * Rules.char_stat("dash"))
-		kx += dir.x * f
-		ky += dir.y * f
-		_own += dir * f
+		if not Armours.dashes(dir):
+			kx += dir.x * f
+			ky += dir.y * f
+			_own += dir * f
 		iframes = .25 + .1 * Rules.char_stat("dash")
 		Sound.play("dash", position)
 		RimeFoes.held = 0.0      # (out of a spider's thread)
-		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd"))
+		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd")) * Armours.quick()
 
 	# regeneration
-	mana = minf(max_mana, mana + mana_back() * dt)
+	if not Armours.dry(): mana = minf(max_mana, mana + mana_back() * dt)
 	Run.converge = maxf(0, Run.converge - dt)
 	hp = minf(max, hp + (max * .2 if Run.safe() else .6 + Rules.char_stat("hpRegen")) * dt)
 	Combat.tick_status(self, dt, false)
@@ -362,6 +363,7 @@ func _process(dt: float) -> void:
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Shields.gives()
 	_carry_book(dt, held)
 	_pick_pose(dt)
+	ArmourFX.dress(self)
 	modulate.a = .5 if iframes > 0 else 1.0
 	# a short trail while running
 	if running:

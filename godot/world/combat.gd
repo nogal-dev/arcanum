@@ -103,12 +103,16 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 			Run.txt(P.x, P.y - 18, "Evaded", "#cfe")
 			return 0.0
 		v *= 1 - Rules.char_stat("armor") - (.1 if _seal("stone") else 0.0) - (.15 if Auras.on() and M("aura", "Ward") else 0.0) - (.3 if Run.sanct > 0 else 0.0) - (HearthData.SETTLED if Hearth.gift("earth") else 0.0)
-		var ms := Rules.char_stat("manaShield")
+		var ms := Rules.char_stat("manaShield") if Armours.yours().is_empty() else 0.0
 		if ms > 0:
 			var from_mana := minf(P.mana, v * ms)
 			P.mana -= from_mana
 			v -= from_mana
+		if not Run.ARMS.is_empty():
+			v = Armours.pays(v)
+			if v <= 0: return 0.0
 	t.hp -= v
+	if by_player and not Run.ARMS.is_empty(): Armours.drinks(v)
 	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
 	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
 	if t is Enemy:
@@ -171,7 +175,7 @@ static func control(t: Body, kind: String, weight := 1.0) -> float:
 
 
 ## Stun, freeze or root a body for s seconds, after its resistance.
-static func stun_e(t: Body, s: float) -> void: t.stun = maxf(t.stun, s * control(t, "stun"))
+static func stun_e(t: Body, s: float) -> void: if t != Run.P or not Armours.firm(): t.stun = maxf(t.stun, s * control(t, "stun"))
 ## (The warm stone: a creature's cold doesn't get into you.)
 static func warm(t: Body) -> bool: return t == Run.P and Artifacts.worn("warmstone")
 static func freeze_e(t: Body, s: float) -> void:
@@ -720,6 +724,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	if not Run.RINGS.is_empty():
 		dmg *= Rings.takes(dmg, form, from)
 		if dmg <= 0: return
+	if not Run.ARMS.is_empty() and Armours.takes(dmg, from) <= 0: return
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
 	# from higher ground, harder (v0.68)
@@ -731,7 +736,17 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Run.txt(P.x, P.y - 30, "Crash", C("water"), true)
 		Run.ring(P.x, P.y, 40, C("water"), .35)
 	if P.st.wind > 0: dmg += P.wind_dmg
+	Armours.spared = 0.0
 	var done := deal(P, dmg, C(el), false)
+	# (your armour has taken it: no harm, and nothing on you, but you have faced it all the same)
+	if done <= 0 and Armours.spared > 0:
+		Bestiary.faced(from.get("who", ""), el, form, BestiaryData.HIT)
+		Bestiary.touched(from)
+		Rest.struck()
+		if el == "": return
+		learn_by_facing(el, 1.5 * (1 + Rules.race_fx("hitLearn")))
+		_face_form(from.get("who", ""), form, 1.5 * (1 + Rules.race_fx("hitLearn")))
+		return
 	if done > 0:
 		Sound.play("hurt", P.position)
 		Shields.streak = 0
@@ -788,6 +803,7 @@ static func lava_burn(t: Body, dt: float, zone: Zone) -> void:
 static func enemy_died(e: Enemy) -> void:
 	Save.d.kills += 1
 	Bestiary.fell(e)
+	Armours.fell(e)
 	Witch.fell(e)
 	Porter.fell(e)
 	Nest.fell(e)

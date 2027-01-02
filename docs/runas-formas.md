@@ -60,6 +60,18 @@ Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por leva
 | **Paso** | Si da a alguien, apareces a su lado, cada 3 segundos. El viento te lanza hacia donde apuntas, la mitad más lejos |
 | **Géminis** | Cada uno que lanzas sale doble, al 60 % cada uno |
 
+## Las armaduras (v0.224, decidido por Claude)
+
+| Runa | Qué hace |
+|---|---|
+| **Inversión** | Cambia lo rápido que se completa y el ritmo de lo que hace sola |
+| **Búsqueda** | Lo que le hace a quien te golpea llega también a quien dispara, hasta 9 casillas, y lo que hace sola llega la mitad más lejos. En oscuridad, cada golpe oscurece a quien te lo dio |
+| **Lejanía** | Se la pones a quien lucha a tu lado, hasta 8 casillas: sus golpes salen de tu maná |
+| **Resonancia** | Un segundo después de perderla vuelve sola 4 segundos, a media fuerza y sin gastar |
+| **Estela** | Cada golpe deja su elemento a los pies de quien te golpeó, cada 2 segundos |
+| **Paso** | Al ponértela apareces junto al enemigo al que apuntas, hasta 6 casillas, cada 3 segundos |
+| **Géminis** | Lo que les hace a los demás, dos veces al 60 % |
+
 ## Lo que hay que vigilar
 
 - **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.

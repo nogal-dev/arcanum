@@ -10,19 +10,19 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
-		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "orbit", "beam", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "chain", "wave", "trap", "channel", "orbit", "beam", "shield", "barrier", "aura", "ring", "armour"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring", "armour"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "aura", "wave", "orbit", "beam", "shield", "barrier", "ring"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "aura", "wave", "orbit", "beam", "shield", "barrier", "ring", "armour"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring", "armour"]},
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "orbit", "wave", "trap", "beam", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "orbit", "wave", "trap", "beam", "shield", "barrier", "aura", "ring", "armour"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "channel", "chain", "trap", "orbit", "wave", "beam", "shield", "barrier", "aura", "ring", "armour"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
-		"forms": ["orb", "lance", "nova", "wave", "chain", "trap", "orbit", "beam", "channel", "shield", "barrier", "aura", "ring"]},
+		"forms": ["orb", "lance", "nova", "wave", "chain", "trap", "orbit", "beam", "channel", "shield", "barrier", "aura", "ring", "armour"]},
 }
 ## What a rune does on a form where it does something of its own (docs/runas-formas.md), instead of the text above.
 const ON := {
@@ -60,6 +60,13 @@ const ON := {
 		"seeking": "It goes after each enemy just outside it, up to half as far again and round a corner, and does to them what it does to those inside. With nobody on the other side, light's beams go and come back.",
 		"step": "If it hits anyone, you appear at its edge, toward where you aim. Once every 3 seconds.",
 		"gemini": "One round you and another 3 squares away, toward where you aim, each at 60%. Whoever is in both takes both."},
+	"armour": {
+		"seeking": "What it does to whoever strikes you up close it also does to whoever throws from up to 9 squares, and what it does by itself reaches half as far again. In darkness, each blow darkens the shadow of whoever struck.",
+		"distance": "It goes on whoever fights beside you that you aim at, up to 8 squares away: what strikes them takes your mana. With nobody there, on you.",
+		"resonance": "A second after you lose it, it comes back by itself for 4 seconds, at half strength and at no mana a second, as complete as it was.",
+		"trail": "Each blow leaves its element on the ground, at the feet of whoever struck you, once every 2 seconds at most.",
+		"step": "As you put it on you appear beside the enemy you aim at, up to 6 squares away. Once every 3 seconds.",
+		"gemini": "What it does to others it does twice, each at 60%."},
 	"ring": {
 		"seeking": "Thrown, each one turns toward the nearest enemy.",
 		"distance": "They go round the enemy you aim at, up to 8 squares away, and stop its blows as they leave. They don't cover you from the rest.",
@@ -117,6 +124,8 @@ const FLIP := {
 	"beam": {"lightning": .4, "light": .5, "sand": .55, "steam": .6, "wind": .65, "steel": .7, "fire": .8, "dark": 1.35, "water": 1.5, "frost": 1.7, "earth": 1.9, "plant": 2.1},
 	# (how fast they go round you and fly once thrown; the fruits, how soon they ripen)
 	"ring": {"lightning": .45, "steel": .5, "wind": .55, "fire": .75, "frost": .75, "light": .8, "sand": 1.3, "dark": 1.35, "earth": 1.5, "steam": 1.5, "plant": 1.6, "water": 1.8},
+	# (how soon it is complete, and how often it does what it does by itself)
+	"armour": {"lightning": .6, "wind": .65, "light": .7, "fire": .75, "steel": .8, "frost": 1.3, "steam": 1.35, "water": 1.4, "sand": 1.4, "plant": 1.5, "earth": 1.8, "dark": 2.0},
 	# (how long it takes to rise, and what it does as it opens)
 	"barrier": {"lightning": .4, "light": .4, "wind": .6, "sand": .7, "steel": .7, "water": .75, "plant": .8, "frost": 1.3, "fire": 1.6, "earth": 1.7, "dark": 1.9, "steam": 2.1},
 	# (how soon it grows, turns, beats or bites; the damage a second is the same: Auras.pace)

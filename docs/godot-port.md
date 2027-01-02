@@ -660,3 +660,5 @@ v0.220: the Galecrag's pieces (`assets/crag`, by `pieces.cjs`, sizes in `pieces.
 v0.220.1: an attack made with the body may say `like: <form>` (`WorldData.ENEMIES`): `Combat._face_form` and `Bestiary._teach` give `BestiaryData.LIKE` of that form.
 
 v0.221: what lies on the ground works on you while it is seen: `Traps._left` (creatures' traps, numbers in `TrapData.LEFT`, state in `Traps.yours`) and `ForgeFoes.tread` (the slag's drops). `Traps.treads` says if the ground can reach you at all.
+
+v0.224: the armours (`Armours`, `ArmourFX`). The player's drawing has parts of its own between body and book (`ArmourFX.Wear`): a skin with your own picture recoloured, fire by shader, a node that paints in world coordinates, and your head again on top (`assets/people/heads.png`, one mask a race). `ArmourFX.dress` runs at the end of `Player._process` and does nothing without an armour. Mana instead of health is `Armours.takes`, asked by `Combat` before it hurts you; anything new that hurts you without `Combat.hit_player` should call `Armours.pays`.

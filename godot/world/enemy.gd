@@ -156,7 +156,7 @@ func make_dummy() -> Enemy:
 ## The moving part of updateEnemies: walking, knockback, ice, solids, the zone's edge, lava.
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
-	if not Run.SPRUNG.is_empty() or not Shields.ice.is_empty() or has_meta("glide"): walk = Traps.underfoot(self, walk, dt)
+	if not Run.SPRUNG.is_empty() or not Shields.ice.is_empty() or Armours.icy() or has_meta("glide"): walk = Traps.underfoot(self, walk, dt)
 	if not Run.NOVAS.is_empty(): walk = Novas.underfoot(self, walk, dt)
 	var shove := Vector2(kx, ky) * Natures.swept(self)
 	velocity = walk + shove

@@ -197,7 +197,7 @@ static func _land(p: Vector2, under: Callable, n: Dictionary, P: Player) -> bool
 		if b == P:
 			if P.iframes > 0: continue
 			Combat.deal(P, P.max * n.you, Color("#ff8080"), false)
-			P.stun = maxf(P.stun, .35)
+			Combat.stun_e(P, .35)
 		elif is_it(b):
 			got = true
 			Combat.deal(b, b.max * n.hurt, Color("#ffd76a"), false)

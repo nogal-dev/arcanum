@@ -99,7 +99,7 @@ static var yours := {}
 ## Can what lies on the ground reach you? (not in the air, dashing, nor shut in)
 static func treads() -> bool:
 	var P := Run.P
-	return P.hp > 0 and P.iframes <= 0 and P.hop.is_empty() and P.ride.is_empty() and Barriers.round_you().is_empty() and not Rest.walled()
+	return P.hp > 0 and P.iframes <= 0 and P.hop.is_empty() and P.ride.is_empty() and Barriers.round_you().is_empty() and not Rest.walled() and not Armours.floats()
 
 
 static func _left(w: Dictionary) -> void:
@@ -372,6 +372,7 @@ static func underfoot(e: Enemy, walk: Vector2, dt: float) -> Vector2:
 			if w.t < d.times * d.every and v.length() > 6: walk += v.normalized() * d.pull * Combat.control(e, "move", dt)
 		elif w.t < d.times * d.every and not Spire.flyer(e): on = true
 	if not on and not Shields.ice.is_empty() and not Spire.flyer(e): on = Shields.slips(e)
+	if not on and Armours.icy() and not Spire.flyer(e): on = Armours.slips(e)
 	if not on:
 		if e.has_meta("glide"): e.remove_meta("glide")
 		return walk

@@ -169,6 +169,7 @@ const FORMS := {
 	"beam": "Marks a long, thin line, then fires along it.",
 	"barrier": "Shuts itself in.",
 	"ring": "Goes round with shields of its own.",
+	"armour": "Dresses in its own element.",
 	"aura": "Marks a circle around it that takes longer to burst, and hits harder.",
 	"strike": "A blow in front, from up close.",
 	"shot": "An arrow along the line it marks.",

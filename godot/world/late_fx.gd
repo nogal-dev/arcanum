@@ -625,3 +625,31 @@ void fragment() {
 					var mid := a.lerp(b, .5) + Vector2(-5, 0)
 					if a.distance_to(b) < 3 or n.length() < .4: continue
 					for z: Array in [[2.0, INK], [1.0, SOFT]]: draw_colored_polygon([a, mid + n * z[0], b, mid - n * z[0]], z[1])
+
+
+# ---------- your own shadow (v0.224)
+
+## How dark it is under you, 0 to 1: while any spell of darkness uses your shadow. It is always the one at your feet that goes dark, stretches from there and comes back there.
+static func _used() -> float:
+	var k := 0.0
+	for w in Run.ORBITS: if w.el == "dark": k = maxf(k, OrbitFX._up(w))
+	for w in Run.SHIELDS: if w.el == "dark": k = maxf(k, ShieldFX.up(w))
+	for w in Run.AURAS: if w.el == "dark": k = maxf(k, minf(1, w.t / .25) if w.ended < 0 else 0.0)
+	for w in Run.LINKS: if w.el == "dark": k = maxf(k, minf(1, w.t / .12) * (1 - smoothstep(.5, .9, w.t)))
+	return k
+
+
+static func yours(fx: OrbFX) -> void: if _used() > .02: fx.lines(_mine.bind(fx))
+
+
+static func _mine(fx: OrbFX) -> void:
+	var P := Run.P
+	if P == null or P._sprite == null or not P.visible: return
+	var k := _used()
+	if k < .02: return
+	fx._flush()
+	var tex := P._sprite.texture
+	for q: Array in [[1.12, PURPLE], [1.02, INK]]:
+		fx.draw_set_transform(P.position + P._look.position + Vector2(7, 10) * k, P._look.rotation, P._sprite.scale * q[0] * (1 + .06 * sin(Run.time * 4)))
+		for i in 2: fx.draw_texture(tex, Vector2(-71, -72), Color(0, 0, 0, k) if i == 0 and q[1] == INK else Color(q[1].r * .9, q[1].g * .9, q[1].b * .9, k))
+	fx.draw_set_transform_matrix(Transform2D.IDENTITY)

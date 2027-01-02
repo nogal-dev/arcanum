@@ -74,7 +74,7 @@ func _pt(deg: float, r := RR) -> Vector2: return Vector2(CX, CY) + Vector2.from_
 
 ## Where every rune sits and the lines between them.
 func layout() -> void:
-	var ids: Array = MagicData.ELS if kind == "el" else MagicData.FORM_IDS.filter(func(f): return not f in ["shield", "barrier", "ring"])
+	var ids: Array = MagicData.ELS if kind == "el" else MagicData.FORM_IDS.filter(func(f): return not f in ["shield", "barrier", "ring", "armour"])
 	_pos.clear()
 	_lines.clear()
 	if kind == "el":

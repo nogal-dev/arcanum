@@ -127,6 +127,9 @@ static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 	if not m.standing() or m.id == "salt" or m.prized or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
 	if m.id == "knell" and not Knell.stirred() or m.sits > 0 and Rest.walled(): return
 	if not Run.RINGS.is_empty() and Rings.halo(m, dmg, from): return
+	if not Run.ARMS.is_empty():
+		dmg = Armours.covers(m, dmg, from)
+		if dmg <= 0: return
 	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time

@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.224: las armaduras
+
+**Qué trae:** las doce armaduras (escudo y canalización), con las piezas del Cartógrafo. Te la pones y te la quitas con la misma tecla, los golpes te quitan maná en vez de vida, y a los seis segundos está completa. Además, en los hechizos de oscuridad la sombra es la tuya: sale de tus pies y vuelve a ellos.
+
+**Lo que decidí yo:** ponértela cuesta 8 de maná de golpe (el primer segundo). La de oscuridad se quita sola si bajas de una quinta parte de la vida. Un golpe que paga entero el maná no te deja quemado ni helado, pero en el bestiario cuenta como que te han tocado. Una placa de acero para entero hasta el golpe grande de un jefe. El viento desvía un disparo sí y uno no, no a suerte. El rayo no cruza muros, bordes ni agua. El caballero de acero tiene tu misma vida, pega 30 cada medio segundo y vuelve a los 6 segundos si cae. Al cambiar de zona la pierdes, sin espera. Las cinco maestrías y cómo va cada runa también son mías (`docs/armaduras.md`, `docs/runas-formas.md`).
+
+**Lo que me deja dudas:** si 8 de maná por segundo es poco cuando tengas mucho maná. Si la zarpa de arena o las alas tapan demasiado. Si la placa de acero debería parar entero el golpe de un jefe.
+
 ## v0.221: lo que queda en el suelo hace lo que parece
 
 **Qué trae:** tu regla del 2 de enero. Las brasas que deja la trampa de una criatura queman, en el hielo resbalas, las raíces y las chispas te sujetan medio segundo, la arena te frena y el vapor te debilita. Las gotas de escoria queman mientras están al rojo.

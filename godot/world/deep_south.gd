@@ -290,7 +290,7 @@ static func _roll(P: Player, dt: float) -> void:
 		if r.hit.has(b) or (b == P and P.iframes > 0): continue
 		r.hit.append(b)
 		Combat.deal(b, b.max * (R.you if b == P else R.foe), Color("#c8b89a"), false)
-		if b == P: P.stun = maxf(P.stun, .35)
+		if b == P: Combat.stun_e(P, .35)
 		else: Combat.stun_e(b, 1.2)
 	if not r.still and here:
 		Run.shake = maxf(Run.shake, .22 * clampf(1 - P.position.distance_to(c) / (12 * S), 0, 1))

@@ -115,6 +115,9 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var free: bool = surge or (Rules.char_stat("tempo") > 0 and (Run.counters.tempoCasts + 1) % 4 == 0)
 	var fb: Dictionary = MagicData.FORM_BASE[form]
 	var cost: float = fb.mana * maxf(.2, 1 + mods.mana) * (.7 if em.call("plant", "Photosynthesis") else 1.0)
+	if form == "armour":
+		mods.brim = P.mana >= P.max_mana * .99
+		if el == "dark": cost = 0.0      # (it will cost you health)
 	# (on the heartbeat's beat it costs nothing: your cooldowns go on as ever)
 	var gift: bool = not free and Artifacts.free_cast()
 	if not free and not gift and P.mana < cost: return
@@ -164,6 +167,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if Shields.sharp(form): mods.tier = maxi(1, mods.tier)
 	if mods.tier >= 2: overcrit_sound(mods.tier)
 	if not Run.BEAMS.is_empty(): Beams.blown(mods, P.position, Vector2(tx, ty), form)
+	if not Run.ARMS.is_empty(): Armours.presses(mods, form)
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
 	# Distance: a nova or a wave starts where you aim
@@ -173,15 +177,16 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		mods.born = _free_point(far_point(Vector2(tx, ty), mods))
 		for r in [22, 13]: Run.ring(mods.born.x, mods.born.y, r, C(el), .28)
 	var cast := func(b: float):
-		if rn.has("gemini") and not form in ["shield", "barrier", "ring"] and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
+		if rn.has("gemini") and not form in ["shield", "barrier", "ring", "armour"] and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
+	if not Run.ARMS.is_empty(): Armours.spells(Vector2(tx, ty), form)
 	if el == "light": Flames.fire(base, mods)
 	cast.call(base)
 	if not Run.ORBITS.is_empty(): Orbits.copy(form, el, base, mods, Vector2(tx, ty))
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and form == "shield": Run.after(RuneData.ECHO_T, func(): _shield(el, base, mods, Run.P.aim.x, Run.P.aim.y, true))
-	elif rn.has("resonance") and not form in ["barrier", "ring"] and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+	elif rn.has("resonance") and not form in ["barrier", "ring", "armour"] and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
 	Run.fx_ctx = {}
 
 
@@ -196,6 +201,7 @@ static func _form(form: String, el: String, base: float, mods: Dictionary, tx: f
 		"wave": _wave(el, base, mods, tx, ty)
 		"barrier": Barriers.cast(el, base, mods, Vector2(tx, ty))
 		"ring": Rings.cast(el, base, mods, Vector2(tx, ty))
+		"armour": Armours.cast(el, base, mods, Vector2(tx, ty))
 
 
 # ---------- runes (v0.69) ----------
@@ -594,6 +600,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	mods.tier = ch.tier
 	mods.slot = i
 	Run.fx_ctx = {"tier": ch.tier, "el": el}
+	if not Run.ARMS.is_empty(): Armours.spells(Vector2(tx, ty), form)
 	if Run.fight > 0 and not Run.safe():
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
@@ -789,6 +796,7 @@ static func update_spells(dt: float) -> void:
 				p.hit.append(P)
 				continue
 			if not Run.RINGS.is_empty() and Rings.meets(p): continue
+			if not Run.ARMS.is_empty() and Armours.meets(p): continue
 			if not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
 				# Blocked by your shield; with Reflect it flies back as yours.
 				var w: Dictionary = Shields.struck
@@ -939,6 +947,7 @@ static func update_spells(dt: float) -> void:
 	Waves.update(dt)
 	Barriers.update(dt)
 	Rings.update(dt)
+	Armours.update(dt)
 	Auras.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)

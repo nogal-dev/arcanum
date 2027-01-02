@@ -3,7 +3,7 @@ class_name FormGlyph
 ## form, the colour the element, so a page of the grimoire (or anything small) reads at a glance.
 ## orb: a fat dot · lance: a line · nova: a ring · trap: a diamond with a dot · channel: a wavy line ·
 ## shield: a thick arc · chain: four dots down a lightning bolt · orbit: a dot with three circling it ·
-## barrier: three thick arcs shut round a dot · ring: three short thick arcs round a dot · beam: two thick parallel lines · aura: a dot in a dashed ring · wave: three arcs rolling outward.
+## barrier: three thick arcs shut round a dot · ring: three short thick arcs round a dot · armour: the two halves of a breastplate under a dot · beam: two thick parallel lines · aura: a dot in a dashed ring · wave: three arcs rolling outward.
 
 
 ## Draw the glyph of a form centred at c, of radius r, with lines w wide.
@@ -44,6 +44,9 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 			for i in 3:
 				var q := i * TAU / 3 - PI / 2
 				ci.draw_arc(c, r * .55, q - .42, q + .42, 12, col, w * 3.4, true)
+		"armour":
+			ci.draw_circle(c + Vector2(0, -r * .5), r * .14, col, true, -1.0, true)
+			for s: float in [-1.0, 1.0]: ci.draw_colored_polygon(PackedVector2Array([c + Vector2(s * r * .06, -r * .18), c + Vector2(s * r * .6, -r * .28), c + Vector2(s * r * .5, r * .12), c + Vector2(s * r * .36, r * .18), c + Vector2(s * r * .32, r * .6), c + Vector2(s * r * .06, r * .74)]), col)
 		"barrier":
 			ci.draw_circle(c, r * .17, col, true, -1.0, true)
 			for i in 3: ci.draw_arc(c, r * .55, i * TAU / 3 - PI / 2 + .14, (i + 1) * TAU / 3 - PI / 2 - .14, 18, col, w * 2.6, true)

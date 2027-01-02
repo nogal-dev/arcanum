@@ -1085,7 +1085,7 @@ static func shade(w: Dictionary) -> Dictionary:
 	var a := up(w)
 	var o := _o()
 	var ang: float = w.ang if b == null else lerp_angle(w.ang, b.a, .55 * minf(1, b.e * 14))
-	var p := o + _dir(ang) * .7 * SQ
+	var p := o + _dir(ang) * .7 * SQ * lerpf(.1, 1, a)      # (it gets up from your feet, and goes back to them)
 	var look := ang
 	var reach := 0.0
 	if b != null and not b.pf and b.near and b.e < .4: reach = sin(seg(b.e, .02, .3) * PI) * 13

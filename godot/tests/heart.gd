@@ -57,6 +57,8 @@ func _hall() -> void:
 	t.check(e != null and DeepHeart.is_it(e) and e.r == HeartData.R, "it waits in the middle")
 	t.check(not e.aggro, "asleep while you come in")
 	for q in HeartData.HOOKS: t.check(not Run.zone.bad_step(_sq(q[0], q[1]) + (_sq(23, 23) - _sq(q[0], q[1])).normalized() * 80, 20), "you can reach a hook")
+	# (beside the chest that stands in the middle of the way since v0.125)
+	main.world.player.position.x -= 90
 	main.world.test_input = {"move": Vector2.UP, "slots": [false, false, false, false], "aim": _sq(23, 23)}
 	t.check(await _until(func(): return e.aggro, 700), "it wakes as you walk in")
 	main.world.test_input = {}

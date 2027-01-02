@@ -1,6 +1,6 @@
 # Las armaduras, elemento por elemento (escudo + canalización, 28 de diciembre)
 
-**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños y el gasto son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. Es la «barrera mantenida» de `design.md`: se enciende y se apaga, gasta maná mientras dura, y puedes moverte y lanzar con ella.
+**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños y el gasto son propuesta, por ajustar jugando. **Montadas en la v0.224.** Los nombres, en `nombres-hechizos.md`. Es la «barrera mantenida» de `design.md`: se enciende y se apaga, gasta maná mientras dura, y puedes moverte y lanzar con ella.
 
 ![Boceto](armaduras.png)
 
@@ -46,3 +46,24 @@ Daños sobre un golpe normal de 100.
 - **Tu escudo de siempre** sigue sirviendo, y si bloqueas tú, no gasta nada.
 - **Una sola a la vez.** Se puede llevar con los escudos que giran; dentro de una barrera, los golpes los para la barrera.
 - **El aspecto** va dibujado encima de tu mago, con todas las razas: pedirá piezas al Cartógrafo cuando toque.
+
+## Montadas (v0.224)
+
+Lo que decidió Claude al montarlas, por ajustar jugando:
+
+- **Ponértela cuesta 8 de maná,** el primer segundo por adelantado. Al cambiar de zona se pierde, sin espera.
+- **Un golpe que paga entero el maná** no te deja quemado, helado ni nada, aunque enseña igual y en el bestiario cuenta como que te han tocado. La lava y el suelo también los paga.
+- **Una placa de acero** para entero cualquier golpe, también el grande de un jefe.
+- **Viento:** desvía un disparo sí y uno no. No resbala en el hielo.
+- **Rayo:** el salto lo paran los muros, los bordes y el agua.
+- **El caballero de acero** tiene tu misma vida, pega 30 cada medio segundo y, si cae, vuelve a los 6 segundos.
+- **Oscuridad:** se quita sola por debajo de una quinta parte de la vida.
+- **Arena y luz:** un hechizo que mantienes cuenta como uno lanzado cada segundo. El silbido de vapor solo sirve para los que se lanzan.
+
+| Maestría | Una | Otra |
+|---|---|---|
+| 3 | **A medida:** completa a los 4 segundos | **Poco peso:** gasta un 25 % menos |
+| 8 | **Templada:** cada golpe quita un 25 % menos de maná | **Rencorosa:** lo que les hace, un 25 % más fuerte |
+| 14 | **Trofeos:** 10 de maná por cada enemigo que cae cerca | **Cambio rápido:** sin espera al quitártela, y guarda la mitad de lo crecido |
+| 21 | **Segunda piel:** completa, cada golpe quita otro 20 % menos | **De gala:** completa, lo demás se recarga un 15 % antes |
+| 30 | **Último aliento:** al romperse estalla, y vuelve en 5 segundos | **Lista para llevar:** con el maná lleno, completa al momento |

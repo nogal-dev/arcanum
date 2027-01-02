@@ -492,6 +492,16 @@ func _leap(f: Dictionary, x: float, t: float) -> void:
 
 # ---- the tools
 
+static var _white: ImageTexture
+## A white square, for what a shader paints by itself.
+static func white() -> Texture2D:
+	if _white == null:
+		var im := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		im.fill(Color.WHITE)
+		_white = ImageTexture.create_from_image(im)
+	return _white
+
+
 static func rnd(n: int) -> float: return fposmod(sin(n * 91.7 + 11.3) * 4375.5453, 1.0)
 
 

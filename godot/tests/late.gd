@@ -286,8 +286,8 @@ func _every() -> void:
 			Spells.cast_slot(0, P.x + 150, P.y)
 			await t.step(190 if form == "trap" else 80)
 			var some: bool = range(Run.E.size()).any(func(i): return i < hurt.size() and Run.E[i].hp < hurt[i])
-			if form in LateData.FORMS and not form in ["channel", "shield", "chain", "orbit", "wave", "beam", "barrier", "aura", "ring"]: t.check(some, "%s %s, from the bar" % [el, form])
-			elif not form in ["channel", "shield", "chain", "orbit", "wave", "beam", "barrier", "aura"]: t.check(not some, "%s %s: not yet" % [el, form])
+			if form in LateData.FORMS and not form in ["channel", "shield", "chain", "orbit", "wave", "beam", "barrier", "aura", "ring", "armour"]: t.check(some, "%s %s, from the bar" % [el, form])
+			elif not form in ["channel", "shield", "chain", "orbit", "wave", "beam", "barrier", "aura", "ring", "armour"]: t.check(not some, "%s %s: not yet" % [el, form])
 			t.check(Spellbook.title(el, form) != "", "it has a name: %s" % Spellbook.title(el, form))
 	t.check(Icons.texture("light") != null and Icons.texture("dark") != null, "their signs")
 
