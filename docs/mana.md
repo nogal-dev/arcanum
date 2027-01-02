@@ -1,0 +1,31 @@
+# Cuánto maná hay (medido en la v0.224, para el balanceo)
+
+Se vuelve a medir con `node tools/godot/test.mjs mana`. Sin pociones, pozos ni nada que dependa de dar un golpe.
+
+**De dónde sale:**
+
+- **Maná máximo:** 60, más 4 por nivel, más 30 (Concentración) y 20 (Determinación) del árbol. No hay nivel máximo, así que tampoco un tope fijo.
+- **Regeneración por segundo:** 3 más el 4 % del maná máximo, todo por 1 + 40 % (Flujo, del árbol) + 8 % por cada cuatro niveles de perspicacia. Con todas las maestrías al máximo son 172 niveles: +344 %.
+- **Coste:** Eficiencia (−15 %) y las elecciones de maná del elemento y de la forma se suman. Nunca baja de una quinta parte.
+
+| Momento | Nivel | Maestría de todo | Maná máximo | Vuelve por segundo | Haz, por segundo | Canalización | Armadura | Una armadura dura, sin golpes |
+|---|---|---|---|---|---|---|---|---|
+| Partida nueva | 1 | 0 | 60 | 5,4 | 20 | 15 | 8 | 8 s |
+| Unas horas | 8 | 8 | 138 | 18,7 | 14,6 | 10,9 | 5,8 | 24 s |
+| Todas las misiones montadas | 17 | 15 | 174 | 28,3 | 12,2 | 9,2 | 4,9 | 36 s |
+| Contando criaturas | 22 | 20 | 194 | 35,7 | 9,8 | 7,3 | 3,9 | 49 s |
+| **Todo lo diseñado, al máximo** | 32 | el tope | **234** | **59,8** | 7,4 | 5,5 | 3,0 | 79 s (105 con Poco peso) |
+
+El nivel y la maestría de cada fila son supuestos, con las seis mejoras del árbol que tocan el maná ya puestas desde la segunda y el hechizo abaratado todo lo posible. Solo son exactas la primera y lo que se puede alcanzar en la última.
+
+**No cuentan, por depender de la situación:** la armadura de fuego (hasta 12 por segundo con cuatro ardiendo cerca), el aura de arena (hasta 30 con cinco dentro), Refugio, Pozo de maná, Reflejos.
+
+## Lo que se ve (Claude)
+
+1. **El maná deja de contar muy pronto.** Cuando vuelve más deprisa de lo que gasta el hechizo más caro que se mantiene, ya no es un límite, y eso pasa hacia el nivel 8 si subes todas las maestrías a la vez. Casi todo viene de la perspicacia.
+2. **La armadura es lo único que corta la regeneración,** y por eso es donde más se nota que 8 se queda corto.
+
+**Propuestas, sin aprobar:**
+
+- **Armadura:** un 6 % de tu maná máximo por segundo en vez de 8 fijos, y que lo que la abarata no pase de un tercio. Así dura 17 segundos sin golpes a cualquier nivel, y 25 con todo a favor.
+- **Perspicacia:** +2 % de regeneración en vez de +8 %. Con todo al máximo volverían unos 28 por segundo en vez de 60.
